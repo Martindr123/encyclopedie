@@ -7,8 +7,12 @@ import type { Fiche } from './modele'
 /** Years of visibility before and after a fiche's dates, by importance (1 to 5). */
 export const MARGES = { 1: 10, 2: 20, 3: 40, 4: 70, 5: 100 } as const
 
-/** Minimum zoom to show a fiche, by importance: only the essential at world scale. */
-export const ZOOM_MINIMUM = { 1: 5, 2: 4, 3: 3, 4: 1.5, 5: 0 } as const
+/**
+ * Minimum zoom to show a fiche, by importance. At world scale the map shows only
+ * territories and capitals: fiches appear from a regional zoom (about 4), the
+ * most important first. An open fiche is always shown.
+ */
+export const ZOOM_MINIMUM = { 1: 6, 2: 5.5, 3: 5, 4: 4.5, 5: 4 } as const
 
 /** Distance in years between a year and a fiche's dates (0 inside them). */
 export function distanceTemporelle(fiche: Fiche, annee: number): number | undefined {

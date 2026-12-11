@@ -8,8 +8,11 @@
   import type { Territoire } from './frontieres/source'
   import CurseurDate from './interface/CurseurDate.svelte'
   import FicheTerritoire from './interface/FicheTerritoire.svelte'
+  import Menu from './interface/Menu.svelte'
   import PanneauFiche from './interface/PanneauFiche.svelte'
   import { suivreConnexion } from './lib/connexion.svelte'
+  import { ecrireAdresse, lireAdresse } from './onglets/adresse'
+  import type { IdOnglet } from './onglets/onglets'
   import { DEBUT, FIN } from './temps/echelle'
 
   const source = historicalBasemaps
@@ -51,10 +54,12 @@
   )
   const nombreDeFiches = $derived(new Set(reperes.map((r) => r.id)).size)
 
-  // The open fiche lives in the address (#fiche/<id>), so the browser's back
-  // button goes back to the previous fiche.
-  const idDepuisAdresse = () => decodeURIComponent(location.hash.match(/^#fiche\/(.+)$/)?.[1] ?? '')
-  let idOuvert = $state(idDepuisAdresse())
+  // The tab and the open fiche live in the address (#histoire/fiche/<id>), so
+  // the browser's back button goes back to the previous fiche.
+  const depart = lireAdresse(location.hash)
+  let onglet: IdOnglet = $state(depart.onglet)
+  const idDepuisAdresse = () => lireAdresse(location.hash).fiche ?? ''
+  let idOuvert = $state(depart.fiche ?? '')
   const ficheOuverte = $derived(depot.parId.get(idOuvert))
   let cible: Cible | undefined = $state()
 
@@ -77,6 +82,7 @@
   // Address changes (back button, shared link) open the matching fiche.
   $effect(() => {
     const suivre = () => {
+      onglet = lireAdresse(location.hash).onglet
       idOuvert = idDepuisAdresse()
       if (idOuvert) montrer(idOuvert, false)
     }
@@ -85,20 +91,24 @@
   })
 
   // A fiche in the address at startup (shared link, reload).
-  const idInitial = idDepuisAdresse()
-  if (idInitial) montrer(idInitial, false)
+  if (depart.fiche) montrer(depart.fiche, false)
 
   /** Opens a fiche, from a marker on the map or from a link in a fiche. */
   function ouvrirFiche(id: string, depuisLaCarte = false) {
     if (!depot.parId.has(id)) return
     territoire = null
     if (!depuisLaCarte) montrer(id, true)
-    location.hash = `fiche/${encodeURIComponent(id)}`
+    location.hash = ecrireAdresse({ onglet, fiche: id })
   }
 
   function fermerFiche() {
-    history.pushState(null, '', location.pathname + location.search)
+    history.pushState(null, '', location.pathname + location.search + ecrireAdresse({ onglet }))
     idOuvert = ''
+  }
+
+  function choisirOnglet(id: IdOnglet) {
+    if (id === onglet) return
+    location.hash = ecrireAdresse({ onglet: id })
   }
 
   source
@@ -124,14 +134,8 @@
     onfiche={(id) => ouvrirFiche(id, true)}
   />
 
-  <header class="titre">
-    <h1>Encyclopédie</h1>
-    {#if !connexion.enLigne}
-      <span class="hors-ligne" title="L’app fonctionne avec les données enregistrées">
-        Hors ligne
-      </span>
-    {/if}
-  </header>
+  <h1 class="visuellement-cache">Encyclopédie</h1>
+  <Menu {onglet} enLigne={connexion.enLigne} onchoisir={choisirOnglet} />
 
   {#if territoire}
     <FicheTerritoire {territoire} onfermer={() => (territoire = null)} />
@@ -170,39 +174,6 @@
     .avec-panneau :global(.maplibregl-ctrl-bottom-right) {
       right: calc(var(--largeur-panneau) + 1rem);
     }
-  }
-
-  .titre {
-    position: absolute;
-    top: max(0.75rem, env(safe-area-inset-top));
-    left: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 0.95rem;
-    background: var(--surface);
-    backdrop-filter: blur(14px) saturate(1.2);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    border: 1px solid var(--bordure);
-    border-radius: 999px;
-    box-shadow: var(--ombre);
-    pointer-events: none;
-  }
-
-  h1 {
-    margin: 0;
-    font-family: var(--police-titre);
-    font-weight: 500;
-    font-size: 1.15rem;
-    letter-spacing: 0.02em;
-  }
-
-  .hors-ligne {
-    font-size: 0.72rem;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--accent-doux);
-    color: var(--accent);
   }
 
   .erreur {

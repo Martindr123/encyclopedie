@@ -237,7 +237,9 @@
   // Add, update and remove markers to match what should be visible now.
   $effect(() => {
     if (!carte || !pret) return
-    const visibles = reperes.filter((r) => zoom >= ZOOM_MINIMUM[r.importance])
+    const visibles = reperes.filter(
+      (r) => r.id === ficheOuverte || zoom >= ZOOM_MINIMUM[r.importance],
+    )
     const cles = new Set(visibles.map((r) => r.cle))
     for (const [cle, { marqueur }] of marqueurs) {
       if (!cles.has(cle)) {
