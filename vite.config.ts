@@ -3,9 +3,9 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // The site is published at https://<user>.github.io/encyclopedie/,
-// so production builds live under /encyclopedie/. Local dev stays at /.
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/encyclopedie/' : '/',
+// so the built app (and `npm run preview`) lives under /encyclopedie/. Local dev stays at /.
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/encyclopedie/' : '/',
   plugins: [
     svelte(),
     VitePWA({
