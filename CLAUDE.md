@@ -4,6 +4,8 @@
 
 Encyclopédie est mon espace personnel de connaissances, organisé dans le temps et l'espace. Une carte du monde avec un curseur de date montre les frontières qui évoluent. Sur cette carte, je rattache mes connaissances : histoire, art, littérature, théologie et voyages. Tout est relié au même endroit.
 
+C'est un **mini Wikipédia historique et artistique couplé à la carte**. L'app s'organise en **onglets** (menu ☰ en haut à gauche) qui changent la visualisation : Histoire, Géographie, Art, Théologie chrétienne… Ouvrir un article amène la carte sur sa zone et sa période.
+
 Objectifs :
 
 - **Comprendre** : avoir une représentation visuelle et synthétique de l'histoire du monde et prendre du recul, y compris région par région.
@@ -17,7 +19,7 @@ Usage personnel. Je ne suis pas développeur professionnel : explique tes choix 
 
 1. **Local-first et hors ligne** : l'app doit fonctionner sans connexion sur Mac, puis sur iPhone. Le réseau sert seulement à la synchronisation (plus tard).
 2. **Mes connaissances séparées du code** : les fiches vivent en Markdown dans `contenu/`. Elles doivent rester lisibles et exploitables même si l'app disparaît. Ne modifie jamais `contenu/` sans me le demander.
-3. **Sobriété visuelle** : la carte ne doit jamais être surchargée. On montre peu, on révèle au zoom, au filtre ou au clic.
+3. **Sobriété visuelle** : la carte ne doit jamais être surchargée. On montre peu, on révèle au zoom, au filtre ou au clic. À l'échelle du monde : seulement les territoires et le point de leur capitale (sans nom) ; les points des fiches n'apparaissent qu'en zoomant ou dans le contexte d'un article.
 4. **Sources remplaçables** : les fonds de frontières sont des couches interchangeables, isolées derrière une petite interface.
 5. **Licences respectées** : chaque donnée ou image externe garde sa source et sa licence, affichées dans l'app.
 6. **Petits pas** : propose un plan avant de coder chaque étape, fais des commits petits et clairs, et demande-moi avant d'ajouter une dépendance lourde.
@@ -31,7 +33,11 @@ Usage personnel. Je ne suis pas développeur professionnel : explique tes choix 
 - **Frontières historiques** :
   - V1 : [historical-basemaps](https://github.com/aourednik/historical-basemaps), des fichiers GeoJSON du monde à des dates clés. Licence GPL-3.0 : citer la source. Ce sont des instantanés, donc on affiche le dernier instantané antérieur ou égal à la date choisie (jamais un état futur), en indiquant sa date réelle.
   - Plus tard : OpenHistoricalMap, avec des dates continues et beaucoup de détail en Europe, extrait en local (PMTiles) pour certaines régions ou époques.
-- **Stockage local** : les fiches sont lues depuis `contenu/` au build et intégrées à l'app (donc disponibles hors ligne), derrière une petite interface (`DepotFiches`). IndexedDB arrivera avec l'édition (étape 4).
+- **Textes de référence** : le résumé d'un territoire vient de l'introduction de son article Wikipédia en français (CC BY-SA), récupérée par un script et stockée dans l'app pour la lecture hors ligne, avec le lien vers l'article source et la licence. Mes propres fiches peuvent compléter ou remplacer ce texte. On peut reprendre d'autres sources fiables sans tout réécrire, toujours avec leur lien.
+- **Capitales dans le temps** : Wikidata (CC0), avec leurs dates de début et de fin. Pas de capitale connue, pas de point.
+- **Correspondances** : un fichier relie chaque territoire des frontières à son entité Wikidata et à son article, avec des corrections manuelles possibles et, si besoin, des entités différentes selon la période.
+- **Monde actuel (onglet Géographie)** : pays et capitales actuels de Natural Earth (domaine public).
+- **Stockage local** : les fiches sont lues depuis `contenu/` au build et intégrées à l'app (donc disponibles hors ligne), derrière une petite interface (`DepotFiches`). IndexedDB arrivera avec l'édition.
 - **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone. Le dépôt et le site sont publics : les fiches ne contiennent pour l'instant que des connaissances publiques. Plus tard, quand j'écrirai des notes personnelles, je passerai le dépôt en privé et j'hébergerai l'app sur Azure : ne rien lier en dur à GitHub Pages.
 - **Synchronisation (plus tard)** : à étudier, par exemple Git, un CRDT (Automerge) ou un petit backend. Ne rien figer maintenant qui l'empêcherait.
 
@@ -54,6 +60,7 @@ themes: [theologie, politique]   # art, litterature, theologie, philosophie, sci
 regions: [anatolie, empire-romain]
 importance: 4          # 1 à 5 : règle l'affichage selon le zoom
 liens: [constantin-ier, credo-de-nicee, arianisme]
+zone: [26, 38, 33, 43] # facultatif : cadre de carte à montrer [ouest, sud, est, nord]
 images:
   - fichier: medias/nicee.jpg
     source: Wikimedia Commons
@@ -74,11 +81,16 @@ Règles :
 
 ## Vues prévues
 
-1. **Carte + curseur de date** : les frontières de l'époque, puis les fiches actives à cette date, filtrées par importance selon le zoom et par thème.
-2. **Frise en couloirs** : une bande par région ou civilisation, en parallèle (esprit de l'Histomap de 1931), pour comparer.
-3. **« Pendant ce temps-là… »** : je choisis une date et je vois ce qui se passe ailleurs dans le monde.
-4. **Vue région** : l'histoire d'un lieu en couches successives.
-5. **Thèmes** : sections art, littérature et théologie, sous forme de frises ou de listes, toujours reliées à la carte.
+Les **onglets** (menu ☰) :
+
+1. **Histoire** : la carte du temps avec les territoires et leurs capitales. Un clic sur un territoire zoome dessus, montre sa capitale de l'époque et ouvre sa fiche (résumé historique). Un sommaire d'articles retrace des périodes ; ouvrir un article amène la carte sur sa zone et sa période.
+2. **Géographie** : le monde actuel, pays et capitales, et un **quiz des capitales** façon Seterra (le jeu nomme une capitale, je touche le bon point ; score, chrono, choix par continent ; plus tard un niveau « placement libre »).
+3. **Art** et **Théologie chrétienne** (puis d'autres thèmes) : sommaires de fiches, reliés à la carte et au temps.
+
+Plus tard :
+
+4. **Frise en couloirs** : une bande par région ou civilisation, en parallèle (esprit de l'Histomap de 1931), et **« Pendant ce temps-là… »**.
+5. **Vue région** : l'histoire d'un lieu en couches successives.
 6. **Graphe des liens** entre fiches.
 7. **Révision** : des questions générées depuis les fiches (« Où ? », « Quand ? », « Quoi d'autre à la même époque ? »), avec répétition espacée (FSRS).
 8. **Voyages** : mes voyages comme fiches de type `voyage`, reliés aux lieux et aux époques.
@@ -87,14 +99,17 @@ Règles :
 
 Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 
-- **Étape 0 — Fondations** Initialiser le projet (Vite, TypeScript, framework, lint, formatage), la PWA minimale et le déploiement sur GitHub Pages. Rédiger un `README.md` court : lancer le projet en local et le déployer.
-- **Étape 1 — Carte du temps** Carte MapLibre hors ligne, fond Natural Earth et frontières historical-basemaps. Un curseur de date (av. et apr. J.-C.) affiche le dernier instantané antérieur à la date, en indiquant la date réelle de cet instantané. Au clic sur un territoire, son nom. Les crédits des sources sont visibles. *Critère de réussite* : couper le Wi-Fi, recharger l'app et faire défiler de -2000 à aujourd'hui sans rien casser.
-- **Étape 2 — Fiches** Lecture de `contenu/*.md`, fiches affichées sur la carte selon la date, l'importance et le zoom, panneau de lecture d'une fiche, rétroliens. Ajouter 10 fiches d'exemple variées (un événement, une œuvre d'art, un texte, un concept théologique, un voyage…).
-- **Étape 3 — Frise et filtres** : frise en couloirs synchronisée avec la carte, filtres par thème, « Pendant ce temps-là… ».
-- **Étape 4 — Édition** : créer et modifier une fiche depuis l'app, avec des images.
-- **Étape 5 — Révision** : questions et répétition espacée.
-- **Étape 6 — iPhone et synchronisation.**
-- **Plus tard** : couche OpenHistoricalMap, import assisté depuis Wikidata, graphe.
+- **Étape 0 — Fondations** ✓ Projet Vite, TypeScript, Svelte, PWA minimale, déploiement GitHub Pages, README.
+- **Étape 1 — Carte du temps** ✓ Carte MapLibre hors ligne, fond Natural Earth et frontières historical-basemaps, curseur de date affichant le dernier instantané antérieur avec sa date réelle, nom du territoire au clic, crédits visibles.
+- **Étape 2 — Fiches** ✓ Lecture de `contenu/*.md`, fiches sur la carte, panneau de lecture, rétroliens, 10 fiches d'exemple avec images.
+- **Étape 3 — Onglets et onglet Histoire** : menu ☰ ; capitales historiques sur la carte ; clic sur un territoire → zoom, capitale et fiche du territoire (résumé Wikipédia hors ligne) ; script Wikidata et Wikipédia pour les principaux territoires ; plus de points de fiches à l'échelle du monde. Examiner aussi la lenteur de l'app installée quand elle est en ligne.
+- **Étape 4 — Articles, onglets Art et Théologie** : sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`).
+- **Étape 5 — Onglet Géographie et quiz des capitales.**
+- **Étape 6 — Frise et « Pendant ce temps-là… ».**
+- **Étape 7 — Édition** : créer et modifier une fiche depuis l'app, avec des images.
+- **Étape 8 — Révision** : questions et répétition espacée.
+- **Étape 9 — iPhone et synchronisation.**
+- **Plus tard** : couche OpenHistoricalMap, graphe.
 
 ## Arborescence visée
 
@@ -119,4 +134,4 @@ encyclopedie/
 
 ## Hors périmètre pour l'instant
 
-Comptes utilisateurs, partage public, application native, contenu généré automatiquement en masse.
+Comptes utilisateurs, partage public, application native, contenu rédigé automatiquement en masse (importer des textes de référence sourcés, comme les introductions Wikipédia, est permis).
