@@ -14,7 +14,11 @@ themes: [politique, theologie]
 regions: [empire-romain, balkans]
 importance: 5
 liens: [concile-de-nicee, empire-byzantin]
-images: []
+images:
+  - fichier: medias/constantin-capitole.jpg
+    legende: "Tête de la statue colossale de Constantin, musées du Capitole, Rome"
+    source: "Jean-Christophe Benoist, via Wikimedia Commons"
+    licence: "CC BY 2.5"
 sources:
   - "Wikipédia : Constantin Ier (empereur romain)"
 ---

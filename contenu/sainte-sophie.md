@@ -12,7 +12,11 @@ themes: [art, theologie]
 regions: [constantinople]
 importance: 5
 liens: [empire-byzantin, chute-de-constantinople]
-images: []
+images:
+  - fichier: medias/sainte-sophie.jpg
+    legende: "Sainte-Sophie en 2013"
+    source: "Arild Vågen, via Wikimedia Commons"
+    licence: "CC BY-SA 3.0"
 sources:
   - "Wikipédia : Basilique Sainte-Sophie"
 ---

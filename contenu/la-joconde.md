@@ -12,7 +12,11 @@ themes: [art]
 regions: [italie]
 importance: 4
 liens: [chute-de-constantinople]
-images: []
+images:
+  - fichier: medias/la-joconde.jpg
+    legende: "La Joconde, musée du Louvre"
+    source: "Léonard de Vinci, via Wikimedia Commons"
+    licence: "Domaine public"
 sources:
   - "Wikipédia : La Joconde"
 ---

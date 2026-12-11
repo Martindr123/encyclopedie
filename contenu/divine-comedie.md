@@ -14,7 +14,11 @@ themes: [litterature, theologie]
 regions: [italie]
 importance: 4
 liens: [empire-byzantin]
-images: []
+images:
+  - fichier: medias/dante-botticelli.jpg
+    legende: "Portrait de Dante par Sandro Botticelli (vers 1495)"
+    source: "Sandro Botticelli, via Wikimedia Commons"
+    licence: "Domaine public"
 sources:
   - "Wikipédia : La Divine Comédie"
 ---

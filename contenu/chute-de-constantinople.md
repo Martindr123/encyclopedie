@@ -12,7 +12,11 @@ themes: [politique]
 regions: [constantinople]
 importance: 5
 liens: [empire-byzantin, sainte-sophie]
-images: []
+images:
+  - fichier: medias/zonaro-mehmed-ii-constantinople.jpg
+    legende: "Mehmed II entrant à Constantinople, par Fausto Zonaro (1903)"
+    source: "Fausto Zonaro, via Wikimedia Commons"
+    licence: "Domaine public"
 sources:
   - "Wikipédia : Chute de Constantinople"
 ---

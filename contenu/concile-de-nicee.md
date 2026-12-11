@@ -12,7 +12,11 @@ themes: [theologie, politique]
 regions: [anatolie, empire-romain]
 importance: 4
 liens: [constantin-ier, credo-de-nicee, arianisme]
-images: []
+images:
+  - fichier: medias/concile-de-nicee-icone.jpg
+    legende: "Icône représentant le concile de Nicée"
+    source: "Auteur inconnu, via Wikimedia Commons"
+    licence: "Domaine public"
 sources:
   - "Wikipédia : Premier concile de Nicée"
 ---

@@ -284,16 +284,18 @@
   figure {
     margin: 1.2rem 0 0;
   }
+  /* Artworks are never cropped: the whole image, centred, at a reasonable height. */
   figure img {
     display: block;
-    width: 100%;
-    max-height: 22rem;
-    object-fit: cover;
-    border-radius: 10px;
-    background: var(--bordure);
+    max-width: 100%;
+    max-height: 24rem;
+    margin: 0 auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
   }
   figcaption {
-    margin-top: 0.4rem;
+    margin-top: 0.55rem;
+    text-align: center;
     font-size: 0.75rem;
     color: var(--texte-doux);
   }
