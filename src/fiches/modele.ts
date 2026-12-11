@@ -1,0 +1,63 @@
+// The "fiche": one Markdown file in contenu/ with a YAML header.
+// Every view (map, timeline, graph, review) is a view on these fiches.
+
+export const TYPES = [
+  'evenement',
+  'personne',
+  'oeuvre',
+  'texte',
+  'concept',
+  'lieu',
+  'periode',
+  'voyage',
+] as const
+
+export type TypeFiche = (typeof TYPES)[number]
+
+/** French labels shown in the interface. */
+export const LIBELLES_TYPES: Record<TypeFiche, string> = {
+  evenement: 'Événement',
+  personne: 'Personne',
+  oeuvre: 'Œuvre',
+  texte: 'Texte',
+  concept: 'Concept',
+  lieu: 'Lieu',
+  periode: 'Période',
+  voyage: 'Voyage',
+}
+
+export interface Lieu {
+  nom: string
+  /** [longitude, latitude] */
+  coords?: [number, number]
+}
+
+export interface ImageFiche {
+  /** Path relative to contenu/, e.g. "medias/nicee.jpg". */
+  fichier: string
+  source: string
+  licence: string
+  legende?: string
+}
+
+export interface Fiche {
+  /** Unique, lowercase with dashes; also the file name. */
+  id: string
+  titre: string
+  type: TypeFiche
+  /** Years, negative = BC. Absent for undated fiches (some concepts, places). */
+  debut?: number
+  fin?: number
+  approx: boolean
+  lieux: Lieu[]
+  themes: string[]
+  regions: string[]
+  /** 1 to 5: drives what is shown depending on zoom and time distance. */
+  importance: 1 | 2 | 3 | 4 | 5
+  /** Links declared in the header. */
+  liens: string[]
+  images: ImageFiche[]
+  sources: string[]
+  /** Markdown body. */
+  corps: string
+}

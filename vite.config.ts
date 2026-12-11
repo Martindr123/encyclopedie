@@ -4,14 +4,15 @@ import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// Map data lives in donnees/ (outside src/ and public/, as the project brief asks).
-// This small plugin serves it at <base>donnees/ in dev and copies it into the build.
-const DOSSIERS_DE_DONNEES = ['donnees/frontieres', 'donnees/fond']
+// Map data lives in donnees/ and fiche images in contenu/medias/ (outside src/ and
+// public/, as the project brief asks). This small plugin serves them in dev and
+// copies them into the build.
+const DOSSIERS_DE_DONNEES = ['donnees/frontieres', 'donnees/fond', 'contenu/medias']
 
 function fichiersDeDonnees(): string[] {
   return DOSSIERS_DE_DONNEES.flatMap((dossier) =>
     readdirSync(dossier, { recursive: true, withFileTypes: true })
-      .filter((f) => f.isFile())
+      .filter((f) => f.isFile() && !f.name.startsWith('.'))
       .map((f) => relative('.', join(f.parentPath, f.name))),
   )
 }
@@ -72,7 +73,7 @@ export default defineConfig(({ command, isPreview }) => ({
       },
       workbox: {
         // Everything the app needs is cached at install time, so it works offline.
-        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,webmanifest,json,geojson}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,jpg,jpeg,webp,ico,webmanifest,json,geojson}'],
         // All borders of history are stored offline (about 7 MB).
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
       },
