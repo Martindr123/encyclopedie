@@ -7,6 +7,7 @@
   import { rendreMarkdown } from '../fiches/markdown'
   import { LIBELLES_TYPES, libelleTheme, type Fiche } from '../fiches/modele'
   import { formaterPeriode } from '../fiches/periode'
+  import Panneau from './Panneau.svelte'
 
   interface Props {
     fiche: Fiche
@@ -29,13 +30,6 @@
       .map((id) => depot.parId.get(id))
       .filter((f): f is Fiche => !!f),
   )
-
-  let defilement: HTMLElement | undefined = $state()
-  // Back to the top when another fiche opens.
-  $effect(() => {
-    void fiche.id
-    defilement?.scrollTo({ top: 0 })
-  })
 
   // Links inside the Markdown text open fiches in the app.
   function clicTexte(e: MouseEvent) {
@@ -60,185 +54,80 @@
   </ul>
 {/snippet}
 
-<aside class="panneau" aria-label="Fiche : {fiche.titre}">
-  <div class="poignee" aria-hidden="true"></div>
-  <div class="defilement" bind:this={defilement}>
-    <header>
-      <div class="ligne-haut">
-        <span class="type" style:--couleur={COULEURS_TYPES[fiche.type]}>
-          <span class="pastille"></span>
-          {LIBELLES_TYPES[fiche.type]}
-        </span>
-        <button class="fermer" type="button" onclick={onfermer} aria-label="Fermer la fiche">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-      </div>
-      <h2>{fiche.titre}</h2>
-      {#if periode}<p class="periode">{periode}</p>{/if}
-      {#if fiche.lieux.length}
-        <ul class="lieux">
-          {#each fiche.lieux as lieu (lieu.nom)}
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z" />
-                <circle cx="12" cy="10" r="2.3" />
-              </svg>
-              {lieu.nom}
-            </li>
-          {/each}
-        </ul>
-      {/if}
-      {#if fiche.themes.length}
-        <ul class="themes">
-          {#each fiche.themes as theme (theme)}<li>{libelleTheme(theme)}</li>{/each}
-        </ul>
-      {/if}
-    </header>
-
-    {#each fiche.images as image (image.fichier)}
-      <figure>
-        <img
-          src={depot.urlMedia(image.fichier)}
-          alt={image.legende ?? fiche.titre}
-          loading="lazy"
-        />
-        <figcaption>
-          {#if image.legende}{image.legende} ·
-          {/if}<span class="credit">{image.source}, {image.licence}</span>
-        </figcaption>
-      </figure>
-    {/each}
-
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- my own fiches, see fiches/markdown.ts -->
-    <div class="texte" onclick={clicTexte} role="presentation">{@html html}</div>
-
-    {#if relieesA.length}
-      <section>
-        <h3>Liée à</h3>
-        {@render listeFiches(relieesA)}
-      </section>
+<Panneau
+  etiquette={LIBELLES_TYPES[fiche.type]}
+  couleur={COULEURS_TYPES[fiche.type]}
+  titre={fiche.titre}
+  {periode}
+  cle={fiche.id}
+  {onfermer}
+>
+  <header>
+    {#if fiche.lieux.length}
+      <ul class="lieux">
+        {#each fiche.lieux as lieu (lieu.nom)}
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0113 0c0 4.9-6.5 11-6.5 11z" />
+              <circle cx="12" cy="10" r="2.3" />
+            </svg>
+            {lieu.nom}
+          </li>
+        {/each}
+      </ul>
     {/if}
+    {#if fiche.themes.length}
+      <ul class="themes">
+        {#each fiche.themes as theme (theme)}<li>{libelleTheme(theme)}</li>{/each}
+      </ul>
+    {/if}
+  </header>
 
+  {#each fiche.images as image (image.fichier)}
+    <figure>
+      <img src={depot.urlMedia(image.fichier)} alt={image.legende ?? fiche.titre} loading="lazy" />
+      <figcaption>
+        {#if image.legende}{image.legende} ·
+        {/if}<span class="credit">{image.source}, {image.licence}</span>
+      </figcaption>
+    </figure>
+  {/each}
+
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- my own fiches, see fiches/markdown.ts -->
+  <div class="texte" onclick={clicTexte} role="presentation">{@html html}</div>
+
+  {#if relieesA.length}
     <section>
-      <h3>Rétroliens</h3>
-      {#if citeePar.length}
-        {@render listeFiches(citeePar)}
-      {:else}
-        <p class="vide">Aucune fiche ne cite encore celle-ci.</p>
-      {/if}
+      <h3>Liée à</h3>
+      {@render listeFiches(relieesA)}
     </section>
+  {/if}
 
-    {#if fiche.sources.length}
-      <section class="sources">
-        <h3>Sources</h3>
-        <ul>
-          {#each fiche.sources as source (source)}<li>{source}</li>{/each}
-        </ul>
-      </section>
+  <section>
+    <h3>Rétroliens</h3>
+    {#if citeePar.length}
+      {@render listeFiches(citeePar)}
+    {:else}
+      <p class="vide">Aucune fiche ne cite encore celle-ci.</p>
     {/if}
-  </div>
-</aside>
+  </section>
+
+  {#if fiche.sources.length}
+    <section class="sources">
+      <h3>Sources</h3>
+      <ul>
+        {#each fiche.sources as source (source)}<li>{source}</li>{/each}
+      </ul>
+    </section>
+  {/if}
+</Panneau>
 
 <style>
-  .panneau {
-    position: absolute;
-    top: max(0.75rem, env(safe-area-inset-top));
-    right: 1rem;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    width: var(--largeur-panneau);
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    backdrop-filter: blur(18px) saturate(1.2);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    border: 1px solid var(--bordure);
-    border-radius: 18px;
-    box-shadow: var(--ombre);
-    animation: glisser-cote 0.22s ease-out;
-    z-index: 5;
-  }
-
-  @keyframes glisser-cote {
-    from {
-      opacity: 0;
-      transform: translateX(12px);
-    }
-  }
-
-  .poignee {
-    display: none;
-  }
-
-  .defilement {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 1.25rem 1.5rem 1.5rem;
-  }
-
-  .ligne-haut {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .type {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--texte-doux);
-  }
-  .type .pastille {
-    background: var(--couleur);
-  }
-
   .pastille {
     flex: none;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-  }
-
-  .fermer {
-    width: 2rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--texte-doux);
-    cursor: pointer;
-  }
-  .fermer:hover {
-    background: var(--accent-doux);
-    color: var(--texte);
-  }
-  .fermer svg {
-    width: 1.1rem;
-    height: 1.1rem;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-  }
-
-  h2 {
-    margin: 0.35rem 0 0.15rem;
-    font-family: var(--police-titre);
-    font-weight: 500;
-    font-size: 2rem;
-    line-height: 1.1;
-    letter-spacing: -0.005em;
-  }
-
-  .periode {
-    margin: 0 0 0.6rem;
-    font-family: var(--police-titre);
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--accent);
   }
 
   .lieux,
@@ -418,43 +307,5 @@
     font-size: 0.8rem;
     color: var(--texte-doux);
     margin: 0.2rem 0;
-  }
-
-  /* Phone: a sheet rising from the bottom. */
-  @media (max-width: 899px) {
-    .panneau {
-      top: auto;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: auto;
-      max-height: 72vh;
-      /* Opaque: the time panel sits right behind the sheet. */
-      background: var(--surface-forte);
-      border-radius: 20px 20px 0 0;
-      border-bottom: none;
-      animation-name: glisser-bas;
-    }
-    .poignee {
-      display: block;
-      width: 2.5rem;
-      height: 4px;
-      margin: 0.5rem auto 0;
-      border-radius: 2px;
-      background: var(--bordure-forte);
-    }
-    .defilement {
-      padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
-    }
-    h2 {
-      font-size: 1.7rem;
-    }
-  }
-
-  @keyframes glisser-bas {
-    from {
-      transform: translateY(30%);
-      opacity: 0;
-    }
   }
 </style>
