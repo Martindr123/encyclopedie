@@ -1,6 +1,44 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-import { defineConfig } from 'vite'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+
+// Map data lives in donnees/ (outside src/ and public/, as the project brief asks).
+// This small plugin serves it at <base>donnees/ in dev and copies it into the build.
+const DOSSIERS_DE_DONNEES = ['donnees/frontieres', 'donnees/fond']
+
+function fichiersDeDonnees(): string[] {
+  return DOSSIERS_DE_DONNEES.flatMap((dossier) =>
+    readdirSync(dossier, { recursive: true, withFileTypes: true })
+      .filter((f) => f.isFile())
+      .map((f) => relative('.', join(f.parentPath, f.name))),
+  )
+}
+
+function servirDonnees(): Plugin {
+  return {
+    name: 'servir-donnees',
+    configureServer(serveur) {
+      serveur.middlewares.use((requete, reponse, suite) => {
+        const chemin = decodeURIComponent((requete.url ?? '').split('?')[0]).replace(/^\//, '')
+        if (!fichiersDeDonnees().includes(chemin)) return suite()
+        reponse.setHeader(
+          'Content-Type',
+          chemin.endsWith('.json') || chemin.endsWith('.geojson')
+            ? 'application/json'
+            : 'text/plain',
+        )
+        reponse.end(readFileSync(chemin))
+      })
+    },
+    generateBundle() {
+      for (const fichier of fichiersDeDonnees()) {
+        this.emitFile({ type: 'asset', fileName: fichier, source: readFileSync(fichier) })
+      }
+    },
+  }
+}
 
 // The site is published at https://<user>.github.io/encyclopedie/,
 // so the built app (and `npm run preview`) lives under /encyclopedie/. Local dev stays at /.
@@ -8,6 +46,7 @@ export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? '/encyclopedie/' : '/',
   plugins: [
     svelte(),
+    servirDonnees(),
     VitePWA({
       // A new version is downloaded in the background and used on next load.
       registerType: 'autoUpdate',
@@ -33,7 +72,9 @@ export default defineConfig(({ command, isPreview }) => ({
       },
       workbox: {
         // Everything the app needs is cached at install time, so it works offline.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,png,ico,webmanifest,json,geojson}'],
+        // All borders of history are stored offline (about 7 MB).
+        maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
       },
     }),
   ],
