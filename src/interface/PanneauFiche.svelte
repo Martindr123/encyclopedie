@@ -427,6 +427,8 @@
       bottom: 0;
       width: auto;
       max-height: 72vh;
+      /* Opaque: the time panel sits right behind the sheet. */
+      background: var(--surface-forte);
       border-radius: 20px 20px 0 0;
       border-bottom: none;
       animation-name: glisser-bas;
