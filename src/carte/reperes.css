@@ -1,0 +1,151 @@
+/* Fiche markers on the map. They are plain HTML (MapLibre markers), so titles use
+   the app's fonts without shipping map glyphs. */
+
+.repere-fiche {
+  --taille: 10px;
+  position: relative;
+  width: var(--taille);
+  height: var(--taille);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  opacity: var(--presence, 1);
+  transition: opacity 0.25s;
+}
+
+.repere-fiche[data-importance='5'] {
+  --taille: 14px;
+}
+.repere-fiche[data-importance='4'] {
+  --taille: 12px;
+}
+
+.repere-fiche .point {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--couleur);
+  box-shadow:
+    0 0 0 2px var(--surface-forte),
+    0 1px 4px rgb(0 0 0 / 0.35);
+  transition: transform 0.15s;
+}
+
+.repere-fiche .etiquette {
+  position: absolute;
+  left: calc(var(--taille) + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--police-titre);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--texte);
+  text-shadow:
+    0 0 3px var(--surface-forte),
+    0 0 3px var(--surface-forte),
+    0 0 6px var(--surface-forte);
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.repere-fiche[data-importance='5'] .etiquette {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+/* Hidden when it would overlap a more important label; shown again on hover. */
+.repere-fiche.sans-etiquette .etiquette {
+  opacity: 0;
+}
+
+.repere-fiche:hover,
+.repere-fiche:focus-visible,
+.repere-fiche.ouverte {
+  z-index: 2;
+}
+.repere-fiche:hover .etiquette,
+.repere-fiche:focus-visible .etiquette {
+  opacity: 1;
+}
+/* The open fiche is placed first, so it keeps its label unless it is repeated. */
+.repere-fiche.ouverte:not(.sans-etiquette) .etiquette {
+  font-weight: 600;
+}
+.repere-fiche:hover .point,
+.repere-fiche.ouverte .point {
+  transform: scale(1.35);
+}
+.repere-fiche:focus-visible {
+  outline: none;
+}
+.repere-fiche:focus-visible .point {
+  box-shadow:
+    0 0 0 2px var(--surface-forte),
+    0 0 0 4px var(--accent);
+}
+
+/* Several fiches merged at one spot: a small count badge. */
+.repere-fiche[data-groupe]::after {
+  content: attr(data-groupe);
+  position: absolute;
+  left: calc(var(--taille) - 4px);
+  top: -9px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  font-family: var(--police-texte);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--surface-forte);
+  background: var(--texte);
+  pointer-events: none;
+}
+.repere-fiche[data-groupe] .etiquette {
+  left: calc(var(--taille) + 18px);
+}
+
+/* The list opened by tapping a group of fiches. */
+.popup-fiches .maplibregl-popup-content {
+  padding: 0.35rem;
+  border-radius: 12px;
+  background: var(--surface-forte);
+  border: 1px solid var(--bordure);
+  box-shadow: var(--ombre);
+}
+.popup-fiches .maplibregl-popup-tip {
+  display: none;
+}
+.menu-fiches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 12rem;
+}
+.menu-fiches button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--texte);
+  font-family: var(--police-titre);
+  font-size: 0.98rem;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-fiches button:hover,
+.menu-fiches button:focus-visible {
+  background: var(--accent-doux);
+  outline: none;
+}
+.menu-fiches .pastille {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}

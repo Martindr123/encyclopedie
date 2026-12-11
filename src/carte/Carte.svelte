@@ -1,12 +1,16 @@
 <script lang="ts">
-  // The world map. It only shows what it is given: the URL of the borders to
-  // display, and reports the territory the user taps on.
+  // The world map. It only shows what it is given (the borders to display and
+  // the fiche markers) and reports what the user taps on.
   import * as maplibregl from 'maplibre-gl'
   import 'maplibre-gl/dist/maplibre-gl.css'
   // MapLibre draws in a background worker; Vite must be told where its file is.
   import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
   import { untrack } from 'svelte'
+  import { COULEURS_TYPES } from '../fiches/couleurs'
+  import { ZOOM_MINIMUM } from '../fiches/temporalite'
   import type { Territoire } from '../frontieres/source'
+  import type { Cible, RepereFiche } from './reperes'
+  import './reperes.css'
   import { couleurEspace, creerStyle, type Theme } from './style'
 
   interface Props {
@@ -14,16 +18,25 @@
     urlFrontieres: string | undefined
     /** Credits shown at the bottom right (HTML). */
     credits: string[]
+    /** Fiches active at the chosen date; the map keeps those its zoom allows. */
+    reperes: RepereFiche[]
+    /** Id of the fiche open in the reading panel, highlighted on the map. */
+    ficheOuverte: string | undefined
+    /** Place to move to (e.g. a fiche opened from a link). */
+    cible: Cible | undefined
     onselection: (territoire: Territoire | null) => void
+    onfiche: (id: string) => void
   }
 
-  let { urlFrontieres, credits, onselection }: Props = $props()
+  let { urlFrontieres, credits, reperes, ficheOuverte, cible, onselection, onfiche }: Props =
+    $props()
 
   maplibregl.setWorkerUrl(urlWorker)
 
   let conteneur: HTMLDivElement
   let carte: maplibregl.Map | undefined = $state()
   let pret = $state(false)
+  let zoom = $state(0)
 
   const absolue = (chemin: string) => new URL(chemin, document.baseURI).href
   const urlsFond = {
@@ -90,7 +103,14 @@
       m.getCanvas().style.cursor = ''
     })
 
+    m.on('zoom', () => (zoom = m.getZoom()))
+    m.on('moveend', disposer)
+    m.on('movestart', () => menu?.remove())
+
     m.on('click', (e) => {
+      // A tap on a fiche marker is handled by the marker itself.
+      if ((e.originalEvent.target as Element).closest('.repere-fiche, .maplibregl-popup')) return
+      menu?.remove()
       const f = m.queryRenderedFeatures(e.point, { layers: ['territoires'] })[0]
       marquer(selectionne, 'selection', false)
       selectionne = f?.id
@@ -101,6 +121,7 @@
     const changerTheme = (e: MediaQueryListEvent) => (theme = e.matches ? 'sombre' : 'clair')
     sombre.addEventListener('change', changerTheme)
 
+    zoom = m.getZoom()
     carte = m
     return () => {
       sombre.removeEventListener('change', changerTheme)
@@ -130,6 +151,201 @@
     selectionne = undefined
     onselection(null)
     source?.setData(absolue(url))
+  })
+
+  // --- Fiche markers -------------------------------------------------------
+
+  // Plain Map on purpose: markers are imperative MapLibre objects, not UI state.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const marqueurs = new Map<
+    string,
+    {
+      marqueur: maplibregl.Marker
+      element: HTMLElement
+      repere: RepereFiche
+      groupe: RepereFiche[]
+    }
+  >()
+  let menu: maplibregl.Popup | undefined
+
+  function creerElement(cle: string): HTMLElement {
+    const bouton = document.createElement('button')
+    bouton.type = 'button'
+    bouton.className = 'repere-fiche'
+    const point = document.createElement('span')
+    point.className = 'point'
+    const etiquette = document.createElement('span')
+    etiquette.className = 'etiquette'
+    bouton.append(point, etiquette)
+    bouton.addEventListener('click', () => cliquerRepere(cle))
+    return bouton
+  }
+
+  function mettreAJourElement(element: HTMLElement, r: RepereFiche) {
+    element.dataset.importance = String(r.importance)
+    element.dataset.presence = String(r.presence)
+    element.style.setProperty('--couleur', COULEURS_TYPES[r.type])
+    element.style.setProperty('--presence', String(r.presence))
+    element.setAttribute('aria-label', r.titre)
+    element.querySelector('.etiquette')!.textContent = r.titre
+    element.classList.toggle('ouverte', r.id === ficheOuverte)
+  }
+
+  // One fiche: open it. Several fiches grouped at this spot: list them.
+  function cliquerRepere(cle: string) {
+    const entree = marqueurs.get(cle)
+    if (!entree || !carte) return
+    if (entree.groupe.length === 0) return onfiche(entree.repere.id)
+
+    const liste = document.createElement('ul')
+    liste.className = 'menu-fiches'
+    for (const r of [entree.repere, ...entree.groupe]) {
+      const bouton = document.createElement('button')
+      bouton.type = 'button'
+      bouton.innerHTML = `<span class="pastille"></span><span></span>`
+      ;(bouton.firstElementChild as HTMLElement).style.background = COULEURS_TYPES[r.type]
+      bouton.lastElementChild!.textContent = r.titre
+      bouton.addEventListener('click', () => {
+        menu?.remove()
+        onfiche(r.id)
+      })
+      const li = document.createElement('li')
+      li.append(bouton)
+      liste.append(li)
+    }
+    menu?.remove()
+    menu = new maplibregl.Popup({
+      closeButton: false,
+      closeOnClick: false,
+      offset: 14,
+      className: 'popup-fiches',
+    })
+      .setLngLat(entree.repere.coords)
+      .setDOMContent(liste)
+      .addTo(carte)
+  }
+
+  // Add, update and remove markers to match what should be visible now.
+  $effect(() => {
+    if (!carte || !pret) return
+    const visibles = reperes.filter((r) => zoom >= ZOOM_MINIMUM[r.importance])
+    const cles = new Set(visibles.map((r) => r.cle))
+    for (const [cle, { marqueur }] of marqueurs) {
+      if (!cles.has(cle)) {
+        marqueur.remove()
+        marqueurs.delete(cle)
+      }
+    }
+    for (const r of visibles) {
+      let entree = marqueurs.get(r.cle)
+      if (!entree) {
+        const element = creerElement(r.cle)
+        const marqueur = new maplibregl.Marker({ element, anchor: 'center' })
+          .setLngLat(r.coords)
+          .addTo(carte)
+        entree = { marqueur, element, repere: r, groupe: [] }
+        marqueurs.set(r.cle, entree)
+      }
+      entree.repere = r
+      mettreAJourElement(entree.element, r)
+    }
+    requestAnimationFrame(disposer)
+  })
+
+  const RAYON_DE_REGROUPEMENT = 18 // pixels
+
+  /**
+   * Keeps the map readable: markers too close on screen are merged into the
+   * most important one (with a "+n" badge), then labels that would overlap a
+   * point or a more important label are hidden (they show again on hover).
+   */
+  function disposer() {
+    if (!carte) return
+    const m = carte
+    // The open fiche leads its group, then the most important and present ones.
+    const ouverte = (e: { repere: RepereFiche }) => (e.repere.id === ficheOuverte ? 1 : 0)
+    const entrees = [...marqueurs.values()].sort(
+      (a, b) =>
+        ouverte(b) - ouverte(a) ||
+        b.repere.importance - a.repere.importance ||
+        b.repere.presence - a.repere.presence ||
+        a.repere.titre.localeCompare(b.repere.titre),
+    )
+
+    const chefs: { entree: (typeof entrees)[number]; x: number; y: number }[] = []
+    for (const entree of entrees) {
+      const { x, y } = m.project(entree.repere.coords)
+      entree.groupe = []
+      const chef = chefs.find((c) => Math.hypot(c.x - x, c.y - y) < RAYON_DE_REGROUPEMENT)
+      if (chef) {
+        // Same fiche at two close places: no need to list it twice.
+        if (
+          chef.entree.repere.id !== entree.repere.id &&
+          !chef.entree.groupe.some((g) => g.id === entree.repere.id)
+        ) {
+          chef.entree.groupe.push(entree.repere)
+        }
+        entree.element.hidden = true
+      } else {
+        entree.element.hidden = false
+        chefs.push({ entree, x, y })
+      }
+    }
+    for (const { entree } of chefs) {
+      const n = entree.groupe.length
+      if (n) entree.element.dataset.groupe = `+${n}`
+      else delete entree.element.dataset.groupe
+      entree.element.setAttribute(
+        'aria-label',
+        n
+          ? `${entree.repere.titre} et ${n} autre${n > 1 ? 's' : ''} fiche${n > 1 ? 's' : ''}`
+          : entree.repere.titre,
+      )
+    }
+
+    // Labels: points are obstacles first, then labels in order of importance.
+    const obstacles = chefs.map(({ entree }) => ({
+      element: entree.element,
+      zone: entree.element.querySelector('.point')!.getBoundingClientRect(),
+    }))
+    const places: DOMRect[] = []
+    // A fiche with several places is named once. (Local, not UI state.)
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+    const dejaNommees = new Set<string>()
+    for (const { entree } of chefs) {
+      const etiquette = entree.element.querySelector('.etiquette')!
+      const t = etiquette.getBoundingClientRect()
+      const zone = new DOMRect(t.left - 2, t.top - 2, t.width + 4, t.height + 4)
+      const chevauche = (p: DOMRect) =>
+        zone.left < p.right && zone.right > p.left && zone.top < p.bottom && zone.bottom > p.top
+      const gene =
+        dejaNommees.has(entree.repere.id) ||
+        obstacles.some((o) => o.element !== entree.element && chevauche(o.zone)) ||
+        places.some(chevauche)
+      entree.element.classList.toggle('sans-etiquette', gene)
+      if (!gene) {
+        places.push(zone)
+        dejaNommees.add(entree.repere.id)
+      }
+    }
+  }
+
+  // Move to a place on request.
+  $effect(() => {
+    if (!carte || !pret || !cible) return
+    const c = cible
+    // The reading panel covers part of the map: aim at the part left visible
+    // (above the bottom sheet on a phone, left of the side panel otherwise).
+    const telephone = window.innerWidth < 900
+    const decalage: [number, number] = telephone ? [0, -window.innerHeight * 0.3] : [-210, 0]
+    untrack(() =>
+      carte?.flyTo({
+        center: c.coords,
+        zoom: Math.max(carte.getZoom(), 4),
+        offset: decalage,
+        duration: 1600,
+      }),
+    )
   })
 </script>
 

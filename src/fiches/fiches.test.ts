@@ -112,3 +112,26 @@ describe('presence', () => {
     expect(presence(fiche('x'), 325)).toBeUndefined()
   })
 })
+
+describe('rendreMarkdown', () => {
+  it('turns Obsidian links into app links and flags missing fiches', async () => {
+    const { rendreMarkdown } = await import('./markdown')
+    const html = rendreMarkdown('Voir [[a]] et [[b|le B]] et [[zzz]].', (id) =>
+      id === 'a' ? 'Fiche A' : id === 'b' ? 'Fiche B' : undefined,
+    )
+    expect(html).toContain('<a href="#fiche/a" class="lien-fiche" data-fiche="a">Fiche A</a>')
+    expect(html).toContain('>le B</a>')
+    expect(html).toContain('<span class="lien-casse"')
+  })
+})
+
+describe('formaterPeriode', () => {
+  it('formats single years, ranges and BC ranges', async () => {
+    const { formaterPeriode } = await import('./periode')
+    expect(formaterPeriode({ debut: 325, fin: 325, approx: false })).toBe('325')
+    expect(formaterPeriode({ debut: 1503, fin: 1519, approx: true })).toBe('vers 1503 – 1519')
+    expect(formaterPeriode({ debut: -500, fin: -300, approx: false })).toBe('500 – 300 av. J.-C.')
+    expect(formaterPeriode({ debut: -27, fin: 14, approx: false })).toBe('27 av. J.-C. – 14')
+    expect(formaterPeriode({ approx: false })).toBeUndefined()
+  })
+})

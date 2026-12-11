@@ -1,0 +1,21 @@
+import type { TypeFiche } from '../fiches/modele'
+
+/** One marker on the map: a fiche at one of its places. */
+export interface RepereFiche {
+  /** Unique key: fiche id and place index. */
+  cle: string
+  id: string
+  titre: string
+  type: TypeFiche
+  importance: 1 | 2 | 3 | 4 | 5
+  coords: [number, number]
+  /** 0 to 1: fades as the chosen year moves away from the fiche's dates. */
+  presence: number
+}
+
+/** Where to move the map, e.g. when a fiche is opened from a link. */
+export interface Cible {
+  coords: [number, number]
+  /** Changes on every request, so asking twice for the same place still moves. */
+  demande: number
+}

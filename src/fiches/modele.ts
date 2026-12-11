@@ -61,3 +61,17 @@ export interface Fiche {
   /** Markdown body. */
   corps: string
 }
+
+/** French labels of the usual themes; other themes are shown capitalised. */
+const LIBELLES_THEMES: Record<string, string> = {
+  art: 'Art',
+  litterature: 'Littérature',
+  theologie: 'Théologie',
+  philosophie: 'Philosophie',
+  sciences: 'Sciences',
+  politique: 'Politique',
+}
+
+export function libelleTheme(theme: string): string {
+  return LIBELLES_THEMES[theme] ?? theme.charAt(0).toUpperCase() + theme.slice(1).replace(/-/g, ' ')
+}
