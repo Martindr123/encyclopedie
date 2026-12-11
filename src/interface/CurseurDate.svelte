@@ -9,9 +9,11 @@
     annee: number
     instantanes: Instantane[]
     actuel: Instantane | undefined
+    /** Number of fiches shown on the map at this date. */
+    nombreDeFiches: number
   }
 
-  let { annee = $bindable(), instantanes, actuel }: Props = $props()
+  let { annee = $bindable(), instantanes, actuel, nombreDeFiches }: Props = $props()
 
   const PAS = 10000 // slider resolution
   const affichage = $derived(decomposerAnnee(annee))
@@ -88,6 +90,9 @@
       Frontières de <strong>{formaterAnnee(actuel.annee)}</strong>
       {#if actuel.annee !== annee}
         <span class="ecart">· dernier état connu avant cette date</span>
+      {/if}
+      {#if nombreDeFiches}
+        <span class="fiches">· {nombreDeFiches} {nombreDeFiches > 1 ? 'fiches' : 'fiche'}</span>
       {/if}
     {:else}
       Chargement des frontières…
@@ -234,6 +239,9 @@
   }
   .ecart {
     font-style: italic;
+  }
+  .fiches {
+    color: var(--accent);
   }
 
   .piste {

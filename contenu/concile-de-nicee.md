@@ -21,7 +21,7 @@ Premier concile **œcuménique** de l'histoire chrétienne, réuni à l'été 32
 
 ## Ce qu'il tranche
 
-- Il condamne l'[[arianisme]] : le Fils n'est pas une créature, il est *consubstantiel* (*homoousios*) au Père.
+- Il condamne l'[[arianisme|arianisme]] : le Fils n'est pas une créature, il est *consubstantiel* (*homoousios*) au Père.
 - Il adopte une profession de foi commune, ancêtre du [[credo-de-nicee|Credo de Nicée]].
 - Il pose le principe d'une date commune pour Pâques et adopte une vingtaine de canons sur la discipline de l'Église.
 

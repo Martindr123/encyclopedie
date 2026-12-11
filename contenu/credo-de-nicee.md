@@ -22,7 +22,7 @@ Profession de foi adoptée au [[concile-de-nicee|concile de Nicée]] en 325, pui
 
 ## Le cœur du texte
 
-Le Fils y est dit « engendré, non pas créé, consubstantiel au Père » : chaque mot vise l'[[arianisme]].
+Le Fils y est dit « engendré, non pas créé, consubstantiel au Père » : chaque mot vise l'[[arianisme|arianisme]].
 
 ## Ce que j'en retiens
 
