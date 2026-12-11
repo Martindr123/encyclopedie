@@ -1,19 +1,27 @@
 <script lang="ts">
+  import type { FeatureCollection } from 'geojson'
   import Carte from './carte/Carte.svelte'
-  import type { Cible, RepereFiche } from './carte/reperes'
+  import { chargerGeoJSON } from './carte/geojson'
+  import type { Cible, PointCapitale, RepereFiche } from './carte/reperes'
   import { depotContenu } from './fiches/depot'
   import { presence } from './fiches/temporalite'
   import { historicalBasemaps } from './frontieres/historicalBasemaps'
   import { instantanePour, type Instantane } from './frontieres/instantanes'
   import type { Territoire } from './frontieres/source'
   import CurseurDate from './interface/CurseurDate.svelte'
-  import FicheTerritoire from './interface/FicheTerritoire.svelte'
   import Menu from './interface/Menu.svelte'
   import PanneauFiche from './interface/PanneauFiche.svelte'
+  import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
   import { suivreConnexion } from './lib/connexion.svelte'
   import { ecrireAdresse, lireAdresse } from './onglets/adresse'
   import type { IdOnglet } from './onglets/onglets'
   import { DEBUT, FIN } from './temps/echelle'
+  import {
+    capitaleA,
+    cleTerritoire,
+    entitePour,
+    type DonneesTerritoires,
+  } from './territoires/territoires'
 
   const source = historicalBasemaps
   const connexion = suivreConnexion()
@@ -24,6 +32,47 @@
   let erreur = $state(false)
 
   const actuel = $derived(instantanePour(annee, instantanes))
+
+  // Borders of the snapshot shown, loaded from the offline cache.
+  let frontieres: FeatureCollection | undefined = $state()
+  $effect(() => {
+    if (!actuel) return
+    const url = new URL(source.url(actuel), document.baseURI).href
+    void chargerGeoJSON(url).then((donnees) => {
+      // Ignore a file that arrives after the user has already moved on.
+      if (actuel && new URL(source.url(actuel), document.baseURI).href === url) {
+        frontieres = donnees
+      }
+    })
+  })
+
+  // --- Territories: Wikipedia summaries and capitals --------------------------
+
+  let territoires: DonneesTerritoires | undefined = $state()
+  fetch(`${import.meta.env.BASE_URL}donnees/territoires/territoires.json`)
+    .then((r) => r.json())
+    .then((d: DonneesTerritoires) => (territoires = d))
+    .catch(() => console.warn('Fiches des territoires indisponibles'))
+
+  // One dot per state of the snapshot whose capital is known at this year.
+  const capitales: PointCapitale[] = $derived.by(() => {
+    if (!frontieres || !territoires) return []
+    const cles = new Set(frontieres.features.map((f) => cleTerritoire(f.properties as Territoire)))
+    return [...cles].flatMap((cle) => {
+      const entite = territoires && entitePour(territoires, cle, annee)
+      const capitale = entite && capitaleA(entite, annee)
+      return cle && capitale
+        ? [{ nom: capitale.nom, coords: capitale.coords, territoire: cle }]
+        : []
+    })
+  })
+
+  const entiteChoisie = $derived(
+    territoire && territoires
+      ? entitePour(territoires, cleTerritoire(territoire), annee)
+      : undefined,
+  )
+  const capitaleChoisie = $derived(entiteChoisie && capitaleA(entiteChoisie, annee))
 
   // --- Fiches ---------------------------------------------------------------
 
@@ -106,6 +155,12 @@
     idOuvert = ''
   }
 
+  /** A territory tapped on the map (null: tapped elsewhere). It replaces an open fiche. */
+  function choisirTerritoire(t: Territoire | null) {
+    territoire = t
+    if (t && idOuvert) fermerFiche()
+  }
+
   function choisirOnglet(id: IdOnglet) {
     if (id === onglet) return
     location.hash = ecrireAdresse({ onglet: id })
@@ -119,27 +174,30 @@
   const credits = [
     `Frontières : <a href="${source.credit.lien}" target="_blank" rel="noreferrer">${source.credit.nom}</a> (${source.credit.licence})`,
     'Fond : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domaine public)',
+    'Territoires : <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a> (CC0) et <a href="https://fr.wikipedia.org/" target="_blank" rel="noreferrer">Wikipédia</a> (CC BY-SA 4.0)',
     '<a href="https://maplibre.org/" target="_blank" rel="noreferrer">MapLibre</a>',
   ]
 </script>
 
-<div class="app" class:avec-panneau={!!ficheOuverte}>
+<div class="app" class:avec-panneau={!!ficheOuverte || !!territoire}>
   <Carte
-    urlFrontieres={actuel && source.url(actuel)}
+    {frontieres}
+    {capitales}
+    capitaleSelection={capitaleChoisie && {
+      nom: capitaleChoisie.nom,
+      coords: capitaleChoisie.coords,
+      territoire: '',
+    }}
     {credits}
     {reperes}
     ficheOuverte={ficheOuverte?.id}
     {cible}
-    onselection={(t) => (territoire = t)}
+    onselection={choisirTerritoire}
     onfiche={(id) => ouvrirFiche(id, true)}
   />
 
   <h1 class="visuellement-cache">Encyclopédie</h1>
   <Menu {onglet} enLigne={connexion.enLigne} onchoisir={choisirOnglet} />
-
-  {#if territoire}
-    <FicheTerritoire {territoire} onfermer={() => (territoire = null)} />
-  {/if}
 
   {#if erreur}
     <p class="erreur">Impossible de charger la liste des frontières.</p>
@@ -153,6 +211,15 @@
       {depot}
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}
+    />
+  {:else if territoire}
+    <PanneauTerritoire
+      {territoire}
+      entite={entiteChoisie}
+      capitale={capitaleChoisie}
+      {annee}
+      sources={territoires?.sources}
+      onfermer={() => (territoire = null)}
     />
   {/if}
 </div>

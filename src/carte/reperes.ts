@@ -19,3 +19,11 @@ export interface Cible {
   /** Changes on every request, so asking twice for the same place still moves. */
   demande: number
 }
+
+/** A capital shown on the map: a plain dot, named only when its territory is selected. */
+export interface PointCapitale {
+  nom: string
+  coords: [number, number]
+  /** Key of the territory it belongs to (see territoires/cleTerritoire). */
+  territoire: string
+}

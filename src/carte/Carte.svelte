@@ -5,18 +5,24 @@
   import 'maplibre-gl/dist/maplibre-gl.css'
   // MapLibre draws in a background worker; Vite must be told where its file is.
   import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+  import type { FeatureCollection, Position } from 'geojson'
   import { untrack } from 'svelte'
   import { COULEURS_TYPES } from '../fiches/couleurs'
   import { ZOOM_MINIMUM } from '../fiches/temporalite'
   import type { Territoire } from '../frontieres/source'
-  import type { Cible, RepereFiche } from './reperes'
+  import { cleTerritoire } from '../territoires/territoires'
+  import type { Cible, PointCapitale, RepereFiche } from './reperes'
   import { VIDE, chargerGeoJSON } from './geojson'
   import './reperes.css'
   import { couleurEspace, creerStyle, type Theme } from './style'
 
   interface Props {
-    /** GeoJSON URL of the borders to show. */
-    urlFrontieres: string | undefined
+    /** Borders to show (one snapshot). */
+    frontieres: FeatureCollection | undefined
+    /** Capitals at the chosen year: dots without names. */
+    capitales: PointCapitale[]
+    /** Capital of the selected territory, shown with its name. */
+    capitaleSelection: PointCapitale | undefined
     /** Credits shown at the bottom right (HTML). */
     credits: string[]
     /** Fiches active at the chosen date; the map keeps those its zoom allows. */
@@ -29,8 +35,17 @@
     onfiche: (id: string) => void
   }
 
-  let { urlFrontieres, credits, reperes, ficheOuverte, cible, onselection, onfiche }: Props =
-    $props()
+  let {
+    frontieres,
+    capitales,
+    capitaleSelection,
+    credits,
+    reperes,
+    ficheOuverte,
+    cible,
+    onselection,
+    onfiche,
+  }: Props = $props()
 
   maplibregl.setWorkerUrl(urlWorker)
 
@@ -48,7 +63,9 @@
   let theme: Theme = $state(sombre.matches ? 'sombre' : 'clair')
 
   let survole: number | string | undefined
-  let selectionne: number | string | undefined
+  // A territory is often made of several shapes (provinces, islands): all of them
+  // are highlighted together. Ids are the shapes' positions in the file.
+  let selectionnes: number[] = []
 
   function marquer(id: number | string | undefined, etat: 'survol' | 'selection', valeur: boolean) {
     if (id === undefined || !carte) return
@@ -118,10 +135,7 @@
       if ((e.originalEvent.target as Element).closest('.repere-fiche, .maplibregl-popup')) return
       menu?.remove()
       const f = m.queryRenderedFeatures(e.point, { layers: ['territoires'] })[0]
-      marquer(selectionne, 'selection', false)
-      selectionne = f?.id
-      marquer(selectionne, 'selection', true)
-      onselection(f ? territoireDe(f) : null)
+      selectionner(f ? territoireDe(f) : null)
     })
 
     const changerTheme = (e: MediaQueryListEvent) => (theme = e.matches ? 'sombre' : 'clair')
@@ -135,14 +149,52 @@
     }
   }
 
+  /** Highlights a territory (all its shapes), frames it and reports it. */
+  function selectionner(territoire: Territoire | null) {
+    for (const id of selectionnes) marquer(id, 'selection', false)
+    selectionnes = []
+    onselection(territoire)
+    const cle = territoire && cleTerritoire(territoire)
+    if (!cle || !frontieres || !carte) return
+
+    const cadre = new maplibregl.LngLatBounds()
+    const etendre = (c: unknown): void => {
+      if (typeof (c as Position)[0] === 'number') cadre.extend(c as [number, number])
+      else (c as unknown[]).forEach(etendre)
+    }
+    frontieres.features.forEach((f, i) => {
+      if (cleTerritoire(f.properties as Territoire) !== cle) return
+      selectionnes.push(i)
+      if (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon') {
+        etendre(f.geometry.coordinates)
+      }
+    })
+    for (const id of selectionnes) marquer(id, 'selection', true)
+    if (cadre.isEmpty()) return
+
+    // Leave room for the reading panel (right side, or bottom sheet on a phone)
+    // and for the time slider.
+    const telephone = window.innerWidth < 900
+    carte.fitBounds(cadre, {
+      padding: telephone
+        ? { top: 70, bottom: window.innerHeight * 0.68, left: 30, right: 30 }
+        : { top: 80, bottom: 190, left: 60, right: 460 },
+      maxZoom: 6,
+      duration: 1400,
+    })
+  }
+
   // Light/dark switch: only colours change, the borders shown stay.
   $effect(() => {
     const t = theme
     if (!carte || !pret) return
     carte.setStyle(creerStyle(t, fond), {
       transformStyle: (_, suivant) => {
-        const actuelles = carte?.getStyle().sources.frontieres
-        if (actuelles) suivant.sources.frontieres = actuelles
+        // Keep the data already loaded (borders, capitals).
+        for (const nom of ['frontieres', 'capitales']) {
+          const actuelle = carte?.getStyle().sources[nom]
+          if (actuelle) suivant.sources[nom] = actuelle
+        }
         return suivant
       },
     })
@@ -150,16 +202,39 @@
 
   // New snapshot: replace the borders and forget the selection (ids change).
   $effect(() => {
-    const url = urlFrontieres
-    if (!carte || !pret || !url) return
-    const source = carte.getSource<maplibregl.GeoJSONSource>('frontieres')
+    const donnees = frontieres
+    if (!carte || !pret || !donnees) return
     survole = undefined
-    selectionne = undefined
-    onselection(null)
-    void chargerGeoJSON(absolue(url)).then((donnees) => {
-      // Ignore a file that arrives after the user has already moved on.
-      if (url === urlFrontieres) source?.setData(donnees)
+    untrack(() => selectionner(null))
+    carte.getSource<maplibregl.GeoJSONSource>('frontieres')?.setData(donnees)
+  })
+
+  // Capitals of the chosen year.
+  $effect(() => {
+    const liste = capitales
+    if (!carte || !pret) return
+    carte.getSource<maplibregl.GeoJSONSource>('capitales')?.setData({
+      type: 'FeatureCollection',
+      features: liste.map((c) => ({
+        type: 'Feature',
+        properties: { nom: c.nom },
+        geometry: { type: 'Point', coordinates: c.coords },
+      })),
     })
+  })
+
+  // The selected territory's capital, larger and named.
+  $effect(() => {
+    const c = capitaleSelection
+    if (!carte || !pret || !c) return
+    const element = document.createElement('div')
+    element.className = 'repere-capitale'
+    element.innerHTML = '<span class="point"></span><span class="etiquette"></span>'
+    element.lastElementChild!.textContent = c.nom
+    const marqueur = new maplibregl.Marker({ element, anchor: 'center' })
+      .setLngLat(c.coords)
+      .addTo(carte)
+    return () => marqueur.remove()
   })
 
   // --- Fiche markers -------------------------------------------------------

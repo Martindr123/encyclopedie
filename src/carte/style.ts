@@ -103,6 +103,7 @@ export function creerStyle(
         data: { type: 'FeatureCollection', features: [] },
         generateId: true,
       },
+      capitales: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     },
     layers: [
       { id: 'mer', type: 'background', paint: { 'background-color': p.mer } },
@@ -157,6 +158,20 @@ export function creerStyle(
           'line-opacity': 0.35,
           'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 6, 1.1],
           'line-dasharray': [2, 2],
+        },
+      },
+      // Capitals: small dots without names, quiet at world scale.
+      {
+        id: 'capitales',
+        type: 'circle',
+        source: 'capitales',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 1.8, 4, 3, 7, 4.5],
+          'circle-color': p.selection,
+          'circle-opacity': ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 0.85],
+          'circle-stroke-color': p.terre,
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 1.2],
+          'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 0.9],
         },
       },
       {
