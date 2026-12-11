@@ -1,0 +1,46 @@
+# Encyclopédie
+
+Mon espace personnel de connaissances, organisé dans le temps et l'espace : une carte du monde avec un curseur de date, à laquelle je rattache mes fiches. Le brief complet est dans [CLAUDE.md](CLAUDE.md).
+
+C'est une web app installable (PWA) qui fonctionne hors ligne, sur Mac comme sur iPhone.
+
+## Lancer en local
+
+Il faut [Node.js](https://nodejs.org/) (version 24 ou plus).
+
+```bash
+npm install      # une seule fois, installe les dépendances
+npm run dev      # lance l'app sur http://localhost:5173
+```
+
+Autres commandes utiles :
+
+| Commande          | Rôle                                                              |
+| ----------------- | ----------------------------------------------------------------- |
+| `npm run build`   | Construit la version publiable dans `dist/`                       |
+| `npm run preview` | Sert `dist/` en local, pour tester le hors-ligne                  |
+| `npm run lint`    | Repère les erreurs probables dans le code                         |
+| `npm run check`   | Vérifie les types TypeScript et Svelte                            |
+| `npm run format`  | Met le code en forme (le dossier `contenu/` n'est jamais modifié) |
+
+Le hors-ligne ne fonctionne qu'avec la version construite : `npm run build`, puis `npm run preview`, puis ouvrir http://localhost:4173/encyclopedie/.
+
+## Déployer
+
+Chaque `git push` sur la branche `main` publie l'app sur https://martindr123.github.io/encyclopedie/ grâce à la GitHub Action `.github/workflows/deploy.yml`. Elle vérifie le code, construit l'app puis la publie.
+
+Réglage à faire une seule fois sur GitHub : **Settings → Pages → Source : GitHub Actions**.
+
+## Installer l'app
+
+- **iPhone** : ouvrir l'adresse dans Safari, puis Partager → « Sur l'écran d'accueil ».
+- **Mac** : dans Safari, menu Fichier → « Ajouter au Dock » ; dans Chrome, l'icône d'installation dans la barre d'adresse.
+
+## Organisation
+
+```
+contenu/   mes fiches Markdown (compatibles Obsidian)
+donnees/   données externes (fonds de carte, frontières) et leurs licences dans SOURCES.md
+scripts/   préparation des données et des icônes
+src/       code de l'app (Svelte + TypeScript)
+```
