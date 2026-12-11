@@ -29,10 +29,10 @@ Usage personnel. Je ne suis pas développeur professionnel : explique tes choix 
 - **Carte : MapLibre GL JS**. Tout est servi en local : pas de tuiles de fournisseur en ligne obligatoires.
 - **Fond de carte** : terres et côtes issues de Natural Earth (domaine public), embarquées en local.
 - **Frontières historiques** :
-  - V1 : [historical-basemaps](https://github.com/aourednik/historical-basemaps), des fichiers GeoJSON du monde à des dates clés. Licence GPL-3.0 : citer la source. Ce sont des instantanés, donc on affiche l'instantané le plus proche de la date choisie.
+  - V1 : [historical-basemaps](https://github.com/aourednik/historical-basemaps), des fichiers GeoJSON du monde à des dates clés. Licence GPL-3.0 : citer la source. Ce sont des instantanés, donc on affiche le dernier instantané antérieur ou égal à la date choisie (jamais un état futur), en indiquant sa date réelle.
   - Plus tard : OpenHistoricalMap, avec des dates continues et beaucoup de détail en Europe, extrait en local (PMTiles) pour certaines régions ou époques.
-- **Stockage local** : les fiches sont lues depuis `contenu/` au build ou à l'import, puis indexées dans IndexedDB.
-- **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone.
+- **Stockage local** : les fiches sont lues depuis `contenu/` au build et intégrées à l'app (donc disponibles hors ligne), derrière une petite interface (`DepotFiches`). IndexedDB arrivera avec l'édition (étape 4).
+- **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone. Le dépôt et le site sont publics : les fiches ne contiennent pour l'instant que des connaissances publiques. Plus tard, quand j'écrirai des notes personnelles, je passerai le dépôt en privé et j'hébergerai l'app sur Azure : ne rien lier en dur à GitHub Pages.
 - **Synchronisation (plus tard)** : à étudier, par exemple Git, un CRDT (Automerge) ou un petit backend. Ne rien figer maintenant qui l'empêcherait.
 
 ## Modèle de données : la fiche
@@ -88,7 +88,7 @@ Règles :
 Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 
 - **Étape 0 — Fondations** Initialiser le projet (Vite, TypeScript, framework, lint, formatage), la PWA minimale et le déploiement sur GitHub Pages. Rédiger un `README.md` court : lancer le projet en local et le déployer.
-- **Étape 1 — Carte du temps** Carte MapLibre hors ligne, fond Natural Earth et frontières historical-basemaps. Un curseur de date (av. et apr. J.-C.) affiche l'instantané le plus proche, en indiquant la date réelle de cet instantané. Au clic sur un territoire, son nom. Les crédits des sources sont visibles. *Critère de réussite* : couper le Wi-Fi, recharger l'app et faire défiler de -2000 à aujourd'hui sans rien casser.
+- **Étape 1 — Carte du temps** Carte MapLibre hors ligne, fond Natural Earth et frontières historical-basemaps. Un curseur de date (av. et apr. J.-C.) affiche le dernier instantané antérieur à la date, en indiquant la date réelle de cet instantané. Au clic sur un territoire, son nom. Les crédits des sources sont visibles. *Critère de réussite* : couper le Wi-Fi, recharger l'app et faire défiler de -2000 à aujourd'hui sans rien casser.
 - **Étape 2 — Fiches** Lecture de `contenu/*.md`, fiches affichées sur la carte selon la date, l'importance et le zoom, panneau de lecture d'une fiche, rétroliens. Ajouter 10 fiches d'exemple variées (un événement, une œuvre d'art, un texte, un concept théologique, un voyage…).
 - **Étape 3 — Frise et filtres** : frise en couloirs synchronisée avec la carte, filtres par thème, « Pendant ce temps-là… ».
 - **Étape 4 — Édition** : créer et modifier une fiche depuis l'app, avec des images.
