@@ -49,8 +49,9 @@ export default defineConfig(({ command, isPreview }) => ({
     svelte(),
     servirDonnees(),
     VitePWA({
-      // A new version is downloaded in the background and used on next load.
-      registerType: 'autoUpdate',
+      // A new version is downloaded in the background and used the next time the
+      // app is opened: no reload while it is in use (that felt like lag on iPhone).
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Encyclopédie',

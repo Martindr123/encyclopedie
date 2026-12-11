@@ -2,6 +2,7 @@
 // land, a soft sea, thin borders. Nothing is fetched from the network: no tiles,
 // no fonts (territory names are shown on click, not written on the map).
 
+import type { FeatureCollection } from 'geojson'
 import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl'
 
 export type Theme = 'clair' | 'sombre'
@@ -75,7 +76,7 @@ const teinte: ExpressionSpecification = ['get', 'teinte']
 
 export function creerStyle(
   theme: Theme,
-  urls: { terres: string; lacs: string },
+  fond: { terres: FeatureCollection; lacs: FeatureCollection },
 ): StyleSpecification {
   const p = PALETTES[theme]
   const couleurTerritoire: ExpressionSpecification = [
@@ -95,8 +96,8 @@ export function creerStyle(
       'fog-color': p.espace,
     },
     sources: {
-      terres: { type: 'geojson', data: urls.terres },
-      lacs: { type: 'geojson', data: urls.lacs },
+      terres: { type: 'geojson', data: fond.terres },
+      lacs: { type: 'geojson', data: fond.lacs },
       frontieres: {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },

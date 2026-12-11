@@ -10,6 +10,7 @@
   import { ZOOM_MINIMUM } from '../fiches/temporalite'
   import type { Territoire } from '../frontieres/source'
   import type { Cible, RepereFiche } from './reperes'
+  import { VIDE, chargerGeoJSON } from './geojson'
   import './reperes.css'
   import { couleurEspace, creerStyle, type Theme } from './style'
 
@@ -39,10 +40,9 @@
   let zoom = $state(0)
 
   const absolue = (chemin: string) => new URL(chemin, document.baseURI).href
-  const urlsFond = {
-    terres: absolue(`${import.meta.env.BASE_URL}donnees/fond/terres.geojson`),
-    lacs: absolue(`${import.meta.env.BASE_URL}donnees/fond/lacs.geojson`),
-  }
+  // Land and lakes, fetched once the map exists; kept for theme switches.
+  const fond = { terres: VIDE, lacs: VIDE }
+  const urlFond = (nom: string) => absolue(`${import.meta.env.BASE_URL}donnees/fond/${nom}.geojson`)
 
   const sombre = window.matchMedia('(prefers-color-scheme: dark)')
   let theme: Theme = $state(sombre.matches ? 'sombre' : 'clair')
@@ -65,7 +65,7 @@
   function creerCarte() {
     const m = new maplibregl.Map({
       container: conteneur,
-      style: creerStyle(theme, urlsFond),
+      style: creerStyle(theme, fond),
       center: [25, 30],
       zoom: window.innerWidth < 700 ? 1.5 : 2.5,
       minZoom: 0.8,
@@ -81,6 +81,12 @@
 
     m.on('load', () => {
       pret = true
+      for (const nom of ['terres', 'lacs'] as const) {
+        void chargerGeoJSON(urlFond(nom)).then((donnees) => {
+          fond[nom] = donnees
+          m.getSource<maplibregl.GeoJSONSource>(nom)?.setData(donnees)
+        })
+      }
       // On a phone, credits fold behind the (i) button so they don't cover the time slider.
       if (window.innerWidth < 700) {
         conteneur
@@ -133,7 +139,7 @@
   $effect(() => {
     const t = theme
     if (!carte || !pret) return
-    carte.setStyle(creerStyle(t, urlsFond), {
+    carte.setStyle(creerStyle(t, fond), {
       transformStyle: (_, suivant) => {
         const actuelles = carte?.getStyle().sources.frontieres
         if (actuelles) suivant.sources.frontieres = actuelles
@@ -150,7 +156,10 @@
     survole = undefined
     selectionne = undefined
     onselection(null)
-    source?.setData(absolue(url))
+    void chargerGeoJSON(absolue(url)).then((donnees) => {
+      // Ignore a file that arrives after the user has already moved on.
+      if (url === urlFrontieres) source?.setData(donnees)
+    })
   })
 
   // --- Fiche markers -------------------------------------------------------
