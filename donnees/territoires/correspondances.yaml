@@ -1,0 +1,104 @@
+# Correspondances entre les territoires des cartes et Wikidata.
+#
+# Le script `npm run territoires` relie seul la plupart des territoires en
+# cherchant leur nom. Ce fichier corrige ses erreurs. Pour chaque nom, tel qu'il
+# est écrit dans les frontières (en anglais) :
+#
+#   Nom: Q4948          # l'entité Wikidata à utiliser (son identifiant « Q… »)
+#   Nom: ignorer        # pas de fiche pour ce territoire
+#   Nom:                # une entité différente selon la période
+#     - jusqua: 1791
+#       wikidata: Q70972
+#     - depuis: 1792
+#       wikidata: Q142
+#
+# Les identifiants se trouvent sur https://www.wikidata.org (en haut de chaque page).
+# La liste des liens à vérifier est dans A-VERIFIER.md, à côté de ce fichier.
+
+France:
+  - jusqua: 1791
+    wikidata: Q70972 # royaume de France
+  - depuis: 1792
+    wikidata: Q142 # France
+Mali:
+  - jusqua: 1700
+    wikidata: Q184536 # Empire du Mali
+  - depuis: 1960
+    wikidata: Q912 # Mali
+Venice: Q4948 # république de Venise
+
+# --- Pays : la recherche automatique avait choisi une ville ou une région ---
+Brunei: Q921 # Brunei
+Cambodia: Q424 # Cambodge
+Congo: Q796583 # royaume du Kongo
+Ethiopia: Q115 # Éthiopie
+Ghana: Q117 # Ghana
+Italy: Q38 # Italie
+Laos: Q819 # Laos
+Madagascar: Q1019 # Madagascar
+Persia: Q794 # Iran
+Senegal: Q1041 # Sénégal
+Tibet: Q17252 # Tibet
+Egypt:
+  - jusqua: -31
+    wikidata: Q11768 # Égypte antique
+  - depuis: -30
+    wikidata: Q79 # Égypte
+Korea:
+  - jusqua: 1391
+    wikidata: Q28208 # Goryeo
+  - depuis: 1392
+    wikidata: Q28179 # Joseon
+
+# --- États que la recherche automatique ne trouvait pas ---
+Armenia: Q399 # Arménie
+Asante: Q722071 # Empire ashanti
+Britany: Q71747 # duché de Bretagne
+Bulgar Khanate: Q185488 # khanat bulgare de la Volga
+Buwayhid Emirates: Q273874 # Bouyides
+Buyid Emirate: Q273874 # Bouyides
+Bukara Khanate: Q577668 # khanat de Boukhara
+Cuman Khanates: Q1035516 # Coumans
+Emirate of the White Sheep Turks: Q555994 # Aq Qoyunlu
+First Samori Empire: Q568712 # Empire wassoulou
+Second Samori Empire: Q568712 # Empire wassoulou
+Hafsid Caliphate: Q132778296 # Hafsides
+Idrisid Caliphate: Q431575 # Idrissides
+Makkura: Q829356 # Makurie
+Mamluke Sultanate: Q92811604 # sultanat mamelouk
+Meroe: Q241790 # royaume de Koush
+Mixtec Empire: Q623215 # Mixtèques
+Nabatean Kingdom: Q220594 # Nabatéens
+Ottoman Sultanate: Q12560 # Empire ottoman
+Oyo: Q849623 # Empire d'Oyo
+Quazaq Khanate: Q1433867 # khanat kazakh
+Seljuk Caliphate: Q975405 # sultanat de Roum
+Simhala: Q1965597 # royaume d'Anurâdhapura
+Sixteen Kingdoms: Q683551 # Seize Royaumes
+Timurid Emirates: Q484195 # Empire timouride
+Toltec Empire: Q187897 # Toltèques
+Tufan Empire: Q2431480 # Empire du Tibet
+Tukular Caliphate: Q536476 # Empire toucouleur
+Wattasid Caliphate: Q970799 # Wattassides
+Zapotec Empire: Q147401 # Zapotèques
+Zayyanid Caliphate: Q307697 # Abdelwadides
+
+# --- Peuples, cultures ou ensembles sans article d'État : pas de fiche ---
+Ainu: ignorer
+Athabaskan: ignorer
+Aymara kingdoms: ignorer
+Blemmyes: ignorer
+Caloosahatchee culture: ignorer
+Glades Culture: ignorer
+Hindu kingdoms: ignorer
+Hindu kingdoms and republics: ignorer
+Hurrian Kingdoms: ignorer
+Islamic city-states: ignorer
+Khoisan: ignorer
+minor Hindu and Buddhist kingdoms: ignorer
+minor Hindu kingdoms: ignorer
+Polynesians: ignorer
+Rajput kingdoms: ignorer
+Saami: ignorer
+Thai Kingdoms: ignorer
+Thule: ignorer

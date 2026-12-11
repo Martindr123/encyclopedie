@@ -26,6 +26,22 @@ Résultat (décembre 2026) : 75 Mo de frontières deviennent 6,2 Mo pour 53 inst
 
 Pour être plus fin, augmenter le pourcentage (par exemple `10%`) ; pour alléger, le diminuer.
 
+## `preparer-territoires.mjs` : fiches des territoires
+
+```bash
+npm run territoires
+```
+
+Pour chaque territoire important des cartes (présent dans au moins 10 instantanés, ou dont le nom indique un empire, un royaume, un califat…), le script :
+
+1. le relie à son entité Wikidata, en cherchant son nom puis en vérifiant que les dates de l'entité correspondent à sa présence sur les cartes ;
+2. récupère ses capitales datées (Wikidata) et l'introduction de son article Wikipédia en français ;
+3. écrit `donnees/territoires/territoires.json`, lu par l'app et disponible hors ligne, et `donnees/territoires/A-VERIFIER.md`, la liste des liens à relire.
+
+**Corriger un lien** : ajouter le nom du territoire dans `donnees/territoires/correspondances.yaml` (le format est expliqué en tête du fichier), puis relancer le script.
+
+Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir.
+
 ## `generer-icones.sh` : icônes de l'app
 
 Voir les commentaires en tête du fichier.

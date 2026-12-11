@@ -7,12 +7,19 @@ import { VitePWA } from 'vite-plugin-pwa'
 // Map data lives in donnees/ and fiche images in contenu/medias/ (outside src/ and
 // public/, as the project brief asks). This small plugin serves them in dev and
 // copies them into the build.
-const DOSSIERS_DE_DONNEES = ['donnees/frontieres', 'donnees/fond', 'contenu/medias']
+const DOSSIERS_DE_DONNEES = [
+  'donnees/frontieres',
+  'donnees/fond',
+  'donnees/territoires',
+  'contenu/medias',
+]
+// Notes for me (corrections, reports) stay in the repository, not in the app.
+const NON_PUBLIES = /\.(md|yaml)$/
 
 function fichiersDeDonnees(): string[] {
   return DOSSIERS_DE_DONNEES.flatMap((dossier) =>
     readdirSync(dossier, { recursive: true, withFileTypes: true })
-      .filter((f) => f.isFile() && !f.name.startsWith('.'))
+      .filter((f) => f.isFile() && !f.name.startsWith('.') && !NON_PUBLIES.test(f.name))
       .map((f) => relative('.', join(f.parentPath, f.name))),
   )
 }
