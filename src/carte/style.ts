@@ -1,0 +1,173 @@
+// Map look: an old atlas, kept quiet. Muted territory colours on paper-coloured
+// land, a soft sea, thin borders. Nothing is fetched from the network: no tiles,
+// no fonts (territory names are shown on click, not written on the map).
+
+import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl'
+
+export type Theme = 'clair' | 'sombre'
+
+interface Palette {
+  espace: string
+  mer: string
+  terre: string
+  cote: string
+  lac: string
+  frontiere: string
+  selection: string
+  teintes: string[]
+}
+
+// 12 hues, same order in both themes, so a state keeps its colour when switching.
+const PALETTES: Record<Theme, Palette> = {
+  clair: {
+    espace: '#e9e4d8',
+    mer: '#c9d6d8',
+    terre: '#f2ecdf',
+    cote: '#9fb3b6',
+    lac: '#c9d6d8',
+    frontiere: '#5e5240',
+    selection: '#2b2418',
+    teintes: [
+      '#d4a85f', // ochre
+      '#c0868f', // rose
+      '#8fae86', // sage
+      '#7f9fbe', // slate blue
+      '#cc8a5a', // terracotta
+      '#a796c2', // lavender
+      '#93b9a6', // celadon
+      '#d8bb78', // sand
+      '#a9805f', // umber
+      '#7fadab', // teal grey
+      '#b7ab6c', // olive
+      '#cf938b', // clay
+    ],
+  },
+  sombre: {
+    espace: '#121417',
+    mer: '#1a2731',
+    terre: '#2b2d2f',
+    cote: '#46606f',
+    lac: '#1a2731',
+    frontiere: '#f1e6cf',
+    selection: '#fff6e4',
+    teintes: [
+      '#d0a257',
+      '#c27f8b',
+      '#86ad7d',
+      '#7698c0',
+      '#cd8250',
+      '#a490c8',
+      '#89b9a5',
+      '#d6b86c',
+      '#ad7d58',
+      '#70aeac',
+      '#b8ad62',
+      '#d08b82',
+    ],
+  },
+}
+
+export function couleurEspace(theme: Theme): string {
+  return PALETTES[theme].espace
+}
+
+const teinte: ExpressionSpecification = ['get', 'teinte']
+
+export function creerStyle(
+  theme: Theme,
+  urls: { terres: string; lacs: string },
+): StyleSpecification {
+  const p = PALETTES[theme]
+  const couleurTerritoire: ExpressionSpecification = [
+    'match',
+    teinte,
+    ...p.teintes.flatMap((c, i) => [i, c]),
+    p.teintes[0],
+  ] as ExpressionSpecification
+
+  return {
+    version: 8,
+    projection: { type: 'globe' },
+    sky: {
+      'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 4, 0.2, 6, 0],
+      'sky-color': p.espace,
+      'horizon-color': p.mer,
+      'fog-color': p.espace,
+    },
+    sources: {
+      terres: { type: 'geojson', data: urls.terres },
+      lacs: { type: 'geojson', data: urls.lacs },
+      frontieres: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+        generateId: true,
+      },
+    },
+    layers: [
+      { id: 'mer', type: 'background', paint: { 'background-color': p.mer } },
+      { id: 'terres', type: 'fill', source: 'terres', paint: { 'fill-color': p.terre } },
+      {
+        id: 'territoires',
+        type: 'fill',
+        source: 'frontieres',
+        filter: ['!=', ['get', 'nom'], null],
+        paint: {
+          'fill-color': couleurTerritoire,
+          'fill-opacity': [
+            'case',
+            ['boolean', ['feature-state', 'selection'], false],
+            theme === 'clair' ? 0.85 : 0.8,
+            ['boolean', ['feature-state', 'survol'], false],
+            theme === 'clair' ? 0.72 : 0.62,
+            theme === 'clair' ? 0.55 : 0.42,
+          ],
+          'fill-opacity-transition': { duration: 150 },
+        },
+      },
+      { id: 'lacs', type: 'fill', source: 'lacs', paint: { 'fill-color': p.lac } },
+      {
+        id: 'cotes',
+        type: 'line',
+        source: 'terres',
+        paint: {
+          'line-color': p.cote,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 6, 1.2],
+        },
+      },
+      // Borders known precisely (2 and 3) are solid; approximate ones (1) are dotted.
+      {
+        id: 'frontieres-precises',
+        type: 'line',
+        source: 'frontieres',
+        filter: ['all', ['!=', ['get', 'nom'], null], ['>=', ['get', 'precision'], 2]],
+        paint: {
+          'line-color': p.frontiere,
+          'line-opacity': 0.45,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 6, 1.1],
+        },
+      },
+      {
+        id: 'frontieres-approximatives',
+        type: 'line',
+        source: 'frontieres',
+        filter: ['all', ['!=', ['get', 'nom'], null], ['<', ['get', 'precision'], 2]],
+        paint: {
+          'line-color': p.frontiere,
+          'line-opacity': 0.35,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 6, 1.1],
+          'line-dasharray': [2, 2],
+        },
+      },
+      {
+        id: 'selection',
+        type: 'line',
+        source: 'frontieres',
+        paint: {
+          'line-color': p.selection,
+          'line-width': 2,
+          'line-opacity': ['case', ['boolean', ['feature-state', 'selection'], false], 0.9, 0],
+        },
+      },
+    ],
+  }
+}

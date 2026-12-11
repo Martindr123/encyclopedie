@@ -1,22 +1,62 @@
 :root {
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
+  --police-titre: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --police-texte: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --texte: #2b2418;
+  --texte-doux: #6f6452;
+  --surface: rgb(250 247 240 / 0.86);
+  --surface-forte: #fbf8f1;
+  --bordure: rgb(94 82 64 / 0.16);
+  --bordure-forte: rgb(94 82 64 / 0.4);
+  --accent: #9a5b2e;
+  --accent-doux: rgb(154 91 46 / 0.14);
+  --ombre: 0 6px 24px rgb(60 45 25 / 0.14), 0 1px 3px rgb(60 45 25 / 0.1);
+
+  font-family: var(--police-texte);
   color-scheme: light dark;
-  color: #1f2328;
-  background: #f6f4ef;
+  color: var(--texte);
+  background: #e9e4d8;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    color: #e6e3dc;
-    background: #1b1d21;
+    --texte: #efe6d4;
+    --texte-doux: #a79d8b;
+    --surface: rgb(32 34 38 / 0.82);
+    --surface-forte: #2a2d31;
+    --bordure: rgb(239 230 212 / 0.1);
+    --bordure-forte: rgb(239 230 212 / 0.32);
+    --accent: #d99a62;
+    --accent-doux: rgb(217 154 98 / 0.16);
+    --ombre: 0 6px 24px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+    background: #15181c;
   }
 }
 
+html,
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
