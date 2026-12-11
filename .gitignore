@@ -25,3 +25,4 @@ dist-ssr
 
 # Local Claude Code settings
 .claude/
+scripts/.cache/

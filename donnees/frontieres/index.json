@@ -1,0 +1,216 @@
+{
+  "instantanes": [
+    {
+      "annee": -2000,
+      "fichier": "frontieres/-2000.geojson"
+    },
+    {
+      "annee": -1500,
+      "fichier": "frontieres/-1500.geojson"
+    },
+    {
+      "annee": -1000,
+      "fichier": "frontieres/-1000.geojson"
+    },
+    {
+      "annee": -700,
+      "fichier": "frontieres/-700.geojson"
+    },
+    {
+      "annee": -500,
+      "fichier": "frontieres/-500.geojson"
+    },
+    {
+      "annee": -400,
+      "fichier": "frontieres/-400.geojson"
+    },
+    {
+      "annee": -323,
+      "fichier": "frontieres/-323.geojson"
+    },
+    {
+      "annee": -300,
+      "fichier": "frontieres/-300.geojson"
+    },
+    {
+      "annee": -200,
+      "fichier": "frontieres/-200.geojson"
+    },
+    {
+      "annee": -100,
+      "fichier": "frontieres/-100.geojson"
+    },
+    {
+      "annee": -1,
+      "fichier": "frontieres/-1.geojson"
+    },
+    {
+      "annee": 100,
+      "fichier": "frontieres/100.geojson"
+    },
+    {
+      "annee": 200,
+      "fichier": "frontieres/200.geojson"
+    },
+    {
+      "annee": 300,
+      "fichier": "frontieres/300.geojson"
+    },
+    {
+      "annee": 400,
+      "fichier": "frontieres/400.geojson"
+    },
+    {
+      "annee": 500,
+      "fichier": "frontieres/500.geojson"
+    },
+    {
+      "annee": 600,
+      "fichier": "frontieres/600.geojson"
+    },
+    {
+      "annee": 700,
+      "fichier": "frontieres/700.geojson"
+    },
+    {
+      "annee": 800,
+      "fichier": "frontieres/800.geojson"
+    },
+    {
+      "annee": 900,
+      "fichier": "frontieres/900.geojson"
+    },
+    {
+      "annee": 1000,
+      "fichier": "frontieres/1000.geojson"
+    },
+    {
+      "annee": 1100,
+      "fichier": "frontieres/1100.geojson"
+    },
+    {
+      "annee": 1200,
+      "fichier": "frontieres/1200.geojson"
+    },
+    {
+      "annee": 1279,
+      "fichier": "frontieres/1279.geojson"
+    },
+    {
+      "annee": 1300,
+      "fichier": "frontieres/1300.geojson"
+    },
+    {
+      "annee": 1400,
+      "fichier": "frontieres/1400.geojson"
+    },
+    {
+      "annee": 1492,
+      "fichier": "frontieres/1492.geojson"
+    },
+    {
+      "annee": 1500,
+      "fichier": "frontieres/1500.geojson"
+    },
+    {
+      "annee": 1530,
+      "fichier": "frontieres/1530.geojson"
+    },
+    {
+      "annee": 1600,
+      "fichier": "frontieres/1600.geojson"
+    },
+    {
+      "annee": 1650,
+      "fichier": "frontieres/1650.geojson"
+    },
+    {
+      "annee": 1700,
+      "fichier": "frontieres/1700.geojson"
+    },
+    {
+      "annee": 1715,
+      "fichier": "frontieres/1715.geojson"
+    },
+    {
+      "annee": 1783,
+      "fichier": "frontieres/1783.geojson"
+    },
+    {
+      "annee": 1800,
+      "fichier": "frontieres/1800.geojson"
+    },
+    {
+      "annee": 1815,
+      "fichier": "frontieres/1815.geojson"
+    },
+    {
+      "annee": 1871,
+      "fichier": "frontieres/1871.geojson"
+    },
+    {
+      "annee": 1872,
+      "fichier": "frontieres/1872.geojson"
+    },
+    {
+      "annee": 1873,
+      "fichier": "frontieres/1873.geojson"
+    },
+    {
+      "annee": 1878,
+      "fichier": "frontieres/1878.geojson"
+    },
+    {
+      "annee": 1879,
+      "fichier": "frontieres/1879.geojson"
+    },
+    {
+      "annee": 1880,
+      "fichier": "frontieres/1880.geojson"
+    },
+    {
+      "annee": 1900,
+      "fichier": "frontieres/1900.geojson"
+    },
+    {
+      "annee": 1914,
+      "fichier": "frontieres/1914.geojson"
+    },
+    {
+      "annee": 1920,
+      "fichier": "frontieres/1920.geojson"
+    },
+    {
+      "annee": 1930,
+      "fichier": "frontieres/1930.geojson"
+    },
+    {
+      "annee": 1938,
+      "fichier": "frontieres/1938.geojson"
+    },
+    {
+      "annee": 1945,
+      "fichier": "frontieres/1945.geojson"
+    },
+    {
+      "annee": 1960,
+      "fichier": "frontieres/1960.geojson"
+    },
+    {
+      "annee": 1994,
+      "fichier": "frontieres/1994.geojson"
+    },
+    {
+      "annee": 2000,
+      "fichier": "frontieres/2000.geojson"
+    },
+    {
+      "annee": 2010,
+      "fichier": "frontieres/2010.geojson"
+    },
+    {
+      "annee": 2012,
+      "fichier": "frontieres/2012.geojson"
+    }
+  ]
+}
