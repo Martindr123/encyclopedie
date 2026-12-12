@@ -1,15 +1,17 @@
 <script lang="ts">
   // The ☰ menu at the top left: the app's name, the current tab, and the list
   // of tabs. Tabs still to be built are shown greyed out.
+  import type { EtatHorsLigne } from '../lib/horsLigne.svelte'
   import { ONGLETS, type IdOnglet } from '../onglets/onglets'
 
   interface Props {
     onglet: IdOnglet
     enLigne: boolean
+    horsLigne: { etat: EtatHorsLigne; prets: number; total: number }
     onchoisir: (onglet: IdOnglet) => void
   }
 
-  let { onglet, enLigne, onchoisir }: Props = $props()
+  let { onglet, enLigne, horsLigne, onchoisir }: Props = $props()
 
   let ouvert = $state(false)
   let racine: HTMLElement
@@ -78,6 +80,21 @@
           </button>
         </li>
       {/each}
+      {#if horsLigne.etat !== 'indisponible'}
+        <li class="etat-hors-ligne" class:pret={horsLigne.etat === 'pret'} role="status">
+          {#if horsLigne.etat === 'pret'}
+            <span>✓ Disponible hors ligne</span>
+          {:else if horsLigne.etat === 'coquille'}
+            <span>Préparation du mode hors ligne…</span>
+          {:else}
+            <span>
+              {horsLigne.etat === 'pause' ? 'Hors ligne en pause' : 'Préparation hors ligne'} :
+              {horsLigne.prets} / {horsLigne.total} époques
+            </span>
+            <progress max={horsLigne.total} value={horsLigne.prets}></progress>
+          {/if}
+        </li>
+      {/if}
     </ul>
   {/if}
 </nav>
@@ -201,6 +218,37 @@
   .description {
     font-size: 0.8rem;
     color: var(--texte-doux);
+  }
+
+  .etat-hors-ligne {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.35rem 0.1rem 0;
+    padding: 0.6rem 0.65rem 0.3rem;
+    border-top: 1px solid var(--bordure);
+    font-size: 0.78rem;
+    color: var(--texte-doux);
+  }
+  .etat-hors-ligne.pret {
+    color: var(--accent);
+  }
+  .etat-hors-ligne progress {
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent-doux);
+    overflow: hidden;
+  }
+  .etat-hors-ligne progress::-webkit-progress-bar {
+    background: var(--accent-doux);
+  }
+  .etat-hors-ligne progress::-webkit-progress-value {
+    background: var(--accent);
+  }
+  .etat-hors-ligne progress::-moz-progress-bar {
+    background: var(--accent);
   }
 
   /* Narrow phones: the tab name alone is enough next to the icon. */

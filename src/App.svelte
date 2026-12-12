@@ -13,6 +13,7 @@
   import PanneauFiche from './interface/PanneauFiche.svelte'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
   import { suivreConnexion } from './lib/connexion.svelte'
+  import { preparerHorsLigne } from './lib/horsLigne.svelte'
   import { ecrireAdresse, lireAdresse } from './onglets/adresse'
   import type { IdOnglet } from './onglets/onglets'
   import { DEBUT, FIN } from './temps/echelle'
@@ -171,6 +172,11 @@
     .then((liste) => (instantanes = liste))
     .catch(() => (erreur = true))
 
+  // Stores every snapshot's borders for offline use, in the background.
+  const horsLigne = preparerHorsLigne(() =>
+    instantanes.map((i) => new URL(source.url(i), document.baseURI).href),
+  )
+
   const credits = [
     `Frontières : <a href="${source.credit.lien}" target="_blank" rel="noreferrer">${source.credit.nom}</a> (${source.credit.licence})`,
     'Fond : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domaine public)',
@@ -197,7 +203,7 @@
   />
 
   <h1 class="visuellement-cache">Encyclopédie</h1>
-  <Menu {onglet} enLigne={connexion.enLigne} onchoisir={choisirOnglet} />
+  <Menu {onglet} enLigne={connexion.enLigne} {horsLigne} onchoisir={choisirOnglet} />
 
   {#if erreur}
     <p class="erreur">Impossible de charger la liste des frontières.</p>

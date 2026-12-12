@@ -25,6 +25,8 @@ Autres commandes utiles :
 
 Le hors-ligne ne fonctionne qu'avec la version construite : `npm run build`, puis `npm run preview`, puis ouvrir http://localhost:4173/encyclopedie/.
 
+Le hors-ligne se prépare en deux temps : à la première ouverture, l'app enregistre le nécessaire pour démarrer (environ 4 Mo), puis les frontières de chaque époque, une par une, en arrière-plan. Le menu ☰ indique l'avancement, puis « Disponible hors ligne ».
+
 ## Déployer
 
 Chaque `git push` sur la branche `main` publie l'app sur https://martindr123.github.io/encyclopedie/ grâce à la GitHub Action `.github/workflows/deploy.yml`. Elle vérifie le code, construit l'app puis la publie.

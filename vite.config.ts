@@ -1,4 +1,5 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
@@ -48,10 +49,25 @@ function servirDonnees(): Plugin {
   }
 }
 
+// Borders of history (about 6 MB) are not part of the first download: the app
+// starts offline with its light shell, then stores the borders one file at a
+// time in the background (src/lib/horsLigne.svelte.ts). Their cache is named
+// after their content, so new borders replace the old ones automatically.
+const CACHE_FRONTIERES = (() => {
+  const empreinte = createHash('sha256')
+  for (const f of fichiersDeDonnees()
+    .filter((f) => f.startsWith('donnees/frontieres/'))
+    .sort()) {
+    empreinte.update(f).update(readFileSync(f))
+  }
+  return `frontieres-${empreinte.digest('hex').slice(0, 10)}`
+})()
+
 // The site is published at https://<user>.github.io/encyclopedie/,
 // so the built app (and `npm run preview`) lives under /encyclopedie/. Local dev stays at /.
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? '/encyclopedie/' : '/',
+  define: { __CACHE_FRONTIERES__: JSON.stringify(CACHE_FRONTIERES) },
   plugins: [
     svelte(),
     servirDonnees(),
@@ -80,10 +96,22 @@ export default defineConfig(({ command, isPreview }) => ({
         ],
       },
       workbox: {
-        // Everything the app needs is cached at install time, so it works offline.
+        // The app's shell is cached at install time (about 4 MB), so it starts
+        // offline. A small first download finishes before iOS pauses the app.
         globPatterns: ['**/*.{js,mjs,css,html,svg,png,jpg,jpeg,webp,ico,webmanifest,json,geojson}'],
-        // All borders of history are stored offline (about 7 MB).
+        globIgnores: ['donnees/frontieres/*.geojson'],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
+        // The first install takes control of the open page at once, so the
+        // background download of the borders goes through the cache.
+        clientsClaim: true,
+        runtimeCaching: [
+          {
+            // Written inline: this function is copied as is into the service worker.
+            urlPattern: ({ url }) => /\/donnees\/frontieres\/[^/]+\.geojson$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: { cacheName: CACHE_FRONTIERES },
+          },
+        ],
       },
     }),
   ],
