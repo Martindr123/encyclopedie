@@ -19,6 +19,7 @@ const territoires = {
     Q146246: { nom: 'royaume des Francs', capitales: [] },
     Q2277: { nom: 'Empire romain', capitales: [] },
   },
+  noms: { Franks: 'Francs' },
 } as unknown as DonneesTerritoires
 
 const france = { iso: 'FRA', nom: 'France', wikidata: 'Q142' } as Pays
@@ -36,10 +37,10 @@ describe('frise d’un pays', () => {
     france,
   )
 
-  it('relie chaque période à son État, en coupant aux changements d’État', () => {
+  it('relie chaque période à son État, en français, en coupant aux changements d’État', () => {
     expect(frise.map((p) => [p.debut, p.fin, p.titre])).toEqual([
       [-1, 399, 'Empire romain'],
-      [400, 499, 'Franks'],
+      [400, 499, 'Francs'],
       [500, 999, 'Royaume des Francs'],
       [1000, 1791, 'Royaume de France'],
       [1792, null, 'France'],

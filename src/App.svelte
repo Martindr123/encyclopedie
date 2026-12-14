@@ -30,6 +30,7 @@
     capitaleA,
     cleTerritoire,
     entitePour,
+    nomFrancais,
     type DonneesTerritoires,
   } from './territoires/territoires'
 
@@ -293,7 +294,7 @@
           id: entiteChoisie?.id,
           titre: entiteChoisie
             ? entiteChoisie.nom.charAt(0).toUpperCase() + entiteChoisie.nom.slice(1)
-            : (cleTerritoire(territoire) ?? ''),
+            : nomFrancais(territoires, cleTerritoire(territoire) ?? ''),
           capitale: capitaleChoisie?.nom,
         }
       : undefined,
@@ -406,6 +407,7 @@
       capitale={capitaleChoisie}
       annee={anneeAffichee}
       sources={territoires?.sources}
+      noms={territoires?.noms}
       onfermer={() => (territoire = null)}
     />
   {/if}

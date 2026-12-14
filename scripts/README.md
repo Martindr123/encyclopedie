@@ -40,6 +40,8 @@ npm run territoires
 
 **Corriger un lien** : ajouter le nom du territoire dans `donnees/territoires/correspondances.yaml` (le format est expliqué en tête du fichier), puis relancer le script.
 
+**Noms en français** : les cartes nomment les territoires en anglais. Un territoire relié à Wikidata prend le nom français de son entité ; pour les autres, la table `donnees/territoires/noms.yaml` (faite à la main) donne le nom français, recopié par le script dans `territoires.json`. Les noms que les peuples se donnent eux-mêmes restent tels quels.
+
 Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir.
 
 ## `preparer-monde.mjs` : pays et capitales d'aujourd'hui

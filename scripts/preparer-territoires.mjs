@@ -250,6 +250,12 @@ async function lireCorrections() {
   return corrections
 }
 
+/** French names of the territories of the maps (donnees/territoires/noms.yaml). */
+async function lireNoms() {
+  const chemin = join(DOSSIER, 'noms.yaml')
+  return existsSync(chemin) ? (parse(await readFile(chemin, 'utf8')) ?? {}) : {}
+}
+
 /** Wikidata items found by a full-text search (finds "Hafsid dynasty" for "Hafsid Caliphate"). */
 async function chercherTexte(nom) {
   const r = await wikidata({ action: 'query', list: 'search', srsearch: nom, srlimit: '7' })
@@ -486,6 +492,8 @@ async function principal() {
       [...liens].filter(([, l]) => l.some((p) => sortieEntites[p.wikidata])),
     ),
     entites: sortieEntites,
+    // French names of the map names without an entity (written by hand).
+    noms: await lireNoms(),
   }
   await mkdir(DOSSIER, { recursive: true })
   await writeFile(join(DOSSIER, 'territoires.json'), JSON.stringify(sortie))

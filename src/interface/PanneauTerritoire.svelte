@@ -18,20 +18,25 @@
     capitale: Capitale | undefined
     annee: number
     sources: DonneesTerritoires['sources'] | undefined
+    /** French names of the map names. */
+    noms: DonneesTerritoires['noms']
     onfermer: () => void
   }
 
-  let { territoire, entite, capitale, annee, sources, onfermer }: Props = $props()
+  let { territoire, entite, capitale, annee, sources, noms, onfermer }: Props = $props()
+  const enFrancais = (nom: string) => noms?.[nom] ?? nom
 
   const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
   const cle = $derived(cleTerritoire(territoire) ?? '')
-  const titre = $derived(majuscule(entite?.nom ?? cle))
+  const titre = $derived(majuscule(entite?.nom ?? enFrancais(cle)))
   const periode = $derived(
     entite && formaterPeriode({ debut: entite.debut, fin: entite.fin, approx: false }),
   )
   const paragraphes = $derived(entite?.resume?.split('\n\n') ?? [])
   // A province or region under another power: its own name is worth showing.
-  const region = $derived(territoire.nom && territoire.nom !== cle ? territoire.nom : undefined)
+  const region = $derived(
+    territoire.nom && territoire.nom !== cle ? enFrancais(territoire.nom) : undefined,
+  )
   const titreArticle = $derived(
     entite?.article &&
       decodeURIComponent(entite.article.split('/wiki/')[1] ?? '').replaceAll('_', ' '),

@@ -37,6 +37,13 @@ export interface DonneesTerritoires {
   sources: Record<'wikidata' | 'wikipedia', { lien: string; licence: string }>
   territoires: Record<string, Periode[]>
   entites: Record<string, Entite>
+  /** French names of the map names (donnees/territoires/noms.yaml). */
+  noms?: Record<string, string>
+}
+
+/** A name of the maps in French: from noms.yaml, otherwise as written on the maps. */
+export function nomFrancais(donnees: DonneesTerritoires | undefined, nom: string): string {
+  return donnees?.noms?.[nom] ?? nom
 }
 
 /** Name used to link a territory of the maps: the power ruling it, or its own name. */

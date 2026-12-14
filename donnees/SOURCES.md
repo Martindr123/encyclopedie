@@ -1,6 +1,6 @@
 # Sources des données externes
 
-Chaque jeu de données de `donnees/` est listé ici, avec son origine, sa licence et sa version. Ces fichiers sont générés par `npm run donnees`, `npm run territoires` et `npm run monde` (voir `scripts/README.md`) : ne pas les modifier à la main, sauf `territoires/correspondances.yaml`, fait pour être corrigé à la main.
+Chaque jeu de données de `donnees/` est listé ici, avec son origine, sa licence et sa version. Ces fichiers sont générés par `npm run donnees`, `npm run territoires` et `npm run monde` (voir `scripts/README.md`) : ne pas les modifier à la main, sauf `territoires/correspondances.yaml` et `territoires/noms.yaml` (noms français des territoires), faits pour être corrigés à la main.
 
 | Dossier        | Source                                                                                                                                              | Licence                                                                                   | Version                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |

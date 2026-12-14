@@ -1,0 +1,898 @@
+# Noms français des territoires des cartes.
+#
+# Les frontières de historical-basemaps nomment les territoires en anglais.
+# Quand un territoire est relié à Wikidata, l'app affiche le nom français de
+# l'entité. Sinon, elle prend le nom ci-dessous ; à défaut, le nom d'origine
+# (c'est le cas des noms que les peuples se donnent eux-mêmes, qui restent tels
+# quels en français : Arrernte, Kwakwaka'wakw, Ñuu Savi…).
+#
+# Pour corriger ou ajouter un nom : « Nom sur les cartes: Nom en français »,
+# puis relancer `npm run territoires`.
+
+# --- États, royaumes, empires --------------------------------------------------
+Abdelouadides: Zianides
+Abyssinia: Abyssinie
+Adal: Sultanat d'Adal
+Ahmadnagar: Sultanat d'Ahmadnagar
+Algeria: Algérie
+Algiers: Régence d'Alger
+Anhalt: Anhalt
+Arabia: Arabie
+Arabia (Nejd): Arabie (Nejd)
+Aragón: Aragon
+Arakan (Indian princely state): Arakan
+Armorica: Armorique
+Arran: Arran
+Asturias: Asturies
+Atropatene: Atropatène
+Austria: Autriche
+Austria Hungary: Autriche-Hongrie
+Ava: Royaume d'Ava
+Avanti: Avanti
+Ayutthaya: Royaume d'Ayutthaya
+Azerbaijan: Azerbaïdjan
+Babylonia: Babylonie
+Baden: Bade
+Bagan: Royaume de Pagan
+Bagirmi: Baguirmi
+Balhae: Balhae
+Bangladesh: Bangladesh
+Basutoland: Basutoland
+Batavian Republic: République batave
+Bavaria: Bavière
+Bengal: Bengale
+Berar: Sultanat de Berar
+Beylik of Aydin: Beylicat d'Aydın
+Bidar: Sultanat de Bidar
+Bijapur: Sultanat de Bijapur
+Borgu States: États du Borgou
+Bosnia: Bosnie
+Bosnia and Herzegovina: Bosnie-Herzégovine
+Bosnia-Herzegovina: Bosnie-Herzégovine
+British East India Company: Compagnie anglaise des Indes orientales
+British Guiana: Guyane britannique
+Buganda: Bouganda
+Bundelkhand: Bundelkhand
+Burgandy: Bourgogne
+Burkina Faso: Burkina Faso
+Burma: Birmanie
+Burmese kingdoms: Royaumes birmans
+Byelarus: Biélorussie
+Calabar: Calabar
+Cameroon: Cameroun
+Canaan: Canaan
+Cape Colony: Colonie du Cap
+Cappadocia: Cappadoce
+Carnatic: Carnatic
+Carthage: Carthage
+Castile: Castille
+Castilla: Castille
+Castille: Castille
+Caucasian Albania: Albanie du Caucase
+Central African Republic: République centrafricaine
+Chad: Tchad
+Chalukyas: Chalukya
+Champa City States: Cités du Champa
+Chandellas: Chandela
+Chauhans: Chauhan
+Chen-La: Chenla
+Cheras: Chera
+China: Chine
+Chinese Warlords: Seigneurs de la guerre chinois
+Chinese warlords: Seigneurs de la guerre chinois
+Chola: Chola
+Cholas: Chola
+Circars: Circars
+Cochin: Cochin
+Cochin China: Cochinchine
+Colchis: Colchide
+Corsica: Corse
+Croatia: Croatie
+Cuba (Spain): Cuba (Espagne)
+Cyrenaica: Cyrénaïque
+Czech Republic: Tchéquie
+Czechoslovakia: Tchécoslovaquie
+Dacia: Dacie
+Dahomey: Dahomey
+Damot: Damot
+Danemark: Danemark
+Danube Bulgars: Bulgares du Danube
+Dardania: Dardanie
+Darfur: Darfour
+Djibouti: Djibouti
+Duchy of Benevento: Duché de Bénévent
+Dumnonia: Dumnonie
+Dutch East Indies: Indes orientales néerlandaises
+Dutch Guiana: Guyane néerlandaise
+Dutch Republic: Provinces-Unies
+Dutch settlements: Comptoirs néerlandais
+Dvaravati: Dvaravati
+East Francia: Francie orientale
+East Germany: Allemagne de l'Est
+East Java: Java oriental
+East Prussia: Prusse-Orientale
+Elam: Élam
+Electoral Hesse: Hesse électorale
+Emirate of Bin Shal'an: Émirat des Ibn Shaalan
+England: Royaume d'Angleterre
+England and Ireland: Angleterre et Irlande
+English territory: Territoire anglais
+Equatorial Guinea: Guinée équatoriale
+Eritrea: Érythrée
+Essequibo: Essequibo
+Estonia: Estonie
+Far Eastern SSR: République d'Extrême-Orient
+Finland: Finlande
+Florence: Florence
+French Indo-China: Indochine française
+French Somaliland: Côte française des Somalis
+Funan: Fou-nan
+Funj: Sultanat de Sennar
+Futa Jalon: Fouta-Djalon
+Futa Toro: Fouta-Toro
+Gambia: Gambie
+Gambia, The: Gambie
+Gandhāra: Gandhara
+Genoa: République de Gênes
+Goa: Goa
+Gojoseon: Gojoseon
+Golconda: Sultanat de Golconde
+Golden Horde: Horde d'or
+Golkonda: Sultanat de Golconde
+Gooty: Gooty
+Goryeo: Goryeo
+Granada: Émirat de Grenade
+Grand Duchy of Hesse: Grand-duché de Hesse
+Grand Duchy of Moscow: Grande-principauté de Moscou
+Great Britain: Grande-Bretagne
+Great Moravia: Grande-Moravie
+Great Zimbabwe: Grand Zimbabwe
+Greek city-states: Cités grecques
+Greenland: Groenland
+Griqualand West: Griqualand occidental
+Guadeloupe: Guadeloupe
+Guinea: Guinée
+Guinea-Bissau: Guinée-Bissau
+Gujarat: Gujarat
+Gurjara Pratihara: Gurjara-Pratihara
+Guyana: Guyana
+Göktürks: Köktürks
+Habsburg Austria: Autriche des Habsbourg
+Habsburg Netherlands: Pays-Bas des Habsbourg
+Hail: Émirat de Haïl
+Han: Han
+Han Zhao: Han Zhao
+Hanover: Hanovre
+Harapunchai: Hariphunchai
+Harer (Egypt): Harar (Égypte)
+Haripunjaya: Hariphunchai
+Hausa States: Cités haoussa
+Hejaz: Hedjaz
+Helvetic Republic: République helvétique
+Hindu Shahis: Shahis hindous
+Hindu kingdoms: Royaumes hindous
+Hindu kingdoms and republics: Royaumes et républiques hindous
+Hindu states: États hindous
+Hispaniola (Spain): Hispaniola (Espagne)
+Hittites: Hittites
+Holstein: Holstein
+Huari Empire: Empire wari
+Hurrian Kingdoms: Royaumes hourrites
+Ibadan: Ibadan
+Ibadites: Ibadites
+Icelandic Commonwealth: État libre islandais
+Ifat: Sultanat d'Ifat
+Imbangala: Imbangala
+Imerina: Royaume de l'Imerina
+Imperial Hungary: Hongrie royale
+Imperial Japan: Empire du Japon
+Imperial Japan (Fujiwara): Japon impérial (Fujiwara)
+India: Inde
+Indonesia: Indonésie
+Iran: Iran
+Iraq: Irak
+Ireland: Irlande
+Irlanda: Irlande
+Islamic and Hindu states: États musulmans et hindous
+Islamic city-states: Cités musulmanes
+Islamic states: États musulmans
+Israel: Israël
+Jamaica: Jamaïque
+Japan (Warring States): Japon (époque Sengoku)
+Jin: Jin
+Jordan: Jordanie
+Kaarta: Royaume du Kaarta
+Kadambas: Kadamba
+Kakheti-Hereti: Kakhétie-Héréthie
+Kalinga: Kalinga
+Kalmar Union: Union de Kalmar
+Kamarupa: Kamarupa
+Kanara: Kanara
+Kanauj: Kannauj
+Kandy: Royaume de Kandy
+Kanem: Kanem
+Kara Khitai Khaganate: Kara Khitai
+Karkhanids: Karakhanides
+Kashmir and Ladakh: Cachemire et Ladakh
+Kazakhstan: Kazakhstan
+Kazembe: Royaume du Kazembe
+Kediri: Royaume de Kediri
+Kenya: Kenya
+Kerma: Royaume de Kerma
+Kievan Rus: Rus' de Kiev
+Kimek-Kipchak khaganate: Khaganat kimek-kiptchak
+Kingdom of Antigonus: Royaume d'Antigone
+Kingdom of David and Solomon: Royaume de David et Salomon
+Kingdom of Gala: Royaume de Gala
+Kingdom of Kashmir: Royaume du Cachemire
+Kingdom of Kassander: Royaume de Cassandre
+Kingdom of Lysimachus: Royaume de Lysimaque
+Kingdom of Sind: Royaume du Sind
+Kingdom of Syphax: Royaume de Syphax
+Kingdom of Zunbil: Royaume des Zunbils
+Kong: Empire de Kong
+Koguryo: Koguryo
+Korea, Democratic People's Republic of: Corée du Nord
+Korea, Republic of: Corée du Sud
+Kosala: Kosala
+Kuba: Royaume kuba
+Kush: Royaume de Koush
+Kushan Principalities: Principautés kouchanes
+Kuwait: Koweït
+Kwarezm: Khwarezm
+Kyivan Rus: Rus' de Kiev
+Kyrgyzstan: Kirghizistan
+Kō Hawaiʻi Paeʻāina (Hawaiian Kingdom): Royaume d'Hawaï
+Lagos: Lagos
+Lahore: Lahore
+Lambakannas: Lambakanna
+Lan Na: Lanna
+Laotian states: États laotiens
+Latvia: Lettonie
+Lavo: Lavo
+León: Royaume de León
+Lesotho: Lesotho
+Liao: Liao
+Libya: Libye
+Lippe-Detmold: Lippe
+Lithuania: Lituanie
+Lombard duchies: Duchés lombards
+Lombard principalities: Principautés lombardes
+Lombardy: Lombardie
+Lopburi Kingdom: Royaume de Lopburi
+Lozi: Royaume lozi
+Luba: Empire luba
+Lübeck: Lübeck
+Macedon and Hellenic League: Macédoine et Ligue hellénique
+Macedonia: Macédoine
+Madagascar (France): Madagascar (France)
+Magadha: Magadha
+Mahratta states: États marathes
+Maitraka Kingdom: Royaume des Maitraka
+Malacca: Sultanat de Malacca
+Malawi: Malawi
+Malaysia: Malaisie
+Malaysian Islamic states: Sultanats malais
+Manchuria: Mandchourie
+Maratha: Marathes
+Maratha Confederacy: Confédération marathe
+Martinique: Martinique
+Mascat: Mascate
+Maskat: Mascate
+Mataram: Mataram
+Mauretania: Maurétanie
+Mauritania: Mauritanie
+Maya chiefdoms and states: Chefferies et États mayas
+Maya city-states: Cités mayas
+Maya states: États mayas
+Mbailundu: Royaume de Bailundo
+Mecklenburg-Schwerin: Mecklembourg-Schwerin
+Mecklenburg-Strelitz: Mecklembourg-Strelitz
+Mercia: Mercie
+Merinides: Mérinides
+Mesoamerican city-states and chiefdoms: Cités et chefferies mésoaméricaines
+Mexihcah (Triple Alliance): Mexicas (Triple Alliance)
+Milan: Duché de Milan
+Min-Yue: Minyue
+Mirambo Unyanyembe Ukimbu: Royaume de Mirambo
+Modena: Duché de Modène
+Moldova: Moldavie
+Mon States: États môns
+Mon state: État môn
+Monte Albán: Monte Albán
+Moravians: Moraves
+Mozambique: Mozambique
+Multan: Multan
+Muscat: Mascate
+Mwenemutapa: Monomotapa
+Mysore: Royaume de Mysore
+Mysore (Indian princely state): Mysore (État princier)
+Namibia: Namibie
+Nan Chao: Nanzhao
+Nan-Yue: Nanyue
+Nan-Zhao: Nanzhao
+Naples: Royaume de Naples
+Nassau: Nassau
+Natal: Natal
+Navarre: Navarre
+Ndongo: Royaume du Ndongo
+Nejd: Nejd
+Neterlands: Pays-Bas
+Netherlands Indies: Indes néerlandaises
+Niger: Niger
+Nigeria: Nigeria
+Nizam's Dominions: État d'Hyderabad
+Nkore: Royaume d'Ankole
+Nobatia: Nobatie
+Nogai Horde: Horde nogaï
+Northern Liang: Liang du Nord
+Novgorod: République de Novgorod
+Numidia: Numidie
+Oirat Confederation: Confédération oïrate
+Oldenburg: Oldenbourg
+Opobo: Opobo
+Orange Free State: État libre d'Orange
+Orissa: Orissa
+Other Rus Principalities: Autres principautés russes
+Oudh: Awadh
+Oxus: Oxus
+Paekche: Baekje
+Pagan: Royaume de Pagan
+Pakistan: Pakistan
+Palas: Pala
+Palatinate: Palatinat
+Pallava: Pallava
+Pallava state: Pallava
+Pallavas: Pallava
+Pancala: Panchala
+Pandya state: Pandya
+Pandyas: Pandya
+Parhae: Balhae
+Parma: Duché de Parme
+Parthia: Parthie
+Pegu: Pégou
+Pergamon: Royaume de Pergame
+Pomerania: Poméranie
+Poland-Lithuania: République des Deux Nations
+Polish–Lithuanian Commonwealth: République des Deux Nations
+Portuguese East Africa: Afrique orientale portugaise
+Post-Ming Warlords: Seigneurs de la guerre de la fin des Ming
+Pratiharas: Pratihara
+Principality of Galicia-Volhynia: Principauté de Galicie-Volhynie
+Principality of Kyiv: Principauté de Kiev
+Principality of Novgorod: Principauté de Novgorod
+Principality of Polotsk: Principauté de Polotsk
+Principality of Vladimir-Suzdal: Principauté de Vladimir-Souzdal
+Principality of Wallachia: Principauté de Valachie
+Prussia: Prusse
+Pskov: République de Pskov
+Punjab: Pendjab
+Pyu state: Cités pyu
+Qataban: Qataban
+Qatar: Qatar
+Qin: Qin
+Rabih az-Zubayr: Empire de Rabah
+Rajastan: Rajasthan
+Rajput Clans and Small States: Clans et petits États rajputs
+Rajput kingdoms: Royaumes rajputs
+Rajputana: Rajputana
+Rajputs: Rajputs
+Rashtrakuta: Rashtrakuta
+Rashtrakuta state: Rashtrakuta
+Raška: Rascie
+Republic of Kraków: République de Cracovie
+Republic of Turkey: République de Turquie
+Republic of the Seven Zenden: République des Sept-Dizains
+Rift Valley States: États de la vallée du Rift
+Roman Republic: République romaine
+Rome: Rome
+Rome (Constantinus): Empire romain (Constantin)
+Rome (Diocletianus): Empire romain (Dioclétien)
+Rome (Galerius): Empire romain (Galère)
+Rome (Maximian): Empire romain (Maximien)
+Rozwi: Empire rozvi
+Ruanruan: Rouran
+Rupert's Land: Terre de Rupert
+Rus' Khaganate: Khaganat de Rus'
+Russia: Russie
+Ryazan: Principauté de Riazan
+S. Xiongnu: Xiongnu du Sud
+Saba: Saba
+Saffarids: Saffarides
+Sardinia: Sardaigne
+Sardinia-Piedmont: Royaume de Sardaigne
+Sasanian dependencies: Dépendances sassanides
+Satavahanihara: Satavahana
+Saudi Arabia: Arabie saoudite
+Savoy: Savoie
+Savoy-Piedmont: Savoie-Piémont
+Saxony: Saxe
+Schleswig: Schleswig
+Segu: Royaume de Ségou
+Senas: Sena
+Shan states: États shan
+Shirvan: Chirvan
+Shoa: Choa
+Shogun Japan (Kamakura): Japon du shogunat (Kamakura)
+Siam: Siam
+Sicily: Sicile
+Sikkim (Indian princely state): Sikkim (État princier)
+Silla: Silla
+Sind: Sind
+Sindh: Sind
+Slovakia: Slovaquie
+Slovenia: Slovénie
+Solankis: Solanki
+Somalia: Somalie
+Somvamsis: Somavamshi
+Songhai: Empire songhaï
+Soomra Emirate: Émirat des Soomra
+South Africa: Afrique du Sud
+South Australia (UK): Australie-Méridionale (R.-U.)
+South Carolina: Caroline du Sud
+South Russia: Russie du Sud
+South Sudan: Soudan du Sud
+Spanish Habsburg: Espagne des Habsbourg
+Sri Lanka: Sri Lanka
+Sudan: Soudan
+Sukhothai: Royaume de Sukhothaï
+Sultinate of Zanzibar: Sultanat de Zanzibar
+Surasena: Shurasena
+Suren Kingdom: Royaume des Suren
+Surinam: Suriname
+Swabia: Souabe
+Sweden–Norway: Suède-Norvège
+Swiss Confederation: Confédération suisse
+Syria: Syrie
+Syunik: Siounie
+Tajikistan: Tadjikistan
+Takrur: Tekrour
+Tanzania, United Republic of: Tanzanie
+Tashir: Tachir
+Tekrur: Tekrour
+Teutonic Knights: État monastique des chevaliers Teutoniques
+Thai Kingdoms: Royaumes thaïs
+Thailand: Thaïlande
+Thrace: Thrace
+Thuringia: Thuringe
+Toba Wei: Wei du Nord
+Togo: Togo
+Transvaal: Transvaal
+Travancore: Travancore
+Trebizond: Empire de Trébizonde
+Tripolitania: Tripolitaine
+Trucial Oman: États de la Trêve
+Tsardom of Muscovy: Tsarat de Russie
+Tunis: Régence de Tunis
+Turkey: Turquie
+Turkish Cypriot-administered area: Chypre du Nord
+Turkmenistan: Turkménistan
+Tuscany: Grand-duché de Toscane
+UK: Royaume-Uni
+USA: États-Unis
+USSR: Union soviétique
+Uganda: Ouganda
+Ukraine: Ukraine
+Union of South Africa: Union d'Afrique du Sud
+United States of America: États-Unis
+Ur: Ur
+Urartu: Ourartou
+Uzbekistan: Ouzbékistan
+Vakataka: Vakataka
+Vallabhi: Vallabhi
+Venetia: Vénétie
+Vengi: Vengi
+Venice: République de Venise
+Victoria (UK): Victoria (R.-U.)
+Vietnam: Viêt Nam
+Vijayanagara: Empire de Vijayanagara
+Vishnu-Kundins: Vishnukundina
+Volga Bulgars: Bulgares de la Volga
+Wadai: Ouaddaï
+Watassid Morocco: Maroc wattasside
+Wessex: Wessex
+West Francia: Francie occidentale
+West Germany: Allemagne de l'Ouest
+Western Australia (UK): Australie-Occidentale (R.-U.)
+Western Chalukyas: Chalukya occidentaux
+Western Gangas: Ganga occidentaux
+Western Gokturk Khaganate: Khaganat turc occidental
+Western Sahara: Sahara occidental
+White Horde: Horde blanche
+White Russia: Biélorussie
+Wu: Wu
+Württemberg: Wurtemberg
+Xia: Xia
+Xinjiang: Xinjiang
+Xixia: Xia occidentaux
+Yamato: Yamato
+Yue: Yue
+Yueban: Yueban
+Yugoslavia: Yougoslavie
+Zaire: Zaïre
+Zambia: Zambie
+Zanzibar: Zanzibar
+Zhou states: États Zhou
+Zimbabwe: Zimbabwe
+Zululand: Zoulouland
+minor Hindu and Buddhist kingdoms: Petits royaumes hindous et bouddhistes
+minor Hindu and Buddhist states: Petits États hindous et bouddhistes
+minor Hindu kingdoms: Petits royaumes hindous
+minor states: Petits États
+minor states under Indian influence: Petits États sous influence indienne
+city-states: Cités-États
+state societies and Aramaean kingdoms: Sociétés étatiques et royaumes araméens
+
+# --- Peuples et cultures -----------------------------------------------------
+Aboriginal Tasmanians: Aborigènes de Tasmanie
+Adena Culture: Culture Adena
+Afanasevo: Culture d'Afanasievo
+Africa: Afrique
+Ainus: Aïnous
+Ainu: Aïnous
+Alamans: Alamans
+Alans: Alains
+Amazon hunter-gatherers: Chasseurs-cueilleurs d'Amazonie
+Anasazi: Anasazis
+Anatolian tribes: Tribus anatoliennes
+Andean hunter-gatherers: Chasseurs-cueilleurs des Andes
+Andean states and chiefdoms: États et chefferies des Andes
+Andronovo: Culture d'Andronovo
+Anglo-Saxons: Anglo-Saxons
+Apache: Apaches
+Arabian pastoral nomads: Pasteurs nomades d'Arabie
+Arabs: Arabes
+Arameans: Araméens
+Archaic Amerindian hunter-gatherers: Chasseurs-cueilleurs amérindiens archaïques
+Arctic marine mammal hunters: Chasseurs de mammifères marins de l'Arctique
+Assyria: Assyrie
+Australian aboriginal hunter-gatherers: Chasseurs-cueilleurs aborigènes d'Australie
+Austro-Asiatic rice cultures: Riziculteurs austroasiatiques
+Austronesians: Austronésiens
+Avars: Avars
+Aymara kingdoms: Royaumes aymaras
+Azandes: Zandés
+Baltic tribes: Tribus baltes
+Balts: Baltes
+Bantu: Bantous
+Bantu peoples: Peuples bantous
+Bashkirs: Bachkirs
+Basques: Basques
+Beaker: Culture campaniforme
+Bedouins: Bédouins
+Beja people: Bedjas
+Bell-shaped burials culture: Culture des sépultures en cloche
+Berber Tribes: Tribus berbères
+Berbers: Berbères
+Blackfoot: Pieds-Noirs
+Blemmyes: Blemmyes
+Boii: Boïens
+Brushed Pottery culture: Culture de la céramique brossée
+Bulgars: Bulgares
+Burgundians: Burgondes
+Burmese: Birmans
+Caribbean hunter-gatherers: Chasseurs-cueilleurs des Caraïbes
+Catacomb culture: Culture des catacombes
+Celtiberians: Celtibères
+Celts: Celtes
+Cherokee: Cherokees
+Chernoles culture: Culture de Tchernoles
+Cheyenne: Cheyennes
+Chinchorro culture: Culture Chinchorro
+Chuds: Tchoudes
+Chukchi: Tchouktches
+Cimerians: Cimmériens
+Coast Salish: Salish de la Côte
+Comanche: Comanches
+Cree: Cris
+Crow: Corbeaux (Crow)
+Cuman-Kipchak confederation: Confédération coumane-kiptchak
+Curonians: Couroniens
+Cushites: Couchites
+Dacians: Daces
+Danes: Danois
+Desert hunter-gatherers: Chasseurs-cueilleurs du désert
+Donghu tribes: Tribus Donghu
+Dravidians: Dravidiens
+Eastern Masurian culture: Culture mazovienne orientale
+Eastern North American hunter-gatherers: Chasseurs-cueilleurs de l'est de l'Amérique du Nord
+Ests: Estes
+Ethiopian Highland Peoples: Peuples des hauts plateaux éthiopiens
+Ethiopian highland farmers: Agriculteurs des hauts plateaux éthiopiens
+Etrurians: Étrusques
+Finno-Ugric taiga hunter-gatherers: Chasseurs-cueilleurs finno-ougriens de la taïga
+Finns: Finnois
+Franks: Francs
+Frisians: Frisons
+Gandhara grave culture: Culture des tombes du Gandhara
+Geats: Gètes
+Gepids: Gépides
+Germanic tribes: Tribus germaniques
+Goths: Goths
+Hallstatt culture: Culture de Hallstatt
+Heruli: Hérules
+Hopewell Culture: Culture Hopewell
+Huns: Huns
+Hunters-gatherers: Chasseurs-cueilleurs
+Huron: Hurons
+Illyrians: Illyriens
+Indus valley civilization: Civilisation de la vallée de l'Indus
+Inuit: Inuits
+Iranian pastoralists: Pasteurs iraniens
+Iron Age chieftainships: Chefferies de l'âge du fer
+Iron Age megalith cultures: Cultures mégalithiques de l'âge du fer
+Iroquois: Iroquois
+Jōmon: Jōmon
+Karasuk culture: Culture de Karassouk
+Karelians: Caréliens
+Khazars: Khazars
+Khitans: Khitans
+Koreans: Coréens
+Koryaks: Koriaks
+La Tène culture: Culture de La Tène
+Late Jomon culture: Jōmon récent
+Lusatian culture: Culture lusacienne
+Magyars: Magyars
+Maize farmers: Cultivateurs de maïs
+Malagasy: Malgaches
+Malay: Malais
+Malays: Malais
+Mandes: Mandingues
+Manioc farmers: Cultivateurs de manioc
+Maori: Maoris
+Maoris: Maoris
+Māori: Maoris
+Maya: Mayas
+Mesoamerican hunter-gatherers and maïze farmers: Chasseurs-cueilleurs et cultivateurs de maïs de Mésoamérique
+Milograd culture: Culture de Milograd
+Mixtecs: Mixtèques
+Mongols: Mongols
+Mordvinians: Mordves
+N. European Bronze Age cultures: Cultures de l'âge du bronze d'Europe du Nord
+Nahuas: Nahuas
+Navajo: Navajos
+Navaho: Navajos
+Nenets: Nénètses
+Norsemen: Normands
+North American Pacific foraging, hunting and fishing peoples: Peuples chasseurs, cueilleurs et pêcheurs du Pacifique nord-américain
+Northmen: Normands
+Oghuz Turks: Turcs oghouzes
+Olmec: Olmèques
+Ostrogoths: Ostrogoths
+Paleo-Inuit: Paléo-Inuits
+Paleo-Koreans: Paléo-Coréens
+Paleo-Siberian hunter-gatherers: Chasseurs-cueilleurs paléosibériens
+Pampas cultures: Cultures de la pampa
+Papuan neolithic farmers: Agriculteurs néolithiques papous
+Papuans: Papous
+Papuan: Papous
+Patagonian shellfish and marine mammal hunters: Pêcheurs de coquillages et chasseurs de mammifères marins de Patagonie
+Pechenegs: Petchénègues
+Persi: Perses
+Phrygians: Phrygiens
+Picts: Pictes
+Plain bison hunters: Chasseurs de bisons des Plaines
+Plain-Pottery culture: Culture de la céramique lisse
+Plateau fichers and hunter gatherers: Pêcheurs et chasseurs-cueilleurs du Plateau
+Polanes: Polanes
+Polyanians: Polianes
+Polynesians: Polynésiens
+'Pomeranian culture ': Culture poméranienne
+Poverty point culture: Culture de Poverty Point
+Proto-Altaic pastoralists: Pasteurs proto-altaïques
+Proto-Scythian culture: Culture proto-scythe
+Proto-Slavs: Proto-Slaves
+Proto-Thai cultures: Cultures proto-thaïes
+Proto-Tibetan cultures: Cultures proto-tibétaines
+Prussians: Prussiens
+Saami: Samis
+Saharan Nomadic Tribes: Tribus nomades du Sahara
+Saharan pastoral nomads: Pasteurs nomades du Sahara
+Samis: Samis
+Sami: Samis
+Sámi: Samis
+Sarmates: Sarmates
+Savanna hunter-gatherers: Chasseurs-cueilleurs de la savane
+Saxons: Saxons
+Scythians: Scythes
+Semites: Sémites
+Severians: Sévériens
+Shellfish gatherers: Ramasseurs de coquillages
+Siberians: Sibériens
+Sikhs: Sikhs
+Slavic tribes: Tribus slaves
+Slavonic tribes: Tribus slaves
+Slavs: Slaves
+Subarctic forest hunter-gatherers: Chasseurs-cueilleurs de la forêt subarctique
+Suebi: Suèves
+Swedes: Suédois
+Swedes and Goths: Suédois et Goths
+Taiwanese Tribes: Peuples autochtones de Taïwan
+Tamaulipeco tribes: Tribus du Tamaulipas
+Tasmanian hunter-gatherers: Chasseurs-cueilleurs de Tasmanie
+Thai: Thaïs
+Tibetans: Tibétains
+Tibeto-Burmanese: Tibéto-Birmans
+Touareg: Touaregs
+Tuareg Nomadic Tribes: Tribus nomades touarègues
+Tuaregs: Touaregs
+Tungus: Toungouses
+Tungusic Tribes: Tribus toungouses
+Turcik tribes: Tribus turques
+Turingians: Thuringiens
+Urnfield cultures: Cultures des champs d'urnes
+Uyghurs: Ouïghours
+Vandals: Vandales
+Vedic Aryans: Aryens védiques
+Veracruz civilization: Civilisation de Veracruz
+Visigoths: Wisigoths
+Welsh: Gallois
+West African cereal farmers: Céréaliculteurs d'Afrique de l'Ouest
+Western Masurian culture: Culture mazovienne occidentale
+Xhosa: Xhosas
+Yayoi: Yayoi
+Yuezhi: Yuezhi
+Zapotec: Zapotèques
+Zulu: Zoulous
+Únětice: Culture d'Únětice
+
+# --- Régions et colonies --------------------------------------------------------
+Acadian Peninsula (UK): Péninsule acadienne (R.-U.)
+Algeria (FR): Algérie (France)
+Algeria (France): Algérie (France)
+Anglo-Egyptian Sudan: Soudan anglo-égyptien
+Angola (Portugal): Angola (Portugal)
+Annam: Annam
+Armenia: Arménie
+Astrakhan Khanate: Khanat d'Astrakhan
+Aures: Aurès
+Austrian Netherlands: Pays-Bas autrichiens
+Belgian Congo: Congo belge
+Blue Horde: Horde bleue
+Bosporan Kingdom: Royaume du Bosphore
+Bosporian Kingdom: Royaume du Bosphore
+British American colonies: Colonies britanniques d'Amérique
+British East Africa: Afrique orientale britannique
+British Protectorate: Protectorat britannique
+British Raj: Raj britannique
+British Somaliland: Somaliland britannique
+Bulgar Khanate: Khanat bulgare
+Cambodia: Cambodge
+Caucasian Alans: Alains du Caucase
+Ceylon (Dutch): Ceylan (Pays-Bas)
+Chagatai Khanate: Khanat de Djaghataï
+Comté de Toulouse: Comté de Toulouse
+Congo (France): Congo (France)
+Crimean Khanate: Khanat de Crimée
+Cyraneica (UK Lybia): Cyrénaïque (Libye britannique)
+Czechs: Tchèques
+Dominion of Newfoundland: Dominion de Terre-Neuve
+Duchy of Swabia: Duché de Souabe
+Dutch Brazil: Brésil néerlandais
+Dutch Formosa: Formose néerlandaise
+Dutch Guinea: Guinée néerlandaise
+Egypt: Égypte
+Eritrea (Italy): Érythrée (Italie)
+Ethiopia (Italy): Éthiopie (Italie)
+Fezzan (Frech Lybia): Fezzan (Libye française)
+Finnmark: Finnmark
+Florida: Floride
+Florida (Spain): Floride (Espagne)
+Franche-Comté: Franche-Comté
+French Cameroons: Cameroun français
+French Equatorial Africa: Afrique-Équatoriale française
+French Indochina: Indochine française
+French West Africa: Afrique-Occidentale française
+Georgia: Géorgie
+German E. Africa (Tanganyika): Afrique orientale allemande (Tanganyika)
+German South-West Africa: Sud-Ouest africain allemand
+Germany (France): Allemagne (zone française)
+Germany (Soviet): Allemagne (zone soviétique)
+Germany (UK): Allemagne (zone britannique)
+Germany (USA): Allemagne (zone américaine)
+Gold Coast: Côte-de-l'Or
+Gold Coast (GB): Côte-de-l'Or (R.-U.)
+Grand Duchy of Finland: Grand-duché de Finlande
+Great Khanate: Grand Khanat
+Greek colonies: Colonies grecques
+Guiana: Guyane
+Guinea-Bissau (Portugal): Guinée-Bissau (Portugal)
+Guyana (Netherlands): Guyane (Pays-Bas)
+Iceland: Islande
+Ilkhanate: Ilkhanat
+Italian Somaliland: Somalie italienne
+Ivory Coast: Côte d'Ivoire
+Jamaica (UK): Jamaïque (R.-U.)
+Japan (USA): Japon (occupation américaine)
+Judea: Judée
+Kamerun: Cameroun allemand
+Khanate of the Golden Horde: Horde d'or
+Kingdom of Brazil: Royaume du Brésil
+Kingdom of France: Royaume de France
+Kingdom of Hungary: Royaume de Hongrie
+Kingdom of Ireland: Royaume d'Irlande
+Kingdom of Italy: Royaume d'Italie
+Kingdom of Sardinia: Royaume de Sardaigne
+Korea (USA): Corée (zone américaine)
+Korea (USSR): Corée (zone soviétique)
+Laos: Laos
+Libya (IT): Libye (Italie)
+Louisiana: Louisiane
+Luisiana: Louisiane
+Malabar: Malabar
+Mali: Mali
+Mandatory Palestine (GB): Palestine mandataire (R.-U.)
+Massachusetts Bay: Baie du Massachusetts
+Mauri: Maures
+Mesopotamia (GB): Mésopotamie (R.-U.)
+Middag Kingdom: Royaume du Middag
+Milano (Austria): Milan (Autriche)
+Morocco: Maroc
+Morocco (France): Maroc (France)
+Mosquito Coast: Côte des Mosquitos
+Mozambique (Portugal): Mozambique (Portugal)
+Muscat and Oman: Mascate et Oman
+Neustria: Neustrie
+New Amsterdam: Nouvelle-Amsterdam
+New Caledonia: Nouvelle-Calédonie
+New France: Nouvelle-France
+New Hebrides: Nouvelles-Hébrides
+New South Wales: Nouvelle-Galles du Sud
+New South Wales (UK): Nouvelle-Galles du Sud (R.-U.)
+North German Confederation: Confédération de l'Allemagne du Nord
+Northern Rhodesia: Rhodésie du Nord
+Northern Territory (UK): Territoire du Nord (R.-U.)
+Nyasaland: Nyassaland
+Odrysian Kingdom: Royaume des Odryses
+Oman (British Raj): Oman (Raj britannique)
+Persia: Perse
+Philippines: Philippines
+Portuguese Brazil: Brésil portugais
+Quebec: Québec
+Queensland (UK): Queensland (R.-U.)
+Rhodesia: Rhodésie
+Rio De Oro: Río de Oro
+Russian Empire: Empire russe
+Rwanda (Belgium): Rwanda (Belgique)
+Saint-Domingue: Saint-Domingue
+Sakhalin: Sakhaline
+Sakhalin (RU): Sakhaline (Russie)
+Santo Domingo (Spain): Saint-Domingue (Espagne)
+Seljuk Caliphate: Sultanat seldjoukide
+Senegal: Sénégal
+Senegal (FR): Sénégal (France)
+Sierra Leone: Sierra Leone
+Southern Cameroon: Cameroun méridional
+Southern Rhodesia: Rhodésie du Sud
+Southern Xiongnu: Xiongnu du Sud
+Spain: Espagne
+Spanish Guinea: Guinée espagnole
+Spanish Morocco: Maroc espagnol
+Spanish Sahara: Sahara espagnol
+Suomi: Finlande
+Swaziland: Swaziland
+Syria (France): Syrie (France)
+Tibet: Tibet
+Togoland: Togoland
+Tonkin: Tonkin
+Tripolitana (UK Lybia): Tripolitaine (Libye britannique)
+Tunisia: Tunisie
+United Kingdom: Royaume-Uni
+United Provinces of the Río de la Plata: Provinces-Unies du Río de la Plata
+United States: États-Unis
+Vasconia: Vasconie
+Viceroyalty of Brazil: Vice-royauté du Brésil
+Viceroyalty of New Granada: Vice-royauté de Nouvelle-Grenade
+Viceroyalty of New Spain: Vice-royauté de Nouvelle-Espagne
+Bactria: Bactriane
+Bhutan: Bhoutan
+Brandenburg: Brandebourg
+Skirii: Skires
+Viceroyalty of Peru: Vice-royauté du Pérou
+Viceroyalty of the Río de la Plata: Vice-royauté du Río de la Plata
+Virgin Islands (Danemark): Îles Vierges (Danemark)
+Virginia: Virginie
+Walbis Bay: Walvis Bay
+Warsenis: Ouarsenis
+Yemen (UK): Yémen (R.-U.)
+Zaire (Belgium): Zaïre (Belgique)

@@ -5,7 +5,12 @@
 
 import { DEBUT_MONDE_ACTUEL } from '../frontieres/histoire'
 import type { Pays } from '../monde/monde'
-import { entitePour, type DonneesTerritoires, type Entite } from '../territoires/territoires'
+import {
+  entitePour,
+  nomFrancais,
+  type DonneesTerritoires,
+  type Entite,
+} from '../territoires/territoires'
 
 /** As written by preparer-monde.mjs: one period per change of territory. */
 export interface PeriodeBrute {
@@ -71,7 +76,11 @@ export function construireFrise(
       periodes.push({
         ...p,
         entite,
-        titre: entite ? majuscule(entite.nom) : (p.cle ?? 'Aucun État sur les cartes'),
+        titre: entite
+          ? majuscule(entite.nom)
+          : p.cle
+            ? nomFrancais(territoires, p.cle)
+            : 'Aucun État sur les cartes',
       })
     }
   }
