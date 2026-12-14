@@ -1,6 +1,6 @@
 # Territoires à vérifier
 
-Généré par `npm run territoires` le 2026-12-11. Pour corriger un lien, ajouter le nom dans `correspondances.yaml`, puis relancer le script.
+Généré par `npm run territoires` le 2026-12-14. Pour corriger un lien, ajouter le nom dans `correspondances.yaml`, puis relancer le script.
 
 ## Liens douteux ou manquants (27)
 
