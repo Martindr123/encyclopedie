@@ -5,13 +5,14 @@
   import 'maplibre-gl/dist/maplibre-gl.css'
   // MapLibre draws in a background worker; Vite must be told where its file is.
   import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-  import type { FeatureCollection, Position } from 'geojson'
+  import type { Feature, FeatureCollection, Polygon } from 'geojson'
   import { untrack } from 'svelte'
   import { COULEURS_TYPES } from '../fiches/couleurs'
   import { ZOOM_MINIMUM } from '../fiches/temporalite'
   import type { Territoire } from '../frontieres/source'
   import { cleTerritoire } from '../territoires/territoires'
   import type { Cible, PointCapitale, QuizCarte, RepereFiche } from './reperes'
+  import { pres } from './geometrie'
   import { VIDE, chargerGeoJSON } from './geojson'
   import './reperes.css'
   import { couleurEspace, creerStyle, type Theme } from './style'
@@ -96,6 +97,16 @@
       maxZoom: 8,
       attributionControl: false,
       renderWorldCopies: false,
+      // The map's own buttons, read aloud by screen readers, in French.
+      locale: {
+        'AttributionControl.ToggleAttribution': 'Afficher ou masquer les crédits',
+        'AttributionControl.MapFeedback': 'Signaler une erreur de carte',
+        'NavigationControl.ZoomIn': 'Zoomer',
+        'NavigationControl.ZoomOut': 'Dézoomer',
+        'NavigationControl.ResetBearing': 'Remettre le nord en haut',
+        'Map.Title': 'Carte',
+        'Popup.Close': 'Fermer',
+      },
     })
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right')
     m.addControl(
@@ -165,19 +176,36 @@
     const cle = territoire && cleTerritoire(territoire)
     if (!cle || !frontieres || !carte) return
 
-    const cadre = new maplibregl.LngLatBounds()
-    const etendre = (c: unknown): void => {
-      if (typeof (c as Position)[0] === 'number') cadre.extend(c as [number, number])
-      else (c as unknown[]).forEach(etendre)
-    }
+    // Every piece of land of the territory (France: mainland, Corsica, Guiana…).
+    const morceaux: Feature<Polygon>[] = []
     frontieres.features.forEach((f, i) => {
       if (cleTerritoire(f.properties as Territoire) !== cle) return
       selectionnes.push(i)
-      if (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon') {
-        etendre(f.geometry.coordinates)
+      const polygones =
+        f.geometry.type === 'Polygon'
+          ? [f.geometry.coordinates]
+          : f.geometry.type === 'MultiPolygon'
+            ? f.geometry.coordinates
+            : []
+      for (const coordinates of polygones) {
+        morceaux.push({
+          type: 'Feature',
+          properties: {},
+          geometry: { type: 'Polygon', coordinates },
+        })
       }
     })
     for (const id of selectionnes) marquer(id, 'selection', true)
+
+    // Frame the piece with the capital, otherwise the piece tapped: framing
+    // every piece of France would show the whole globe, down to Antarctica.
+    const capitale = capitales.find((c) => c.territoire === cle || c.territoire === territoire.nom)
+    const principal =
+      (capitale && pres(capitale.coords, morceaux)) || (position && pres(position, morceaux))
+    const cadre = new maplibregl.LngLatBounds()
+    for (const m of principal ? [principal] : morceaux) {
+      for (const point of m.geometry.coordinates[0]) cadre.extend(point as [number, number])
+    }
     if (cadre.isEmpty()) return
 
     // Leave room for the reading panel (right side, or bottom sheet on a phone)
@@ -284,7 +312,7 @@
     })
   })
 
-  // Frame the continent played.
+  // Frame the continent played, below the game card (with room for its message).
   const cadreQuiz = $derived(quiz?.cadre.join(','))
   $effect(() => {
     if (!cadreQuiz || !carte || !pret) return
@@ -298,18 +326,45 @@
         ],
         {
           padding: telephone
-            ? { top: 150, bottom: 40, left: 20, right: 20 }
-            : { top: 170, bottom: 60, left: 60, right: 60 },
+            ? { top: 200, bottom: 40, left: 20, right: 20 }
+            : { top: 230, bottom: 60, left: 60, right: 60 },
           duration: 1200,
         },
       ),
     )
   })
 
-  // The name of the capital just answered.
+  // Capitals found keep their name until the end of the game.
+  // Plain Map on purpose: markers are imperative MapLibre objects, not UI state.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const nomsTrouves = new Map<string, maplibregl.Marker>()
+  $effect(() => {
+    const trouves = (quiz?.points ?? []).filter((p) => p.etat !== 'attente' && p.etat > 0)
+    if (!carte || !pret) return
+    const gardes = new Set(trouves.map((p) => p.iso))
+    for (const [iso, marqueur] of nomsTrouves) {
+      if (gardes.has(iso)) continue
+      marqueur.remove()
+      nomsTrouves.delete(iso)
+    }
+    for (const p of trouves) {
+      if (nomsTrouves.has(p.iso)) continue
+      const element = document.createElement('div')
+      element.className = 'quiz-trouve'
+      element.textContent = p.nom
+      nomsTrouves.set(
+        p.iso,
+        new maplibregl.Marker({ element, anchor: 'left', offset: [9, 0] })
+          .setLngLat(p.coords)
+          .addTo(carte),
+      )
+    }
+  })
+
+  // The name of the capital just answered (a missed one, or a wrong tap).
   $effect(() => {
     const e = quiz?.etiquette
-    if (!carte || !pret || !e) return
+    if (!carte || !pret || !e || e.ton === 'juste') return
     const element = document.createElement('div')
     element.className = `repere-capitale quiz-${e.ton}`
     element.innerHTML = '<span class="point"></span><span class="etiquette"></span>'

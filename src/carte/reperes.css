@@ -213,6 +213,22 @@
   font-style: italic;
 }
 
+/* Capitals found: their name stays, quieter than the one just answered. */
+.quiz-trouve {
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--police-titre);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--texte);
+  text-shadow:
+    0 0 3px var(--surface-forte),
+    0 0 3px var(--surface-forte),
+    0 0 6px var(--surface-forte);
+  animation: capitale-apparait 0.35s ease-out;
+}
+
 @keyframes quiz-clignote {
   50% {
     transform: scale(1.8);

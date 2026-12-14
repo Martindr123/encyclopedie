@@ -140,6 +140,7 @@ export function creerJeu(lirePays: () => Pays[]) {
     return {
       points: p.questions.map((q) => ({
         iso: q.iso,
+        nom: q.capitale,
         coords: q.coords,
         etat: p.resultats[q.iso] ?? 'attente',
       })),

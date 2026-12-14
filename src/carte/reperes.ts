@@ -23,6 +23,8 @@ export interface Cible {
 /** A dot of the capitals quiz. */
 export interface PointQuiz {
   iso: string
+  /** Name of the capital, shown once found. */
+  nom: string
   coords: [number, number]
   /** Waiting, or found with 3, 2, 1 points, or missed (0). */
   etat: 'attente' | 3 | 2 | 1 | 0
