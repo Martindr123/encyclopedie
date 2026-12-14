@@ -21,7 +21,7 @@ export const ONGLETS: Onglet[] = [
     id: 'geographie',
     nom: 'Géographie',
     description: 'Le monde actuel et le quiz des capitales',
-    disponible: false,
+    disponible: true,
   },
   { id: 'art', nom: 'Art', description: 'Œuvres et artistes sur la carte', disponible: false },
   {

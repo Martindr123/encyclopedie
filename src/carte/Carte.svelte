@@ -11,7 +11,7 @@
   import { ZOOM_MINIMUM } from '../fiches/temporalite'
   import type { Territoire } from '../frontieres/source'
   import { cleTerritoire } from '../territoires/territoires'
-  import type { Cible, PointCapitale, RepereFiche } from './reperes'
+  import type { Cible, PointCapitale, QuizCarte, RepereFiche } from './reperes'
   import { VIDE, chargerGeoJSON } from './geojson'
   import './reperes.css'
   import { couleurEspace, creerStyle, type Theme } from './style'
@@ -31,6 +31,8 @@
     ficheOuverte: string | undefined
     /** Place to move to (e.g. a fiche opened from a link). */
     cible: Cible | undefined
+    /** Capitals quiz in progress: its dots replace the capitals. */
+    quiz?: QuizCarte
     onselection: (territoire: Territoire | null) => void
     onfiche: (id: string) => void
   }
@@ -43,6 +45,7 @@
     reperes,
     ficheOuverte,
     cible,
+    quiz,
     onselection,
     onfiche,
   }: Props = $props()
@@ -134,6 +137,7 @@
       // A tap on a fiche marker is handled by the marker itself.
       if ((e.originalEvent.target as Element).closest('.repere-fiche, .maplibregl-popup')) return
       menu?.remove()
+      if (quiz) return toucherQuiz(e.point)
       const f = m.queryRenderedFeatures(e.point, { layers: ['territoires'] })[0]
       selectionner(f ? territoireDe(f) : null)
     })
@@ -191,7 +195,7 @@
     carte.setStyle(creerStyle(t, fond), {
       transformStyle: (_, suivant) => {
         // Keep the data already loaded (borders, capitals).
-        for (const nom of ['frontieres', 'capitales']) {
+        for (const nom of ['frontieres', 'capitales', 'quiz']) {
           const actuelle = carte?.getStyle().sources[nom]
           if (actuelle) suivant.sources[nom] = actuelle
         }
@@ -233,6 +237,81 @@
     element.lastElementChild!.textContent = c.nom
     const marqueur = new maplibregl.Marker({ element, anchor: 'center' })
       .setLngLat(c.coords)
+      .addTo(carte)
+    return () => marqueur.remove()
+  })
+
+  // --- Capitals quiz -------------------------------------------------------
+
+  // Dots are small: a tap counts for the nearest dot within this distance.
+  const TOLERANCE = 26 // pixels
+
+  function toucherQuiz(point: maplibregl.Point) {
+    if (!carte || !quiz) return
+    let plusProche: { iso: string; distance: number } | undefined
+    for (const p of quiz.points) {
+      const { x, y } = carte.project(p.coords)
+      const distance = Math.hypot(x - point.x, y - point.y)
+      if (distance < TOLERANCE && (!plusProche || distance < plusProche.distance)) {
+        plusProche = { iso: p.iso, distance }
+      }
+    }
+    if (plusProche) quiz.onclic(plusProche.iso)
+  }
+
+  // A game starting clears the selected territory.
+  const enQuiz = $derived(!!quiz)
+  $effect(() => {
+    if (enQuiz) untrack(() => selectionner(null))
+  })
+
+  // Quiz dots, and the capitals hidden meanwhile (they would give the answers).
+  $effect(() => {
+    const points = quiz?.points ?? []
+    if (!carte || !pret) return
+    carte.setLayoutProperty('capitales', 'visibility', quiz ? 'none' : 'visible')
+    carte.getSource<maplibregl.GeoJSONSource>('quiz')?.setData({
+      type: 'FeatureCollection',
+      features: points.map((p) => ({
+        type: 'Feature',
+        properties: { iso: p.iso, etat: p.etat },
+        geometry: { type: 'Point', coordinates: p.coords },
+      })),
+    })
+  })
+
+  // Frame the continent played.
+  const cadreQuiz = $derived(quiz?.cadre.join(','))
+  $effect(() => {
+    if (!cadreQuiz || !carte || !pret) return
+    const [ouest, sud, est, nord] = cadreQuiz.split(',').map(Number)
+    const telephone = window.innerWidth < 900
+    untrack(() =>
+      carte?.fitBounds(
+        [
+          [ouest, sud],
+          [est, nord],
+        ],
+        {
+          padding: telephone
+            ? { top: 150, bottom: 40, left: 20, right: 20 }
+            : { top: 170, bottom: 60, left: 60, right: 60 },
+          duration: 1200,
+        },
+      ),
+    )
+  })
+
+  // The name of the capital just answered.
+  $effect(() => {
+    const e = quiz?.etiquette
+    if (!carte || !pret || !e) return
+    const element = document.createElement('div')
+    element.className = `repere-capitale quiz-${e.ton}`
+    element.innerHTML = '<span class="point"></span><span class="etiquette"></span>'
+    element.lastElementChild!.textContent = e.nom
+    const marqueur = new maplibregl.Marker({ element, anchor: 'center' })
+      .setLngLat(e.coords)
       .addTo(carte)
     return () => marqueur.remove()
   })

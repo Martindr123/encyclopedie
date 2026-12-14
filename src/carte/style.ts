@@ -68,6 +68,9 @@ const PALETTES: Record<Theme, Palette> = {
   },
 }
 
+/** Colours of answered quiz dots, by points won (shared with the quiz panel). */
+export const COULEURS_QUIZ = { 3: '#5c9a58', 2: '#e0b43c', 1: '#e08a3a', 0: '#c4473a' } as const
+
 export function couleurEspace(theme: Theme): string {
   return PALETTES[theme].espace
 }
@@ -104,6 +107,7 @@ export function creerStyle(
         generateId: true,
       },
       capitales: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      quiz: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     },
     layers: [
       { id: 'mer', type: 'background', paint: { 'background-color': p.mer } },
@@ -182,6 +186,31 @@ export function creerStyle(
           'line-color': p.selection,
           'line-width': 2,
           'line-opacity': ['case', ['boolean', ['feature-state', 'selection'], false], 0.9, 0],
+        },
+      },
+      // Capitals quiz: dots to tap, coloured once answered (Seterra's colours:
+      // first try, second, third, missed).
+      {
+        id: 'quiz',
+        type: 'circle',
+        source: 'quiz',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 4, 4, 5.5, 7, 7.5],
+          'circle-color': [
+            'match',
+            ['to-string', ['get', 'etat']],
+            '3',
+            COULEURS_QUIZ[3],
+            '2',
+            COULEURS_QUIZ[2],
+            '1',
+            COULEURS_QUIZ[1],
+            '0',
+            COULEURS_QUIZ[0],
+            p.selection,
+          ],
+          'circle-stroke-color': p.terre,
+          'circle-stroke-width': 1.5,
         },
       },
     ],

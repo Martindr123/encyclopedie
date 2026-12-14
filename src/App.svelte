@@ -12,6 +12,8 @@
   import Menu from './interface/Menu.svelte'
   import PanneauFiche from './interface/PanneauFiche.svelte'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
+  import Quiz from './interface/Quiz.svelte'
+  import { creerJeu } from './quiz/jeu.svelte'
   import type { DonneesMonde } from './monde/monde'
   import { suivreConnexion } from './lib/connexion.svelte'
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
@@ -28,6 +30,11 @@
   const source = frontieresHistoire
   const connexion = suivreConnexion()
 
+  // The tab and the open fiche live in the address (#histoire/fiche/<id>), so
+  // the browser's back button goes back to the previous fiche.
+  const depart = lireAdresse(location.hash)
+  let onglet: IdOnglet = $state(depart.onglet)
+
   // The app opens on today's world.
   let annee = $state(FIN)
   let instantanes: Instantane[] = $state([])
@@ -36,18 +43,29 @@
 
   const actuel = $derived(instantanePour(annee, instantanes))
 
-  // Borders of the snapshot shown, loaded from the offline cache.
+  // Borders shown, loaded from the offline cache: the chosen snapshot in the
+  // History tab, today's world in the Geography tab.
+  const URL_MONDE = new URL(
+    `${import.meta.env.BASE_URL}donnees/monde/pays.geojson`,
+    document.baseURI,
+  ).href
+  const urlFrontieres = $derived(
+    onglet === 'geographie'
+      ? URL_MONDE
+      : actuel && new URL(source.url(actuel), document.baseURI).href,
+  )
   let frontieres: FeatureCollection | undefined = $state()
   $effect(() => {
-    if (!actuel) return
-    const url = new URL(source.url(actuel), document.baseURI).href
+    const url = urlFrontieres
+    if (!url) return
     void chargerGeoJSON(url).then((donnees) => {
       // Ignore a file that arrives after the user has already moved on.
-      if (actuel && new URL(source.url(actuel), document.baseURI).href === url) {
-        frontieres = donnees
-      }
+      if (urlFrontieres === url) frontieres = donnees
     })
   })
+
+  /** Year the map shows: the chosen one, or today in the Geography tab. */
+  const anneeAffichee = $derived(onglet === 'geographie' ? FIN : annee)
 
   // --- Territories: Wikipedia summaries and capitals --------------------------
 
@@ -65,6 +83,13 @@
     .catch(() => console.warn('Pays actuels indisponibles'))
   const paysParIso = $derived(new Map(monde?.pays.map((p) => [p.iso, p])))
 
+  // Capitals quiz (Geography tab).
+  const jeu = creerJeu(() => monde?.pays ?? [])
+  const quizEnCours = $derived(onglet === 'geographie' && jeu.ecran !== 'choix')
+  $effect(() => {
+    if (quizEnCours) territoire = null
+  })
+
   // One dot per state of the snapshot whose capital is known at this year.
   const capitales: PointCapitale[] = $derived.by(() => {
     if (!frontieres) return []
@@ -81,8 +106,8 @@
     if (!territoires) return []
     const cles = new Set(proprietes.map((p) => cleTerritoire(p)))
     return [...cles].flatMap((cle) => {
-      const entite = territoires && entitePour(territoires, cle, annee)
-      const capitale = entite && capitaleA(entite, annee)
+      const entite = territoires && entitePour(territoires, cle, anneeAffichee)
+      const capitale = entite && capitaleA(entite, anneeAffichee)
       return cle && capitale
         ? [{ nom: capitale.nom, coords: capitale.coords, territoire: cle }]
         : []
@@ -97,13 +122,13 @@
       const entite = territoires.entites[territoire.wikidata]
       return entite && { ...entite, id: territoire.wikidata }
     }
-    return entitePour(territoires, cleTerritoire(territoire), annee)
+    return entitePour(territoires, cleTerritoire(territoire), anneeAffichee)
   })
   const paysChoisi = $derived.by(() =>
     territoire?.iso ? paysParIso.get(territoire.iso) : undefined,
   )
   const capitaleChoisie = $derived(
-    paysChoisi ? paysChoisi.capitale : entiteChoisie && capitaleA(entiteChoisie, annee),
+    paysChoisi ? paysChoisi.capitale : entiteChoisie && capitaleA(entiteChoisie, anneeAffichee),
   )
 
   // --- Fiches ---------------------------------------------------------------
@@ -113,32 +138,31 @@
 
   // Every fiche active at the chosen year, at each of its places.
   const reperes: RepereFiche[] = $derived(
-    depot.fiches.flatMap((f) => {
-      const p = presence(f, annee)
-      if (p === undefined) return []
-      return f.lieux.flatMap((lieu, i) =>
-        lieu.coords
-          ? [
-              {
-                cle: `${f.id}#${i}`,
-                id: f.id,
-                titre: f.titre,
-                type: f.type,
-                importance: f.importance,
-                coords: lieu.coords,
-                presence: p,
-              },
-            ]
-          : [],
-      )
-    }),
+    onglet === 'geographie'
+      ? []
+      : depot.fiches.flatMap((f) => {
+          const p = presence(f, annee)
+          if (p === undefined) return []
+          return f.lieux.flatMap((lieu, i) =>
+            lieu.coords
+              ? [
+                  {
+                    cle: `${f.id}#${i}`,
+                    id: f.id,
+                    titre: f.titre,
+                    type: f.type,
+                    importance: f.importance,
+                    coords: lieu.coords,
+                    presence: p,
+                  },
+                ]
+              : [],
+          )
+        }),
   )
   const nombreDeFiches = $derived(new Set(reperes.map((r) => r.id)).size)
 
-  // The tab and the open fiche live in the address (#histoire/fiche/<id>), so
-  // the browser's back button goes back to the previous fiche.
-  const depart = lireAdresse(location.hash)
-  let onglet: IdOnglet = $state(depart.onglet)
+  // The open fiche, from the address.
   const idDepuisAdresse = () => lireAdresse(location.hash).fiche ?? ''
   let idOuvert = $state(depart.fiche ?? '')
   const ficheOuverte = $derived(depot.parId.get(idOuvert))
@@ -163,7 +187,12 @@
   // Address changes (back button, shared link) open the matching fiche.
   $effect(() => {
     const suivre = () => {
-      onglet = lireAdresse(location.hash).onglet
+      const nouvel = lireAdresse(location.hash).onglet
+      if (nouvel !== onglet) {
+        territoire = null
+        if (onglet === 'geographie') jeu.quitter()
+      }
+      onglet = nouvel
       idOuvert = idDepuisAdresse()
       if (idOuvert) montrer(idOuvert, false)
     }
@@ -229,6 +258,7 @@
     {reperes}
     ficheOuverte={ficheOuverte?.id}
     {cible}
+    quiz={onglet === 'geographie' ? jeu.carte : undefined}
     onselection={choisirTerritoire}
     onfiche={(id) => ouvrirFiche(id, true)}
   />
@@ -240,7 +270,11 @@
     <p class="erreur">Impossible de charger la liste des frontières.</p>
   {/if}
 
-  <CurseurDate bind:annee {instantanes} {actuel} {nombreDeFiches} />
+  {#if onglet === 'geographie'}
+    {#if !territoire}<Quiz {jeu} pays={monde?.pays ?? []} />{/if}
+  {:else}
+    <CurseurDate bind:annee {instantanes} {actuel} {nombreDeFiches} />
+  {/if}
 
   {#if ficheOuverte}
     <PanneauFiche
@@ -254,7 +288,7 @@
       {territoire}
       entite={entiteChoisie}
       capitale={capitaleChoisie}
-      {annee}
+      annee={anneeAffichee}
       sources={territoires?.sources}
       onfermer={() => (territoire = null)}
     />

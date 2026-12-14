@@ -193,3 +193,28 @@
     transform: scale(0.4);
   }
 }
+
+/* Capitals quiz: the name of the dot just answered, coloured by the result. */
+.repere-capitale.quiz-juste .point {
+  background: #5c9a58;
+}
+.repere-capitale.quiz-rate .point {
+  background: #c4473a;
+  animation: quiz-clignote 0.5s ease-in-out 3;
+}
+.repere-capitale.quiz-faux .point {
+  background: transparent;
+  box-shadow:
+    0 0 0 2px #c4473a,
+    0 1px 5px rgb(0 0 0 / 0.35);
+}
+.repere-capitale.quiz-faux .etiquette {
+  font-weight: 500;
+  font-style: italic;
+}
+
+@keyframes quiz-clignote {
+  50% {
+    transform: scale(1.8);
+  }
+}

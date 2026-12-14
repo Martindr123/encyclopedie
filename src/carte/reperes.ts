@@ -20,6 +20,24 @@ export interface Cible {
   demande: number
 }
 
+/** A dot of the capitals quiz. */
+export interface PointQuiz {
+  iso: string
+  coords: [number, number]
+  /** Waiting, or found with 3, 2, 1 points, or missed (0). */
+  etat: 'attente' | 3 | 2 | 1 | 0
+}
+
+/** What the map shows during the capitals quiz. */
+export interface QuizCarte {
+  points: PointQuiz[]
+  /** Area to frame: [west, south, east, north]. */
+  cadre: [number, number, number, number]
+  /** Name shown next to a dot after an answer. */
+  etiquette?: { nom: string; coords: [number, number]; ton: 'juste' | 'faux' | 'rate' }
+  onclic: (iso: string) => void
+}
+
 /** A capital shown on the map: a plain dot, named only when its territory is selected. */
 export interface PointCapitale {
   nom: string
