@@ -4,6 +4,12 @@ Mon espace personnel de connaissances, organisé dans le temps et l'espace : une
 
 C'est une web app installable (PWA) qui fonctionne hors ligne, sur Mac comme sur iPhone.
 
+## Ce que fait l'app
+
+- **Histoire** : la carte du monde, ouverte sur 2026, avec un curseur de date qui montre les frontières de chaque époque et les capitales. Un clic sur un pays ouvre sa **frise** : les États qui se sont succédé sur sa capitale, du plus récent au plus ancien, avec mes fiches placées dans chaque période.
+- **Géographie** : les pays d'aujourd'hui et un **quiz des capitales**, continent par continent (3 essais, 3, 2 ou 1 point, chrono et records).
+- **Fiches** : mes notes Markdown de `contenu/`, reliées entre elles et aux États par des liens typés (`etats`, `mouvements`, `auteurs`, `partie-de`, `successeur-de`). Le détail est dans [CLAUDE.md](CLAUDE.md).
+
 ## Lancer en local
 
 Il faut [Node.js](https://nodejs.org/) (version 24 ou plus).
@@ -15,13 +21,15 @@ npm run dev      # lance l'app sur http://localhost:5173
 
 Autres commandes utiles :
 
-| Commande          | Rôle                                                              |
-| ----------------- | ----------------------------------------------------------------- |
-| `npm run build`   | Construit la version publiable dans `dist/`                       |
-| `npm run preview` | Sert `dist/` en local, pour tester le hors-ligne                  |
-| `npm run lint`    | Repère les erreurs probables dans le code                         |
-| `npm run check`   | Vérifie les types TypeScript et Svelte                            |
-| `npm run format`  | Met le code en forme (le dossier `contenu/` n'est jamais modifié) |
+| Commande                                                  | Rôle                                                              |
+| --------------------------------------------------------- | ----------------------------------------------------------------- |
+| `npm run build`                                           | Construit la version publiable dans `dist/`                       |
+| `npm run preview`                                         | Sert `dist/` en local, pour tester le hors-ligne                  |
+| `npm run lint`                                            | Repère les erreurs probables dans le code                         |
+| `npm run check`                                           | Vérifie les types TypeScript et Svelte                            |
+| `npm run format`                                          | Met le code en forme (le dossier `contenu/` n'est jamais modifié) |
+| `npm test`                                                | Lance les tests                                                   |
+| `npm run donnees`, `npm run monde`, `npm run territoires` | Régénèrent les données de `donnees/` (voir `scripts/README.md`)   |
 
 Le hors-ligne ne fonctionne qu'avec la version construite : `npm run build`, puis `npm run preview`, puis ouvrir http://localhost:4173/encyclopedie/.
 

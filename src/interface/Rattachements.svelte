@@ -4,8 +4,7 @@
   // A link to a notion not written yet is shown as "à créer".
   import { COULEURS_TYPES } from '../fiches/couleurs'
   import { LIBELLES_TYPES } from '../fiches/modele'
-  import { formaterPeriode } from '../fiches/periode'
-  import type { Graphe, Notion } from '../notions/notions'
+  import { periodeNotion, type Graphe, type Notion } from '../notions/notions'
   import { RELATIONS, TYPES_RELATIONS } from '../notions/relations'
 
   interface Props {
@@ -57,11 +56,7 @@
               <span class="pastille" style:background={COULEURS_TYPES[e.notion.type]}></span>
               <span class="titre">{e.notion.titre}</span>
               <span class="meta">
-                {formaterPeriode({
-                  debut: e.notion.debut,
-                  fin: e.notion.fin,
-                  approx: !!e.notion.approx,
-                }) ?? LIBELLES_TYPES[e.notion.type]}
+                {periodeNotion(e.notion) ?? LIBELLES_TYPES[e.notion.type]}
               </span>
             </button>
           {:else}

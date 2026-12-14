@@ -4,6 +4,9 @@
 //
 //   npm run territoires
 //
+// Today's countries (donnees/monde/pays.json, from npm run monde) are added
+// too, so each country's timeline starts with a summary of the country itself.
+//
 // 1. Lists the territories of donnees/frontieres/ worth a fiche (see SELECTION).
 // 2. Links each one to Wikidata: by hand in donnees/territoires/correspondances.yaml,
 //    otherwise by a name search checked against the territory's dates.
@@ -39,8 +42,9 @@ const CULTURES =
   /hunter|gatherer|farmers|herders|peoples|cultures|tribes|fishers|fichers|nomad|pastoral|foragers|chiefdoms|societies|confederation of|horticulturalists|villages/i
 // Empires and kingdoms count even when they appear in few snapshots.
 const ETATS = /empire|kingdom|caliphate|sultanate|dynasty|khanate|emirate|shogunate/i
-const SELECTION = (nom, nombreInstantanes) =>
-  !CULTURES.test(nom) && (nombreInstantanes >= 10 || ETATS.test(nom))
+// Every state in a country's timeline counts too (donnees/monde/lignees.json).
+const SELECTION = (nom, nombreInstantanes, frises) =>
+  !CULTURES.test(nom) && (nombreInstantanes >= 10 || ETATS.test(nom) || frises.has(nom))
 
 // An automatic link is doubtful when the entity starts or ends this many years
 // away from the territory's presence on the maps.
@@ -194,7 +198,21 @@ const ressembleAUnEtat = (e) => !!(e.claims?.P36 || e.claims?.P571 || e.claims?.
 
 // --- 1. Territories of the maps ---------------------------------------------
 
+/** Names of the maps that appear in a country's timeline (empty before npm run monde). */
+async function nomsDesFrises() {
+  const chemin = join(RACINE, 'donnees', 'monde', 'lignees.json')
+  if (!existsSync(chemin)) return new Set()
+  const lignees = JSON.parse(await readFile(chemin, 'utf8'))
+  return new Set(
+    Object.values(lignees)
+      .flat()
+      .map((p) => p.cle)
+      .filter(Boolean),
+  )
+}
+
 async function lireTerritoires() {
+  const frises = await nomsDesFrises()
   const annees = new Map()
   for (const fichier of (await readdir(FRONTIERES)).filter((f) => f.endsWith('.geojson'))) {
     const annee = Number(fichier.replace('.geojson', ''))
@@ -209,7 +227,7 @@ async function lireTerritoires() {
   return new Map(
     [...annees]
       .map(([nom, a]) => [nom, [...a].sort((x, y) => x - y)])
-      .filter(([nom, a]) => SELECTION(nom, a.length))
+      .filter(([nom, a]) => SELECTION(nom, a.length, frises))
       .sort(([a], [b]) => a.localeCompare(b)),
   )
 }
@@ -293,6 +311,20 @@ function capitales(entite) {
       fin: qualificatif(d, 'P582'),
       principale: d.rank === 'preferred' || undefined,
     }))
+}
+
+/** States this one replaced (P1365) and was replaced by (P1366), by Wikidata id. */
+function successions(entite) {
+  const ids = (p) =>
+    (entite.claims?.[p] ?? [])
+      .filter((d) => d.rank !== 'deprecated' && valeur(d.mainsnak)?.id)
+      .map((d) => valeur(d.mainsnak).id)
+  const remplace = ids('P1365')
+  const remplacePar = ids('P1366')
+  return {
+    ...(remplace.length && { remplace }),
+    ...(remplacePar.length && { remplacePar }),
+  }
 }
 
 /** Plain-text introduction, cleaned and shortened at the end of a paragraph. */
@@ -399,7 +431,12 @@ async function principal() {
     etiquettes.set(id, libelle(candidats[id]))
   }
 
-  const ids = [...liens.values()].flat().map((l) => l.wikidata)
+  // Today's countries too, for the top of their timeline.
+  const monde = JSON.parse(await readFile(join(RACINE, 'donnees', 'monde', 'pays.json'), 'utf8'))
+  const ids = [
+    ...[...liens.values()].flat().map((l) => l.wikidata),
+    ...monde.pays.map((p) => p.wikidata).filter(Boolean),
+  ]
   const etats = await entites(ids)
   const idsCapitales = Object.values(etats).flatMap((e) => capitales(e).map((c) => c.id))
   const villes = await entites(idsCapitales, 'claims|labels')
@@ -418,6 +455,7 @@ async function principal() {
       ...(titre && { article: urlArticle(titre), resume: textes.get(titre) }),
       debut: premiereAnnee(e, 'P571'),
       fin: premiereAnnee(e, 'P576'),
+      ...successions(e),
       capitales: capitales(e)
         .map((c) => {
           const ville = villes[c.id]

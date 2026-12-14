@@ -32,10 +32,10 @@ Pour être plus fin, augmenter le pourcentage (par exemple `10%`) ; pour allége
 npm run territoires
 ```
 
-Pour chaque territoire important des cartes (présent dans au moins 10 instantanés, ou dont le nom indique un empire, un royaume, un califat…), le script :
+À lancer après `npm run monde`. Pour chaque territoire important des cartes (présent dans au moins 10 instantanés, dont le nom indique un empire, un royaume, un califat…, ou qui figure dans la frise d'un pays), ainsi que pour chaque pays actuel, le script :
 
 1. le relie à son entité Wikidata, en cherchant son nom puis en vérifiant que les dates de l'entité correspondent à sa présence sur les cartes ;
-2. récupère ses capitales datées (Wikidata) et l'introduction de son article Wikipédia en français ;
+2. récupère ses capitales datées, les États qui le précèdent et le suivent (Wikidata), et l'introduction de son article Wikipédia en français ;
 3. écrit `donnees/territoires/territoires.json`, lu par l'app et disponible hors ligne, et `donnees/territoires/A-VERIFIER.md`, la liste des liens à relire.
 
 **Corriger un lien** : ajouter le nom du territoire dans `donnees/territoires/correspondances.yaml` (le format est expliqué en tête du fichier), puis relancer le script.
@@ -50,7 +50,11 @@ npm run monde
 
 Prépare, depuis Natural Earth, les frontières actuelles (`donnees/monde/pays.geojson`, montrées sur la carte à partir de 2013) et la liste des 197 pays du quiz avec leur capitale et leur continent (`donnees/monde/pays.json`).
 
+Il écrit aussi `donnees/monde/lignees.json`, la base de la frise de chaque pays : pour chaque instantané des frontières historiques, le territoire qui contient la capitale actuelle du pays (test « point dans un polygone », avec une petite tolérance pour les villes côtières). Les instantanés successifs du même territoire sont regroupés en périodes. Il faut donc avoir lancé `npm run donnees` avant.
+
 **Corriger un nom, une capitale ou un continent** : les tables en tête du script (`NOMS`, `CAPITALES_CHOISIES`, `NOMS_DE_CAPITALES`, `CONTINENTS_CHOISIS`…), puis relancer.
+
+**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`.
 
 ## `generer-icones.sh` : icônes de l'app
 

@@ -37,9 +37,30 @@ Usage personnel. Je ne suis pas développeur professionnel : explique tes choix 
 - **Capitales dans le temps** : Wikidata (CC0), avec leurs dates de début et de fin. Pas de capitale connue, pas de point.
 - **Correspondances** : un fichier relie chaque territoire des frontières à son entité Wikidata et à son article, avec des corrections manuelles possibles et, si besoin, des entités différentes selon la période.
 - **Monde actuel (onglet Géographie)** : pays et capitales actuels de Natural Earth (domaine public).
-- **Stockage local** : les fiches sont lues depuis `contenu/` au build et intégrées à l'app (donc disponibles hors ligne), derrière une petite interface (`DepotFiches`). IndexedDB arrivera avec l'édition.
+- **Stockage local** : les fiches sont lues depuis `contenu/` au build, derrière une petite interface (`DepotFiches`). Au démarrage, l'app ne charge qu'un **index léger** (en-têtes sans le texte, module virtuel `virtual:fiches`) ; le texte de chaque fiche est un petit fichier chargé à l'ouverture, et mis en cache pour le hors-ligne. Cela tient même avec des milliers de fiches. IndexedDB arrivera avec l'édition.
 - **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone. Le dépôt et le site sont publics : les fiches ne contiennent pour l'instant que des connaissances publiques. Plus tard, quand j'écrirai des notes personnelles, je passerai le dépôt en privé et j'hébergerai l'app sur Azure : ne rien lier en dur à GitHub Pages.
 - **Synchronisation (plus tard)** : à étudier, par exemple Git, un CRDT (Automerge) ou un petit backend. Ne rien figer maintenant qui l'empêcherait.
+
+## Modèle de données : les notions et leurs liens
+
+Le monde est vu comme une grande frise où s'entremêlent celles des États, des mouvements et des personnes. Chaque élément est une **notion** (un État, un mouvement, un artiste, une œuvre…), reliée aux autres par des **liens typés**. Deux couches se superposent :
+
+- **la couche de référence**, importée et régénérable (`donnees/`) : les États de Wikidata reliés aux frontières, avec leurs capitales et leurs successions, et les pays actuels ;
+- **mes fiches** (`contenu/`), qui complètent ou remplacent une notion de référence portant le même `id`, et en ajoutent de nouvelles.
+
+Les liens typés s'écrivent dans l'en-tête des fiches (ajouter ou retirer un lien = modifier une ligne) :
+
+| Clé              | Sens                                         | Exemple                      |
+| ---------------- | -------------------------------------------- | ---------------------------- |
+| `etats`          | appartient à un État (nationalité, lieu)     | `etats: [royaume-de-france]` |
+| `mouvements`     | se rattache à un mouvement                   | `mouvements: [impressionnisme]` |
+| `auteurs`        | œuvre de                                     | `auteurs: [claude-monet]`    |
+| `partie-de`      | fait partie de                               | `partie-de: [concile-de-nicee]` |
+| `successeur-de`  | succède à                                    | `successeur-de: [empire-romain]` |
+
+Une cible peut être un `id` de fiche, `[[id]]` (Obsidian) ou un identifiant Wikidata (`Q142`). Chaque lien s'affiche dans les deux sens ; une cible absente apparaît « à créer ». La table des types est dans `src/notions/relations.ts` : on y ajoute un type sans rien casser.
+
+La **fiche d'un pays** est une frise verticale (le plus récent en haut) : les États qui ont tenu sa capitale actuelle sur les cartes (`donnees/monde/lignees.json`), chacun avec sa capitale, son résumé Wikipédia replié et mes fiches de la période.
 
 ## Modèle de données : la fiche
 
@@ -49,7 +70,7 @@ Toute connaissance est une **fiche** : un fichier Markdown avec un en-tête YAML
 ---
 id: concile-de-nicee
 titre: Concile de Nicée
-type: evenement        # evenement | personne | oeuvre | texte | concept | lieu | periode | voyage
+type: evenement        # evenement | personne | oeuvre | texte | concept | lieu | periode | voyage | etat | mouvement
 debut: 325             # année ; négatif = av. J.-C.
 fin: 325
 approx: false          # true si la date est approximative (« vers », « IIIe siècle »)
@@ -60,6 +81,7 @@ themes: [theologie, politique]   # art, litterature, theologie, philosophie, sci
 regions: [anatolie, empire-romain]
 importance: 4          # 1 à 5 : règle l'affichage selon le zoom
 liens: [constantin-ier, credo-de-nicee, arianisme]
+etats: [empire-romain] # liens typés (voir le tableau plus haut)
 zone: [26, 38, 33, 43] # facultatif : cadre de carte à montrer [ouest, sud, est, nord]
 images:
   - fichier: medias/nicee.jpg
@@ -83,8 +105,8 @@ Règles :
 
 Les **onglets** (menu ☰) :
 
-1. **Histoire** : la carte du temps avec les territoires et leurs capitales. Un clic sur un territoire zoome dessus, montre sa capitale de l'époque et ouvre sa fiche (résumé historique). Un sommaire d'articles retrace des périodes ; ouvrir un article amène la carte sur sa zone et sa période.
-2. **Géographie** : le monde actuel, pays et capitales, et un **quiz des capitales** façon Seterra (le jeu nomme une capitale, je touche le bon point ; score, chrono, choix par continent ; plus tard un niveau « placement libre »).
+1. **Histoire** : la carte du temps avec les territoires et leurs capitales ; elle s'ouvre sur 2026. Un clic sur un territoire zoome dessus, montre sa capitale de l'époque et ouvre la fiche du pays actuel qui s'y trouve : sa frise, avec la période de l'année choisie mise en avant. Un sommaire d'articles retrace des périodes ; ouvrir un article amène la carte sur sa zone et sa période.
+2. **Géographie** : le monde actuel, pays et capitales, et un **quiz des capitales** façon Seterra (le jeu nomme une capitale, je touche le bon point en 3 essais au plus : 3, 2 ou 1 point ; score, chrono, choix par continent ; plus tard un niveau « placement libre »). Un clic sur un pays ouvre sa fiche en frise.
 3. **Art** et **Théologie chrétienne** (puis d'autres thèmes) : sommaires de fiches, reliés à la carte et au temps.
 
 Plus tard :
@@ -102,13 +124,16 @@ Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 - **Étape 0 — Fondations** ✓ Projet Vite, TypeScript, Svelte, PWA minimale, déploiement GitHub Pages, README.
 - **Étape 1 — Carte du temps** ✓ Carte MapLibre hors ligne, fond Natural Earth et frontières historical-basemaps, curseur de date affichant le dernier instantané antérieur avec sa date réelle, nom du territoire au clic, crédits visibles.
 - **Étape 2 — Fiches** ✓ Lecture de `contenu/*.md`, fiches sur la carte, panneau de lecture, rétroliens, 10 fiches d'exemple avec images.
-- **Étape 3 — Onglets et onglet Histoire** : menu ☰ ; capitales historiques sur la carte ; clic sur un territoire → zoom, capitale et fiche du territoire (résumé Wikipédia hors ligne) ; script Wikidata et Wikipédia pour les principaux territoires ; plus de points de fiches à l'échelle du monde. Examiner aussi la lenteur de l'app installée quand elle est en ligne.
-- **Étape 4 — Articles, onglets Art et Théologie** : sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`).
-- **Étape 5 — Onglet Géographie et quiz des capitales.**
-- **Étape 6 — Frise et « Pendant ce temps-là… ».**
-- **Étape 7 — Édition** : créer et modifier une fiche depuis l'app, avec des images.
-- **Étape 8 — Révision** : questions et répétition espacée.
-- **Étape 9 — iPhone et synchronisation.**
+- **Étape 3 — Onglets et onglet Histoire** ✓ Menu ☰, capitales historiques, clic sur un territoire → zoom, capitale et résumé Wikipédia hors ligne ; hors-ligne au démarrage sur iPhone.
+- **Étape 4 — Le monde de 2026** ✓ L'app s'ouvre sur 2026 avec les pays et capitales actuels (Natural Earth).
+- **Étape 5 — Onglet Géographie et quiz des capitales** ✓ Continent par continent, 3 essais (3, 2, 1 point), chrono, records sur l'appareil.
+- **Étape 6 — Notions et liens typés** ✓ Couche de référence + mes fiches, liens typés dans les deux sens, index léger des fiches.
+- **Étape 7 — Fiche pays en frise** ✓ Les États successifs, du plus récent au plus ancien, avec mes fiches dedans.
+- **Étape 8 — Articles, onglets Art et Théologie** : sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
+- **Étape 9 — Frise en couloirs et « Pendant ce temps-là… ».**
+- **Étape 10 — Édition** : créer et modifier une fiche et ses liens depuis l'app, avec des images.
+- **Étape 11 — Révision** : questions et répétition espacée.
+- **Étape 12 — iPhone et synchronisation.**
 - **Plus tard** : couche OpenHistoricalMap, graphe.
 
 ## Arborescence visée

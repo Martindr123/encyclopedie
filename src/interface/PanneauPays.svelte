@@ -1,0 +1,364 @@
+<script lang="ts">
+  // A country's fiche: its timeline, the most recent at the top. Scrolling down
+  // goes back in time, through the states that held its capital. Each period
+  // has its capital, my fiches that belong to it, and the Wikipedia summary of
+  // its state (folded). The period of the chosen year is highlighted.
+  import { tick } from 'svelte'
+  import { COULEURS_TYPES } from '../fiches/couleurs'
+  import type { Pays } from '../monde/monde'
+  import type { Graphe, Notion } from '../notions/notions'
+  import { periodeA, type PeriodeFrise } from '../pays/frise'
+  import { formaterAnnee } from '../temps/dates'
+  import { FIN } from '../temps/echelle'
+  import { capitaleA } from '../territoires/territoires'
+  import Panneau from './Panneau.svelte'
+  import Rattachements from './Rattachements.svelte'
+
+  interface Props {
+    pays: Pays
+    frise: PeriodeFrise[]
+    /** My fiches located in the country or hung on one of its states. */
+    fiches: Notion[]
+    /** The chosen year: its period is highlighted. */
+    annee: number
+    /** What was tapped on the map, when it differs from the country's own state. */
+    ici?: { id?: string; titre: string; capitale?: string }
+    graphe: Graphe
+    onouvrir: (id: string) => void
+    /** Shows the map at a year (History tab). */
+    onvoir: (annee: number) => void
+    onfermer: () => void
+  }
+
+  let { pays, frise, fiches, annee, ici, graphe, onouvrir, onvoir, onfermer }: Props = $props()
+
+  const active = $derived(periodeA(frise, annee))
+  const recentes = $derived(frise.toReversed())
+  const notionPays = $derived(pays.wikidata ? graphe.trouver(pays.wikidata) : undefined)
+
+  const fichesDe = (p: PeriodeFrise) =>
+    fiches
+      .filter(
+        (f) => f.debut !== undefined && f.debut >= p.debut && (p.fin === null || f.debut <= p.fin),
+      )
+      .toSorted((a, b) => b.debut! - a.debut!)
+  const sansDate = $derived(fiches.filter((f) => f.debut === undefined))
+
+  function capitaleDe(p: PeriodeFrise) {
+    if (!p.entite) return undefined
+    const dans = p === active ? annee : (p.fin ?? FIN)
+    return capitaleA(p.entite, dans)
+  }
+
+  const bornes = (p: PeriodeFrise) =>
+    p.fin === null
+      ? `depuis ${formaterAnnee(p.debut)}`
+      : `${formaterAnnee(p.debut)} – ${formaterAnnee(p.fin)}`
+
+  // Bring the highlighted period into view when the panel opens (the present,
+  // at the top, is already in view).
+  let liste: HTMLOListElement | undefined = $state()
+  $effect(() => {
+    void pays.iso
+    if (active === recentes[0]) return
+    void tick().then(() =>
+      liste?.querySelector('.active')?.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    )
+  })
+
+  const titreArticle = (url: string) =>
+    decodeURIComponent(url.split('/wiki/')[1] ?? '').replaceAll('_', ' ')
+</script>
+
+<Panneau
+  etiquette="Pays"
+  couleur="var(--accent)"
+  titre={pays.nom}
+  periode="Capitale : {pays.capitale.nom} · {pays.continent}"
+  cle={pays.iso}
+  {onfermer}
+>
+  {#if ici && ici.id !== active?.entite?.id}
+    <p class="ici">
+      En {formaterAnnee(annee)}, ici : <strong>{ici.titre}</strong>
+      {#if ici.capitale}<span class="ici-capitale">(capitale : {ici.capitale})</span>{/if}
+    </p>
+  {/if}
+
+  <h3 class="titre-frise">Son histoire, du plus récent au plus ancien</h3>
+  <ol class="frise" bind:this={liste}>
+    {#each recentes as p (p.debut)}
+      {@const capitale = capitaleDe(p)}
+      {@const dedans = fichesDe(p)}
+      <li class="periode" class:active={p === active} class:vide={!p.entite && !p.cle}>
+        <span class="jalon" aria-hidden="true"></span>
+        <p class="dates">{bornes(p)}</p>
+        <h4>{p.titre}</h4>
+        {#if capitale}<p class="capitale">Capitale : {capitale.nom}</p>{/if}
+
+        {#if dedans.length}
+          <ul class="fiches">
+            {#each dedans as f (f.id)}
+              <li>
+                <button type="button" onclick={() => onouvrir(f.id)}>
+                  <span class="pastille" style:background={COULEURS_TYPES[f.type]}></span>
+                  <span class="annee-fiche">{formaterAnnee(f.debut!)}</span>
+                  <span class="titre-fiche">{f.titre}</span>
+                </button>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+
+        <div class="actions">
+          {#if p.entite?.resume}
+            <details>
+              <summary>Résumé</summary>
+              {#each p.entite.resume.split('\n\n') as paragraphe, i (i)}<p>{paragraphe}</p>{/each}
+              {#if p.entite.article}
+                <p class="source">
+                  Wikipédia,
+                  <a href={p.entite.article} target="_blank" rel="noreferrer">
+                    {titreArticle(p.entite.article)}
+                  </a>
+                  (CC BY-SA 4.0)
+                </p>
+              {/if}
+            </details>
+          {/if}
+          {#if p !== active}
+            <button type="button" class="voir" onclick={() => onvoir(p.fin ?? FIN)}>
+              Voir sur la carte
+            </button>
+          {/if}
+        </div>
+      </li>
+    {/each}
+  </ol>
+
+  {#if sansDate.length}
+    <section class="sans-date">
+      <h3>Autres fiches</h3>
+      <ul class="fiches">
+        {#each sansDate as f (f.id)}
+          <li>
+            <button type="button" onclick={() => onouvrir(f.id)}>
+              <span class="pastille" style:background={COULEURS_TYPES[f.type]}></span>
+              <span class="titre-fiche">{f.titre}</span>
+            </button>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+
+  {#if notionPays}
+    <Rattachements id={notionPays.id} {graphe} {onouvrir} sauf={['successeur-de', 'etats']} />
+  {/if}
+
+  <section class="sources">
+    <h3>Sources</h3>
+    <p>
+      Frise : les États qui ont tenu la capitale actuelle sur les cartes de
+      <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noreferrer">
+        historical-basemaps
+      </a>
+      (GPL-3.0), reliés à
+      <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>
+      (CC0). Pays et capitale actuels :
+      <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>
+      (domaine public).
+    </p>
+  </section>
+</Panneau>
+
+<style>
+  .ici {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    background: var(--accent-doux);
+    font-size: 0.9rem;
+  }
+  .ici strong {
+    font-family: var(--police-titre);
+    font-size: 1.02rem;
+  }
+  .ici-capitale {
+    color: var(--texte-doux);
+  }
+
+  h3 {
+    margin: 0 0 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+  }
+
+  /* The timeline: a thin rail on the left, one milestone per period. */
+  .frise {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.4rem;
+    list-style: none;
+  }
+  .frise::before {
+    content: '';
+    position: absolute;
+    left: 0.38rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--bordure-forte));
+    opacity: 0.55;
+  }
+
+  .periode {
+    position: relative;
+    padding: 0.2rem 0 1.1rem;
+  }
+  .jalon {
+    position: absolute;
+    left: -1.32rem;
+    top: 0.45rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--surface-forte);
+    border: 2px solid var(--accent);
+    box-sizing: border-box;
+  }
+  .active .jalon {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-doux);
+  }
+  .vide .jalon {
+    border-color: var(--bordure-forte);
+  }
+
+  .dates {
+    margin: 0;
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte-doux);
+  }
+  .active .dates {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  h4 {
+    margin: 0.1rem 0 0;
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+  .vide h4 {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--texte-doux);
+  }
+  .capitale {
+    margin: 0.1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--texte-doux);
+  }
+
+  .fiches {
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .fiches button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    color: inherit;
+    background: var(--surface-forte);
+    border: 1px solid var(--bordure);
+    border-radius: 9px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .fiches button:hover {
+    background: var(--accent-doux);
+  }
+  .pastille {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .annee-fiche {
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--texte-doux);
+  }
+  .titre-fiche {
+    font-family: var(--police-titre);
+    font-size: 0.97rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.3rem 0.8rem;
+    margin-top: 0.35rem;
+  }
+  details {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+  }
+  summary {
+    width: fit-content;
+    font-size: 0.8rem;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  details p {
+    margin: 0.5rem 0 0;
+    font-family: var(--police-titre);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  details .source {
+    font-family: var(--police-texte);
+    font-size: 0.74rem;
+    color: var(--texte-doux);
+  }
+  .source a,
+  .sources a {
+    color: inherit;
+  }
+  .voir {
+    padding: 0;
+    font-size: 0.8rem;
+    color: var(--texte-doux);
+    background: none;
+    border: none;
+    border-bottom: 1px dotted var(--bordure-forte);
+    cursor: pointer;
+  }
+  .voir:hover {
+    color: var(--texte);
+  }
+
+  .sans-date,
+  .sources {
+    margin-top: 1.4rem;
+  }
+  .sources p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--texte-doux);
+  }
+</style>

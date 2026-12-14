@@ -102,3 +102,22 @@ Rajput kingdoms: ignorer
 Saami: ignorer
 Thai Kingdoms: ignorer
 Thule: ignorer
+
+# Grands États des frises des pays, que la recherche automatique manquait.
+USSR: Q15180 # Union soviétique
+White Russia: Q2895 # RSS de Biélorussie
+Roman Republic: Q17167 # République romaine
+Rome (Diocletianus): Q2277 # Empire romain (tétrarchie)
+Rome (Maximian): Q2277
+Rome (Galerius): Q2277
+Rome (Constantinus): Q2277
+Spanish Habsburg: Q80702 # Empire espagnol
+Austria Hungary: Q28513 # Autriche-Hongrie
+Poland-Lithuania: Q172107 # République des Deux Nations
+Kalmar Union: Q62623 # Union de Kalmar
+England: Q179876 # royaume d'Angleterre
+Yugoslavia:
+  - jusqua: 1944
+    wikidata: Q191077 # royaume de Yougoslavie
+  - depuis: 1945
+    wikidata: Q83286 # Yougoslavie socialiste

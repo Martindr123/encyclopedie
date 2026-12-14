@@ -33,7 +33,11 @@
     cible: Cible | undefined
     /** Capitals quiz in progress: its dots replace the capitals. */
     quiz?: QuizCarte
-    onselection: (territoire: Territoire | null) => void
+    /**
+     * A territory tapped on the map (null: tapped elsewhere), with the place
+     * tapped. Without a place: the selection was cleared by new borders.
+     */
+    onselection: (territoire: Territoire | null, position?: [number, number]) => void
     onfiche: (id: string) => void
   }
 
@@ -139,7 +143,7 @@
       menu?.remove()
       if (quiz) return toucherQuiz(e.point)
       const f = m.queryRenderedFeatures(e.point, { layers: ['territoires'] })[0]
-      selectionner(f ? territoireDe(f) : null)
+      selectionner(f ? territoireDe(f) : null, [e.lngLat.lng, e.lngLat.lat])
     })
 
     const changerTheme = (e: MediaQueryListEvent) => (theme = e.matches ? 'sombre' : 'clair')
@@ -154,10 +158,10 @@
   }
 
   /** Highlights a territory (all its shapes), frames it and reports it. */
-  function selectionner(territoire: Territoire | null) {
+  function selectionner(territoire: Territoire | null, position?: [number, number]) {
     for (const id of selectionnes) marquer(id, 'selection', false)
     selectionnes = []
-    onselection(territoire)
+    onselection(territoire, position)
     const cle = territoire && cleTerritoire(territoire)
     if (!cle || !frontieres || !carte) return
 

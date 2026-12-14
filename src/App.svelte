@@ -1,5 +1,9 @@
 <script lang="ts">
-  import type { FeatureCollection } from 'geojson'
+  import type { Feature, FeatureCollection } from 'geojson'
+  import { pres } from './carte/geometrie'
+  import PanneauPays from './interface/PanneauPays.svelte'
+  import { construireFrise, type Lignees } from './pays/frise'
+  import { DEBUT_MONDE_ACTUEL } from './frontieres/histoire'
   import Carte from './carte/Carte.svelte'
   import { chargerGeoJSON } from './carte/geojson'
   import type { Cible, PointCapitale, RepereFiche } from './carte/reperes'
@@ -84,6 +88,17 @@
     .then((d: DonneesMonde) => (monde = d))
     .catch(() => console.warn('Pays actuels indisponibles'))
   const paysParIso = $derived(new Map(monde?.pays.map((p) => [p.iso, p])))
+  const paysParWikidata = $derived(new Map(monde?.pays.map((p) => [p.wikidata, p])))
+
+  // Today's borders (to find the country under a tap) and each country's
+  // lineage of states (its timeline).
+  let formesPays: Feature[] = $state([])
+  void chargerGeoJSON(URL_MONDE).then((d) => (formesPays = d.features))
+  let lignees: Lignees | undefined = $state()
+  fetch(`${import.meta.env.BASE_URL}donnees/monde/lignees.json`)
+    .then((r) => r.json())
+    .then((d: Lignees) => (lignees = d))
+    .catch(() => console.warn('Lignées des pays indisponibles'))
 
   // Capitals quiz (Geography tab).
   const jeu = creerJeu(() => monde?.pays ?? [])
@@ -199,8 +214,10 @@
       const nouvel = lireAdresse(location.hash).onglet
       if (nouvel !== onglet) {
         territoire = null
+        if (!garderPays) isoOuvert = null
         if (onglet === 'geographie') jeu.quitter()
       }
+      garderPays = false
       onglet = nouvel
       idOuvert = idDepuisAdresse()
       if (idOuvert) montrer(idOuvert, false)
@@ -225,10 +242,76 @@
     idOuvert = ''
   }
 
+  // --- Country fiche: the timeline of the country under a tap ---------------
+
+  /** Country whose fiche is open after a tap on the map. */
+  let isoOuvert: string | null = $state(null)
+  // Set when "Voir sur la carte" moves to the History tab: the fiche stays open.
+  let garderPays = false
+
   /** A territory tapped on the map (null: tapped elsewhere). It replaces an open fiche. */
-  function choisirTerritoire(t: Territoire | null) {
+  function choisirTerritoire(t: Territoire | null, position?: [number, number]) {
     territoire = t
+    // No place: new borders cleared the selection, the country fiche stays.
+    if (!position) return
     if (t && idOuvert) fermerFiche()
+    const forme = t?.iso ? undefined : t ? pres(position, formesPays) : undefined
+    const iso = t?.iso ?? (forme?.properties?.iso as string | null | undefined)
+    isoOuvert = t && iso ? iso : null
+  }
+
+  /** The country shown: tapped on the map, or opened as a notion (from a link). */
+  const paysAffiche = $derived.by(() => {
+    if (ficheOuverte) return undefined
+    if (notionOuverte?.wikidata) return paysParWikidata.get(notionOuverte.wikidata)
+    return isoOuvert ? paysParIso.get(isoOuvert) : undefined
+  })
+  const frise = $derived(
+    paysAffiche && lignees
+      ? construireFrise(lignees[paysAffiche.iso] ?? [], territoires, paysAffiche)
+      : [],
+  )
+  // My fiches in this country: placed inside it, or hung on one of its states.
+  const fichesDuPays = $derived.by(() => {
+    if (!paysAffiche) return []
+    const forme = formesPays.find((f) => f.properties?.iso === paysAffiche.iso)
+    const etats = new Set(frise.map((p) => p.entite?.id).filter(Boolean))
+    return depot.fiches
+      .filter(
+        (f) =>
+          (forme && f.lieux.some((l) => l.coords && pres(l.coords, [forme]))) ||
+          f.relations.some(
+            (r) => r.type === 'etats' && etats.has(graphe.trouver(r.vers)?.wikidata ?? ''),
+          ),
+      )
+      .map(notionDeFiche)
+  })
+  // What was tapped, when the map shows the past.
+  const ici = $derived(
+    territoire && onglet === 'histoire' && annee < DEBUT_MONDE_ACTUEL
+      ? {
+          id: entiteChoisie?.id,
+          titre: entiteChoisie
+            ? entiteChoisie.nom.charAt(0).toUpperCase() + entiteChoisie.nom.slice(1)
+            : (cleTerritoire(territoire) ?? ''),
+          capitale: capitaleChoisie?.nom,
+        }
+      : undefined,
+  )
+
+  function fermerPays() {
+    isoOuvert = null
+    territoire = null
+    if (idOuvert) fermerFiche()
+  }
+
+  /** "Voir sur la carte": the History tab at a year, the fiche still open. */
+  function voirAnnee(a: number) {
+    annee = Math.min(FIN, Math.max(DEBUT, a))
+    if (onglet !== 'histoire') {
+      garderPays = true
+      location.hash = ecrireAdresse({ onglet: 'histoire', fiche: idOuvert || undefined })
+    }
   }
 
   function choisirOnglet(id: IdOnglet) {
@@ -254,7 +337,10 @@
   ]
 </script>
 
-<div class="app" class:avec-panneau={!!ficheOuverte || !!notionOuverte || !!territoire}>
+<div
+  class="app"
+  class:avec-panneau={!!ficheOuverte || !!notionOuverte || !!paysAffiche || !!territoire}
+>
   <Carte
     {frontieres}
     {capitales}
@@ -280,7 +366,7 @@
   {/if}
 
   {#if onglet === 'geographie'}
-    {#if !territoire}<Quiz {jeu} pays={monde?.pays ?? []} />{/if}
+    {#if !territoire && !paysAffiche}<Quiz {jeu} pays={monde?.pays ?? []} />{/if}
   {:else}
     <CurseurDate bind:annee {instantanes} {actuel} {nombreDeFiches} />
   {/if}
@@ -293,9 +379,22 @@
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}
     />
+  {:else if paysAffiche}
+    <PanneauPays
+      pays={paysAffiche}
+      {frise}
+      fiches={fichesDuPays}
+      annee={anneeAffichee}
+      {ici}
+      {graphe}
+      onouvrir={(id) => ouvrirFiche(id)}
+      onvoir={voirAnnee}
+      onfermer={fermerPays}
+    />
   {:else if notionOuverte}
     <PanneauNotion
       notion={notionOuverte}
+      entite={notionOuverte.wikidata ? territoires?.entites[notionOuverte.wikidata] : undefined}
       {graphe}
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}

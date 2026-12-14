@@ -16,6 +16,8 @@
 // typed links (relations.ts) hang notions on each other's timelines.
 
 import type { FicheIndex, TypeFiche } from '../fiches/modele'
+import { formaterPeriode } from '../fiches/periode'
+import { formaterAnnee } from '../temps/dates'
 import type { DonneesMonde } from '../monde/monde'
 import type { DonneesTerritoires } from '../territoires/territoires'
 import type { Relation, TypeRelation } from './relations'
@@ -32,6 +34,14 @@ export interface Notion {
   origine: 'fiche' | 'reference'
   wikidata?: string
   relations: Relation[]
+}
+
+/** "987 – 1791", or "depuis 1792" for a state still standing. */
+export function periodeNotion(n: Pick<Notion, 'type' | 'debut' | 'fin' | 'approx'>) {
+  if (n.type === 'etat' && n.debut !== undefined && n.fin === undefined) {
+    return `depuis ${formaterAnnee(n.debut)}`
+  }
+  return formaterPeriode({ debut: n.debut, fin: n.fin, approx: !!n.approx })
 }
 
 /** "Royaume de France" -> "royaume-de-france" */

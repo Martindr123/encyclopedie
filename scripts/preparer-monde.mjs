@@ -6,7 +6,10 @@
 // Writes into donnees/monde/:
 // - pays.geojson: today's borders, shown on the map from 2013 on;
 // - pays.json: the 197 states of the capitals quiz, with their capital and
-//   continent, names in French.
+//   continent, names in French;
+// - lignees.json: for each state, which territory of the historical maps held
+//   its capital at each snapshot (the backbone of the country's timeline).
+//   Run `npm run donnees` first.
 //
 // Which countries? The 193 members of the United Nations, plus the Vatican,
 // Palestine, Kosovo and Taiwan. Somaliland and Northern Cyprus are left out.
@@ -70,6 +73,79 @@ const NOMS_DE_CAPITALES = {
 }
 // Continent used by the quiz when it differs from Natural Earth's.
 const CONTINENTS_CHOISIS = { CYP: 'Europe' }
+
+const FRONTIERES = join(RACINE, 'donnees', 'frontieres')
+
+// --- Point in polygon (for the lineages) ---------------------------------------
+
+function dansAnneau([x, y], anneau) {
+  let dedans = false
+  for (let i = 0, j = anneau.length - 1; i < anneau.length; j = i++) {
+    const [xi, yi] = anneau[i]
+    const [xj, yj] = anneau[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dedans = !dedans
+  }
+  return dedans
+}
+function dansPolygone(point, anneaux) {
+  return dansAnneau(point, anneaux[0]) && !anneaux.slice(1).some((a) => dansAnneau(point, a))
+}
+function contient(geometrie, point) {
+  if (geometrie.type === 'Polygon') return dansPolygone(point, geometrie.coordinates)
+  if (geometrie.type === 'MultiPolygon')
+    return geometrie.coordinates.some((p) => dansPolygone(point, p))
+  return false
+}
+
+// A capital on the coast may fall just outside simplified borders: look a few
+// kilometres around it too.
+const AUTOUR = [
+  [0, 0],
+  [0.1, 0],
+  [-0.1, 0],
+  [0, 0.1],
+  [0, -0.1],
+  [0.25, 0.25],
+  [-0.25, 0.25],
+  [0.25, -0.25],
+  [-0.25, -0.25],
+]
+
+/**
+ * For each state: the territory holding its capital at each snapshot, merged
+ * into periods. A period runs from its first snapshot to the year before the
+ * next different one; `cle` is the territory's name on the maps (its ruling
+ * power when it has one), null when no state is drawn there.
+ */
+async function lignees(etats) {
+  const { instantanes } = JSON.parse(await readFile(join(FRONTIERES, 'index.json'), 'utf8'))
+  const cartes = []
+  for (const { annee, fichier } of instantanes) {
+    const geo = JSON.parse(await readFile(join(RACINE, 'donnees', fichier), 'utf8'))
+    cartes.push({ annee, features: geo.features.filter((f) => f.properties.nom) })
+  }
+  const resultat = {}
+  for (const etat of etats) {
+    const periodes = []
+    for (const { annee, features } of cartes) {
+      let cle = null
+      for (const [dx, dy] of AUTOUR) {
+        const point = [etat.capitale.coords[0] + dx, etat.capitale.coords[1] + dy]
+        const f = features.find((f) => contient(f.geometry, point))
+        if (f) {
+          cle = f.properties.souverain ?? f.properties.nom
+          break
+        }
+      }
+      const derniere = periodes.at(-1)
+      if (derniere && derniere.cle === cle) continue
+      if (derniere) derniere.fin = annee - 1
+      periodes.push({ debut: annee, fin: null, cle })
+    }
+    resultat[etat.iso] = periodes
+  }
+  return resultat
+}
 
 const CONTINENTS = {
   Africa: 'Afrique',
@@ -212,6 +288,11 @@ async function principal() {
     pays: etats,
   }
   await writeFile(join(SORTIE, 'pays.json'), JSON.stringify(json, null, 1) + '\n')
+
+  const lignes = await lignees(etats)
+  await writeFile(join(SORTIE, 'lignees.json'), JSON.stringify(lignes) + '\n')
+  const taille = JSON.stringify(lignes).length
+  console.log(`  lignées : ${(taille / 1024).toFixed(0)} Ko`)
 
   const parContinent = {}
   for (const e of etats) parContinent[e.continent] = (parContinent[e.continent] ?? 0) + 1
