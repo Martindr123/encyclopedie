@@ -11,6 +11,7 @@
   --accent: #9a5b2e;
   --accent-doux: rgb(154 91 46 / 0.14);
   --ombre: 0 6px 24px rgb(60 45 25 / 0.14), 0 1px 3px rgb(60 45 25 / 0.1);
+  --fond-frise: #f3eee3;
 
   font-family: var(--police-texte);
   color-scheme: light dark;
@@ -30,6 +31,7 @@
     --accent: #d99a62;
     --accent-doux: rgb(217 154 98 / 0.16);
     --ombre: 0 6px 24px rgb(0 0 0 / 0.4), 0 1px 3px rgb(0 0 0 / 0.3);
+    --fond-frise: #1a1d21;
     background: #15181c;
   }
 }

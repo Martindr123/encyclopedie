@@ -19,6 +19,13 @@ describe('address', () => {
     expect(lireAdresse('#art')).toEqual({ onglet: 'histoire' })
   })
 
+  it('reads and writes the timeline view', () => {
+    expect(lireAdresse('#histoire/frise')).toEqual({ onglet: 'histoire', vue: 'frise' })
+    const a = { onglet: 'histoire', vue: 'frise', fiche: 'empire-romain' } as const
+    expect(ecrireAdresse(a)).toBe('#histoire/frise/fiche/empire-romain')
+    expect(lireAdresse(ecrireAdresse(a))).toEqual(a)
+  })
+
   it('writes what it reads', () => {
     const a = { onglet: 'histoire', fiche: 'sainte-sophie' } as const
     expect(lireAdresse(ecrireAdresse(a))).toEqual(a)

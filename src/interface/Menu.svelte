@@ -1,6 +1,7 @@
 <script lang="ts">
   // The ☰ menu at the top left: the app's name, the current tab, and the list
   // of tabs. Tabs still to be built are shown greyed out.
+  import type { Snippet } from 'svelte'
   import type { EtatHorsLigne } from '../lib/horsLigne.svelte'
   import type { EtatMiseAJour } from '../lib/miseAJour.svelte'
   import { ONGLETS, type IdOnglet } from '../onglets/onglets'
@@ -11,9 +12,11 @@
     horsLigne: { etat: EtatHorsLigne; prets: number; total: number }
     miseAJour: { etat: EtatMiseAJour; verifier: () => Promise<void>; installer: () => void }
     onchoisir: (onglet: IdOnglet) => void
+    /** Shown beside the menu button (the map / timeline switch). */
+    children?: Snippet
   }
 
-  let { onglet, enLigne, horsLigne, miseAJour, onchoisir }: Props = $props()
+  let { onglet, enLigne, horsLigne, miseAJour, onchoisir, children }: Props = $props()
 
   // "Version du 14 décembre 2026 à 20 h 15"
   const version = new Date(__VERSION__).toLocaleString('fr-FR', {
@@ -58,28 +61,31 @@
 </script>
 
 <nav class="menu" bind:this={racine}>
-  <button
-    class="bouton"
-    type="button"
-    aria-expanded={ouvert}
-    aria-controls="liste-onglets"
-    aria-label="Menu des onglets, onglet actuel : {actuel.nom}"
-    onclick={() => (ouvert = !ouvert)}
-  >
-    <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
-    <span class="nom">Encyclopédie</span>
-    <span class="onglet">{actuel.nom}</span>
-    {#if miseAJour.etat === 'disponible'}
-      <span class="pastille-maj" title="Nouvelle version disponible"></span>
-    {/if}
-    {#if !enLigne}
-      <span class="hors-ligne" title="L’app fonctionne avec les données enregistrées">
-        Hors ligne
-      </span>
-    {/if}
-  </button>
+  <div class="rangee">
+    <button
+      class="bouton"
+      type="button"
+      aria-expanded={ouvert}
+      aria-controls="liste-onglets"
+      aria-label="Menu des onglets, onglet actuel : {actuel.nom}"
+      onclick={() => (ouvert = !ouvert)}
+    >
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <span class="nom">Encyclopédie</span>
+      <span class="onglet">{actuel.nom}</span>
+      {#if miseAJour.etat === 'disponible'}
+        <span class="pastille-maj" title="Nouvelle version disponible"></span>
+      {/if}
+      {#if !enLigne}
+        <span class="hors-ligne" title="L’app fonctionne avec les données enregistrées">
+          Hors ligne
+        </span>
+      {/if}
+    </button>
+    {@render children?.()}
+  </div>
 
   {#if ouvert}
     <ul id="liste-onglets" class="liste">
@@ -147,6 +153,12 @@
     z-index: 3;
   }
 
+  .rangee {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .bouton {
     display: flex;
     align-items: center;
@@ -178,6 +190,16 @@
     font-weight: 500;
     font-size: 1.15rem;
     letter-spacing: 0.02em;
+  }
+  /* On a phone, the switch beside the button needs the room. */
+  @media (max-width: 480px) {
+    .rangee:has(> :nth-child(2)) .nom {
+      display: none;
+    }
+    .rangee:has(> :nth-child(2)) .onglet {
+      padding-left: 0;
+      border-left: none;
+    }
   }
 
   .onglet {

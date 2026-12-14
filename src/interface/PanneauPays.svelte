@@ -1,10 +1,12 @@
 <script lang="ts">
   // A country's fiche: its timeline, the most recent at the top. Scrolling down
   // goes back in time, through the states that held its capital. Each period
-  // has its capital, my fiches that belong to it, and the Wikipedia summary of
-  // its state (folded). The period of the chosen year is highlighted.
+  // has its capital, what to remember about it (from the world timeline), my
+  // fiches that belong to it, and the Wikipedia summary of its state (folded).
+  // The period of the chosen year is highlighted; a state's name opens it.
   import { tick } from 'svelte'
   import { COULEURS_TYPES } from '../fiches/couleurs'
+  import type { DonneesFrise } from '../frise/modele'
   import type { Pays } from '../monde/monde'
   import type { Graphe, Notion } from '../notions/notions'
   import { periodeA, type PeriodeFrise } from '../pays/frise'
@@ -24,13 +26,22 @@
     /** What was tapped on the map, when it differs from the country's own state. */
     ici?: { id?: string; titre: string; capitale?: string }
     graphe: Graphe
+    /** The world timeline, for what to remember about each state. */
+    monde?: DonneesFrise
     onouvrir: (id: string) => void
     /** Shows the map at a year (History tab). */
     onvoir: (annee: number) => void
     onfermer: () => void
   }
 
-  let { pays, frise, fiches, annee, ici, graphe, onouvrir, onvoir, onfermer }: Props = $props()
+  let { pays, frise, fiches, annee, ici, graphe, monde, onouvrir, onvoir, onfermer }: Props =
+    $props()
+
+  /** The timeline's period for a state of the country, by its Wikidata id. */
+  const periodeMonde = (qid: string | undefined) =>
+    qid ? monde?.periodes.find((p) => p.wikidata === qid) : undefined
+  const notionDe = (qid: string | undefined) => (qid ? graphe.trouver(qid) : undefined)
+  const notionIci = $derived(notionDe(ici?.id))
 
   const active = $derived(periodeA(frise, annee))
   const recentes = $derived(frise.toReversed())
@@ -80,7 +91,14 @@
 >
   {#if ici && ici.id !== active?.entite?.id}
     <p class="ici">
-      En {formaterAnnee(annee)}, ici : <strong>{ici.titre}</strong>
+      En {formaterAnnee(annee)}, ici :
+      {#if notionIci}
+        <button type="button" class="lien-ici" onclick={() => onouvrir(notionIci.id)}>
+          {ici.titre}
+        </button>
+      {:else}
+        <strong>{ici.titre}</strong>
+      {/if}
       {#if ici.capitale}<span class="ici-capitale">(capitale : {ici.capitale})</span>{/if}
     </p>
   {/if}
@@ -89,12 +107,27 @@
   <ol class="frise" bind:this={liste}>
     {#each recentes as p (p.debut)}
       {@const capitale = capitaleDe(p)}
+      {@const notion = notionDe(p.entite?.id)}
+      {@const essentiel = periodeMonde(p.entite?.id)?.essentiel}
       {@const dedans = fichesDe(p)}
       <li class="periode" class:active={p === active} class:vide={!p.entite && !p.cle}>
         <span class="jalon" aria-hidden="true"></span>
         <p class="dates">{bornes(p)}</p>
-        <h4>{p.titre}</h4>
+        <h4>
+          {#if notion}
+            <button type="button" class="titre-etat" onclick={() => onouvrir(notion.id)}>
+              {p.titre}
+            </button>
+          {:else}
+            {p.titre}
+          {/if}
+        </h4>
         {#if capitale}<p class="capitale">Capitale : {capitale.nom}</p>{/if}
+        {#if essentiel?.length}
+          <ul class="essentiel">
+            {#each essentiel as phrase, i (i)}<li>{phrase}</li>{/each}
+          </ul>
+        {/if}
 
         {#if dedans.length}
           <ul class="fiches">
@@ -113,7 +146,7 @@
         <div class="actions">
           {#if p.entite?.resume}
             <details>
-              <summary>Résumé</summary>
+              <summary>Résumé Wikipédia</summary>
               {#each p.entite.resume.split('\n\n') as paragraphe, i (i)}<p>{paragraphe}</p>{/each}
               {#if p.entite.article}
                 <p class="source">
@@ -186,6 +219,38 @@
   }
   .ici-capitale {
     color: var(--texte-doux);
+  }
+  .lien-ici,
+  .titre-etat {
+    padding: 0;
+    color: inherit;
+    background: none;
+    border: none;
+    border-bottom: 1px dotted var(--bordure-forte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .lien-ici {
+    font-family: var(--police-titre);
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .lien-ici:hover,
+  .titre-etat:hover {
+    color: var(--accent);
+  }
+  .essentiel {
+    margin: 0.4rem 0 0;
+    padding-left: 1rem;
+    display: grid;
+    gap: 0.3rem;
+    font-family: var(--police-titre);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .essentiel li::marker {
+    color: var(--accent);
   }
 
   h3 {

@@ -562,14 +562,32 @@
     // (above the bottom sheet on a phone, left of the side panel otherwise).
     const telephone = window.innerWidth < 900
     const decalage: [number, number] = telephone ? [0, -window.innerHeight * 0.3] : [-210, 0]
-    untrack(() =>
-      carte?.flyTo({
-        center: c.coords,
-        zoom: Math.max(carte.getZoom(), 4),
-        offset: decalage,
-        duration: 1600,
-      }),
-    )
+    untrack(() => {
+      if (c.zone) {
+        // A frame (a period at its height): fit it in the part left visible.
+        const [o, s, e, n] = c.zone
+        carte?.fitBounds(
+          [
+            [o, s],
+            [e, n],
+          ],
+          {
+            padding: telephone
+              ? { top: 70, bottom: window.innerHeight * 0.55, left: 20, right: 20 }
+              : { top: 80, bottom: 190, left: 40, right: 460 },
+            maxZoom: 6,
+            duration: 1600,
+          },
+        )
+      } else if (c.coords) {
+        carte?.flyTo({
+          center: c.coords,
+          zoom: Math.max(carte.getZoom(), 4),
+          offset: decalage,
+          duration: 1600,
+        })
+      }
+    })
   })
 </script>
 

@@ -16,6 +16,7 @@
 // typed links (relations.ts) hang notions on each other's timelines.
 
 import type { FicheIndex, TypeFiche } from '../fiches/modele'
+import type { DonneesFrise } from '../frise/modele'
 import { formaterPeriode } from '../fiches/periode'
 import { formaterAnnee } from '../temps/dates'
 import type { DonneesMonde } from '../monde/monde'
@@ -57,19 +58,59 @@ export function slug(texte: string): string {
 const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
 /**
- * The reference notions: every state known by the territories script, and
- * today's countries. Ids are made from French names; when two states share a
- * name, the later ones get their Wikidata id appended ("royaume-d-italie-q172579").
+ * The reference notions: the periods and events of the world timeline, every
+ * state known by the territories script, and today's countries. Timeline ids
+ * are written by hand; the others are made from French names, and when two
+ * states share a name, the later ones get their Wikidata id appended
+ * ("royaume-d-italie-q172579"). A state that is also a period of the timeline
+ * is one notion, under the timeline's id.
  */
 export function notionsDeReference(
   territoires: DonneesTerritoires | undefined,
   monde: DonneesMonde | undefined,
+  frise?: DonneesFrise,
 ): Notion[] {
   const notions: Notion[] = []
   const pris = new Set<string>()
   const parQ = new Map<string, Notion>()
 
+  for (const p of frise?.periodes ?? []) {
+    const notion: Notion = {
+      id: p.id,
+      titre: p.nom,
+      type: p.type === 'etat' ? 'etat' : 'periode',
+      debut: p.debut,
+      fin: p.fin ?? undefined,
+      approx: p.approx,
+      origine: 'reference',
+      wikidata: p.wikidata,
+      relations: [
+        ...(p.suite ? [{ type: 'successeur-de' as const, vers: p.suite }] : []),
+        ...(p.parent ? [{ type: 'partie-de' as const, vers: p.parent }] : []),
+      ],
+    }
+    notions.push(notion)
+    pris.add(p.id)
+    if (p.wikidata && !parQ.has(p.wikidata)) parQ.set(p.wikidata, notion)
+  }
+  for (const e of frise?.evenements ?? []) {
+    if (pris.has(e.id)) continue
+    notions.push({
+      id: e.id,
+      titre: e.nom,
+      type: 'evenement',
+      debut: e.debut,
+      fin: e.fin,
+      approx: e.approx,
+      origine: 'reference',
+      wikidata: e.wikidata,
+      relations: [],
+    })
+    pris.add(e.id)
+  }
+
   function ajouter(q: string, nom: string, debut?: number, fin?: number) {
+    if (parQ.has(q)) return
     let id = slug(nom) || q.toLowerCase()
     if (pris.has(id)) id = `${id}-${q.toLowerCase()}`
     pris.add(id)
@@ -101,7 +142,10 @@ export function notionsDeReference(
     const notion = parQ.get(q)!
     for (const precedent of e.remplace ?? []) {
       const vers = parQ.get(precedent)
-      if (vers && vers !== notion) notion.relations.push({ type: 'successeur-de', vers: vers.id })
+      const deja = notion.relations.some((r) => r.type === 'successeur-de' && r.vers === vers?.id)
+      if (vers && vers !== notion && !deja) {
+        notion.relations.push({ type: 'successeur-de', vers: vers.id })
+      }
     }
   }
   return notions

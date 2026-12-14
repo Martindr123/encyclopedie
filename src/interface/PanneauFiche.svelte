@@ -7,7 +7,9 @@
   import { rendreMarkdown } from '../fiches/markdown'
   import { LIBELLES_TYPES, libelleTheme, type FicheIndex } from '../fiches/modele'
   import { formaterPeriode } from '../fiches/periode'
+  import type { DonneesFrise } from '../frise/modele'
   import type { Graphe } from '../notions/notions'
+  import ContexteEpoque from './ContexteEpoque.svelte'
   import Panneau from './Panneau.svelte'
   import Rattachements from './Rattachements.svelte'
 
@@ -15,11 +17,17 @@
     fiche: FicheIndex
     depot: DepotFiches
     graphe: Graphe
+    /** The world timeline: when this fiche is about one of its periods or events. */
+    frise?: DonneesFrise
+    annee: number
     onouvrir: (id: string) => void
     onfermer: () => void
   }
 
-  let { fiche, depot, graphe, onouvrir, onfermer }: Props = $props()
+  let { fiche, depot, graphe, frise, annee, onouvrir, onfermer }: Props = $props()
+
+  const periodeFrise = $derived(frise?.periodes.find((p) => p.id === fiche.id))
+  const evenementFrise = $derived(frise?.evenements.find((e) => e.id === fiche.id))
 
   // The text is loaded when the fiche opens (it is not kept in memory).
   let corps: string | undefined = $state()
@@ -110,6 +118,24 @@
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- my own fiches, see fiches/markdown.ts -->
   <div class="texte" onclick={clicTexte} role="presentation">{@html html}</div>
 
+  {#if frise && (periodeFrise || evenementFrise)}
+    {#if periodeFrise?.essentiel.length}
+      <details class="essentiel-app">
+        <summary>L'essentiel, selon la frise</summary>
+        <ul>
+          {#each periodeFrise.essentiel as phrase, i (i)}<li>{phrase}</li>{/each}
+        </ul>
+      </details>
+    {/if}
+    <ContexteEpoque
+      donnees={frise}
+      periode={periodeFrise}
+      evenement={evenementFrise}
+      {annee}
+      {onouvrir}
+    />
+  {/if}
+
   <Rattachements id={fiche.id} {graphe} {onouvrir} />
 
   {#if relieesA.length}
@@ -139,6 +165,27 @@
 </Panneau>
 
 <style>
+  .essentiel-app {
+    margin-top: 1.3rem;
+  }
+  .essentiel-app summary {
+    width: fit-content;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--texte-doux);
+    cursor: pointer;
+  }
+  .essentiel-app ul {
+    margin: 0.55rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.45rem;
+    font-family: var(--police-titre);
+    line-height: 1.5;
+  }
+
   .pastille {
     flex: none;
     width: 9px;

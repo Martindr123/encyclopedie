@@ -15,7 +15,12 @@
   import CurseurDate from './interface/CurseurDate.svelte'
   import Menu from './interface/Menu.svelte'
   import PanneauFiche from './interface/PanneauFiche.svelte'
-  import PanneauNotion from './interface/PanneauNotion.svelte'
+  import BasculeVue from './interface/BasculeVue.svelte'
+  import Frise from './interface/Frise.svelte'
+  import PanneauEpoque from './interface/PanneauEpoque.svelte'
+  import type { VueCarte } from './frise/contexte'
+  import { regionDe, type DonneesFrise, type MarqueFiche } from './frise/modele'
+  import { COULEURS_TYPES } from './fiches/couleurs'
   import { creerGraphe, notionDeFiche, notionsDeReference } from './notions/notions'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
   import Quiz from './interface/Quiz.svelte'
@@ -24,7 +29,7 @@
   import { suivreConnexion } from './lib/connexion.svelte'
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
   import { suivreMisesAJour } from './lib/miseAJour.svelte'
-  import { ecrireAdresse, lireAdresse } from './onglets/adresse'
+  import { ecrireAdresse, lireAdresse, type Vue } from './onglets/adresse'
   import type { IdOnglet } from './onglets/onglets'
   import { DEBUT, FIN } from './temps/echelle'
   import {
@@ -42,6 +47,9 @@
   // the browser's back button goes back to the previous fiche.
   const depart = lireAdresse(location.hash)
   let onglet: IdOnglet = $state(depart.onglet)
+  // The History tab is seen on the map or on the timeline.
+  let vueChoisie: Vue = $state(depart.vue ?? 'carte')
+  const vue: Vue = $derived(onglet === 'histoire' ? vueChoisie : 'carte')
 
   // The app opens on today's world.
   let annee = $state(FIN)
@@ -82,6 +90,15 @@
     .then((r) => r.json())
     .then((d: DonneesTerritoires) => (territoires = d))
     .catch(() => console.warn('Fiches des territoires indisponibles'))
+
+  // The world timeline: periods, events, what to remember (donnees/frise/).
+  let frise: DonneesFrise | undefined = $state()
+  fetch(`${import.meta.env.BASE_URL}donnees/frise/frise.json`)
+    .then((r) => r.json())
+    .then((d: DonneesFrise) => (frise = d))
+    .catch(() => console.warn('Frise indisponible'))
+  const periodeParId = $derived(new Map(frise?.periodes.map((p) => [p.id, p])))
+  const evenementParId = $derived(new Map(frise?.evenements.map((e) => [e.id, e])))
 
   // Today's countries and capitals (Natural Earth).
   let monde: DonneesMonde | undefined = $state()
@@ -182,17 +199,44 @@
   const nombreDeFiches = $derived(new Set(reperes.map((r) => r.id)).size)
 
   // The open fiche, from the address.
-  const idDepuisAdresse = () => lireAdresse(location.hash).fiche ?? ''
   let idOuvert = $state(depart.fiche ?? '')
   const ficheOuverte = $derived(depot.parId.get(idOuvert))
 
   // Every notion the app knows: the reference layer (states, countries) and my
   // fiches, in one network of typed links.
   const fichesNotions = depot.fiches.map(notionDeFiche)
-  const graphe = $derived(creerGraphe(notionsDeReference(territoires, monde), fichesNotions))
+  const graphe = $derived(creerGraphe(notionsDeReference(territoires, monde, frise), fichesNotions))
   /** An open notion that is not one of my fiches (a state from Wikidata…). */
   const notionOuverte = $derived(ficheOuverte ? undefined : graphe.parId.get(idOuvert))
   let cible: Cible | undefined = $state()
+  /** Asks the timeline to bring a period, an event or a fiche into view. */
+  let focusFrise: { id: string; demande: number } | undefined = $state()
+
+  // My dated fiches on the timeline, in the lane of their place (or of their state).
+  const marques: MarqueFiche[] = $derived.by(() => {
+    if (!frise) return []
+    return depot.fiches.flatMap((f) => {
+      if (f.debut === undefined) return []
+      const coords = f.lieux.find((l) => l.coords)?.coords
+      const etat = f.relations
+        .filter((r) => r.type === 'etats')
+        .map((r) => graphe.trouver(r.vers)?.id)
+        .find((id) => id && periodeParId.has(id))
+      const region =
+        (coords && regionDe(frise!, coords)) ?? (etat && periodeParId.get(etat)?.region)
+      if (!region || periodeParId.has(f.id) || evenementParId.has(f.id)) return []
+      return [
+        {
+          id: f.id,
+          titre: f.titre,
+          couleur: COULEURS_TYPES[f.type],
+          debut: f.debut,
+          fin: f.fin,
+          region,
+        },
+      ]
+    })
+  })
 
   /**
    * Brings a fiche into view: if it is not visible at the current year, the date
@@ -221,27 +265,62 @@
       }
       garderPays = false
       onglet = nouvel
-      idOuvert = idDepuisAdresse()
-      if (idOuvert) montrer(idOuvert, false)
+      const adresse = lireAdresse(location.hash)
+      vueChoisie = adresse.vue ?? 'carte'
+      idOuvert = adresse.fiche ?? ''
+      if (idOuvert && vue === 'frise') {
+        // Tapped on the timeline: it is already in view, the timeline stays still.
+        if (idOuvert !== ouvertSurLaFrise) focusFrise = { id: idOuvert, demande: Date.now() }
+      } else if (idOuvert) montrer(idOuvert, false)
+      ouvertSurLaFrise = ''
     }
     window.addEventListener('hashchange', suivre)
     return () => window.removeEventListener('hashchange', suivre)
   })
 
   // A fiche in the address at startup (shared link, reload).
-  if (depart.fiche) montrer(depart.fiche, false)
+  if (depart.fiche && depart.vue === 'frise') focusFrise = { id: depart.fiche, demande: 0 }
+  else if (depart.fiche) montrer(depart.fiche, false)
 
-  /** Opens a fiche, from a marker on the map or from a link in a fiche. */
+  /** A fiche opened by a tap on the timeline (it needs no moving). */
+  let ouvertSurLaFrise = ''
+
+  /** Opens a fiche, from a marker on the map or the timeline, or from a link in a fiche. */
   function ouvrirFiche(id: string, depuisLaCarte = false) {
     if (!depot.parId.has(id) && !graphe.parId.has(id)) return
     territoire = null
-    if (!depuisLaCarte) montrer(id, true)
-    location.hash = ecrireAdresse({ onglet, fiche: id })
+    // On the timeline, the change of address brings it into view.
+    if (vue === 'frise') ouvertSurLaFrise = depuisLaCarte ? id : ''
+    else if (!depuisLaCarte) montrer(id, true)
+    location.hash = ecrireAdresse({ onglet, vue, fiche: id })
   }
 
   function fermerFiche() {
-    history.pushState(null, '', location.pathname + location.search + ecrireAdresse({ onglet }))
+    history.pushState(
+      null,
+      '',
+      location.pathname + location.search + ecrireAdresse({ onglet, vue }),
+    )
     idOuvert = ''
+  }
+
+  /** Map or timeline: the open fiche stays open. */
+  function choisirVue(v: Vue) {
+    if (v === vue) return
+    if (v === 'carte') isoOuvert = null
+    location.hash = ecrireAdresse({ onglet, vue: v, fiche: idOuvert || undefined })
+  }
+
+  /** "Voir sur la carte" from a period or an event: its year, its place. */
+  function voirSurLaCarte(lieu: VueCarte) {
+    annee = Math.min(FIN, Math.max(DEBUT, lieu.annee))
+    if (lieu.zone || lieu.coords)
+      cible = { coords: lieu.coords, zone: lieu.zone, demande: Date.now() }
+    location.hash = ecrireAdresse({ onglet: 'histoire', fiche: idOuvert || undefined })
+  }
+
+  function voirSurLaFrise(id: string) {
+    location.hash = ecrireAdresse({ onglet: 'histoire', vue: 'frise', fiche: id })
   }
 
   // --- Country fiche: the timeline of the country under a tap ---------------
@@ -265,10 +344,12 @@
   /** The country shown: tapped on the map, or opened as a notion (from a link). */
   const paysAffiche = $derived.by(() => {
     if (ficheOuverte) return undefined
+    // A period of the timeline (France since 1792…) opens as a period.
+    if (notionOuverte && periodeParId.has(notionOuverte.id)) return undefined
     if (notionOuverte?.wikidata) return paysParWikidata.get(notionOuverte.wikidata)
     return isoOuvert ? paysParIso.get(isoOuvert) : undefined
   })
-  const frise = $derived(
+  const friseDuPays = $derived(
     paysAffiche && lignees
       ? construireFrise(lignees[paysAffiche.iso] ?? [], territoires, paysAffiche)
       : [],
@@ -277,7 +358,7 @@
   const fichesDuPays = $derived.by(() => {
     if (!paysAffiche) return []
     const forme = formesPays.find((f) => f.properties?.iso === paysAffiche.iso)
-    const etats = new Set(frise.map((p) => p.entite?.id).filter(Boolean))
+    const etats = new Set(friseDuPays.map((p) => p.entite?.id).filter(Boolean))
     return depot.fiches
       .filter(
         (f) =>
@@ -364,7 +445,24 @@
   />
 
   <h1 class="visuellement-cache">Encyclopédie</h1>
-  <Menu {onglet} enLigne={connexion.enLigne} {horsLigne} {miseAJour} onchoisir={choisirOnglet} />
+  <Menu {onglet} enLigne={connexion.enLigne} {horsLigne} {miseAJour} onchoisir={choisirOnglet}>
+    {#if onglet === 'histoire'}<BasculeVue {vue} onchoisir={choisirVue} />{/if}
+  </Menu>
+
+  {#if vue === 'frise'}
+    {#if frise}
+      <Frise
+        donnees={frise}
+        bind:annee
+        {marques}
+        selection={idOuvert || undefined}
+        focus={focusFrise}
+        onouvrir={(id) => ouvrirFiche(id, true)}
+      />
+    {:else}
+      <p class="erreur">Chargement de la frise…</p>
+    {/if}
+  {/if}
 
   {#if erreur}
     <p class="erreur">Impossible de charger la liste des frontières.</p>
@@ -372,7 +470,7 @@
 
   {#if onglet === 'geographie'}
     {#if !territoire && !paysAffiche}<Quiz {jeu} pays={monde?.pays ?? []} />{/if}
-  {:else}
+  {:else if vue === 'carte'}
     <CurseurDate bind:annee {instantanes} {actuel} {nombreDeFiches} />
   {/if}
 
@@ -381,13 +479,16 @@
       fiche={ficheOuverte}
       {depot}
       {graphe}
+      {frise}
+      annee={anneeAffichee}
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}
     />
   {:else if paysAffiche}
     <PanneauPays
       pays={paysAffiche}
-      {frise}
+      frise={friseDuPays}
+      monde={frise}
       fiches={fichesDuPays}
       annee={anneeAffichee}
       {ici}
@@ -397,11 +498,19 @@
       onfermer={fermerPays}
     />
   {:else if notionOuverte}
-    <PanneauNotion
+    <PanneauEpoque
       notion={notionOuverte}
+      periode={periodeParId.get(notionOuverte.id)}
+      evenement={evenementParId.get(notionOuverte.id)}
       entite={notionOuverte.wikidata ? territoires?.entites[notionOuverte.wikidata] : undefined}
+      {frise}
       {graphe}
+      fiches={depot.fiches}
+      annee={anneeAffichee}
+      {vue}
       onouvrir={(id) => ouvrirFiche(id)}
+      onvoircarte={voirSurLaCarte}
+      onvoirfrise={voirSurLaFrise}
       onfermer={fermerFiche}
     />
   {:else if territoire}
@@ -426,6 +535,9 @@
 
   /* Wide screens: the open fiche takes the right side; the rest moves aside. */
   @media (min-width: 900px) {
+    .avec-panneau :global(.frise) {
+      right: calc(var(--largeur-panneau) + 1.5rem);
+    }
     .avec-panneau :global(.curseur) {
       left: calc((100% - var(--largeur-panneau) - 1rem) / 2);
       width: min(44rem, calc(100% - var(--largeur-panneau) - 3rem));

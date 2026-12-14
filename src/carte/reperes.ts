@@ -15,7 +15,10 @@ export interface RepereFiche {
 
 /** Where to move the map, e.g. when a fiche is opened from a link. */
 export interface Cible {
-  coords: [number, number]
+  /** A place to fly to… */
+  coords?: [number, number]
+  /** …or a frame to show whole: [west, south, east, north]. */
+  zone?: [number, number, number, number]
   /** Changes on every request, so asking twice for the same place still moves. */
   demande: number
 }
