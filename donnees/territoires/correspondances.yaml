@@ -105,7 +105,8 @@ Thule: ignorer
 
 # Grands États des frises des pays, que la recherche automatique manquait.
 USSR: Q15180 # Union soviétique
-White Russia: Q2895 # RSS de Biélorussie
+# Sur la carte de 1930, l'Union soviétique entière porte ce nom.
+White Russia: Q15180 # Union soviétique
 Roman Republic: Q17167 # République romaine
 Rome (Diocletianus): Q2277 # Empire romain (tétrarchie)
 Rome (Maximian): Q2277
@@ -121,3 +122,16 @@ Yugoslavia:
     wikidata: Q191077 # royaume de Yougoslavie
   - depuis: 1945
     wikidata: Q83286 # Yougoslavie socialiste
+
+# Liens automatiques erronés, corrigés à la main.
+USA: Q30 # États-Unis (et non l'armée de terre américaine)
+Castille: Q179293 # royaume de Castille (et non l'auberge de Malte)
+China: Q13426199 # république de Chine (1912-1949)
+Cantia: Q328818 # royaume de Kent
+Delaware: ignorer # le peuple lenape, pas la colonie
+Imperial Japan (Fujiwara): Q17 # Japon (et non une anthologie de poésie)
+Jin: # et non la province du Shanxi
+  - jusqua: 1000
+    wikidata: Q7352 # dynastie Jin (266-420)
+  - depuis: 1001
+    wikidata: Q5066 # dynastie Jin des Jurchen (1115-1234)
