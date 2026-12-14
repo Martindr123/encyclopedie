@@ -20,6 +20,10 @@ export interface Entite {
   debut?: number
   fin?: number
   capitales: Capitale[]
+  /** Wikidata ids of the states it replaced (P1365). */
+  remplace?: string[]
+  /** Wikidata ids of the states that replaced it (P1366). */
+  remplacePar?: string[]
 }
 
 /** Which entity a name of the border maps stands for, possibly per period. */

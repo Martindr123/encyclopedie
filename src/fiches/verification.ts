@@ -1,9 +1,9 @@
 // Checks that hold across fiches: unique ids and links that lead somewhere.
 
 import { liensSortants } from './liens'
-import type { Fiche } from './modele'
+import type { FicheIndex } from './modele'
 
-export function verifierEnsemble(fiches: Fiche[]): string[] {
+export function verifierEnsemble(fiches: FicheIndex[]): string[] {
   const erreurs: string[] = []
   const ids = new Set<string>()
   for (const f of fiches) {

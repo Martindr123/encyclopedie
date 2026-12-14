@@ -5,30 +5,44 @@
   import type { DepotFiches } from '../fiches/depot'
   import { liensSortants } from '../fiches/liens'
   import { rendreMarkdown } from '../fiches/markdown'
-  import { LIBELLES_TYPES, libelleTheme, type Fiche } from '../fiches/modele'
+  import { LIBELLES_TYPES, libelleTheme, type FicheIndex } from '../fiches/modele'
   import { formaterPeriode } from '../fiches/periode'
+  import type { Graphe } from '../notions/notions'
   import Panneau from './Panneau.svelte'
+  import Rattachements from './Rattachements.svelte'
 
   interface Props {
-    fiche: Fiche
+    fiche: FicheIndex
     depot: DepotFiches
+    graphe: Graphe
     onouvrir: (id: string) => void
     onfermer: () => void
   }
 
-  let { fiche, depot, onouvrir, onfermer }: Props = $props()
+  let { fiche, depot, graphe, onouvrir, onfermer }: Props = $props()
 
-  const html = $derived(rendreMarkdown(fiche.corps, (id) => depot.parId.get(id)?.titre))
+  // The text is loaded when the fiche opens (it is not kept in memory).
+  let corps: string | undefined = $state()
+  $effect(() => {
+    const id = fiche.id
+    corps = undefined
+    void depot.chargerCorps(id).then((texte) => {
+      if (fiche.id === id) corps = texte
+    })
+  })
+  const html = $derived(
+    corps === undefined ? '' : rendreMarkdown(corps, (id) => graphe.trouver(id)?.titre),
+  )
   const periode = $derived(formaterPeriode(fiche))
   const relieesA = $derived(
     liensSortants(fiche)
       .map((id) => depot.parId.get(id))
-      .filter((f): f is Fiche => !!f),
+      .filter((f): f is FicheIndex => !!f),
   )
   const citeePar = $derived(
     (depot.retroliens.get(fiche.id) ?? [])
       .map((id) => depot.parId.get(id))
-      .filter((f): f is Fiche => !!f),
+      .filter((f): f is FicheIndex => !!f),
   )
 
   // Links inside the Markdown text open fiches in the app.
@@ -40,7 +54,7 @@
   }
 </script>
 
-{#snippet listeFiches(fiches: Fiche[])}
+{#snippet listeFiches(fiches: FicheIndex[])}
   <ul class="liste-fiches">
     {#each fiches as f (f.id)}
       <li>
@@ -95,6 +109,8 @@
 
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- my own fiches, see fiches/markdown.ts -->
   <div class="texte" onclick={clicTexte} role="presentation">{@html html}</div>
+
+  <Rattachements id={fiche.id} {graphe} {onouvrir} />
 
   {#if relieesA.length}
     <section>

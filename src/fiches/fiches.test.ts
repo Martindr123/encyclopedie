@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { indexer } from './dossier'
 import { calculerRetroliens, liensDuCorps } from './liens'
 import { lireFiche } from './lecture'
 import type { Fiche } from './modele'
@@ -37,6 +38,7 @@ function fiche(id: string, autres: Partial<Fiche> = {}): Fiche {
     regions: [],
     importance: 3,
     liens: [],
+    relations: [],
     images: [],
     sources: [],
     corps: '',
@@ -51,6 +53,17 @@ describe('lireFiche', () => {
     expect(f?.titre).toBe('Concile de Nicée')
     expect(f?.lieux[0].coords).toEqual([29.72, 40.43])
     expect(f?.corps).toContain('Réuni par')
+  })
+
+  it('reads typed links, written as ids or as Obsidian links', () => {
+    const texte = exemple.replace(
+      'liens: [constantin-ier]',
+      'liens: [constantin-ier]\netats: ["[[empire-romain]]"]\nmouvements: [paleochretien]',
+    )
+    expect(lireFiche('concile-de-nicee.md', texte).fiche?.relations).toEqual([
+      { type: 'etats', vers: 'empire-romain' },
+      { type: 'mouvements', vers: 'paleochretien' },
+    ])
   })
 
   it('reports problems without throwing', () => {
@@ -82,13 +95,13 @@ describe('liens', () => {
       fiche('c', { corps: 'Cite [[b]] et [[a]].' }),
       fiche('b'),
     ]
-    const r = calculerRetroliens(fiches)
+    const r = calculerRetroliens(fiches.map(indexer))
     expect(r.get('b')).toEqual(['a', 'c'])
     expect(r.get('a')).toEqual(['c'])
   })
 
   it('flags broken links and duplicate ids', () => {
-    const erreurs = verifierEnsemble([fiche('a', { liens: ['zzz'] }), fiche('a')])
+    const erreurs = verifierEnsemble([fiche('a', { liens: ['zzz'] }), fiche('a')].map(indexer))
     expect(erreurs).toContain('id en double : a')
     expect(erreurs.join()).toMatch(/zzz/)
   })

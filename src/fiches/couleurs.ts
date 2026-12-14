@@ -11,4 +11,6 @@ export const COULEURS_TYPES: Record<TypeFiche, string> = {
   lieu: '#2e8582',
   periode: '#7a6650',
   voyage: '#c44f80',
+  etat: '#9a5b2e',
+  mouvement: '#5a6fb0',
 }

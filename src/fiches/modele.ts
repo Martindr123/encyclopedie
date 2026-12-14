@@ -1,6 +1,8 @@
 // The "fiche": one Markdown file in contenu/ with a YAML header.
 // Every view (map, timeline, graph, review) is a view on these fiches.
 
+import type { Relation } from '../notions/relations'
+
 export const TYPES = [
   'evenement',
   'personne',
@@ -10,6 +12,8 @@ export const TYPES = [
   'lieu',
   'periode',
   'voyage',
+  'etat',
+  'mouvement',
 ] as const
 
 export type TypeFiche = (typeof TYPES)[number]
@@ -24,6 +28,8 @@ export const LIBELLES_TYPES: Record<TypeFiche, string> = {
   lieu: 'Lieu',
   periode: 'Période',
   voyage: 'Voyage',
+  etat: 'État',
+  mouvement: 'Mouvement',
 }
 
 export interface Lieu {
@@ -56,10 +62,21 @@ export interface Fiche {
   importance: 1 | 2 | 3 | 4 | 5
   /** Links declared in the header. */
   liens: string[]
+  /** Typed links declared in the header (etats, mouvements, auteurs…). */
+  relations: Relation[]
   images: ImageFiche[]
   sources: string[]
   /** Markdown body. */
   corps: string
+}
+
+/**
+ * What the app keeps in memory for every fiche: all but the text, which is
+ * loaded when the fiche is opened (the app stays light with many fiches).
+ */
+export type FicheIndex = Omit<Fiche, 'corps'> & {
+  /** Fiches linked from the text ([[id]]), known without loading it. */
+  liensTexte: string[]
 }
 
 /** French labels of the usual themes; other themes are shown capitalised. */

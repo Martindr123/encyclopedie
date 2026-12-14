@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { indexer, lireDossier } from './src/fiches/dossier'
 
 // Map data lives in donnees/ and fiche images in contenu/medias/ (outside src/ and
 // public/, as the project brief asks). This small plugin serves them in dev and
@@ -50,6 +51,38 @@ function servirDonnees(): Plugin {
   }
 }
 
+// The fiches of contenu/: their light index (everything but the text) becomes
+// the module 'virtual:fiches', read at startup. Texts are loaded when a fiche
+// is opened (src/fiches/depot.ts).
+function indexFiches(): Plugin {
+  const ID = 'virtual:fiches'
+  const RESOLU = '\0virtual:fiches'
+  return {
+    name: 'index-fiches',
+    resolveId: (id) => (id === ID ? RESOLU : undefined),
+    load(id) {
+      if (id !== RESOLU) return
+      const fichiers = Object.fromEntries(
+        readdirSync('contenu')
+          .filter((nom) => nom.endsWith('.md'))
+          .map((nom) => [`/contenu/${nom}`, readFileSync(join('contenu', nom), 'utf8')]),
+      )
+      const { fiches, erreurs } = lireDossier(fichiers)
+      return `export const index = ${JSON.stringify(fiches.map(indexer))}\nexport const erreurs = ${JSON.stringify(erreurs)}\n`
+    },
+    // In development, an edited, added or removed fiche reloads the page.
+    configureServer(serveur) {
+      serveur.watcher.add('contenu')
+      serveur.watcher.on('all', (_, chemin) => {
+        if (!/[\\/]contenu[\\/][^\\/]+\.md$/.test(chemin)) return
+        const module = serveur.moduleGraph.getModuleById(RESOLU)
+        if (module) serveur.moduleGraph.invalidateModule(module)
+        serveur.ws.send({ type: 'full-reload' })
+      })
+    },
+  }
+}
+
 // Borders of history (about 6 MB) are not part of the first download: the app
 // starts offline with its light shell, then stores the borders one file at a
 // time in the background (src/lib/horsLigne.svelte.ts). Their cache is named
@@ -72,6 +105,7 @@ export default defineConfig(({ command, isPreview }) => ({
   plugins: [
     svelte(),
     servirDonnees(),
+    indexFiches(),
     VitePWA({
       // A new version is downloaded in the background and used the next time the
       // app is opened: no reload while it is in use (that felt like lag on iPhone).

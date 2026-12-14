@@ -11,6 +11,8 @@
   import CurseurDate from './interface/CurseurDate.svelte'
   import Menu from './interface/Menu.svelte'
   import PanneauFiche from './interface/PanneauFiche.svelte'
+  import PanneauNotion from './interface/PanneauNotion.svelte'
+  import { creerGraphe, notionDeFiche, notionsDeReference } from './notions/notions'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
   import Quiz from './interface/Quiz.svelte'
   import { creerJeu } from './quiz/jeu.svelte'
@@ -166,6 +168,13 @@
   const idDepuisAdresse = () => lireAdresse(location.hash).fiche ?? ''
   let idOuvert = $state(depart.fiche ?? '')
   const ficheOuverte = $derived(depot.parId.get(idOuvert))
+
+  // Every notion the app knows: the reference layer (states, countries) and my
+  // fiches, in one network of typed links.
+  const fichesNotions = depot.fiches.map(notionDeFiche)
+  const graphe = $derived(creerGraphe(notionsDeReference(territoires, monde), fichesNotions))
+  /** An open notion that is not one of my fiches (a state from Wikidata…). */
+  const notionOuverte = $derived(ficheOuverte ? undefined : graphe.parId.get(idOuvert))
   let cible: Cible | undefined = $state()
 
   /**
@@ -205,7 +214,7 @@
 
   /** Opens a fiche, from a marker on the map or from a link in a fiche. */
   function ouvrirFiche(id: string, depuisLaCarte = false) {
-    if (!depot.parId.has(id)) return
+    if (!depot.parId.has(id) && !graphe.parId.has(id)) return
     territoire = null
     if (!depuisLaCarte) montrer(id, true)
     location.hash = ecrireAdresse({ onglet, fiche: id })
@@ -245,7 +254,7 @@
   ]
 </script>
 
-<div class="app" class:avec-panneau={!!ficheOuverte || !!territoire}>
+<div class="app" class:avec-panneau={!!ficheOuverte || !!notionOuverte || !!territoire}>
   <Carte
     {frontieres}
     {capitales}
@@ -280,6 +289,14 @@
     <PanneauFiche
       fiche={ficheOuverte}
       {depot}
+      {graphe}
+      onouvrir={(id) => ouvrirFiche(id)}
+      onfermer={fermerFiche}
+    />
+  {:else if notionOuverte}
+    <PanneauNotion
+      notion={notionOuverte}
+      {graphe}
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}
     />

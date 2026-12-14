@@ -4,6 +4,8 @@
 
 import type { Fiche } from './modele'
 
+type Dates = Pick<Fiche, 'debut' | 'fin' | 'importance'>
+
 /** Years of visibility before and after a fiche's dates, by importance (1 to 5). */
 export const MARGES = { 1: 10, 2: 20, 3: 40, 4: 70, 5: 100 } as const
 
@@ -15,7 +17,7 @@ export const MARGES = { 1: 10, 2: 20, 3: 40, 4: 70, 5: 100 } as const
 export const ZOOM_MINIMUM = { 1: 6, 2: 5.5, 3: 5, 4: 4.5, 5: 4 } as const
 
 /** Distance in years between a year and a fiche's dates (0 inside them). */
-export function distanceTemporelle(fiche: Fiche, annee: number): number | undefined {
+export function distanceTemporelle(fiche: Dates, annee: number): number | undefined {
   if (fiche.debut === undefined) return undefined
   const fin = fiche.fin ?? fiche.debut
   if (annee < fiche.debut) return fiche.debut - annee
@@ -27,7 +29,7 @@ export function distanceTemporelle(fiche: Fiche, annee: number): number | undefi
  * Opacity of a fiche at a year: 1 within its dates, down to 0.3 at the edge of
  * its margin, undefined when it is not shown (out of range, or undated).
  */
-export function presence(fiche: Fiche, annee: number): number | undefined {
+export function presence(fiche: Dates, annee: number): number | undefined {
   const distance = distanceTemporelle(fiche, annee)
   if (distance === undefined) return undefined
   const marge = MARGES[fiche.importance]

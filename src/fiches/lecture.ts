@@ -2,6 +2,7 @@
 // thrown, so one broken file does not stop the whole app.
 
 import { parse } from 'yaml'
+import { TYPES_RELATIONS, idDeReference, type Relation } from '../notions/relations'
 import { TYPES, type Fiche, type ImageFiche, type Lieu, type TypeFiche } from './modele'
 
 export interface Lecture {
@@ -85,6 +86,10 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
     })
   }
 
+  const relations: Relation[] = TYPES_RELATIONS.flatMap((type) =>
+    liste(entete[type]).map((v) => ({ type, vers: idDeReference(v) })),
+  )
+
   const importance = Number(entete.importance)
   const importanceValide = [1, 2, 3, 4, 5].includes(importance)
   if (!importanceValide) erreurs.push(`${nomFichier} : importance attendue entre 1 et 5`)
@@ -102,7 +107,8 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
       themes: liste(entete.themes),
       regions: liste(entete.regions),
       importance: (importanceValide ? importance : 3) as Fiche['importance'],
-      liens: liste(entete.liens),
+      liens: liste(entete.liens).map(idDeReference),
+      relations,
       images,
       sources: liste(entete.sources),
       corps: morceaux[2].trim(),
