@@ -7,6 +7,7 @@ C'est une web app installable (PWA) qui fonctionne hors ligne, sur Mac comme sur
 ## Ce que fait l'app
 
 - **Histoire** : la carte du monde, ouverte sur 2026, avec un curseur de date qui montre les frontières de chaque époque et les capitales. Un clic sur un pays ouvre sa **frise** : les États qui se sont succédé sur sa capitale, du plus récent au plus ancien, avec mes fiches placées dans chaque période.
+- **Frise du monde** (bouton Carte | Frise de l'onglet Histoire) : un couloir par grande région, de 3500 av. J.-C. à aujourd'hui, avec les civilisations, les États et les grands événements. On glisse pour avancer dans le temps, on pince ou on fait défiler pour zoomer : les dynasties et les petits États apparaissent au zoom. « Pendant ce temps-là… » montre ce qui existait ailleurs à l'année choisie. Chaque période a sa fiche : l'essentiel à retenir, ses capitales, ses repères, ses souverains, ce qui existait ailleurs, mes fiches, et un bouton pour la voir sur la carte.
 - **Géographie** : les pays d'aujourd'hui et un **quiz des capitales**, continent par continent (3 essais, 3, 2 ou 1 point, chrono et records).
 - **Fiches** : mes notes Markdown de `contenu/`, reliées entre elles et aux États par des liens typés (`etats`, `mouvements`, `auteurs`, `partie-de`, `successeur-de`). Le détail est dans [CLAUDE.md](CLAUDE.md).
 
@@ -30,6 +31,7 @@ Autres commandes utiles :
 | `npm run format`                                          | Met le code en forme (le dossier `contenu/` n'est jamais modifié) |
 | `npm test`                                                | Lance les tests                                                   |
 | `npm run donnees`, `npm run monde`, `npm run territoires` | Régénèrent les données de `donnees/` (voir `scripts/README.md`)   |
+| `npm run frise`                                           | Prépare la frise du monde depuis `donnees/frise/*.yaml`           |
 
 Le hors-ligne ne fonctionne qu'avec la version construite : `npm run build`, puis `npm run preview`, puis ouvrir http://localhost:4173/encyclopedie/.
 

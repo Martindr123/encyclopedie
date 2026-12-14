@@ -42,7 +42,31 @@ npm run territoires
 
 **Noms en français** : les cartes nomment les territoires en anglais. Un territoire relié à Wikidata prend le nom français de son entité ; pour les autres, la table `donnees/territoires/noms.yaml` (faite à la main) donne le nom français, recopié par le script dans `territoires.json`. Les noms que les peuples se donnent eux-mêmes restent tels quels.
 
-Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir.
+Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir. Les fonctions qui interrogent Wikidata et Wikipédia sont partagées avec le script de la frise, dans `wikimedia.mjs`.
+
+## `preparer-frise.mjs` : la frise du monde
+
+```bash
+npm run frise
+```
+
+La frise du monde part de fichiers écrits à la main, dans `donnees/frise/` :
+
+- `regions.yaml` : les huit couloirs de la frise (Europe, Proche-Orient, Asie du Sud…), leur couleur, les cadres géographiques qui servent à placer mes fiches dans le bon couloir, et les grandes ères de la bande du haut ;
+- `periodes/<region>.yaml` : les civilisations, États et périodes de chaque région, avec leurs dates, leur niveau de zoom (1 : toujours visible, 2 : au zoom, 3 : dynasties et sous-périodes), leur parent, l'État qu'ils suivent, et « l'essentiel » à retenir en quelques phrases ;
+- `evenements.yaml` : les grands événements (batailles, traités, inventions, révolutions).
+
+Le format est expliqué en tête de chaque fichier. Le script vérifie ces fichiers (identifiants uniques, dates sans année 0, parents connus…), puis, pour chaque période et chaque événement :
+
+1. trouve son entité Wikidata à partir du titre de son article Wikipédia en français ;
+2. récupère ses capitales datées et leurs coordonnées, ses souverains ou chefs d'État, et les événements notables que Wikidata lui rattache (au plus 12, parmi ceux qui ont un article en français) ;
+3. pour une période qui figure sur les cartes historiques, cherche l'instantané où elle est la plus étendue, pour que « Voir sur la carte » montre le bon moment et le bon cadre.
+
+Il écrit `donnees/frise/frise.json`, lu par l'app, et `donnees/frise/A-VERIFIER.md` : les articles introuvables et les dates qui s'écartent de plus de 40 ans de celles de Wikidata. À lancer après `npm run territoires`.
+
+**Retirer un repère hors sujet** : Wikidata range sous un pays des choses qui ne sont pas des événements historiques (compétitions sportives, monnaies, régions…). Le script les écarte avec la liste `HORS_SUJET`, en tête de `preparer-frise.mjs` : y ajouter un mot du nom du repère, puis relancer. Les pays actuels les plus vastes (France, Royaume-Uni, Canada…) dépassent le délai du service de requêtes : ils n'ont que les repères écrits à la main. `npm run frise -- --sans-reperes` saute cette étape, pour aller vite.
+
+**Ajouter une période** : une entrée dans le fichier de sa région, puis `npm run frise`. Une de mes fiches qui porte le même `id` qu'une période la complète : son texte s'affiche en premier, et la frise et le contexte restent.
 
 ## `preparer-monde.mjs` : pays et capitales d'aujourd'hui
 
@@ -56,7 +80,7 @@ Il écrit aussi `donnees/monde/lignees.json`, la base de la frise de chaque pays
 
 **Corriger un nom, une capitale ou un continent** : les tables en tête du script (`NOMS`, `CAPITALES_CHOISIES`, `NOMS_DE_CAPITALES`, `CONTINENTS_CHOISIS`…), puis relancer.
 
-**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`.
+**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`, puis `npm run frise`.
 
 ## `generer-icones.sh` : icônes de l'app
 

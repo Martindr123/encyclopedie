@@ -111,7 +111,7 @@ Les **onglets** (menu ☰) :
 
 Plus tard :
 
-4. **Frise en couloirs** : une bande par région ou civilisation, en parallèle (esprit de l'Histomap de 1931), et **« Pendant ce temps-là… »**.
+4. **Frise du monde** ✓ (bouton Carte | Frise de l'onglet Histoire) : un couloir par grande région, en parallèle (esprit de l'Histomap de 1931), zoom sémantique (les dynasties apparaissent au zoom) et **« Pendant ce temps-là… »**. Données écrites à la main dans `donnees/frise/` (périodes, événements, « l'essentiel »), complétées par Wikidata ; mes fiches de même `id` complètent une période.
 5. **Vue région** : l'histoire d'un lieu en couches successives.
 6. **Graphe des liens** entre fiches.
 7. **Révision** : des questions générées depuis les fiches (« Où ? », « Quand ? », « Quoi d'autre à la même époque ? »), avec répétition espacée (FSRS).
@@ -130,7 +130,7 @@ Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 - **Étape 6 — Notions et liens typés** ✓ Couche de référence + mes fiches, liens typés dans les deux sens, index léger des fiches.
 - **Étape 7 — Fiche pays en frise** ✓ Les États successifs, du plus récent au plus ancien, avec mes fiches dedans.
 - **Étape 8 — Articles, onglets Art et Théologie** : sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
-- **Étape 9 — Frise en couloirs et « Pendant ce temps-là… ».**
+- **Étape 9 — Frise en couloirs et « Pendant ce temps-là… »** ✓ Frise du monde à huit couloirs, zoom par pincement, fiches de périodes (l'essentiel, repères, souverains, ailleurs au même moment), passage carte ↔ frise.
 - **Étape 10 — Édition** : créer et modifier une fiche et ses liens depuis l'app, avec des images.
 - **Étape 11 — Révision** : questions et répétition espacée.
 - **Étape 12 — iPhone et synchronisation.**
