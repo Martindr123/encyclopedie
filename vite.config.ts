@@ -12,6 +12,7 @@ const DOSSIERS_DE_DONNEES = [
   'donnees/frontieres',
   'donnees/fond',
   'donnees/territoires',
+  'donnees/monde',
   'contenu/medias',
 ]
 // Notes for me (corrections, reports) stay in the repository, not in the app.

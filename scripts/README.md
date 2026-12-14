@@ -42,6 +42,16 @@ Pour chaque territoire important des cartes (présent dans au moins 10 instantan
 
 Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir.
 
+## `preparer-monde.mjs` : pays et capitales d'aujourd'hui
+
+```bash
+npm run monde
+```
+
+Prépare, depuis Natural Earth, les frontières actuelles (`donnees/monde/pays.geojson`, montrées sur la carte à partir de 2013) et la liste des 197 pays du quiz avec leur capitale et leur continent (`donnees/monde/pays.json`).
+
+**Corriger un nom, une capitale ou un continent** : les tables en tête du script (`NOMS`, `CAPITALES_CHOISIES`, `NOMS_DE_CAPITALES`, `CONTINENTS_CHOISIS`…), puis relancer.
+
 ## `generer-icones.sh` : icônes de l'app
 
 Voir les commentaires en tête du fichier.

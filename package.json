@@ -14,7 +14,8 @@
     "donnees": "node scripts/preparer-donnees.mjs",
     "test": "vitest run",
     "verifier-fiches": "vitest run src/fiches/contenu.test.ts",
-    "territoires": "node scripts/preparer-territoires.mjs"
+    "territoires": "node scripts/preparer-territoires.mjs",
+    "monde": "node scripts/preparer-monde.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

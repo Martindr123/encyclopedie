@@ -87,8 +87,12 @@
 
   <p class="source-date" aria-live="polite">
     {#if actuel}
-      Frontières de <strong>{formaterAnnee(actuel.annee)}</strong>
-      {#if actuel.annee !== annee}
+      {#if actuel.libelle}
+        Frontières <strong>{actuel.libelle}</strong>
+      {:else}
+        Frontières de <strong>{formaterAnnee(actuel.annee)}</strong>
+      {/if}
+      {#if actuel.annee !== annee && !actuel.libelle}
         <span class="ecart">· dernier état connu avant cette date</span>
       {/if}
       {#if nombreDeFiches}

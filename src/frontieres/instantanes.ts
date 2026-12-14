@@ -3,6 +3,8 @@ export interface Instantane {
   annee: number
   /** Path of the GeoJSON file, relative to the source's base URL. */
   fichier: string
+  /** Shown instead of the year, e.g. "actuelles" for today's borders. */
+  libelle?: string
 }
 
 /**

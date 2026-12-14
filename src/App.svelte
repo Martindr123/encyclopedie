@@ -5,13 +5,14 @@
   import type { Cible, PointCapitale, RepereFiche } from './carte/reperes'
   import { depotContenu } from './fiches/depot'
   import { presence } from './fiches/temporalite'
-  import { historicalBasemaps } from './frontieres/historicalBasemaps'
+  import { frontieresHistoire } from './frontieres/histoire'
   import { instantanePour, type Instantane } from './frontieres/instantanes'
   import type { Territoire } from './frontieres/source'
   import CurseurDate from './interface/CurseurDate.svelte'
   import Menu from './interface/Menu.svelte'
   import PanneauFiche from './interface/PanneauFiche.svelte'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
+  import type { DonneesMonde } from './monde/monde'
   import { suivreConnexion } from './lib/connexion.svelte'
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
   import { ecrireAdresse, lireAdresse } from './onglets/adresse'
@@ -24,10 +25,11 @@
     type DonneesTerritoires,
   } from './territoires/territoires'
 
-  const source = historicalBasemaps
+  const source = frontieresHistoire
   const connexion = suivreConnexion()
 
-  let annee = $state(1500)
+  // The app opens on today's world.
+  let annee = $state(FIN)
   let instantanes: Instantane[] = $state([])
   let territoire: Territoire | null = $state(null)
   let erreur = $state(false)
@@ -55,10 +57,29 @@
     .then((d: DonneesTerritoires) => (territoires = d))
     .catch(() => console.warn('Fiches des territoires indisponibles'))
 
+  // Today's countries and capitals (Natural Earth).
+  let monde: DonneesMonde | undefined = $state()
+  fetch(`${import.meta.env.BASE_URL}donnees/monde/pays.json`)
+    .then((r) => r.json())
+    .then((d: DonneesMonde) => (monde = d))
+    .catch(() => console.warn('Pays actuels indisponibles'))
+  const paysParIso = $derived(new Map(monde?.pays.map((p) => [p.iso, p])))
+
   // One dot per state of the snapshot whose capital is known at this year.
   const capitales: PointCapitale[] = $derived.by(() => {
-    if (!frontieres || !territoires) return []
-    const cles = new Set(frontieres.features.map((f) => cleTerritoire(f.properties as Territoire)))
+    if (!frontieres) return []
+    const proprietes = frontieres.features.map((f) => f.properties as Territoire)
+    // Today's world: the capitals of today's states.
+    if (proprietes.some((p) => p.iso !== undefined)) {
+      return proprietes.flatMap((p) => {
+        const pays = p.iso ? paysParIso.get(p.iso) : undefined
+        return pays && p.nom
+          ? [{ nom: pays.capitale.nom, coords: pays.capitale.coords, territoire: p.nom }]
+          : []
+      })
+    }
+    if (!territoires) return []
+    const cles = new Set(proprietes.map((p) => cleTerritoire(p)))
     return [...cles].flatMap((cle) => {
       const entite = territoires && entitePour(territoires, cle, annee)
       const capitale = entite && capitaleA(entite, annee)
@@ -68,12 +89,22 @@
     })
   })
 
-  const entiteChoisie = $derived(
-    territoire && territoires
-      ? entitePour(territoires, cleTerritoire(territoire), annee)
-      : undefined,
+  // A country of today is found by its Wikidata identifier, a territory of the
+  // past by its name on the maps.
+  const entiteChoisie = $derived.by(() => {
+    if (!territoire || !territoires) return undefined
+    if (territoire.wikidata) {
+      const entite = territoires.entites[territoire.wikidata]
+      return entite && { ...entite, id: territoire.wikidata }
+    }
+    return entitePour(territoires, cleTerritoire(territoire), annee)
+  })
+  const paysChoisi = $derived.by(() =>
+    territoire?.iso ? paysParIso.get(territoire.iso) : undefined,
   )
-  const capitaleChoisie = $derived(entiteChoisie && capitaleA(entiteChoisie, annee))
+  const capitaleChoisie = $derived(
+    paysChoisi ? paysChoisi.capitale : entiteChoisie && capitaleA(entiteChoisie, annee),
+  )
 
   // --- Fiches ---------------------------------------------------------------
 
@@ -179,7 +210,7 @@
 
   const credits = [
     `Frontières : <a href="${source.credit.lien}" target="_blank" rel="noreferrer">${source.credit.nom}</a> (${source.credit.licence})`,
-    'Fond : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domaine public)',
+    'Fond et pays actuels : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domaine public)',
     'Territoires : <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a> (CC0) et <a href="https://fr.wikipedia.org/" target="_blank" rel="noreferrer">Wikipédia</a> (CC BY-SA 4.0)',
     '<a href="https://maplibre.org/" target="_blank" rel="noreferrer">MapLibre</a>',
   ]

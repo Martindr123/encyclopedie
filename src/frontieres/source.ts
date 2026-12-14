@@ -32,4 +32,8 @@ export interface Territoire {
   ensemble: string | null
   precision: 1 | 2 | 3
   teinte: number
+  /** Today's countries only: ISO code of a state (null for a dependency). */
+  iso?: string | null
+  /** Today's countries only: Wikidata identifier. */
+  wikidata?: string | null
 }
