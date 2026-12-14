@@ -17,23 +17,27 @@
 // Answers from Wikimedia are kept in scripts/.cache/wikimedia/, so running the
 // script again only asks for what is new. Delete that folder to refresh everything.
 
-import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
+import {
+  entites,
+  libelle,
+  paquets,
+  premiereAnnee,
+  qualificatif,
+  sparql,
+  urlArticle,
+  valeur,
+  wikidata,
+  wikipedia,
+} from './wikimedia.mjs'
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..')
 const FRONTIERES = join(RACINE, 'donnees', 'frontieres')
 const DOSSIER = join(RACINE, 'donnees', 'territoires')
-const CACHE = join(RACINE, 'scripts', '.cache', 'wikimedia')
-
-// Wikimedia asks automated clients to say who they are and to go slowly.
-const ENTETES = { 'User-Agent': 'encyclopedie-app/0.1 (personal offline atlas)' }
-const PAUSE_MS = 2000
-// When Wikimedia says "too many requests", wait longer and longer before retrying.
-const ATTENTES_S = [5, 15, 30, 60, 120, 120]
 
 // --- Which territories get a fiche ------------------------------------------
 
@@ -52,66 +56,6 @@ const MARGE_DATES = 150
 
 // Longest summary kept (characters), cut at the end of a paragraph.
 const LONGUEUR_RESUME = 2200
-
-// --- Wikimedia requests, cached on disk -------------------------------------
-
-const pause = (ms) => new Promise((r) => setTimeout(r, ms))
-
-async function demander(base, parametres) {
-  const url = `${base}?${new URLSearchParams({ format: 'json', ...parametres })}`
-  const fichier = join(CACHE, createHash('sha1').update(url).digest('hex') + '.json')
-  if (existsSync(fichier)) return JSON.parse(await readFile(fichier, 'utf8'))
-  await pause(PAUSE_MS)
-  for (const attente of [0, ...ATTENTES_S]) {
-    if (attente) {
-      process.stdout.write(` (Wikimedia demande de ralentir : pause de ${attente} s)`)
-      await pause(attente * 1000)
-    }
-    let texte
-    try {
-      texte = await (await fetch(url, { headers: ENTETES })).text()
-    } catch {
-      continue // Network hiccup: wait and try again.
-    }
-    let json
-    try {
-      json = JSON.parse(texte)
-    } catch {
-      continue // Too many requests: wait longer and try again.
-    }
-    if (json.error) throw new Error(`${url} : ${json.error.info}`)
-    await mkdir(CACHE, { recursive: true })
-    await writeFile(fichier, JSON.stringify(json))
-    return json
-  }
-  throw new Error(`Wikimedia ne répond pas : ${url}`)
-}
-
-const wikidata = (p) => demander('https://www.wikidata.org/w/api.php', p)
-
-/** Grouped query on Wikidata's query service (one request for many names). */
-async function sparql(requete) {
-  const fichier = join(CACHE, createHash('sha1').update(requete).digest('hex') + '.json')
-  if (existsSync(fichier)) return JSON.parse(await readFile(fichier, 'utf8'))
-  for (const attente of [0, ...ATTENTES_S]) {
-    await pause(attente ? attente * 1000 : PAUSE_MS)
-    const reponse = await fetch('https://query.wikidata.org/sparql', {
-      method: 'POST',
-      headers: {
-        ...ENTETES,
-        'Content-Type': 'application/x-www-form-urlencoded',
-        Accept: 'application/sparql-results+json',
-      },
-      body: new URLSearchParams({ query: requete }),
-    })
-    if (!reponse.ok) continue
-    const json = await reponse.json()
-    await mkdir(CACHE, { recursive: true })
-    await writeFile(fichier, JSON.stringify(json))
-    return json
-  }
-  throw new Error('Le service de requêtes Wikidata ne répond pas')
-}
 
 /**
  * Entities whose English name or alias is exactly one of these names and that
@@ -135,50 +79,6 @@ async function parNomsExacts(noms) {
   }
   return trouves
 }
-const wikipedia = (p) => demander('https://fr.wikipedia.org/w/api.php', p)
-
-function paquets(liste, taille) {
-  const resultat = []
-  for (let i = 0; i < liste.length; i += taille) resultat.push(liste.slice(i, i + taille))
-  return resultat
-}
-
-/** Wikidata entities by id, 50 per request. */
-async function entites(ids, props = 'claims|sitelinks|labels') {
-  const toutes = {}
-  for (const paquet of paquets([...new Set(ids)], 50)) {
-    const r = await wikidata({
-      action: 'wbgetentities',
-      ids: paquet.join('|'),
-      props,
-      languages: 'fr|en',
-      sitefilter: 'frwiki',
-    })
-    Object.assign(toutes, r.entities)
-  }
-  return toutes
-}
-
-// --- Reading Wikidata claims ------------------------------------------------
-
-/** "+1453-05-29T00:00:00Z" -> 1453 ; "-0027-01-01T00:00:00Z" -> -27 (no year 0). */
-function annee(temps) {
-  const m = temps?.match(/^([+-])(\d+)-/)
-  if (!m) return undefined
-  const a = Number(m[2])
-  return a === 0 ? undefined : m[1] === '-' ? -a : a
-}
-
-const valeur = (snak) => snak?.datavalue?.value
-const qualificatif = (declaration, p) => annee(valeur(declaration.qualifiers?.[p]?.[0])?.time)
-
-function premiereAnnee(entite, p) {
-  const declaration = entite.claims?.[p]?.find((d) => d.rank !== 'deprecated')
-  return declaration ? annee(valeur(declaration.mainsnak)?.time) : undefined
-}
-
-const libelle = (entite) => entite?.labels?.fr?.value ?? entite?.labels?.en?.value
-
 /**
  * Share (0 to 1) of the territory's presence on the maps covered by the entity's
  * dates, with a margin: the maps are approximate and states rarely begin or end
@@ -378,9 +278,6 @@ async function introductions(titres) {
 }
 
 // --- 4. Output --------------------------------------------------------------
-
-const urlArticle = (titre) =>
-  `https://fr.wikipedia.org/wiki/${encodeURIComponent(titre.replaceAll(' ', '_'))}`
 
 async function principal() {
   const territoires = await lireTerritoires()
