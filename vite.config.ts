@@ -101,14 +101,19 @@ const CACHE_FRONTIERES = (() => {
 // so the built app (and `npm run preview`) lives under /encyclopedie/. Local dev stays at /.
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? '/encyclopedie/' : '/',
-  define: { __CACHE_FRONTIERES__: JSON.stringify(CACHE_FRONTIERES) },
+  define: {
+    __CACHE_FRONTIERES__: JSON.stringify(CACHE_FRONTIERES),
+    // When this version was built, shown in the ☰ menu.
+    __VERSION__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     svelte(),
     servirDonnees(),
     indexFiches(),
     VitePWA({
-      // A new version is downloaded in the background and used the next time the
-      // app is opened: no reload while it is in use (that felt like lag on iPhone).
+      // A new version is downloaded in the background, then applied by
+      // src/lib/miseAJour.svelte.ts: at launch, or from the ☰ menu. Never a
+      // reload by surprise while the app is in use (that felt like lag on iPhone).
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {

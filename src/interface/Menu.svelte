@@ -2,16 +2,33 @@
   // The ☰ menu at the top left: the app's name, the current tab, and the list
   // of tabs. Tabs still to be built are shown greyed out.
   import type { EtatHorsLigne } from '../lib/horsLigne.svelte'
+  import type { EtatMiseAJour } from '../lib/miseAJour.svelte'
   import { ONGLETS, type IdOnglet } from '../onglets/onglets'
 
   interface Props {
     onglet: IdOnglet
     enLigne: boolean
     horsLigne: { etat: EtatHorsLigne; prets: number; total: number }
+    miseAJour: { etat: EtatMiseAJour; verifier: () => Promise<void>; installer: () => void }
     onchoisir: (onglet: IdOnglet) => void
   }
 
-  let { onglet, enLigne, horsLigne, onchoisir }: Props = $props()
+  let { onglet, enLigne, horsLigne, miseAJour, onchoisir }: Props = $props()
+
+  // "Version du 14 décembre 2026 à 20 h 15"
+  const version = new Date(__VERSION__).toLocaleString('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+  const MESSAGES: Partial<Record<EtatMiseAJour, string>> = {
+    recherche: 'Recherche d’une nouvelle version…',
+    'a-jour': '✓ C’est la dernière version',
+    'hors-ligne': 'Pas de connexion : impossible de vérifier',
+    installation: 'Installation de la nouvelle version…',
+  }
 
   let ouvert = $state(false)
   let racine: HTMLElement
@@ -54,6 +71,9 @@
     </svg>
     <span class="nom">Encyclopédie</span>
     <span class="onglet">{actuel.nom}</span>
+    {#if miseAJour.etat === 'disponible'}
+      <span class="pastille-maj" title="Nouvelle version disponible"></span>
+    {/if}
     {#if !enLigne}
       <span class="hors-ligne" title="L’app fonctionne avec les données enregistrées">
         Hors ligne
@@ -92,6 +112,26 @@
               {horsLigne.prets} / {horsLigne.total} époques
             </span>
             <progress max={horsLigne.total} value={horsLigne.prets}></progress>
+          {/if}
+        </li>
+      {/if}
+      {#if miseAJour.etat !== 'indisponible'}
+        <li class="version" class:nouvelle={miseAJour.etat === 'disponible'}>
+          {#if miseAJour.etat === 'disponible'}
+            <span>Une nouvelle version est prête.</span>
+            <button type="button" class="action principale" onclick={miseAJour.installer}>
+              Mettre à jour maintenant
+            </button>
+          {:else}
+            <span>Version du {version}</span>
+            {#if MESSAGES[miseAJour.etat]}
+              <span class="message" role="status">{MESSAGES[miseAJour.etat]}</span>
+            {/if}
+            {#if miseAJour.etat !== 'recherche' && miseAJour.etat !== 'installation'}
+              <button type="button" class="action" onclick={() => void miseAJour.verifier()}>
+                Rechercher une mise à jour
+              </button>
+            {/if}
           {/if}
         </li>
       {/if}
@@ -249,6 +289,60 @@
   }
   .etat-hors-ligne progress::-moz-progress-bar {
     background: var(--accent);
+  }
+
+  /* Version and updates, at the bottom of the menu. */
+  .version {
+    display: grid;
+    justify-items: start;
+    gap: 0.3rem;
+    margin: 0.35rem 0.1rem 0;
+    padding: 0.6rem 0.65rem 0.4rem;
+    border-top: 1px solid var(--bordure);
+    font-size: 0.78rem;
+    color: var(--texte-doux);
+  }
+  .version.nouvelle {
+    color: var(--texte);
+  }
+  .version .message {
+    color: var(--accent);
+  }
+  .version .action {
+    width: auto;
+    padding: 0;
+    font: inherit;
+    color: var(--texte-doux);
+    background: none;
+    border: none;
+    border-bottom: 1px dotted var(--bordure-forte);
+    cursor: pointer;
+  }
+  .version .action:hover:not(:disabled) {
+    background: none;
+    color: var(--texte);
+  }
+  .version .action.principale {
+    margin-top: 0.15rem;
+    padding: 0.4rem 0.8rem;
+    font-weight: 600;
+    color: var(--surface-forte);
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+  }
+  .version .action.principale:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--surface-forte);
+    filter: brightness(1.08);
+  }
+  /* A small dot on the menu button: a new version is ready. */
+  .pastille-maj {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-doux);
   }
 
   /* Narrow phones: the tab name alone is enough next to the icon. */

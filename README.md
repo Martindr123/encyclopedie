@@ -41,6 +41,10 @@ Chaque `git push` sur la branche `main` publie l'app sur https://martindr123.git
 
 Réglage à faire une seule fois sur GitHub : **Settings → Pages → Source : GitHub Actions**.
 
+## Mises à jour
+
+L'app installée se met à jour toute seule : à l'ouverture, elle cherche une nouvelle version et l'installe aussitôt (la page se recharge une fois). Si une version arrive pendant qu'on s'en sert, un point apparaît sur le menu ☰, qui propose « Mettre à jour maintenant ». En bas du menu : la date de la version installée et un bouton « Rechercher une mise à jour ».
+
 ## Installer l'app
 
 - **iPhone** : ouvrir l'adresse dans Safari, puis Partager → « Sur l'écran d'accueil ».
