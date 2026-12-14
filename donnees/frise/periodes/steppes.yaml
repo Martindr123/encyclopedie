@@ -1,0 +1,196 @@
+# Steppes et Asie centrale : les peuples cavaliers et les routes de la soie.
+
+- id: culture-yamna
+  nom: Culture Yamna
+  court: Yamna
+  type: civilisation
+  debut: -3300
+  fin: -2600
+  approx: true
+  niveau: 2
+  essentiel:
+    - Éleveurs nomades des steppes au nord de la mer Noire et de la Caspienne, parmi les premiers à monter à cheval et à utiliser des chariots.
+    - Ils sont souvent considérés comme les locuteurs du proto-indo-européen, ancêtre de la plupart des langues d'Europe, d'Iran et d'Inde du Nord.
+
+- id: scythes
+  nom: Scythes
+  type: civilisation
+  debut: -700
+  fin: -200
+  approx: true
+  niveau: 1
+  essentiel:
+    - Cavaliers nomades de langue iranienne, des steppes de l'Ukraine à l'Altaï, décrits par Hérodote.
+    - Leurs tombes (kourganes) ont livré un art animalier en or d'une grande finesse.
+    - Ils déclinent au IIIe siècle av. J.-C. face aux Sarmates ; un royaume scythe survit en Crimée jusqu'au IIIe siècle.
+
+- id: royaume-greco-bactrien
+  nom: Royaume gréco-bactrien
+  court: Bactriane grecque
+  type: etat
+  debut: -256
+  fin: -125
+  approx: true
+  niveau: 3
+  essentiel:
+    - Royaume grec d'Afghanistan et d'Asie centrale, issu des conquêtes d'Alexandre (cité d'Aï Khanoum).
+    - Il porte la culture grecque jusqu'à l'Inde, où naît l'art gréco-bouddhique du Gandhara.
+
+- id: xiongnu
+  nom: Xiongnu
+  type: etat
+  debut: -209
+  fin: 91
+  approx: true
+  niveau: 1
+  essentiel:
+    - Première confédération nomade de la steppe mongole, unifiée par Modu Chanyu (209 av. J.-C.).
+    - Leur menace pousse les Chinois à relier leurs murailles ; les Han finissent par les vaincre (89-91).
+    - On les rapproche parfois des Huns, sans certitude.
+
+- id: route-de-la-soie
+  nom: Route de la soie
+  court: Routes de la soie
+  type: periode
+  debut: -130
+  fin: 1450
+  approx: true
+  niveau: 1
+  essentiel:
+    - Réseau de pistes caravanières et de routes maritimes reliant la Chine à la Méditerranée, ouvert après l'ambassade de Zhang Qian en Asie centrale.
+    - Soie, épices, chevaux et papier y circulent, mais aussi le bouddhisme, le christianisme nestorien, l'islam… et la peste noire.
+    - Marchands sogdiens puis persans en sont les intermédiaires ; Marco Polo la parcourt sous les Mongols. Elle décline quand les Européens ouvrent la route maritime vers l'Asie.
+
+- id: empire-kouchan
+  nom: Empire kouchan
+  court: Kouchans
+  type: etat
+  debut: 30
+  fin: 375
+  approx: true
+  niveau: 2
+  essentiel:
+    - Empire de l'Asie centrale et du nord de l'Inde, fondé par des nomades venus de Chine (les Yuezhi).
+    - Au carrefour de Rome, de l'Iran, de l'Inde et de la Chine, il favorise l'expansion du bouddhisme vers l'Asie centrale ; son roi Kanishka en est un grand protecteur.
+
+- id: huns
+  nom: Huns
+  type: etat
+  debut: 370
+  fin: 469
+  approx: true
+  niveau: 2
+  essentiel:
+    - Nomades venus d'Asie, ils déferlent sur l'Europe vers 370 et poussent les Goths dans l'Empire romain.
+    - Attila (434-453) ravage les Balkans et la Gaule, mais il est arrêté aux champs Catalauniques (451).
+    - Leur empire s'effondre peu après sa mort.
+
+- id: khaganat-turc
+  nom: Khaganat turc
+  court: Göktürks
+  wikipedia: Premier Khaganat turc
+  type: etat
+  debut: 552
+  fin: 744
+  niveau: 2
+  essentiel:
+    - Premier État à porter le nom de « Turc », étendu de la Mandchourie à la mer Noire.
+    - Ses inscriptions de l'Orkhon (Mongolie) sont les plus anciens textes en langue turque.
+
+- id: khazars
+  nom: Khazars
+  type: etat
+  debut: 650
+  fin: 969
+  approx: true
+  niveau: 3
+  essentiel:
+    - Peuple turc qui domine les steppes entre la mer Noire et la Caspienne et contrôle le commerce de la Volga.
+    - Une partie de son élite se convertit au judaïsme ; la Rus' de Kiev le détruit.
+
+- id: khaganat-ouighour
+  nom: Khaganat ouïghour
+  court: Ouïghours
+  type: etat
+  debut: 744
+  fin: 840
+  niveau: 3
+  suite: khaganat-turc
+  essentiel:
+    - Empire turc de Mongolie, allié des Tang, converti au manichéisme.
+    - Chassé par les Kirghiz, il se replie vers l'actuel Xinjiang.
+
+- id: empire-mongol
+  nom: Empire mongol
+  court: Mongols
+  type: etat
+  debut: 1206
+  fin: 1368
+  niveau: 1
+  essentiel:
+    - Gengis Khan unifie les tribus mongoles en 1206 ; ses successeurs bâtissent le plus grand empire continu de l'histoire, de la Corée à la Hongrie.
+    - Des conquêtes très meurtrières (Bagdad, 1258), puis la « paix mongole » qui facilite le commerce et les voyages, comme celui de Marco Polo.
+    - Il se divise en quatre khanats (Yuan en Chine, Ilkhanat en Perse, Horde d'or, Djaghataï) ; les Yuan sont chassés de Chine en 1368.
+
+- id: horde-d-or
+  nom: Horde d'or
+  type: etat
+  debut: 1242
+  fin: 1502
+  niveau: 2
+  essentiel:
+    - Khanat mongol des steppes russes, capitale Saraï sur la Volga.
+    - Les princes russes lui paient tribut pendant plus de deux siècles (le « joug tatar ») ; Moscou s'en libère en 1480.
+
+- id: empire-timouride
+  nom: Empire timouride
+  court: Timourides
+  type: etat
+  debut: 1370
+  fin: 1507
+  niveau: 1
+  essentiel:
+    - Tamerlan (Timour), conquérant turco-mongol, ravage de Delhi à Ankara (1402) et fait de Samarcande sa capitale.
+    - "Ses descendants protègent les arts et les sciences : observatoire d'Ulugh Beg, miniatures d'Hérat."
+    - Son descendant Babur fonde l'Empire moghol en Inde.
+
+- id: khanat-kazakh
+  nom: Khanat kazakh
+  court: Kazakhs
+  type: etat
+  debut: 1465
+  fin: 1847
+  niveau: 3
+  essentiel:
+    - Confédération nomade des steppes du Kazakhstan actuel, divisée en trois « hordes ».
+    - Elle passe peu à peu sous protection puis sous domination russe.
+
+- id: khanat-dzoungar
+  nom: Khanat dzoungar
+  court: Dzoungars
+  type: etat
+  debut: 1634
+  fin: 1758
+  niveau: 3
+  essentiel:
+    - Le dernier grand empire nomade de la steppe, mongol et bouddhiste.
+    - Les Qing le détruisent et massacrent une grande partie de sa population (1755-1758).
+
+- id: turkestan-russe
+  nom: Turkestan russe
+  type: etat
+  debut: 1867
+  fin: 1917
+  niveau: 3
+  essentiel:
+    - L'Empire russe conquiert l'Asie centrale (Tachkent, 1865 ; Samarcande, 1868) dans sa rivalité avec les Britanniques, le « Grand Jeu ».
+    - Après 1924, l'URSS y découpe les républiques qui deviendront le Kazakhstan, l'Ouzbékistan, le Turkménistan, le Kirghizistan et le Tadjikistan.
+
+- id: mongolie
+  nom: Mongolie
+  type: etat
+  debut: 1911
+  niveau: 3
+  essentiel:
+    - Indépendante de la Chine en 1911, puis république populaire alliée de l'URSS (1924).
+    - Démocratie depuis 1990.

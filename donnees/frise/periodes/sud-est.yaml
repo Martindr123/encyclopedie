@@ -1,0 +1,207 @@
+# Asie du Sud-Est et Océanie.
+
+- id: aborigenes-d-australie
+  nom: Aborigènes d'Australie
+  court: Australie aborigène
+  type: civilisation
+  debut: -50000
+  fin: 1788
+  approx: true
+  niveau: 2
+  essentiel:
+    - "Les Aborigènes peuplent l'Australie depuis au moins 50 000 ans : l'une des plus anciennes cultures continues du monde."
+    - Plusieurs centaines de peuples et de langues ; un art rupestre et des récits du « Temps du rêve » transmis oralement.
+    - La colonisation britannique, à partir de 1788, les dépossède et décime leur population.
+
+- id: culture-lapita
+  nom: Culture Lapita
+  court: Lapita
+  type: civilisation
+  debut: -1600
+  fin: -500
+  approx: true
+  niveau: 2
+  essentiel:
+    - Navigateurs austronésiens partis de l'archipel Bismarck qui peuplent les îles du Pacifique jusqu'aux Tonga et aux Samoa, reconnaissables à leurs poteries décorées.
+    - Leurs descendants, les Polynésiens, atteignent ensuite Hawaï, l'île de Pâques et enfin la Nouvelle-Zélande (vers 1280).
+
+- id: culture-de-dong-son
+  nom: Culture de Đông Sơn
+  court: Đông Sơn
+  wikipedia: Culture Dong Son
+  type: civilisation
+  debut: -1000
+  fin: 100
+  approx: true
+  niveau: 3
+  essentiel:
+    - Culture de l'âge du bronze du nord du Viêt Nam, célèbre pour ses grands tambours de bronze décorés, retrouvés dans toute l'Asie du Sud-Est.
+
+- id: fou-nan
+  nom: Fou-nan
+  type: etat
+  debut: 50
+  fin: 550
+  approx: true
+  niveau: 2
+  essentiel:
+    - Premier grand royaume d'Asie du Sud-Est, dans le delta du Mékong ; son port d'Óc Eo commerce avec l'Inde, la Chine et jusqu'à Rome.
+    - "Il adopte l'hindouisme, le bouddhisme et l'écriture indienne : début de « l'indianisation » de la région."
+
+- id: champa
+  nom: Champa
+  type: etat
+  debut: 192
+  fin: 1832
+  approx: true
+  niveau: 2
+  essentiel:
+    - Royaumes des Chams, sur la côte du centre et du sud du Viêt Nam, de culture indienne (sanctuaires de Mỹ Sơn).
+    - Rival du Đại Việt et de l'Empire khmer ; peu à peu absorbé par les Vietnamiens.
+
+- id: srivijaya
+  nom: Srivijaya
+  type: etat
+  debut: 650
+  fin: 1290
+  approx: true
+  niveau: 2
+  essentiel:
+    - Thalassocratie bouddhiste de Sumatra (Palembang) qui contrôle le détroit de Malacca, passage obligé entre l'Inde et la Chine.
+    - Centre d'études bouddhistes réputé ; affaibli par les raids des Chola (1025).
+
+- id: empire-khmer
+  nom: Empire khmer
+  type: etat
+  debut: 802
+  fin: 1431
+  niveau: 1
+  essentiel:
+    - Fondé par Jayavarman II (802) ; il domine le Cambodge, la Thaïlande, le Laos et le sud du Viêt Nam.
+    - Sa capitale Angkor, cité-temple irriguée par d'immenses réservoirs, est l'un des plus grands ensembles urbains préindustriels ; Angkor Vat et le Bayon en sont les sommets.
+    - Après la prise d'Angkor par les Siamois (1431), la capitale se déplace vers Phnom Penh.
+
+- id: royaume-de-pagan
+  nom: Royaume de Pagan
+  court: Pagan
+  type: etat
+  debut: 849
+  fin: 1297
+  approx: true
+  niveau: 2
+  essentiel:
+    - Premier royaume unifiant la Birmanie ; le bouddhisme theravada y devient la religion dominante.
+    - Plus de 2 000 temples et stupas couvrent encore la plaine de Bagan ; les Mongols l'affaiblissent à la fin du XIIIe siècle.
+
+- id: dai-viet
+  nom: Đại Việt
+  type: etat
+  debut: 939
+  fin: 1802
+  niveau: 2
+  essentiel:
+    - Après mille ans de domination chinoise, le Viêt Nam gagne son indépendance (victoire de Ngô Quyền, 938).
+    - Royaume confucéen sur le modèle chinois, il repousse trois fois les Mongols et s'étend vers le sud aux dépens du Champa.
+    - La dynastie Nguyễn le réunifie en 1802 sous le nom de Viêt Nam.
+
+- id: majapahit
+  nom: Majapahit
+  type: etat
+  debut: 1293
+  fin: 1527
+  niveau: 1
+  essentiel:
+    - Empire hindou-bouddhiste de Java, qui domine une grande partie de l'archipel indonésien ; les Indonésiens y voient l'origine de leur pays.
+    - Son apogée est le XIVe siècle, sous le ministre Gajah Mada.
+    - L'islam, venu par les marchands, gagne les ports ; l'empire disparaît au début du XVIe siècle.
+
+- id: royaume-d-ayutthaya
+  nom: Royaume d'Ayutthaya
+  court: Ayutthaya
+  type: etat
+  debut: 1351
+  fin: 1767
+  niveau: 2
+  essentiel:
+    - Royaume siamois (thaï) qui supplante Angkor ; sa capitale, sur une île du fleuve Chao Phraya, est un grand port international.
+    - Les Birmans la détruisent en 1767 ; le Siam renaît autour de Bangkok.
+
+- id: sultanat-de-malacca
+  nom: Sultanat de Malacca
+  court: Malacca
+  type: etat
+  debut: 1400
+  fin: 1511
+  approx: true
+  niveau: 2
+  suite: srivijaya
+  essentiel:
+    - Port-État sur le détroit de Malacca, carrefour des épices ; il diffuse l'islam dans l'archipel malais.
+    - Pris par les Portugais d'Albuquerque en 1511.
+
+- id: thailande
+  nom: Thaïlande
+  type: etat
+  debut: 1782
+  niveau: 3
+  suite: royaume-d-ayutthaya
+  essentiel:
+    - La dynastie Chakri règne depuis Bangkok depuis 1782 ; le Siam, rebaptisé Thaïlande en 1939, est le seul pays d'Asie du Sud-Est jamais colonisé.
+
+- id: indes-orientales-neerlandaises
+  nom: Indes orientales néerlandaises
+  court: Indes néerlandaises
+  type: etat
+  debut: 1800
+  fin: 1949
+  niveau: 2
+  essentiel:
+    - La Compagnie néerlandaise des Indes orientales (VOC) domine le commerce des épices depuis Batavia (Jakarta) dès 1619 ; l'État néerlandais reprend ses possessions en 1800.
+    - Cultures forcées de café et de sucre au XIXe siècle ; l'Indonésie proclame son indépendance en 1945, reconnue en 1949.
+
+- id: indochine-francaise
+  nom: Indochine française
+  type: etat
+  debut: 1887
+  fin: 1954
+  niveau: 2
+  essentiel:
+    - Union du Viêt Nam (Tonkin, Annam, Cochinchine), du Cambodge et du Laos sous domination française.
+    - Après la guerre d'Indochine (1946-1954) et la défaite de Diên Biên Phu, la France se retire.
+
+- id: viet-nam
+  nom: Viêt Nam
+  type: etat
+  debut: 1945
+  niveau: 3
+  suite: indochine-francaise
+  essentiel:
+    - Hô Chi Minh proclame l'indépendance en 1945 ; le pays, divisé en 1954, est réunifié par le Nord communiste en 1975 après la guerre du Viêt Nam.
+
+- id: indonesie
+  nom: Indonésie
+  type: etat
+  debut: 1945
+  niveau: 3
+  suite: indes-orientales-neerlandaises
+  essentiel:
+    - Plus de 17 000 îles et le premier pays musulman du monde par sa population.
+
+- id: australie
+  nom: Australie
+  type: etat
+  debut: 1788
+  niveau: 2
+  suite: aborigenes-d-australie
+  essentiel:
+    - La « First Fleet » fonde une colonie pénitentiaire britannique à Sydney (1788) ; la ruée vers l'or attire des colons au XIXe siècle.
+    - Les six colonies forment une fédération indépendante en 1901, membre du Commonwealth.
+
+- id: nouvelle-zelande
+  nom: Nouvelle-Zélande
+  type: etat
+  debut: 1840
+  niveau: 3
+  essentiel:
+    - Peuplée par les Maoris vers 1280, elle devient britannique par le traité de Waitangi (1840).
+    - Premier pays à donner le droit de vote aux femmes (1893).

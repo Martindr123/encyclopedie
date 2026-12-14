@@ -1,0 +1,87 @@
+# La frise du monde : ses couloirs (régions) et ses ères.
+#
+# Ce fichier, les fichiers de periodes/ et evenements.yaml sont écrits à la
+# main. Le script `npm run frise` les complète avec Wikidata (souverains,
+# capitales, liens) et écrit donnees/frise/frise.json, lu par l'app.
+#
+# Les couloirs sont rangés pour que les régions voisines soient côte à côte.
+# `couleur` : la teinte du couloir, choisie pour rester lisible en clair et en sombre.
+# `zones` : où se trouve la région sur la carte [ouest, sud, est, nord], pour
+# placer mes fiches dans leur couloir. Les zones se chevauchent : elles sont
+# essayées dans l'ordre de `ordreZones`.
+
+regions:
+  - id: ameriques
+    nom: Amériques
+    couleur: '#6b8f47'
+    zones:
+      - [-170, -56, -30, 72]
+  - id: afrique
+    nom: Afrique
+    couleur: '#b9823a'
+    zones:
+      - [-18, -35, 52, 37.5]
+  - id: europe
+    nom: Europe
+    couleur: '#4d7397'
+    zones:
+      - [-25, 43, 45, 72] # au nord du Caucase
+      - [-25, 35.5, 29.5, 43] # péninsules Ibérique, italienne et balkanique, Istanbul
+  - id: orient
+    nom: Proche-Orient
+    couleur: '#b25d3c'
+    zones:
+      - [29.5, 12, 63, 43] # Anatolie, Levant, Mésopotamie, Iran, Arabie
+      - [24, 20, 29.5, 33] # Égypte occidentale
+  - id: steppes
+    nom: Steppes et Asie centrale
+    couleur: '#8a7650'
+    zones:
+      - [45, 35, 125, 56]
+  - id: inde
+    nom: Asie du Sud
+    couleur: '#b0517a'
+    zones:
+      - [60, 5, 92, 37]
+  - id: asie-est
+    nom: Asie de l'Est
+    couleur: '#a33f3d'
+    zones:
+      - [97, 22.5, 150, 42] # Chine, Corée, Japon
+      - [118, 42, 150, 54] # Mandchourie, Hokkaidō
+  - id: sud-est
+    nom: Asie du Sud-Est et Océanie
+    couleur: '#3a8580'
+    zones:
+      - [92, -50, 180, 22.5]
+      - [-180, -50, -105, 25]
+
+ordreZones: [europe, orient, inde, asie-est, sud-est, steppes, afrique, ameriques]
+
+# Les grandes ères de l'histoire, selon la convention française. Elles valent
+# surtout pour l'Europe et la Méditerranée : la frise le rappelle.
+eres:
+  - nom: Préhistoire
+    debut: -3500
+    fin: -3300
+  - nom: Antiquité
+    debut: -3300
+    fin: 476
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1492
+    parties:
+      - nom: Haut Moyen Âge
+        debut: 476
+        fin: 1000
+      - nom: Moyen Âge central
+        debut: 1000
+        fin: 1300
+      - nom: Bas Moyen Âge
+        debut: 1300
+        fin: 1492
+  - nom: Époque moderne
+    debut: 1492
+    fin: 1789
+  - nom: Époque contemporaine
+    debut: 1789

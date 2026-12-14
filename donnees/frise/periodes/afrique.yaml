@@ -1,0 +1,309 @@
+# Afrique (l'Égypte ancienne est dans le couloir du Proche-Orient).
+
+- id: royaume-de-kerma
+  nom: Royaume de Kerma
+  court: Kerma
+  type: etat
+  debut: -2500
+  fin: -1500
+  approx: true
+  niveau: 2
+  essentiel:
+    - Premier grand royaume d'Afrique au sud de l'Égypte, en Nubie (nord du Soudan), autour de la ville de Kerma.
+    - Riche de l'or et de l'ivoire, il rivalise avec l'Égypte avant d'être conquis par les pharaons du Nouvel Empire (vers 1500 av. J.-C.).
+
+- id: royaume-de-koush
+  nom: Royaume de Koush
+  court: Koush
+  type: etat
+  debut: -1070
+  fin: 350
+  approx: true
+  niveau: 1
+  suite: royaume-de-kerma
+  essentiel:
+    - Royaume de Nubie, le long du Nil, d'abord autour de Napata puis de Méroé.
+    - Ses rois conquièrent l'Égypte et y règnent comme pharaons (XXVe dynastie, vers 744-656 av. J.-C.).
+    - Méroé, ville du fer, compte des centaines de pyramides ; son écriture, le méroïtique, se lit mais se comprend encore mal. Le royaume s'éteint vers 350, face à Aksoum.
+
+- id: culture-nok
+  nom: Culture Nok
+  wikipedia: Nok (culture)
+  court: Nok
+  type: civilisation
+  debut: -1000
+  fin: 300
+  approx: true
+  niveau: 2
+  essentiel:
+    - Culture du centre du Nigeria, connue pour ses têtes de terre cuite, les plus anciennes sculptures d'Afrique subsaharienne.
+    - L'une des premières à travailler le fer au sud du Sahara.
+
+- id: carthage
+  nom: Carthage
+  type: etat
+  debut: -814
+  fin: -146
+  niveau: 1
+  essentiel:
+    - Fondée selon la tradition en 814 av. J.-C. par des Phéniciens de Tyr, sur la côte de la Tunisie actuelle.
+    - Puissance commerciale et navale de la Méditerranée occidentale (Afrique du Nord, Sicile, Espagne), rivale des Grecs puis de Rome.
+    - Les guerres puniques l'opposent à Rome ; malgré Hannibal, elle est vaincue et rasée en 146 av. J.-C.
+
+- id: numidie
+  nom: Numidie
+  type: etat
+  debut: -202
+  fin: -46
+  niveau: 3
+  essentiel:
+    - Royaume berbère de l'Algérie actuelle, unifié par Massinissa, allié de Rome contre Carthage.
+    - Jugurtha résiste à Rome ; la Numidie devient province romaine après la défaite de Juba Ier (46 av. J.-C.).
+
+- id: royaume-d-aksoum
+  nom: Royaume d'Aksoum
+  court: Aksoum
+  type: etat
+  debut: 100
+  fin: 940
+  approx: true
+  niveau: 1
+  essentiel:
+    - Royaume des hauts plateaux d'Éthiopie et d'Érythrée, enrichi par le commerce entre la mer Rouge, l'Inde et Rome ; il frappe sa propre monnaie.
+    - "Le roi Ezana se convertit au christianisme vers 330 : l'un des premiers États chrétiens."
+    - Ses stèles géantes et son écriture, le guèze, marquent toute l'histoire éthiopienne.
+
+- id: empire-du-ghana
+  nom: Empire du Ghana
+  court: Ghana
+  type: etat
+  debut: 300
+  fin: 1240
+  approx: true
+  niveau: 1
+  essentiel:
+    - Royaume soninké du Sahel, entre les fleuves Sénégal et Niger (Mauritanie et Mali actuels), capitale Koumbi Saleh. Le Ghana d'aujourd'hui lui a emprunté son nom.
+    - "Il contrôle l'or de l'Afrique de l'Ouest, échangé contre le sel du Sahara par les caravanes : les géographes arabes l'appellent le « pays de l'or »."
+    - Affaibli par les Almoravides (1076), il est absorbé par l'empire du Mali.
+
+- id: empire-du-kanem-bornou
+  nom: Empire du Kanem-Bornou
+  court: Kanem-Bornou
+  wikipedia: Royaume du Kanem-Bornou
+  type: etat
+  debut: 700
+  fin: 1893
+  approx: true
+  niveau: 2
+  essentiel:
+    - Royaume des rives du lac Tchad, l'un des plus durables d'Afrique, sur la route caravanière vers la Libye.
+    - Ses souverains adoptent l'islam au XIe siècle ; il disparaît sous les coups de Rabah puis des colonisateurs.
+
+- id: almoravides
+  nom: Almoravides
+  type: etat
+  debut: 1040
+  fin: 1147
+  niveau: 2
+  essentiel:
+    - Mouvement religieux berbère venu du Sahara, qui fonde Marrakech (1070) et unit le Maroc et al-Andalus.
+    - Ils arrêtent la Reconquista chrétienne à Sagrajas (1086) ; les Almohades les remplacent.
+
+- id: almohades
+  nom: Almohades
+  type: etat
+  debut: 1121
+  fin: 1269
+  niveau: 2
+  suite: almoravides
+  essentiel:
+    - Mouvement berbère qui unifie tout le Maghreb et al-Andalus, capitale Marrakech.
+    - Défaits par les chrétiens à Las Navas de Tolosa (1212), ils perdent l'Espagne puis le Maroc.
+
+- id: empire-du-mali
+  nom: Empire du Mali
+  court: Mali
+  type: etat
+  debut: 1235
+  fin: 1670
+  approx: true
+  niveau: 1
+  suite: empire-du-ghana
+  essentiel:
+    - Fondé par Soundiata Keïta, vainqueur à Kirina (1235), dont l'épopée est encore chantée par les griots.
+    - Mansa Moussa, peut-être l'homme le plus riche de son temps, fait un pèlerinage à La Mecque (1324) qui éblouit Le Caire par son or.
+    - Tombouctou et Djenné deviennent des centres d'études islamiques ; l'empire décline au XVe siècle face aux Songhaï.
+
+- id: empire-songhai
+  nom: Empire songhaï
+  court: Songhaï
+  type: etat
+  debut: 1464
+  fin: 1591
+  niveau: 1
+  suite: empire-du-mali
+  essentiel:
+    - Sonni Ali, puis l'askia Mohammed, font de l'empire de Gao le plus vaste de l'histoire de l'Afrique de l'Ouest.
+    - Tombouctou est à son apogée, avec ses mosquées et ses manuscrits.
+    - Une armée marocaine équipée d'armes à feu le détruit à Tondibi (1591).
+
+- id: royaume-du-zimbabwe
+  nom: Royaume du Zimbabwe
+  wikipedia: Grand Zimbabwe
+  court: Grand Zimbabwe
+  type: etat
+  debut: 1220
+  fin: 1450
+  approx: true
+  niveau: 2
+  essentiel:
+    - Royaume shona d'Afrique australe, enrichi par l'or et l'ivoire vendus aux ports swahilis de l'océan Indien.
+    - Ses enceintes de pierre sèche, le Grand Zimbabwe, ont donné son nom au pays actuel.
+
+- id: empire-du-monomotapa
+  nom: Royaume du Mutapa
+  court: Monomotapa
+  wikipedia: Empire du Monomotapa
+  type: etat
+  debut: 1430
+  fin: 1760
+  approx: true
+  niveau: 3
+  suite: royaume-du-zimbabwe
+  essentiel:
+    - Héritier du Grand Zimbabwe, entre le Zambèze et le Limpopo.
+    - Les Portugais tentent de s'emparer de ses mines d'or au XVIe et XVIIe siècle.
+
+- id: cites-swahilies
+  nom: Côte swahilie
+  court: Cités swahilies
+  wikipedia: Swahilis
+  type: civilisation
+  debut: 1000
+  fin: 1505
+  approx: true
+  niveau: 2
+  essentiel:
+    - Des cités marchandes de la côte est-africaine (Kilwa, Mombasa, Zanzibar, Lamu) commercent avec l'Arabie, l'Inde et la Chine.
+    - Musulmanes, elles parlent le swahili, langue bantoue riche en mots arabes ; Ibn Battûta visite Kilwa en 1331.
+    - Les Portugais les soumettent au début du XVIe siècle (sac de Kilwa, 1505).
+
+- id: dynastie-zagoue
+  nom: Dynastie Zagoué
+  wikipedia: Zagwés
+  court: Zagoué
+  type: etat
+  debut: 1137
+  fin: 1270
+  approx: true
+  niveau: 3
+  suite: royaume-d-aksoum
+  essentiel:
+    - Dynastie chrétienne d'Éthiopie ; le roi Lalibela fait creuser dans le roc onze églises monolithes, une « nouvelle Jérusalem ».
+
+- id: empire-ethiopien
+  nom: Empire éthiopien
+  court: Éthiopie
+  type: etat
+  debut: 1270
+  fin: 1974
+  niveau: 1
+  suite: dynastie-zagoue
+  essentiel:
+    - La dynastie salomonide, qui se dit descendre de Salomon et de la reine de Saba, règne de 1270 à 1974.
+    - Un royaume chrétien entouré de voisins musulmans, sauvé d'une conquête au XVIe siècle avec l'aide des Portugais.
+    - "Ménélik II bat l'Italie à Adoua (1896) : l'Éthiopie reste indépendante, malgré l'occupation italienne de 1936-1941. Hailé Sélassié est renversé en 1974."
+
+- id: royaume-du-kongo
+  nom: Royaume du Kongo
+  court: Kongo
+  type: etat
+  debut: 1390
+  fin: 1914
+  approx: true
+  niveau: 2
+  essentiel:
+    - Royaume de l'embouchure du fleuve Congo (Angola, Congo, RDC actuels), capitale Mbanza Kongo.
+    - Son roi se convertit au christianisme en 1491, après l'arrivée des Portugais ; Afonso Ier correspond avec le roi du Portugal et le pape.
+    - La traite des esclaves et les guerres le ruinent ; il est intégré à l'Angola portugaise.
+
+- id: royaume-du-benin
+  nom: Royaume du Bénin
+  court: Bénin
+  type: etat
+  debut: 1180
+  fin: 1897
+  approx: true
+  niveau: 2
+  essentiel:
+    - Royaume edo du sud du Nigeria actuel (sans rapport avec le Bénin d'aujourd'hui), capitale Benin City.
+    - Célèbre pour ses plaques et ses têtes en laiton, les « bronzes du Bénin », pillées par les Britanniques en 1897.
+
+- id: traite-atlantique
+  nom: Traite atlantique
+  type: periode
+  debut: 1501
+  fin: 1866
+  niveau: 1
+  essentiel:
+    - Environ 12,5 millions d'Africains sont déportés vers les Amériques par les Européens, surtout vers le Brésil et les Caraïbes ; près de deux millions meurent pendant la traversée.
+    - Le commerce triangulaire relie les ports européens (Liverpool, Nantes, Lisbonne), les côtes africaines et les plantations de sucre, de tabac et de coton.
+    - Abolie par le Royaume-Uni (1807), puis par les autres puissances au XIXe siècle ; le dernier navire négrier connu arrive à Cuba en 1866.
+
+- id: empire-ashanti
+  nom: Empire ashanti
+  court: Ashanti
+  type: etat
+  debut: 1701
+  fin: 1901
+  niveau: 2
+  essentiel:
+    - Royaume akan du Ghana actuel, fondé par Osei Tutu autour de Kumasi et du Tabouret d'or, symbole de son unité.
+    - Riche de l'or, il résiste aux Britanniques pendant un siècle avant d'être annexé en 1901.
+
+- id: royaume-zoulou
+  nom: Royaume zoulou
+  court: Zoulous
+  type: etat
+  debut: 1816
+  fin: 1897
+  niveau: 3
+  essentiel:
+    - Chaka en fait une puissance militaire d'Afrique australe.
+    - Les Zoulous battent les Britanniques à Isandhlwana (1879) avant d'être vaincus et annexés.
+
+- id: dynastie-alaouite
+  nom: Dynastie alaouite
+  court: Maroc alaouite
+  type: etat
+  debut: 1631
+  niveau: 3
+  essentiel:
+    - Dynastie qui règne sur le Maroc depuis le XVIIe siècle ; Moulay Ismaïl bâtit Meknès.
+    - Le Maroc est un protectorat français et espagnol de 1912 à 1956.
+
+- id: afrique-coloniale
+  nom: Afrique coloniale
+  court: Colonies
+  wikipedia: Partage de l'Afrique
+  type: periode
+  debut: 1884
+  fin: 1960
+  niveau: 1
+  essentiel:
+    - À la conférence de Berlin (1884-1885), les puissances européennes fixent les règles du partage de l'Afrique.
+    - En 1914, seuls l'Éthiopie et le Liberia sont indépendants ; la France et le Royaume-Uni se taillent les plus grands empires.
+    - Travail forcé, frontières tracées sans les peuples ; la décolonisation commence au Ghana (1957) et culmine en 1960.
+
+- id: afrique-independante
+  nom: Afrique des indépendances
+  court: Indépendances
+  wikipedia: Décolonisation de l'Afrique
+  type: periode
+  debut: 1960
+  niveau: 1
+  suite: afrique-coloniale
+  essentiel:
+    - En 1960, « année de l'Afrique », dix-sept pays deviennent indépendants ; l'Organisation de l'unité africaine est fondée en 1963 (Union africaine depuis 2002).
+    - Les colonies portugaises ne s'émancipent qu'en 1975 ; l'apartheid sud-africain tombe en 1991 et Nelson Mandela est élu président en 1994.
+    - Le continent, le plus jeune du monde, devrait compter un quart de l'humanité vers 2050.

@@ -1,0 +1,494 @@
+# Proche-Orient : Égypte, Levant, Anatolie, Mésopotamie, Iran, Arabie.
+
+- id: sumer
+  nom: Sumer
+  type: civilisation
+  debut: -3500
+  fin: -2004
+  approx: true
+  niveau: 1
+  essentiel:
+    - En basse Mésopotamie (sud de l'Irak), des cités-États rivales, Uruk, Ur, Lagash, Nippur, chacune autour du temple de son dieu.
+    - Vers 3300 av. J.-C., à Uruk, naît l'écriture cunéiforme, d'abord pour compter ; puis viennent les premières lois et l'épopée de Gilgamesh.
+    - La troisième dynastie d'Ur (2112-2004 av. J.-C.) est le dernier État sumérien ; le sumérien survit comme langue savante.
+
+- id: empire-d-akkad
+  nom: Empire d'Akkad
+  court: Akkad
+  type: etat
+  debut: -2334
+  fin: -2154
+  approx: true
+  niveau: 2
+  essentiel:
+    - "Sargon d'Akkad unifie la Mésopotamie : c'est souvent considéré comme le premier empire de l'histoire."
+    - L'akkadien, langue sémitique, devient pour deux millénaires la langue de la diplomatie au Proche-Orient.
+
+- id: egypte-antique
+  nom: Égypte antique
+  type: civilisation
+  debut: -3150
+  fin: -30
+  approx: true
+  niveau: 1
+  essentiel:
+    - Unifiée vers 3150 av. J.-C. le long du Nil, l'Égypte des pharaons dure trois millénaires, avec une écriture (les hiéroglyphes), une religion et un art d'une étonnante continuité.
+    - On la découpe en trois Empires (Ancien, Moyen, Nouvel), séparés par des « périodes intermédiaires » de division.
+    - Conquise par les Perses puis par Alexandre (332 av. J.-C.), gouvernée par les Ptolémées, elle devient province romaine à la mort de Cléopâtre (30 av. J.-C.).
+
+- id: ancien-empire
+  nom: Ancien Empire égyptien
+  court: Ancien Empire
+  wikipedia: Ancien Empire égyptien
+  type: periode
+  debut: -2686
+  fin: -2181
+  approx: true
+  niveau: 2
+  parent: egypte-antique
+  essentiel:
+    - "L'âge des pyramides, capitale Memphis : pyramide à degrés de Djéser, puis les pyramides de Khéops, Khéphren et Mykérinos à Gizeh."
+    - Un pharaon dieu sur terre et une administration de scribes.
+
+- id: moyen-empire
+  nom: Moyen Empire égyptien
+  court: Moyen Empire
+  wikipedia: Moyen Empire égyptien
+  type: periode
+  debut: -2055
+  fin: -1650
+  approx: true
+  niveau: 2
+  parent: egypte-antique
+  essentiel:
+    - L'Égypte est réunifiée depuis Thèbes ; âge classique de la littérature égyptienne.
+    - Conquête de la Nubie ; il s'achève avec l'installation des Hyksos dans le delta.
+
+- id: nouvel-empire
+  nom: Nouvel Empire égyptien
+  court: Nouvel Empire
+  wikipedia: Nouvel Empire égyptien
+  type: periode
+  debut: -1550
+  fin: -1069
+  approx: true
+  niveau: 2
+  parent: egypte-antique
+  essentiel:
+    - "L'apogée de l'Égypte, qui domine le Levant et la Nubie : Hatchepsout, Thoutmôsis III, Akhenaton et son culte d'Aton, Toutânkhamon, Ramsès II."
+    - Les pharaons sont enterrés dans la Vallée des Rois ; temples de Karnak, Louxor et Abou Simbel.
+
+- id: basse-epoque
+  nom: Basse époque
+  wikipedia: Basse époque
+  type: periode
+  debut: -664
+  fin: -332
+  niveau: 3
+  parent: egypte-antique
+  essentiel:
+    - Derniers pharaons égyptiens, entre deux dominations perses (525 et 343 av. J.-C.).
+    - Alexandre le Grand conquiert l'Égypte en 332 av. J.-C. et fonde Alexandrie.
+
+- id: egypte-ptolemaique
+  nom: Égypte ptolémaïque
+  court: Ptolémées
+  wikipedia: Royaume lagide
+  type: etat
+  debut: -305
+  fin: -30
+  niveau: 2
+  parent: egypte-antique
+  essentiel:
+    - Royaume grec fondé par Ptolémée, général d'Alexandre ; Alexandrie, avec sa bibliothèque et son phare, est la capitale intellectuelle du monde grec.
+    - Cléopâtre VII, dernière reine, s'allie à César puis à Marc Antoine ; après Actium, l'Égypte devient romaine (30 av. J.-C.).
+
+- id: assyrie
+  nom: Assyrie
+  type: civilisation
+  debut: -2025
+  fin: -609
+  approx: true
+  niveau: 1
+  essentiel:
+    - Royaume du nord de la Mésopotamie, autour d'Assur, d'abord connu pour ses marchands installés en Anatolie.
+    - L'empire néo-assyrien (911-609 av. J.-C.) est la première grande puissance militaire de l'Orient, de l'Égypte à l'Iran ; il déporte les peuples vaincus, dont les Israélites (722).
+    - Sa capitale Ninive, avec la bibliothèque d'Assurbanipal, tombe en 612 av. J.-C. sous les coups des Babyloniens et des Mèdes.
+
+- id: empire-neo-assyrien
+  nom: Empire néo-assyrien
+  type: etat
+  debut: -911
+  fin: -609
+  niveau: 3
+  parent: assyrie
+  essentiel:
+    - Des rois conquérants (Teglath-Phalasar III, Sargon II, Sennachérib, Assurbanipal) bâtissent le plus grand empire connu jusque-là.
+    - Ninive et ses palais ornés de bas-reliefs ; l'empire s'effondre en quelques années (612-609 av. J.-C.).
+
+- id: babylonie
+  nom: Babylonie
+  court: Babylone
+  type: civilisation
+  debut: -1894
+  fin: -539
+  niveau: 1
+  essentiel:
+    - Babylone, sur l'Euphrate, devient la capitale de la Mésopotamie du Sud sous Hammurabi (vers 1792-1750 av. J.-C.), auteur d'un célèbre code de lois.
+    - Après des siècles de dominations étrangères, l'empire néo-babylonien de Nabuchodonosor II (605-562) en fait la plus grande ville du monde ; il prend Jérusalem et déporte les Judéens.
+    - Cyrus le Grand la conquiert en 539 av. J.-C. ; les astronomes babyloniens y transmettent leur savoir aux Grecs.
+
+- id: premiere-dynastie-de-babylone
+  nom: Première dynastie de Babylone
+  court: Paléo-Babyloniens
+  type: etat
+  debut: -1894
+  fin: -1595
+  niveau: 3
+  parent: babylonie
+  essentiel:
+    - Hammurabi unifie la Mésopotamie et fait graver son code de lois sur une stèle (aujourd'hui au Louvre).
+    - Un raid hittite met fin à la dynastie en 1595 av. J.-C.
+
+- id: empire-neo-babylonien
+  nom: Empire néo-babylonien
+  type: etat
+  debut: -626
+  fin: -539
+  niveau: 3
+  parent: babylonie
+  essentiel:
+    - Nabopolassar puis Nabuchodonosor II héritent de l'empire assyrien.
+    - Babylone et sa porte d'Ishtar ; exil des Judéens à Babylone (587 av. J.-C.).
+
+- id: hittites
+  nom: Hittites
+  type: civilisation
+  debut: -1650
+  fin: -1180
+  approx: true
+  niveau: 1
+  essentiel:
+    - Peuple indo-européen d'Anatolie, capitale Hattusa ; leur langue est la plus anciennement écrite des langues indo-européennes.
+    - "Grande puissance rivale de l'Égypte : bataille de Qadesh contre Ramsès II (1274 av. J.-C.), puis l'un des premiers traités de paix connus."
+    - L'empire disparaît vers 1180 av. J.-C., lors de l'effondrement général de l'âge du bronze.
+
+- id: mitanni
+  nom: Mitanni
+  type: etat
+  debut: -1550
+  fin: -1260
+  approx: true
+  niveau: 3
+  essentiel:
+    - Royaume hourrite du nord de la Mésopotamie, maître des chars de guerre, rival puis allié de l'Égypte.
+    - Absorbé par les Hittites et les Assyriens.
+
+- id: elam
+  nom: Élam
+  type: civilisation
+  debut: -2700
+  fin: -539
+  approx: true
+  niveau: 3
+  essentiel:
+    - Civilisation du sud-ouest de l'Iran, capitale Suse, longtemps rivale de la Mésopotamie.
+    - Assurbanipal saccage Suse (vers 646 av. J.-C.) ; la ville devient une capitale des Perses achéménides.
+
+- id: phenicie
+  nom: Phénicie
+  court: Phéniciens
+  type: civilisation
+  debut: -1200
+  fin: -332
+  approx: true
+  niveau: 2
+  essentiel:
+    - Cités marchandes de la côte du Liban actuel (Tyr, Sidon, Byblos), grands navigateurs de la Méditerranée.
+    - Ils diffusent l'alphabet, ancêtre des alphabets grec, latin, hébreu et arabe.
+    - Ils fondent des comptoirs jusqu'à Cadix, dont Carthage ; Alexandre prend Tyr en 332 av. J.-C.
+
+- id: royaume-de-juda
+  nom: Royaume de Juda
+  court: Juda
+  type: etat
+  debut: -930
+  fin: -587
+  approx: true
+  niveau: 2
+  essentiel:
+    - Royaume du sud, autour de Jérusalem et de son Temple, issu selon la Bible de la division du royaume de David et Salomon.
+    - Une partie des textes de la Bible hébraïque y est mise par écrit.
+    - "Nabuchodonosor II prend Jérusalem et détruit le Temple en 587 av. J.-C. : c'est l'exil à Babylone."
+
+- id: royaume-d-israel
+  nom: Royaume d'Israël
+  court: Israël
+  wikipedia: Royaume d'Israël
+  type: etat
+  debut: -930
+  fin: -720
+  approx: true
+  niveau: 3
+  essentiel:
+    - Royaume du nord, capitale Samarie, plus riche que Juda.
+    - Conquis par les Assyriens (722-720 av. J.-C.), qui déportent une partie de sa population.
+
+- id: empire-achemenide
+  nom: Empire achéménide
+  court: Perse achéménide
+  type: etat
+  debut: -550
+  fin: -330
+  niveau: 1
+  essentiel:
+    - Cyrus le Grand fonde le plus vaste empire jamais vu, de l'Égypte à l'Indus ; il libère les Judéens exilés à Babylone (539 av. J.-C.).
+    - Darius Ier l'organise en satrapies reliées par la route royale et bâtit Persépolis ; l'empire tolère les religions et les langues locales.
+    - Ses attaques contre la Grèce échouent (guerres médiques) ; Alexandre le Grand le conquiert (330 av. J.-C.).
+
+- id: empire-d-alexandre
+  nom: Empire d'Alexandre le Grand
+  court: Alexandre
+  wikipedia: Empire d'Alexandre le Grand
+  type: etat
+  debut: -336
+  fin: -323
+  niveau: 2
+  essentiel:
+    - En dix ans, le roi de Macédoine conquiert l'Empire perse, l'Égypte et atteint l'Indus.
+    - Il fonde des dizaines de cités, dont Alexandrie ; sa mort à Babylone (323 av. J.-C.) ouvre le partage de son empire.
+
+- id: empire-seleucide
+  nom: Empire séleucide
+  court: Séleucides
+  type: etat
+  debut: -312
+  fin: -63
+  niveau: 2
+  suite: empire-d-alexandre
+  essentiel:
+    - Royaume grec fondé par Séleucos, général d'Alexandre, de la Syrie à l'Afghanistan ; capitale Antioche.
+    - Il perd l'Iran face aux Parthes ; Pompée annexe ce qu'il en reste (63 av. J.-C.).
+
+- id: empire-parthe
+  nom: Empire parthe
+  court: Parthes
+  type: etat
+  debut: -247
+  fin: 224
+  niveau: 1
+  essentiel:
+    - Dynastie arsacide venue du nord-est de l'Iran, qui reprend l'Iran et la Mésopotamie aux Séleucides.
+    - Rivale de Rome pendant trois siècles, célèbre pour ses archers à cheval (défaite de Crassus à Carrhes, 53 av. J.-C.).
+    - Elle contrôle la route de la soie entre Rome et la Chine ; les Sassanides la renversent en 224.
+
+- id: empire-sassanide
+  nom: Empire sassanide
+  court: Sassanides
+  type: etat
+  debut: 224
+  fin: 651
+  niveau: 1
+  suite: empire-parthe
+  essentiel:
+    - Dernière grande dynastie perse avant l'islam, capitale Ctésiphon ; le zoroastrisme y est religion d'État.
+    - Quatre siècles de guerres contre Rome puis Byzance (capture de l'empereur Valérien, 260).
+    - Épuisé, l'empire tombe face aux conquêtes arabes (Qadisiyya, 636 ; mort du dernier roi en 651).
+
+- id: califat-des-rachidoune
+  nom: Califat des Rachidoune
+  court: Rachidoune
+  type: etat
+  debut: 632
+  fin: 661
+  niveau: 2
+  essentiel:
+    - Les quatre premiers califes, compagnons du prophète Mahomet (Abou Bakr, Omar, Othman, Ali), succèdent à sa mort (632).
+    - En trente ans, les Arabes conquièrent le Levant, l'Égypte et l'Iran ; le Coran est mis par écrit.
+    - L'assassinat d'Ali (661) consacre la division entre sunnites et chiites.
+
+- id: califat-omeyyade
+  nom: Califat omeyyade
+  court: Omeyyades
+  type: etat
+  debut: 661
+  fin: 750
+  niveau: 1
+  suite: califat-des-rachidoune
+  essentiel:
+    - Première dynastie de califes, capitale Damas ; l'empire s'étend de l'Espagne à l'Indus.
+    - L'arabe devient langue de l'administration ; construction du dôme du Rocher à Jérusalem et de la Grande Mosquée de Damas.
+    - Renversés par les Abbassides en 750 ; un survivant fonde l'émirat de Cordoue.
+
+- id: califat-abbasside
+  nom: Califat abbasside
+  court: Abbassides
+  type: etat
+  debut: 750
+  fin: 1258
+  niveau: 1
+  suite: califat-omeyyade
+  essentiel:
+    - Les Abbassides fondent Bagdad (762), qui devient l'une des plus grandes villes du monde.
+    - "Âge d'or de l'islam : la Maison de la sagesse traduit les savants grecs ; algèbre (al-Khwârizmî), médecine, astronomie, papier venu de Chine."
+    - Leur pouvoir réel décline dès le Xe siècle ; les Mongols détruisent Bagdad et tuent le dernier calife en 1258.
+
+- id: califat-fatimide
+  nom: Califat fatimide
+  court: Fatimides
+  type: etat
+  debut: 909
+  fin: 1171
+  niveau: 2
+  essentiel:
+    - Califat chiite ismaélien fondé en Tunisie, qui conquiert l'Égypte et fonde Le Caire (969).
+    - Il domine la mer Rouge et le commerce vers l'Inde ; Saladin y met fin en 1171.
+
+- id: empire-seldjoukide
+  nom: Empire seldjoukide
+  court: Seldjoukides
+  type: etat
+  debut: 1037
+  fin: 1194
+  niveau: 2
+  essentiel:
+    - Des Turcs venus d'Asie centrale prennent Bagdad (1055) et se posent en protecteurs du calife sunnite.
+    - Leur victoire sur Byzance à Manzikert (1071) ouvre l'Anatolie aux Turcs et provoque l'appel à la première croisade.
+
+- id: etats-latins-d-orient
+  nom: États latins d'Orient
+  court: États croisés
+  type: etat
+  debut: 1098
+  fin: 1291
+  niveau: 2
+  essentiel:
+    - "Fondés par les croisés : comté d'Édesse, principauté d'Antioche, royaume de Jérusalem, comté de Tripoli."
+    - Saladin reprend Jérusalem en 1187 ; la chute d'Acre (1291) met fin à la présence croisée.
+
+- id: ayyoubides
+  nom: Ayyoubides
+  type: etat
+  debut: 1171
+  fin: 1260
+  niveau: 3
+  essentiel:
+    - Dynastie fondée par Saladin, qui unit l'Égypte et la Syrie et reprend Jérusalem aux croisés (1187).
+
+- id: sultanat-mamelouk
+  nom: Sultanat mamelouk
+  court: Mamelouks
+  type: etat
+  debut: 1250
+  fin: 1517
+  niveau: 2
+  suite: ayyoubides
+  essentiel:
+    - Des soldats esclaves d'origine turque ou circassienne prennent le pouvoir en Égypte.
+    - Ils arrêtent les Mongols à Aïn Djalout (1260) et chassent les derniers croisés ; Le Caire est alors la grande ville du monde musulman.
+    - Les Ottomans les conquièrent en 1516-1517.
+
+- id: ilkhanat
+  nom: Ilkhanat
+  type: etat
+  debut: 1256
+  fin: 1335
+  niveau: 3
+  essentiel:
+    - Khanat mongol de Perse fondé par Houlagou, petit-fils de Gengis Khan, qui détruit Bagdad (1258).
+    - Ses souverains se convertissent à l'islam (1295) ; l'État se disloque en 1335.
+
+- id: empire-ottoman
+  nom: Empire ottoman
+  type: etat
+  debut: 1299
+  fin: 1922
+  niveau: 1
+  essentiel:
+    - Né d'une principauté turque d'Anatolie fondée par Osman ; Mehmed II prend Constantinople en 1453 et en fait sa capitale, Istanbul.
+    - Sous Soliman le Magnifique (1520-1566), il domine les Balkans, le Proche-Orient et l'Afrique du Nord et assiège Vienne.
+    - Lentement affaibli, il perd ses provinces au XIXe siècle et s'effondre après la Première Guerre mondiale ; Atatürk fonde la Turquie.
+
+- id: empire-safavide
+  nom: Empire safavide
+  court: Safavides
+  type: etat
+  debut: 1501
+  fin: 1736
+  niveau: 1
+  essentiel:
+    - Ismaïl Ier unifie l'Iran et impose l'islam chiite, qui reste la religion du pays.
+    - Chah Abbas Ier (1588-1629) fait d'Ispahan l'une des plus belles villes du monde.
+    - Rival constant des Ottomans ; l'empire tombe après une invasion afghane (1722).
+
+- id: dynastie-kadjar
+  nom: Dynastie Kadjar
+  court: Kadjars
+  type: etat
+  debut: 1789
+  fin: 1925
+  niveau: 2
+  suite: empire-safavide
+  essentiel:
+    - Dynastie turkmène qui fait de Téhéran la capitale de l'Iran.
+    - L'Iran perd le Caucase face à la Russie et devient l'enjeu des Russes et des Britanniques ; révolution constitutionnelle de 1906.
+
+- id: dynastie-pahlavi
+  nom: Dynastie Pahlavi
+  court: Pahlavi
+  type: etat
+  debut: 1925
+  fin: 1979
+  niveau: 3
+  suite: dynastie-kadjar
+  essentiel:
+    - Reza Chah puis son fils modernisent l'Iran à marche forcée, avec l'appui des Occidentaux.
+    - Renversée par la révolution islamique de 1979.
+
+- id: iran
+  nom: Iran
+  type: etat
+  debut: 1979
+  niveau: 3
+  suite: dynastie-pahlavi
+  essentiel:
+    - République islamique fondée par l'ayatollah Khomeyni, dirigée par un Guide suprême religieux.
+    - Guerre contre l'Irak (1980-1988).
+
+- id: turquie
+  nom: Turquie
+  type: etat
+  debut: 1923
+  niveau: 2
+  suite: empire-ottoman
+  essentiel:
+    - 'République fondée par Mustafa Kemal Atatürk, capitale Ankara : laïcité, alphabet latin, droit de vote des femmes (1934).'
+    - Membre de l'OTAN depuis 1952.
+
+- id: egypte-moderne
+  nom: Égypte
+  wikipedia: Égypte
+  type: etat
+  debut: 1922
+  niveau: 3
+  essentiel:
+    - Indépendante du Royaume-Uni en 1922, république en 1953.
+    - Nasser nationalise le canal de Suez (1956) et devient le héraut du nationalisme arabe.
+
+- id: arabie-saoudite
+  nom: Arabie saoudite
+  type: etat
+  debut: 1932
+  niveau: 3
+  essentiel:
+    - Royaume fondé par Ibn Saoud, qui unit l'Arabie centrale et le Hedjaz, avec La Mecque et Médine.
+    - Le pétrole, découvert en 1938, en fait l'un des pays les plus riches du monde.
+
+- id: israel
+  nom: Israël
+  type: etat
+  debut: 1948
+  niveau: 3
+  essentiel:
+    - État proclamé en 1948 à la fin du mandat britannique sur la Palestine, après la Shoah ; la guerre qui suit pousse à l'exil plus de 700 000 Palestiniens (la Nakba).
+    - Guerres avec ses voisins arabes (1948, 1956, 1967, 1973) ; le conflit israélo-palestinien reste sans solution.

@@ -1,0 +1,739 @@
+# Europe. Format expliqué dans ../LISEZMOI.md.
+
+- id: culture-campaniforme
+  nom: Culture campaniforme
+  type: civilisation
+  debut: -2900
+  fin: -1800
+  approx: true
+  niveau: 3
+  essentiel:
+    - Culture de la fin du Néolithique et du début de l'âge du bronze, du Portugal à la Hongrie et des îles Britanniques au Maroc, nommée d'après ses gobelets en forme de cloche renversée.
+    - Elle diffuse en Europe le travail du cuivre et de l'or, et accompagne de grands mouvements de population venus des steppes.
+    - Contemporaine des grandes phases de construction de Stonehenge.
+
+- id: civilisation-minoenne
+  nom: Civilisation minoenne
+  court: Minoens
+  type: civilisation
+  debut: -2700
+  fin: -1200
+  approx: true
+  niveau: 2
+  essentiel:
+    - Première grande civilisation d'Europe, en Crète, organisée autour de palais (Cnossos, Phaistos, Malia) bâtis à partir de 2000 av. J.-C.
+    - Une thalassocratie qui commerce avec l'Égypte et le Levant ; ses fresques et sa céramique comptent parmi les chefs-d'œuvre de l'âge du bronze.
+    - Son écriture, le linéaire A, n'est toujours pas déchiffrée. Les palais sont détruits vers 1450 av. J.-C. et la Crète passe sous contrôle mycénien.
+
+- id: civilisation-mycenienne
+  nom: Civilisation mycénienne
+  court: Mycéniens
+  type: civilisation
+  debut: -1650
+  fin: -1100
+  approx: true
+  niveau: 2
+  essentiel:
+    - Premiers Grecs connus, organisés en royaumes autour de palais fortifiés (Mycènes, Pylos, Tirynthe, Thèbes).
+    - "Leur écriture, le linéaire B, note une forme ancienne du grec : c'est le plus ancien grec écrit."
+    - Les palais s'effondrent vers 1200 av. J.-C. ; leur souvenir nourrit l'Iliade et l'Odyssée, composées des siècles plus tard.
+
+- id: grece-antique
+  nom: Grèce antique
+  court: Grèce
+  type: civilisation
+  debut: -800
+  fin: -146
+  niveau: 1
+  suite: civilisation-mycenienne
+  essentiel:
+    - Un monde de cités indépendantes (Athènes, Sparte, Corinthe, Thèbes) qui partagent une langue, des dieux et des jeux, et fondent des colonies de la mer Noire à Marseille.
+    - Athènes invente la démocratie (réformes de Clisthène, 508 av. J.-C.) ; la Grèce pose les bases de la philosophie, de l'histoire, du théâtre et des sciences occidentales.
+    - Après les conquêtes d'Alexandre, sa culture s'étend jusqu'à l'Indus ; la Grèce passe sous domination romaine en 146 av. J.-C.
+
+- id: grece-archaique
+  nom: Grèce archaïque
+  type: periode
+  debut: -800
+  fin: -510
+  niveau: 3
+  parent: grece-antique
+  essentiel:
+    - Naissance des cités (poleis) et de l'alphabet grec, emprunté aux Phéniciens.
+    - Homère et Hésiode ; premiers Jeux olympiques (776 av. J.-C., selon la tradition).
+    - Grande colonisation, de Marseille (vers 600 av. J.-C.) à la mer Noire.
+
+- id: grece-classique
+  nom: Grèce classique
+  type: periode
+  debut: -510
+  fin: -323
+  niveau: 3
+  parent: grece-antique
+  essentiel:
+    - Les cités grecques repoussent les Perses lors des guerres médiques (Marathon, 490 ; Salamine, 480 av. J.-C.).
+    - "Apogée d'Athènes sous Périclès : le Parthénon, Sophocle, Socrate, Platon ; puis la guerre du Péloponnèse contre Sparte (431-404)."
+    - Philippe II de Macédoine soumet la Grèce (338) ; la période se clôt à la mort de son fils Alexandre (323).
+
+- id: periode-hellenistique
+  nom: Période hellénistique
+  court: Grèce hellénistique
+  type: periode
+  debut: -323
+  fin: -146
+  niveau: 3
+  parent: grece-antique
+  essentiel:
+    - Les généraux d'Alexandre se partagent son empire ; la Grèce est disputée entre la Macédoine et des ligues de cités.
+    - La culture grecque rayonne dans tout l'Orient, avec Alexandrie pour capitale intellectuelle.
+    - Rome conquiert la Macédoine (168) puis la Grèce (146 av. J.-C., destruction de Corinthe).
+
+- id: celtes
+  nom: Celtes
+  type: civilisation
+  debut: -800
+  fin: -50
+  approx: true
+  niveau: 1
+  essentiel:
+    - Peuples de langues celtiques, répandus de l'Irlande à l'Anatolie (les Galates), sans unité politique.
+    - Maîtres du fer, ils bâtissent des oppida et frappent monnaie ; leurs druides transmettent le savoir oralement.
+    - Rome les soumet en Italie du Nord, en Espagne puis en Gaule (Alésia, 52 av. J.-C.) ; leurs langues survivent en Irlande, au pays de Galles et en Bretagne.
+
+- id: hallstatt
+  nom: Civilisation de Hallstatt
+  court: Hallstatt
+  wikipedia: Civilisation de Hallstatt
+  type: civilisation
+  debut: -800
+  fin: -450
+  approx: true
+  niveau: 3
+  parent: celtes
+  essentiel:
+    - Premier âge du fer en Europe centrale, nommé d'après les mines de sel de Hallstatt (Autriche).
+    - Des princes enterrés avec un mobilier somptueux, comme la Dame de Vix (Bourgogne), en contact avec les Grecs de Marseille.
+
+- id: la-tene
+  nom: Culture de La Tène
+  court: La Tène
+  type: civilisation
+  debut: -450
+  fin: -50
+  approx: true
+  niveau: 3
+  parent: celtes
+  essentiel:
+    - Second âge du fer celtique, nommé d'après un site du lac de Neuchâtel (Suisse).
+    - Art aux courbes et aux spirales caractéristique ; expansion celtique vers l'Italie (sac de Rome vers 390 av. J.-C.) et les Balkans.
+
+- id: etrusques
+  nom: Étrusques
+  type: civilisation
+  debut: -900
+  fin: -264
+  approx: true
+  niveau: 2
+  essentiel:
+    - Peuple d'Italie centrale (Toscane actuelle), organisé en cités fédérées, à la langue non indo-européenne.
+    - 'Ils dominent Rome à ses débuts : les derniers rois de Rome sont étrusques.'
+    - Rome les absorbe peu à peu ; la prise de Volsinies (264 av. J.-C.) achève la conquête.
+
+- id: royaute-romaine
+  nom: Royauté romaine
+  court: Rois de Rome
+  type: etat
+  debut: -753
+  fin: -509
+  approx: true
+  niveau: 3
+  essentiel:
+    - Selon la tradition, Romulus fonde Rome en 753 av. J.-C. ; sept rois se succèdent.
+    - 'Le dernier, Tarquin le Superbe, est chassé en 509 av. J.-C. : naissance de la République.'
+
+- id: republique-romaine
+  nom: République romaine
+  court: Rome
+  type: etat
+  debut: -509
+  fin: -27
+  niveau: 1
+  suite: royaute-romaine
+  essentiel:
+    - Rome est gouvernée par deux consuls élus pour un an, le Sénat et les assemblées du peuple.
+    - Elle conquiert l'Italie, puis bat Carthage lors des guerres puniques (264-146 av. J.-C.) et domine toute la Méditerranée.
+    - Les guerres civiles (Marius et Sylla, César et Pompée) l'emportent ; Octave devient Auguste en 27 av. J.-C.
+
+- id: empire-romain
+  nom: Empire romain
+  court: Empire
+  type: etat
+  debut: -27
+  fin: 476
+  niveau: 1
+  suite: republique-romaine
+  essentiel:
+    - Auguste fonde un régime impérial ; l'Empire entoure toute la Méditerranée, de l'Écosse à l'Euphrate, avec 50 à 70 millions d'habitants.
+    - La paix romaine (pax romana) diffuse le latin, le droit, les villes et les routes qui structurent l'Europe pour des siècles.
+    - Le christianisme, persécuté puis toléré (313), devient religion d'État (380). Partagé en deux en 395, l'Empire d'Occident disparaît en 476 ; celui d'Orient continue à Constantinople.
+
+- id: haut-empire-romain
+  nom: Haut-Empire romain
+  court: Haut-Empire
+  type: periode
+  debut: -27
+  fin: 235
+  niveau: 3
+  parent: empire-romain
+  essentiel:
+    - "D'Auguste aux Sévères : l'apogée de Rome, qui atteint sa plus grande étendue sous Trajan (117)."
+    - Deux siècles de paix relative, de croissance des villes et de romanisation des provinces.
+
+- id: crise-du-troisieme-siecle
+  nom: Crise du troisième siècle
+  court: Crise du IIIe s.
+  type: periode
+  debut: 235
+  fin: 284
+  niveau: 3
+  parent: empire-romain
+  essentiel:
+    - "Une cinquantaine d'années d'anarchie militaire : une vingtaine d'empereurs, la plupart assassinés."
+    - Invasions germaniques, guerre contre les Perses sassanides, épidémies et inflation ; l'Empire manque d'éclater.
+
+- id: bas-empire-romain
+  nom: Bas-Empire romain
+  court: Bas-Empire
+  type: periode
+  debut: 284
+  fin: 476
+  niveau: 3
+  parent: empire-romain
+  essentiel:
+    - Dioclétien réorganise l'Empire (tétrarchie) ; Constantin le christianise et fonde Constantinople (330).
+    - L'Empire est définitivement partagé en 395 ; l'Occident cède aux peuples germaniques jusqu'à la déposition de Romulus Augustule (476).
+
+- id: empire-byzantin
+  nom: Empire byzantin
+  type: etat
+  debut: 395
+  fin: 1453
+  niveau: 1
+  suite: empire-romain
+  essentiel:
+    - La moitié orientale de l'Empire romain, de langue grecque et de foi chrétienne, gouvernée depuis Constantinople ; ses habitants se disaient Romains.
+    - Sous Justinien (527-565), elle reconquiert l'Italie et l'Afrique du Nord et bâtit Sainte-Sophie ; elle perd ensuite l'Égypte et le Levant face aux Arabes.
+    - Elle évangélise les Slaves et la Russie (orthodoxie), se sépare de Rome (1054), est pillée par la quatrième croisade (1204) et tombe face aux Ottomans en 1453.
+
+- id: royaume-wisigoth
+  nom: Royaume wisigoth
+  court: Wisigoths
+  type: etat
+  debut: 418
+  fin: 711
+  niveau: 3
+  essentiel:
+    - Installés par Rome en Aquitaine (Toulouse), les Wisigoths sont repoussés en Espagne par Clovis (Vouillé, 507) et règnent depuis Tolède.
+    - Le royaume s'effondre face à la conquête arabo-berbère de 711.
+
+- id: royaume-des-francs
+  nom: Royaume des Francs
+  court: Francs
+  wikipedia: Royaume franc
+  type: etat
+  debut: 481
+  fin: 987
+  niveau: 1
+  essentiel:
+    - Clovis unifie les Francs et conquiert la Gaule ; son baptême catholique lui gagne l'appui de l'Église et des Gallo-Romains.
+    - Charlemagne étend le royaume à la majeure partie de l'Europe chrétienne d'Occident et est couronné empereur à Rome en 800.
+    - Partagé au traité de Verdun (843), il donne naissance à la France et à l'Allemagne.
+
+- id: merovingiens
+  nom: Mérovingiens
+  type: etat
+  debut: 481
+  fin: 751
+  niveau: 2
+  parent: royaume-des-francs
+  essentiel:
+    - Première dynastie franque, de Clovis (roi de 481 à 511) à Childéric III.
+    - Le royaume est souvent partagé entre fils (Neustrie, Austrasie, Bourgogne) ; le pouvoir réel passe aux maires du palais, dont Charles Martel, vainqueur à Poitiers (732).
+
+- id: carolingiens
+  nom: Carolingiens
+  type: etat
+  debut: 751
+  fin: 987
+  niveau: 2
+  parent: royaume-des-francs
+  essentiel:
+    - Pépin le Bref, sacré roi en 751, fonde la dynastie ; son fils Charlemagne est couronné empereur en 800.
+    - 'Renaissance carolingienne : écoles, copie des textes antiques, écriture caroline.'
+    - L'Empire est partagé à Verdun (843) ; en Francie occidentale, les Carolingiens règnent jusqu'en 987.
+
+- id: royaume-de-france
+  nom: Royaume de France
+  type: etat
+  debut: 987
+  fin: 1792
+  niveau: 1
+  suite: royaume-des-francs
+  essentiel:
+    - Hugues Capet est élu roi en 987 ; ses descendants (Capétiens, Valois, Bourbons) règnent plus de huit siècles et agrandissent peu à peu le domaine royal.
+    - La guerre de Cent Ans (1337-1453) contre l'Angleterre forge le sentiment national ; Jeanne d'Arc fait sacrer Charles VII à Reims (1429).
+    - Sous Louis XIV, la monarchie absolue rayonne depuis Versailles. La Révolution l'abolit le 21 septembre 1792.
+
+- id: capetiens-directs
+  nom: Capétiens directs
+  wikipedia: Capétiens
+  type: etat
+  debut: 987
+  fin: 1328
+  niveau: 3
+  parent: royaume-de-france
+  essentiel:
+    - De Hugues Capet à Charles IV, le fils succède au père pendant plus de trois siècles.
+    - Philippe Auguste (Bouvines, 1214), Saint Louis et Philippe le Bel font du roi le plus puissant seigneur du royaume.
+
+- id: valois
+  nom: Valois
+  wikipedia: Maison capétienne de Valois
+  type: etat
+  debut: 1328
+  fin: 1589
+  niveau: 3
+  parent: royaume-de-france
+  essentiel:
+    - Branche cadette des Capétiens, de Philippe VI à Henri III ; elle traverse la guerre de Cent Ans.
+    - François Ier incarne la Renaissance française ; les guerres de Religion déchirent la fin de la dynastie (Saint-Barthélemy, 1572).
+
+- id: bourbons
+  nom: Bourbons
+  wikipedia: Maison de Bourbon
+  type: etat
+  debut: 1589
+  fin: 1792
+  niveau: 3
+  parent: royaume-de-france
+  essentiel:
+    - Henri IV met fin aux guerres de Religion par l'édit de Nantes (1598).
+    - Louis XIII et Richelieu, Louis XIV et Versailles, Louis XV, puis Louis XVI, renversé en 1792 et guillotiné en 1793.
+
+- id: france-contemporaine
+  nom: France
+  wikipedia: France
+  type: etat
+  debut: 1792
+  niveau: 1
+  suite: royaume-de-france
+  essentiel:
+    - Depuis la Révolution, la France alterne républiques, empires et monarchies constitutionnelles avant que la République ne s'impose durablement à partir de 1870.
+    - Elle bâtit le deuxième empire colonial du monde, puis traverse deux guerres mondiales sur son sol.
+    - Membre fondateur de la construction européenne (1951), elle vit depuis 1958 sous la Cinquième République.
+
+- id: premiere-republique
+  nom: Première République
+  court: Ire République
+  wikipedia: Première République (France)
+  type: etat
+  debut: 1792
+  fin: 1804
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Proclamée le 21 septembre 1792 ; Convention, Terreur (1793-1794), Directoire puis Consulat de Bonaparte (1799).
+    - 'Code civil (1804), départements, système métrique : des créations durables.'
+
+- id: premier-empire
+  nom: Premier Empire
+  type: etat
+  debut: 1804
+  fin: 1815
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Napoléon Ier, sacré en 1804, domine l'Europe continentale (Austerlitz, 1805).
+    - La campagne de Russie (1812) amorce sa chute ; Waterloo (1815) y met fin.
+
+- id: restauration
+  nom: Restauration
+  wikipedia: Restauration (histoire de France)
+  type: etat
+  debut: 1815
+  fin: 1830
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Retour des Bourbons, Louis XVIII puis Charles X, dans une monarchie à charte.
+    - Les Trois Glorieuses (juillet 1830) renversent Charles X.
+
+- id: monarchie-de-juillet
+  nom: Monarchie de Juillet
+  type: etat
+  debut: 1830
+  fin: 1848
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Louis-Philippe, « roi des Français », règne avec la bourgeoisie ; début de la révolution industrielle et conquête de l'Algérie.
+    - Renversée par la révolution de février 1848.
+
+- id: deuxieme-republique
+  nom: Deuxième République
+  court: IIe République
+  wikipedia: Deuxième République (France)
+  type: etat
+  debut: 1848
+  fin: 1852
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Suffrage universel masculin et abolition de l'esclavage (1848).
+    - Son président, Louis-Napoléon Bonaparte, fait un coup d'État (2 décembre 1851) et devient empereur.
+
+- id: second-empire
+  nom: Second Empire
+  type: etat
+  debut: 1852
+  fin: 1870
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - "Napoléon III modernise le pays : chemins de fer, banques, Paris d'Haussmann."
+    - La défaite de Sedan face à la Prusse (1870) emporte le régime.
+
+- id: troisieme-republique
+  nom: Troisième République
+  court: IIIe République
+  wikipedia: Troisième République (France)
+  type: etat
+  debut: 1870
+  fin: 1940
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - "Le plus long régime depuis la Révolution : école gratuite, laïque et obligatoire (lois Ferry, 1881-1882), séparation des Églises et de l'État (1905)."
+    - Victorieuse en 1918 au prix de 1,4 million de morts, elle s'effondre devant l'invasion allemande de 1940.
+
+- id: regime-de-vichy
+  nom: Régime de Vichy
+  court: Vichy
+  type: etat
+  debut: 1940
+  fin: 1944
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - « État français » du maréchal Pétain, qui collabore avec l'Allemagne nazie et participe à la déportation des Juifs.
+    - Face à lui, la France libre du général de Gaulle et la Résistance ; la Libération (1944) y met fin.
+
+- id: quatrieme-republique
+  nom: Quatrième République
+  court: IVe République
+  wikipedia: Quatrième République
+  type: etat
+  debut: 1946
+  fin: 1958
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Reconstruction, Sécurité sociale, vote des femmes (1944-1945) et débuts de l'Europe.
+    - Instabilité gouvernementale et guerres coloniales (Indochine, Algérie) ; elle cède en 1958.
+
+- id: cinquieme-republique
+  nom: Cinquième République
+  court: Ve République
+  type: etat
+  debut: 1958
+  niveau: 3
+  parent: france-contemporaine
+  essentiel:
+    - Fondée par le général de Gaulle, avec un président fort, élu au suffrage universel depuis 1962.
+    - Fin de la guerre d'Algérie (1962), décolonisation achevée, construction européenne.
+
+- id: age-des-vikings
+  nom: Âge des Vikings
+  court: Vikings
+  type: periode
+  debut: 793
+  fin: 1066
+  niveau: 2
+  essentiel:
+    - Des Scandinaves razzient, commercent et colonisent de Dublin à Kiev, à partir du pillage du monastère de Lindisfarne (793).
+    - Ils fondent la Normandie (911), s'installent en Islande, au Groenland et atteignent l'Amérique vers l'an 1000.
+    - La période se clôt en 1066 avec l'échec de l'invasion norvégienne de l'Angleterre, la même année que la conquête normande.
+
+- id: royaume-d-angleterre
+  nom: Royaume d'Angleterre
+  court: Angleterre
+  type: etat
+  debut: 927
+  fin: 1707
+  niveau: 2
+  essentiel:
+    - Unifié par Æthelstan en 927, conquis par Guillaume le Conquérant en 1066.
+    - La Grande Charte (1215) puis le Parlement limitent le pouvoir royal ; Henri VIII rompt avec Rome (1534).
+    - Une guerre civile et une révolution (1688) installent la monarchie parlementaire ; l'union avec l'Écosse crée la Grande-Bretagne en 1707.
+
+- id: royaume-uni
+  nom: Royaume-Uni
+  type: etat
+  debut: 1707
+  niveau: 1
+  suite: royaume-d-angleterre
+  essentiel:
+    - Né de l'union de l'Angleterre et de l'Écosse (1707), puis de l'Irlande (1801) ; berceau de la révolution industrielle.
+    - Au XIXe siècle, l'Empire britannique couvre près d'un quart des terres émergées.
+    - Il résiste seul à l'Allemagne nazie en 1940, décolonise après 1947 et quitte l'Union européenne en 2020.
+
+- id: saint-empire
+  nom: Saint-Empire romain germanique
+  court: Saint-Empire
+  type: etat
+  debut: 962
+  fin: 1806
+  niveau: 1
+  essentiel:
+    - Fondé par le couronnement d'Otton Ier à Rome (962) ; l'empereur, élu par des princes, règne sur l'Allemagne, l'Autriche, la Bohême et une partie de l'Italie.
+    - Un ensemble de centaines de principautés, de villes libres et d'évêchés, où la Réforme de Luther naît en 1517.
+    - Les Habsbourg le dirigent presque sans interruption de 1438 à sa dissolution par Napoléon (1806).
+
+- id: republique-de-venise
+  nom: République de Venise
+  court: Venise
+  type: etat
+  debut: 697
+  fin: 1797
+  approx: true
+  niveau: 2
+  essentiel:
+    - Une république de marchands dirigée par un doge élu, maîtresse du commerce entre l'Europe et l'Orient.
+    - Elle s'empare de Constantinople avec la quatrième croisade (1204) et possède des comptoirs de l'Adriatique à Chypre.
+    - Bonaparte y met fin en 1797, après plus de mille ans d'indépendance.
+
+- id: etats-pontificaux
+  nom: États pontificaux
+  type: etat
+  debut: 754
+  fin: 1870
+  niveau: 3
+  essentiel:
+    - Territoires d'Italie centrale gouvernés par le pape, à partir de la donation de Pépin le Bref (754).
+    - Annexés par le royaume d'Italie (prise de Rome, 1870) ; il en reste le Vatican, État depuis 1929.
+
+- id: al-andalus
+  nom: Al-Andalus
+  type: etat
+  debut: 711
+  fin: 1492
+  niveau: 2
+  essentiel:
+    - La péninsule Ibérique sous domination musulmane, après la conquête arabo-berbère de 711.
+    - Sous le califat de Cordoue (929-1031), un foyer de sciences, de philosophie (Averroès) et de coexistence entre musulmans, juifs et chrétiens.
+    - Les royaumes chrétiens la reconquièrent peu à peu ; Grenade, le dernier émirat, tombe en 1492.
+
+- id: califat-de-cordoue
+  nom: Califat de Cordoue
+  type: etat
+  debut: 929
+  fin: 1031
+  niveau: 3
+  parent: al-andalus
+  essentiel:
+    - Abd al-Rahman III se proclame calife en 929 ; Cordoue est alors l'une des plus grandes villes d'Europe.
+    - Le califat éclate en 1031 en petits royaumes rivaux, les taïfas.
+
+- id: espagne-des-habsbourg
+  nom: Espagne des Habsbourg
+  court: Espagne
+  type: etat
+  debut: 1516
+  fin: 1700
+  niveau: 2
+  essentiel:
+    - "Charles Quint hérite de l'Espagne, des Pays-Bas, de Naples et de l'Amérique : un empire « sur lequel le soleil ne se couche jamais »."
+    - "Le Siècle d'or : l'argent d'Amérique, Cervantès, Vélasquez ; mais aussi l'échec de l'Invincible Armada (1588)."
+    - La mort sans héritier de Charles II (1700) ouvre la guerre de Succession d'Espagne.
+
+- id: republique-des-deux-nations
+  nom: République des Deux Nations
+  court: Pologne-Lituanie
+  type: etat
+  debut: 1569
+  fin: 1795
+  niveau: 2
+  essentiel:
+    - Union de la Pologne et de la Lituanie, l'un des plus vastes États d'Europe, avec un roi élu par la noblesse.
+    - Ses voisins (Russie, Prusse, Autriche) se la partagent en trois fois (1772, 1793, 1795) ; la Pologne ne renaît qu'en 1918.
+
+- id: rus-de-kiev
+  nom: Rus' de Kiev
+  type: etat
+  debut: 882
+  fin: 1240
+  niveau: 2
+  essentiel:
+    - Premier État des Slaves de l'Est, fondé par des Varègues (Vikings) autour de Kiev.
+    - Le prince Vladimir adopte le christianisme orthodoxe de Byzance (988).
+    - Divisée en principautés, elle est détruite par les Mongols (sac de Kiev, 1240).
+
+- id: tsarat-de-russie
+  nom: Tsarat de Russie
+  type: etat
+  debut: 1547
+  fin: 1721
+  niveau: 2
+  suite: rus-de-kiev
+  essentiel:
+    - Ivan IV le Terrible, grand-prince de Moscou, est couronné tsar en 1547 ; il conquiert Kazan et Astrakhan.
+    - Après le « temps des troubles », les Romanov règnent à partir de 1613 et conquièrent la Sibérie jusqu'au Pacifique.
+
+- id: empire-russe
+  nom: Empire russe
+  court: Russie
+  type: etat
+  debut: 1721
+  fin: 1917
+  niveau: 1
+  suite: tsarat-de-russie
+  essentiel:
+    - Pierre le Grand se proclame empereur en 1721 et ouvre la Russie à l'Europe depuis sa nouvelle capitale, Saint-Pétersbourg.
+    - Catherine II puis ses successeurs l'étendent de la Pologne à l'Alaska ; il repousse Napoléon (1812).
+    - Le servage n'est aboli qu'en 1861 ; la Première Guerre mondiale et la révolution de 1917 emportent les tsars.
+
+- id: union-sovietique
+  nom: Union soviétique
+  court: URSS
+  wikipedia: Union des républiques socialistes soviétiques
+  type: etat
+  debut: 1922
+  fin: 1991
+  niveau: 1
+  suite: empire-russe
+  essentiel:
+    - Premier État communiste, fondé par Lénine après la révolution d'Octobre ; Staline en fait une dictature totalitaire (collectivisation, goulag).
+    - Elle joue un rôle décisif dans la défaite de l'Allemagne nazie, au prix d'environ 27 millions de morts.
+    - Superpuissance rivale des États-Unis pendant la guerre froide, elle se disloque en 1991 en quinze républiques.
+
+- id: russie
+  nom: Russie
+  type: etat
+  debut: 1991
+  niveau: 2
+  suite: union-sovietique
+  essentiel:
+    - Héritière principale de l'URSS, le plus vaste pays du monde.
+    - Annexion de la Crimée (2014) puis invasion de l'Ukraine (2022).
+
+- id: royaume-de-hongrie
+  nom: Royaume de Hongrie
+  court: Hongrie
+  type: etat
+  debut: 1000
+  fin: 1918
+  niveau: 3
+  essentiel:
+    - Saint Étienne, couronné en l'an 1000, christianise les Magyars venus des steppes.
+    - Vaincu par les Ottomans à Mohács (1526), le royaume passe aux Habsbourg.
+
+- id: empire-d-autriche
+  nom: Empire d'Autriche
+  type: etat
+  debut: 1804
+  fin: 1867
+  niveau: 3
+  suite: saint-empire
+  essentiel:
+    - Créé par François Ier de Habsbourg face à Napoléon ; Vienne accueille le congrès qui redessine l'Europe (1815).
+    - Battu par la Prusse (Sadowa, 1866), il devient l'Autriche-Hongrie.
+
+- id: autriche-hongrie
+  nom: Autriche-Hongrie
+  type: etat
+  debut: 1867
+  fin: 1918
+  niveau: 2
+  suite: empire-d-autriche
+  essentiel:
+    - Double monarchie des Habsbourg, où vivent une dizaine de peuples (Allemands, Hongrois, Tchèques, Polonais, Croates…).
+    - L'assassinat de l'archiduc François-Ferdinand à Sarajevo (1914) déclenche la Première Guerre mondiale ; l'empire éclate en 1918.
+
+- id: royaume-de-prusse
+  nom: Royaume de Prusse
+  court: Prusse
+  type: etat
+  debut: 1701
+  fin: 1918
+  niveau: 3
+  essentiel:
+    - Royaume des Hohenzollern, à l'armée redoutée ; Frédéric II en fait une grande puissance.
+    - Bismarck unifie l'Allemagne autour d'elle en 1871.
+
+- id: empire-allemand
+  nom: Empire allemand
+  type: etat
+  debut: 1871
+  fin: 1918
+  niveau: 2
+  suite: saint-empire
+  essentiel:
+    - Proclamé dans la galerie des Glaces de Versailles (1871), après la victoire sur la France.
+    - Première puissance industrielle d'Europe, il perd la Première Guerre mondiale ; Guillaume II abdique en 1918.
+
+- id: republique-de-weimar
+  nom: République de Weimar
+  court: Weimar
+  type: etat
+  debut: 1918
+  fin: 1933
+  niveau: 3
+  suite: empire-allemand
+  essentiel:
+    - Première démocratie allemande, minée par le traité de Versailles, l'hyperinflation (1923) et la crise de 1929.
+    - Hitler est nommé chancelier en janvier 1933.
+
+- id: troisieme-reich
+  nom: Troisième Reich
+  court: IIIe Reich
+  type: etat
+  debut: 1933
+  fin: 1945
+  niveau: 2
+  suite: republique-de-weimar
+  essentiel:
+    - Dictature nazie d'Adolf Hitler, fondée sur le racisme et l'antisémitisme.
+    - Elle déclenche la Seconde Guerre mondiale (1939) et organise la Shoah, l'extermination d'environ six millions de Juifs.
+    - Capitulation sans condition le 8 mai 1945.
+
+- id: allemagne
+  nom: Allemagne
+  type: etat
+  debut: 1949
+  niveau: 3
+  suite: troisieme-reich
+  essentiel:
+    - Divisée en 1949 entre la RFA à l'Ouest et la RDA communiste à l'Est.
+    - Réunifiée en 1990 après la chute du mur de Berlin (1989).
+
+- id: royaume-d-italie
+  nom: Royaume d'Italie
+  wikipedia: Royaume d'Italie (1861-1946)
+  type: etat
+  debut: 1861
+  fin: 1946
+  niveau: 3
+  essentiel:
+    - Né de l'unification menée par le Piémont, Cavour et Garibaldi ; Rome devient capitale en 1871.
+    - Mussolini y installe le fascisme (1922-1943) ; un référendum abolit la monarchie en 1946.
+
+- id: construction-europeenne
+  nom: Construction européenne
+  court: Union européenne
+  type: periode
+  debut: 1951
+  niveau: 2
+  essentiel:
+    - Commencée avec la Communauté européenne du charbon et de l'acier (1951) et le traité de Rome (1957), pour rendre la guerre impossible entre ses membres.
+    - L'Union européenne naît du traité de Maastricht (1993) ; l'euro circule depuis 2002.
+    - Elle compte 27 États membres depuis le départ du Royaume-Uni (2020).

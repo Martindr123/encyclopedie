@@ -1,0 +1,200 @@
+# Asie du Sud : Inde, Pakistan, Bangladesh, Sri Lanka, Népal.
+
+- id: civilisation-de-l-indus
+  nom: Civilisation de la vallée de l'Indus
+  court: Indus
+  type: civilisation
+  debut: -2600
+  fin: -1900
+  approx: true
+  niveau: 1
+  essentiel:
+    - "Civilisation urbaine du Pakistan et du nord-ouest de l'Inde, contemporaine de l'Égypte des pyramides : Harappa, Mohenjo-daro, Lothal."
+    - Villes au plan régulier, avec égouts, bains publics et briques standardisées ; poids et mesures unifiés.
+    - Son écriture, sur de petits sceaux, n'est pas déchiffrée ; ses villes sont abandonnées vers 1900 av. J.-C., sans doute à cause de changements climatiques.
+
+- id: periode-vedique
+  nom: Période védique
+  court: Védique
+  type: periode
+  debut: -1500
+  fin: -500
+  approx: true
+  niveau: 1
+  essentiel:
+    - Des peuples de langue indo-aryenne s'installent dans le nord de l'Inde ; leurs hymnes, les Védas, sont transmis oralement en sanskrit.
+    - Naissance du système des varnas (prêtres, guerriers, producteurs, serviteurs), ancêtre des castes.
+    - Les Upanishads, à la fin de la période, posent les grandes idées de l'hindouisme (karma, réincarnation, délivrance).
+
+- id: mahajanapadas
+  nom: Mahajanapadas
+  type: periode
+  debut: -600
+  fin: -322
+  approx: true
+  niveau: 3
+  essentiel:
+    - Seize grands royaumes et républiques du nord de l'Inde ; le Magadha finit par l'emporter.
+    - C'est l'époque du Bouddha et de Mahavira, fondateur du jaïnisme.
+
+- id: empire-maurya
+  nom: Empire maurya
+  court: Maurya
+  type: etat
+  debut: -322
+  fin: -185
+  niveau: 1
+  essentiel:
+    - Chandragupta Maurya unifie presque toute l'Inde après le passage d'Alexandre ; capitale Pataliputra.
+    - Son petit-fils Ashoka, horrifié par la guerre du Kalinga, se convertit au bouddhisme et fait graver ses édits de tolérance sur des piliers dans tout l'empire.
+    - Ashoka envoie des missionnaires bouddhistes jusqu'au Sri Lanka ; l'empire se défait après lui.
+
+- id: satavahana
+  nom: Satavahana
+  type: etat
+  debut: -100
+  fin: 220
+  approx: true
+  niveau: 3
+  essentiel:
+    - Dynastie du Deccan, qui commerce avec Rome par les ports de la côte ouest.
+    - Elle protège les monastères bouddhistes creusés dans le roc (Ajanta, Karla).
+
+- id: empire-gupta
+  nom: Empire gupta
+  court: Gupta
+  type: etat
+  debut: 320
+  fin: 550
+  approx: true
+  niveau: 1
+  essentiel:
+    - "Âge classique de l'Inde, dans le nord du sous-continent : l'hindouisme s'épanouit autour de Vishnou et de Shiva."
+    - Kalidasa écrit son théâtre en sanskrit ; Aryabhata calcule en astronomie ; la numération décimale de position avec le zéro se met en place.
+    - Les invasions des Huns hephtalites l'achèvent au VIe siècle.
+
+- id: pallava
+  nom: Pallava
+  type: etat
+  debut: 275
+  fin: 897
+  approx: true
+  niveau: 3
+  essentiel:
+    - Dynastie du sud-est de l'Inde, capitale Kanchipuram.
+    - Elle crée les temples sculptés de Mahabalipuram, modèle de l'architecture du sud de l'Inde.
+
+- id: empire-chola
+  nom: Empire chola
+  court: Chola
+  wikipedia: Chola
+  type: etat
+  debut: 848
+  fin: 1279
+  niveau: 2
+  essentiel:
+    - Dynastie tamoule du sud de l'Inde ; Rajaraja Ier et Rajendra Ier conquièrent le Sri Lanka et lancent des expéditions navales jusqu'à Sumatra.
+    - Temple de Brihadishvara à Thanjavur et bronzes de Shiva dansant (Nataraja).
+
+- id: sultanat-de-delhi
+  nom: Sultanat de Delhi
+  court: Delhi
+  type: etat
+  debut: 1206
+  fin: 1526
+  niveau: 1
+  essentiel:
+    - Des dynasties turques et afghanes musulmanes règnent depuis Delhi sur le nord de l'Inde (Qutb Minar).
+    - Il repousse les Mongols ; Tamerlan saccage Delhi en 1398.
+    - Babur le renverse à Panipat (1526) et fonde l'Empire moghol.
+
+- id: empire-de-vijayanagara
+  nom: Empire de Vijayanagara
+  wikipedia: Royaume de Vijayanagara
+  court: Vijayanagara
+  type: etat
+  debut: 1336
+  fin: 1646
+  niveau: 2
+  essentiel:
+    - Grand royaume hindou du sud de l'Inde, à la capitale immense (Hampi).
+    - Vaincu par une coalition de sultanats à Talikota (1565), il ne s'en relève pas.
+
+- id: empire-moghol
+  nom: Empire moghol
+  court: Moghols
+  type: etat
+  debut: 1526
+  fin: 1857
+  niveau: 1
+  suite: sultanat-de-delhi
+  essentiel:
+    - Fondé par Babur, descendant de Tamerlan ; Akbar (1556-1605) l'étend à presque toute l'Inde et pratique la tolérance religieuse.
+    - 'Art persan et indien mêlés : Taj Mahal, construit par Shah Jahan, Fort Rouge de Delhi, miniatures.'
+    - Il se fragmente après Aurangzeb (mort en 1707) ; les Britanniques déposent le dernier empereur en 1857.
+
+- id: empire-marathe
+  nom: Empire marathe
+  court: Marathes
+  type: etat
+  debut: 1674
+  fin: 1818
+  niveau: 2
+  essentiel:
+    - Shivaji, roi hindou couronné en 1674, défie les Moghols depuis l'ouest de l'Inde.
+    - Au XVIIIe siècle, les Marathes dominent une grande partie du sous-continent avant d'être vaincus par les Britanniques.
+
+- id: inde-de-la-compagnie
+  nom: Compagnie des Indes en Inde
+  court: Compagnie des Indes
+  wikipedia: Compagnie anglaise des Indes orientales
+  type: periode
+  debut: 1757
+  fin: 1858
+  niveau: 2
+  essentiel:
+    - Une compagnie commerciale britannique conquiert l'Inde après sa victoire à Plassey (1757), avec ses propres armées de cipayes.
+    - La révolte des cipayes (1857) pousse la Couronne britannique à prendre directement le pouvoir.
+
+- id: raj-britannique
+  nom: Raj britannique
+  court: Raj
+  type: etat
+  debut: 1858
+  fin: 1947
+  niveau: 1
+  suite: inde-de-la-compagnie
+  essentiel:
+    - L'Inde est gouvernée par la Couronne britannique ; la reine Victoria devient impératrice des Indes (1877).
+    - Chemins de fer, famines meurtrières et naissance du nationalisme indien (Congrès, 1885).
+    - Gandhi mène une lutte non violente (marche du sel, 1930) ; l'indépendance de 1947 s'accompagne de la partition sanglante entre l'Inde et le Pakistan.
+
+- id: inde
+  nom: Inde
+  type: etat
+  debut: 1947
+  niveau: 1
+  suite: raj-britannique
+  essentiel:
+    - Indépendante le 15 août 1947, république en 1950 ; la plus grande démocratie du monde, et le pays le plus peuplé depuis 2023.
+    - Nehru, premier Premier ministre, en fait un pays non aligné ; conflits répétés avec le Pakistan, surtout au Cachemire.
+
+- id: pakistan
+  nom: Pakistan
+  type: etat
+  debut: 1947
+  niveau: 3
+  essentiel:
+    - Créé en 1947 pour les musulmans du sous-continent, en deux parties ; la partie orientale devient le Bangladesh en 1971.
+
+- id: royaume-d-anuradhapura
+  nom: Royaume d'Anuradhapura
+  court: Anuradhapura
+  type: etat
+  debut: -377
+  fin: 1017
+  approx: true
+  niveau: 3
+  essentiel:
+    - Premier grand royaume du Sri Lanka, centre du bouddhisme theravada depuis le IIIe siècle av. J.-C.
+    - Ses grands stupas et ses réservoirs d'irrigation sont parmi les ouvrages les plus impressionnants de l'Antiquité ; les Chola le détruisent.

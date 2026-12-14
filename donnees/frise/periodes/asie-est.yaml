@@ -1,0 +1,489 @@
+# Asie de l'Est : Chine, Corée, Japon, Tibet.
+
+- id: dynastie-xia
+  nom: Dynastie Xia
+  court: Xia
+  type: etat
+  debut: -2070
+  fin: -1600
+  approx: true
+  niveau: 2
+  essentiel:
+    - Première dynastie selon la tradition chinoise, fondée par Yu le Grand, dompteur des eaux.
+    - Son existence n'est pas prouvée par des écrits ; les archéologues la rapprochent de la culture d'Erlitou, dans la vallée du fleuve Jaune.
+
+- id: dynastie-shang
+  nom: Dynastie Shang
+  court: Shang
+  type: etat
+  debut: -1600
+  fin: -1046
+  approx: true
+  niveau: 1
+  essentiel:
+    - Première dynastie chinoise attestée par l'écriture, dans la vallée du fleuve Jaune ; dernière capitale Yin (Anyang).
+    - "Les inscriptions divinatoires sur os et carapaces de tortue sont les plus anciens textes chinois : l'écriture chinoise actuelle en descend."
+    - Bronzes rituels d'une grande maîtrise, culte des ancêtres et sacrifices humains.
+
+- id: dynastie-zhou
+  nom: Dynastie Zhou
+  court: Zhou
+  type: etat
+  debut: -1046
+  fin: -256
+  niveau: 1
+  suite: dynastie-shang
+  essentiel:
+    - La plus longue dynastie chinoise ; elle justifie son pouvoir par le « mandat du Ciel », idée reprise par toutes les dynasties suivantes.
+    - À partir de 771 av. J.-C., le roi ne règne plus que de nom sur des principautés rivales.
+    - "C'est l'âge des grandes pensées chinoises : Confucius, Laozi, Sunzi, Mencius."
+
+- id: zhou-occidentaux
+  nom: Zhou occidentaux
+  wikipedia: Zhou de l'Ouest
+  type: etat
+  debut: -1046
+  fin: -771
+  niveau: 3
+  parent: dynastie-zhou
+  essentiel:
+    - Les Zhou renversent les Shang et règnent depuis la vallée de la Wei (près de Xi'an) en distribuant des fiefs.
+    - Une invasion chasse le roi vers l'est en 771 av. J.-C.
+
+- id: printemps-et-automnes
+  nom: Période des Printemps et des Automnes
+  court: Printemps et Automnes
+  type: periode
+  debut: -770
+  fin: -481
+  niveau: 3
+  parent: dynastie-zhou
+  essentiel:
+    - Les Zhou orientaux règnent depuis Luoyang mais les grandes principautés s'émancipent.
+    - Époque de Confucius (vers 551-479 av. J.-C.).
+
+- id: royaumes-combattants
+  nom: Période des Royaumes combattants
+  court: Royaumes combattants
+  type: periode
+  debut: -475
+  fin: -221
+  niveau: 2
+  parent: dynastie-zhou
+  essentiel:
+    - Sept royaumes s'affrontent dans des guerres de masse ; le fer, l'arbalète et l'administration se développent.
+    - Les « Cent écoles de pensée » (confucianisme, taoïsme, légisme) ; le royaume de Qin l'emporte en 221 av. J.-C.
+
+- id: dynastie-qin
+  nom: Dynastie Qin
+  court: Qin
+  type: etat
+  debut: -221
+  fin: -206
+  niveau: 2
+  suite: dynastie-zhou
+  essentiel:
+    - Qin Shi Huang unifie la Chine et se proclame premier empereur ; le nom « Chine » viendrait de Qin.
+    - Il unifie l'écriture, les poids et mesures et la monnaie, relie des murailles au nord et se fait enterrer avec une armée de terre cuite.
+    - Son régime, très dur, s'effondre quatre ans après sa mort.
+
+- id: dynastie-han
+  nom: Dynastie Han
+  court: Han
+  type: etat
+  debut: -206
+  fin: 220
+  niveau: 1
+  suite: dynastie-qin
+  essentiel:
+    - 'Quatre siècles qui fondent la Chine impériale : les Chinois se nomment encore « Han ».'
+    - Le confucianisme devient doctrine d'État ; les fonctionnaires sont recrutés pour leur savoir ; le papier est inventé.
+    - L'empire, aussi peuplé que l'Empire romain, ouvre la route de la soie vers l'ouest ; il se divise en trois royaumes en 220.
+
+- id: six-dynasties
+  nom: Six Dynasties
+  court: Six Dyn.
+  type: periode
+  debut: 220
+  fin: 589
+  niveau: 1
+  suite: dynastie-han
+  essentiel:
+    - Près de quatre siècles de division de la Chine, entre royaumes du Nord, souvent fondés par des peuples des steppes, et dynasties chinoises du Sud.
+    - Le bouddhisme se répand dans toute la Chine (grottes de Longmen et de Yungang).
+    - Le Sud se peuple et s'enrichit ; la poésie et la calligraphie s'épanouissent (Wang Xizhi).
+
+- id: trois-royaumes
+  nom: Trois Royaumes de Chine
+  court: Trois Royaumes
+  type: periode
+  debut: 220
+  fin: 280
+  niveau: 3
+  parent: six-dynasties
+  essentiel:
+    - Wei, Shu et Wu se disputent l'héritage des Han, une époque romancée au XIVe siècle dans le « Roman des Trois Royaumes ».
+
+- id: dynastie-jin
+  nom: Dynastie Jin
+  court: Jin
+  wikipedia: Dynastie Jin (265-420)
+  type: etat
+  debut: 265
+  fin: 420
+  niveau: 3
+  parent: six-dynasties
+  essentiel:
+    - Elle réunifie brièvement la Chine (280), puis perd le Nord face aux peuples des steppes (311) et se replie au sud, à Nankin.
+
+- id: dynasties-du-nord-et-du-sud
+  nom: Dynasties du Nord et du Sud
+  court: Nord et Sud
+  type: periode
+  debut: 420
+  fin: 589
+  niveau: 3
+  parent: six-dynasties
+  essentiel:
+    - Au Nord, les Wei du Nord, d'origine xianbei, adoptent la culture chinoise ; au Sud se succèdent quatre dynasties chinoises.
+
+- id: dynastie-sui
+  nom: Dynastie Sui
+  court: Sui
+  type: etat
+  debut: 581
+  fin: 618
+  niveau: 2
+  suite: six-dynasties
+  essentiel:
+    - Elle réunifie la Chine (589) et creuse le Grand Canal entre le Nord et le Yangzi.
+    - Ses guerres ruineuses en Corée provoquent sa chute.
+
+- id: dynastie-tang
+  nom: Dynastie Tang
+  court: Tang
+  type: etat
+  debut: 618
+  fin: 907
+  niveau: 1
+  suite: dynastie-sui
+  essentiel:
+    - "Un âge d'or : la capitale Chang'an (Xi'an), cosmopolite, compte un million d'habitants ; l'empire s'étend jusqu'en Asie centrale."
+    - Grands poètes (Li Bai, Du Fu), essor du bouddhisme, premier livre imprimé daté (868).
+    - La révolte d'An Lushan (755-763) l'affaiblit durablement ; il s'effondre en 907.
+
+- id: empire-du-tibet
+  nom: Empire du Tibet
+  court: Tibet
+  type: etat
+  debut: 618
+  fin: 842
+  approx: true
+  niveau: 3
+  essentiel:
+    - Songtsen Gampo unifie le plateau tibétain ; l'empire rivalise avec les Tang et occupe un temps Chang'an (763).
+    - Il adopte le bouddhisme, qui façonne le Tibet jusqu'à aujourd'hui.
+
+- id: dynastie-song
+  nom: Dynastie Song
+  court: Song
+  type: etat
+  debut: 960
+  fin: 1279
+  niveau: 1
+  suite: dynastie-tang
+  essentiel:
+    - "La Chine la plus avancée du monde : imprimerie à caractères mobiles, boussole, poudre, papier-monnaie, villes de plus d'un million d'habitants."
+    - Gouvernée par des lettrés recrutés par concours ; le néo-confucianisme de Zhu Xi ; peinture de paysage.
+    - Elle perd le Nord face aux Jürchen (1127), puis le Sud face aux Mongols (1279).
+
+- id: dynastie-liao
+  nom: Dynastie Liao
+  court: Liao
+  type: etat
+  debut: 916
+  fin: 1125
+  niveau: 3
+  essentiel:
+    - Empire des Khitans, peuple de Mandchourie et de Mongolie, au nord des Song ; il a donné à la Chine son nom en russe (Kitaï).
+
+- id: dynastie-jin-jurchen
+  nom: Dynastie Jin (1115-1234)
+  court: Jin des Jürchen
+  wikipedia: Dynastie Jin (1115-1234)
+  type: etat
+  debut: 1115
+  fin: 1234
+  niveau: 3
+  suite: dynastie-liao
+  essentiel:
+    - Les Jürchen de Mandchourie renversent les Liao puis prennent le nord de la Chine aux Song (1127).
+    - Les Mongols les détruisent en 1234.
+
+- id: dynastie-yuan
+  nom: Dynastie Yuan
+  court: Yuan
+  type: etat
+  debut: 1271
+  fin: 1368
+  niveau: 1
+  suite: dynastie-song
+  essentiel:
+    - Kubilai Khan, petit-fils de Gengis Khan, fonde une dynastie mongole et fait de Pékin (Khanbalik) sa capitale.
+    - Marco Polo dit y avoir servi ; le théâtre chinois s'épanouit.
+    - Les tentatives d'invasion du Japon échouent (1274, 1281) ; une révolte paysanne chasse les Mongols en 1368.
+
+- id: dynastie-ming
+  nom: Dynastie Ming
+  court: Ming
+  type: etat
+  debut: 1368
+  fin: 1644
+  niveau: 1
+  suite: dynastie-yuan
+  essentiel:
+    - Dynastie chinoise fondée par un ancien moine paysan ; Yongle bâtit la Cité interdite à Pékin.
+    - Les expéditions maritimes de Zheng He (1405-1433) atteignent l'Afrique, puis la Chine se ferme à la mer ; la Grande Muraille prend sa forme actuelle.
+    - Porcelaine bleu et blanc, romans classiques ; l'argent d'Amérique afflue. Elle tombe en 1644.
+
+- id: dynastie-qing
+  nom: Dynastie Qing
+  court: Qing
+  type: etat
+  debut: 1644
+  fin: 1912
+  niveau: 1
+  suite: dynastie-ming
+  essentiel:
+    - Dynastie mandchoue ; sous Kangxi et Qianlong, l'empire atteint sa plus grande étendue (Tibet, Mongolie, Xinjiang, Taïwan).
+    - Au XIXe siècle, les guerres de l'opium et les « traités inégaux » ouvrent la Chine aux Occidentaux ; la révolte des Taiping fait 20 à 30 millions de morts.
+    - La révolution de 1911 renverse le dernier empereur, Puyi (1912).
+
+- id: republique-de-chine
+  nom: République de Chine (1912-1949)
+  court: République de Chine
+  wikipedia: République de Chine (1912-1949)
+  type: etat
+  debut: 1912
+  fin: 1949
+  niveau: 2
+  suite: dynastie-qing
+  essentiel:
+    - Proclamée par Sun Yat-sen ; le pays est déchiré entre seigneurs de la guerre, nationalistes de Tchang Kaï-chek et communistes.
+    - L'invasion japonaise (1937-1945) fait des millions de morts ; vaincus par les communistes, les nationalistes se replient à Taïwan.
+
+- id: chine-populaire
+  nom: République populaire de Chine
+  court: Chine
+  wikipedia: Chine
+  type: etat
+  debut: 1949
+  niveau: 1
+  suite: republique-de-chine
+  essentiel:
+    - Proclamée par Mao Zedong le 1er octobre 1949 ; le Grand Bond en avant provoque une famine de dizaines de millions de morts, la Révolution culturelle (1966-1976) des violences de masse.
+    - Les réformes de Deng Xiaoping (à partir de 1978) en font la deuxième économie du monde ; la répression de Tian'anmen (1989) maintient le parti unique.
+
+- id: trois-royaumes-de-coree
+  nom: Trois Royaumes de Corée
+  court: Trois Royaumes (Corée)
+  type: periode
+  debut: -57
+  fin: 668
+  approx: true
+  niveau: 2
+  essentiel:
+    - Goguryeo au nord, Baekje et Silla au sud se disputent la péninsule.
+    - Ils adoptent le bouddhisme et l'écriture chinoise, qu'ils transmettent au Japon ; Silla unifie la Corée avec l'aide des Tang (668).
+
+- id: silla-unifie
+  nom: Silla unifié
+  wikipedia: Silla
+  type: etat
+  debut: 668
+  fin: 935
+  niveau: 3
+  suite: trois-royaumes-de-coree
+  essentiel:
+    - 'Première unification de la Corée, capitale Gyeongju : temple de Bulguksa et grotte de Seokguram.'
+
+- id: goryeo
+  nom: Goryeo
+  type: etat
+  debut: 918
+  fin: 1392
+  niveau: 2
+  suite: silla-unifie
+  essentiel:
+    - Dynastie qui a donné son nom à la Corée ; célèbre pour ses céladons et pour le premier livre imprimé en caractères mobiles métalliques conservé (Jikji, 1377).
+    - Elle subit la domination mongole au XIIIe siècle.
+
+- id: joseon
+  nom: Joseon
+  type: etat
+  debut: 1392
+  fin: 1897
+  niveau: 2
+  suite: goryeo
+  essentiel:
+    - La plus longue dynastie coréenne, confucéenne, capitale Séoul.
+    - Le roi Sejong crée l'alphabet coréen, le hangeul (1443) ; l'amiral Yi Sun-sin repousse les invasions japonaises (1592-1598).
+    - Fermée au monde (le « royaume ermite »), la Corée passe sous domination japonaise (1910-1945).
+
+- id: coree-du-sud
+  nom: Corée du Sud
+  type: etat
+  debut: 1948
+  niveau: 3
+  essentiel:
+    - Née de la division de la Corée après 1945 ; la guerre de Corée (1950-1953) l'oppose au Nord communiste.
+    - Dictatures puis démocratie (1987) ; l'une des grandes puissances industrielles et culturelles du monde.
+
+- id: periode-jomon
+  nom: Période Jōmon
+  court: Jōmon
+  type: periode
+  debut: -14000
+  fin: -300
+  approx: true
+  niveau: 2
+  essentiel:
+    - Chasseurs-cueilleurs et pêcheurs sédentaires du Japon, parmi les premiers potiers du monde ; leurs céramiques portent des décors de cordes (jōmon).
+
+- id: periode-yayoi
+  nom: Période Yayoi
+  court: Yayoi
+  type: periode
+  debut: -300
+  fin: 250
+  approx: true
+  niveau: 3
+  suite: periode-jomon
+  essentiel:
+    - Des migrants venus du continent apportent la riziculture irriguée, le bronze et le fer.
+
+- id: periode-kofun
+  nom: Période Kofun
+  court: Kofun
+  type: periode
+  debut: 250
+  fin: 538
+  approx: true
+  niveau: 3
+  suite: periode-yayoi
+  essentiel:
+    - Nommée d'après les grands tumulus funéraires en trou de serrure ; un premier pouvoir central se forme au Yamato.
+
+- id: periode-asuka
+  nom: Période Asuka
+  court: Asuka
+  type: periode
+  debut: 538
+  fin: 710
+  niveau: 3
+  suite: periode-kofun
+  essentiel:
+    - Le bouddhisme arrive de Corée (538) ; le prince Shōtoku favorise son essor et le temple Hōryū-ji est bâti.
+    - Les réformes de Taika (645) organisent l'État sur le modèle chinois.
+
+- id: periode-nara
+  nom: Période de Nara
+  court: Nara
+  wikipedia: Époque de Nara
+  type: periode
+  debut: 710
+  fin: 794
+  niveau: 3
+  suite: periode-asuka
+  essentiel:
+    - Première capitale fixe, Nara, sur le modèle de Chang'an ; le Grand Bouddha du Tōdai-ji.
+    - Premières chroniques japonaises (Kojiki, 712 ; Nihon shoki, 720).
+
+- id: periode-heian
+  nom: Période Heian
+  court: Heian
+  wikipedia: Époque de Heian
+  type: periode
+  debut: 794
+  fin: 1185
+  niveau: 1
+  suite: periode-nara
+  essentiel:
+    - La cour impériale s'installe à Heian-kyō (Kyoto) ; le clan Fujiwara gouverne au nom des empereurs.
+    - "Une culture de cour raffinée, avec l'écriture kana : le « Dit du Genji » de Murasaki Shikibu, peut-être le premier roman du monde."
+    - Les clans guerriers (Taira, Minamoto) prennent le pouvoir à la fin de la période.
+
+- id: periode-kamakura
+  nom: Période de Kamakura
+  court: Kamakura
+  wikipedia: Époque de Kamakura
+  type: periode
+  debut: 1185
+  fin: 1333
+  niveau: 2
+  suite: periode-heian
+  essentiel:
+    - 'Minamoto no Yoritomo fonde le premier shogunat : le pouvoir réel passe aux guerriers (samouraïs) pour près de sept siècles.'
+    - Le Japon repousse deux invasions mongoles (1274, 1281), aidé par les « vents divins » (kamikaze) ; essor du bouddhisme zen.
+
+- id: periode-muromachi
+  nom: Période de Muromachi
+  court: Muromachi
+  wikipedia: Époque de Muromachi
+  type: periode
+  debut: 1336
+  fin: 1573
+  niveau: 2
+  suite: periode-kamakura
+  essentiel:
+    - "Shogunat des Ashikaga à Kyoto : théâtre nô, cérémonie du thé, jardins zen, Pavillon d'or."
+    - À partir de 1467, l'époque Sengoku plonge le Japon dans un siècle de guerres entre seigneurs (daimyos) ; les Portugais arrivent en 1543.
+
+- id: periode-azuchi-momoyama
+  nom: Période Azuchi-Momoyama
+  court: Azuchi-Momoyama
+  wikipedia: Époque Azuchi Momoyama
+  type: periode
+  debut: 1573
+  fin: 1603
+  niveau: 3
+  suite: periode-muromachi
+  essentiel:
+    - Oda Nobunaga puis Toyotomi Hideyoshi réunifient le Japon ; Hideyoshi envahit la Corée sans succès.
+
+- id: periode-edo
+  nom: Période d'Edo
+  court: Edo
+  wikipedia: Époque d'Edo
+  type: periode
+  debut: 1603
+  fin: 1868
+  niveau: 1
+  suite: periode-azuchi-momoyama
+  essentiel:
+    - Tokugawa Ieyasu, vainqueur à Sekigahara (1600), fonde un shogunat à Edo (Tokyo) qui garantit deux siècles et demi de paix.
+    - Le Japon se ferme presque totalement au monde (seuls des Néerlandais et des Chinois commercent à Nagasaki) ; le christianisme est interdit.
+    - "Culture urbaine : kabuki, haïkus de Bashō, estampes d'Hokusai. L'arrivée du commodore Perry (1853) force l'ouverture."
+
+- id: empire-du-japon
+  nom: Empire du Japon
+  court: Japon
+  type: etat
+  debut: 1868
+  fin: 1947
+  niveau: 1
+  suite: periode-edo
+  essentiel:
+    - La restauration de Meiji (1868) rend le pouvoir à l'empereur et modernise le Japon à grande vitesse sur le modèle occidental.
+    - Il bat la Chine (1895) et la Russie (1905), annexe la Corée (1910) et envahit la Chine (1937).
+    - Allié de l'Allemagne, il attaque Pearl Harbor (1941) ; il capitule après les bombes atomiques d'Hiroshima et de Nagasaki (1945).
+
+- id: japon
+  nom: Japon
+  type: etat
+  debut: 1947
+  niveau: 2
+  suite: empire-du-japon
+  essentiel:
+    - Démocratie pacifiste par sa Constitution de 1947 ; l'empereur n'est plus qu'un symbole.
+    - Le « miracle économique » en fait la deuxième économie du monde de 1968 à 2010.

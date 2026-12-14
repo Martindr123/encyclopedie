@@ -1,0 +1,285 @@
+# Amériques.
+
+- id: caral
+  nom: Caral
+  type: civilisation
+  debut: -2600
+  fin: -1800
+  approx: true
+  niveau: 2
+  essentiel:
+    - Plus ancienne ville connue des Amériques, dans la vallée de Supe (Pérou), contemporaine des pyramides d'Égypte.
+    - Pyramides à degrés et places circulaires, bâties par une société de pêcheurs et de cultivateurs de coton, sans céramique ni guerre attestée.
+
+- id: olmeques
+  nom: Olmèques
+  court: Olmèques
+  type: civilisation
+  debut: -1200
+  fin: -400
+  approx: true
+  niveau: 1
+  essentiel:
+    - Première grande civilisation de Mésoamérique, sur la côte du golfe du Mexique (San Lorenzo, La Venta).
+    - Célèbres pour leurs têtes colossales de basalte, portraits de souverains.
+    - Le jeu de balle, le calendrier et certains dieux qu'on retrouve chez les Mayas et les Aztèques remontent sans doute à eux.
+
+- id: culture-chavin
+  nom: Culture Chavín
+  court: Chavín
+  type: civilisation
+  debut: -900
+  fin: -200
+  approx: true
+  niveau: 2
+  essentiel:
+    - Culture des Andes du nord du Pérou, autour du grand temple de Chavín de Huántar, lieu de pèlerinage.
+    - Son art, peuplé de félins et de serpents, se répand dans une grande partie des Andes centrales.
+
+- id: zapoteques
+  nom: Zapotèques
+  type: civilisation
+  debut: -500
+  fin: 800
+  approx: true
+  niveau: 3
+  essentiel:
+    - Peuple de la vallée d'Oaxaca, qui bâtit Monte Albán, l'une des premières villes de Mésoamérique.
+    - Leur écriture est l'une des plus anciennes du continent.
+
+- id: teotihuacan
+  nom: Teotihuacan
+  type: civilisation
+  debut: -100
+  fin: 550
+  approx: true
+  niveau: 1
+  essentiel:
+    - "Grande cité du bassin de Mexico, avec plus de 100 000 habitants vers 500 : l'une des plus grandes villes du monde à cette époque."
+    - L'allée des Morts, les pyramides du Soleil et de la Lune ; son influence s'étend jusqu'aux cités mayas (intervention à Tikal en 378).
+    - Incendiée et abandonnée vers 550 ; les Aztèques, qui en découvrent les ruines, la croient bâtie par les dieux.
+
+- id: mochica
+  nom: Mochica
+  court: Moche
+  wikipedia: Mochicas
+  type: civilisation
+  debut: 100
+  fin: 700
+  approx: true
+  niveau: 2
+  essentiel:
+    - "Culture de la côte nord du Pérou : pyramides d'adobe (huacas du Soleil et de la Lune), irrigation, orfèvrerie (tombe du Seigneur de Sipán)."
+    - Leurs céramiques-portraits montrent la vie quotidienne avec un grand réalisme.
+
+- id: culture-nazca
+  nom: Culture Nazca
+  court: Nazca
+  type: civilisation
+  debut: -100
+  fin: 700
+  approx: true
+  niveau: 3
+  essentiel:
+    - Culture de la côte sud du Pérou, connue pour ses immenses géoglyphes tracés dans le désert, les lignes de Nazca.
+
+- id: civilisation-maya
+  nom: Civilisation maya
+  court: Mayas
+  type: civilisation
+  debut: 250
+  fin: 900
+  niveau: 1
+  essentiel:
+    - À l'époque classique (250-900), des dizaines de cités-États rivales (Tikal, Calakmul, Palenque, Copán) couvrent le sud du Mexique, le Guatemala et le Belize.
+    - Seule écriture complète des Amériques précolombiennes, un calendrier très précis et une numération avec le zéro.
+    - Les cités du Sud sont abandonnées au IXe siècle (guerres, sécheresses) ; la civilisation maya se poursuit au Yucatán (Chichén Itzá, Mayapán) jusqu'à la conquête espagnole.
+
+- id: tiwanaku
+  nom: Tiwanaku
+  type: civilisation
+  debut: 500
+  fin: 1000
+  approx: true
+  niveau: 2
+  essentiel:
+    - Cité et État des hauts plateaux des Andes, près du lac Titicaca (Bolivie), à près de 3 850 m d'altitude.
+    - Ses cultures en champs surélevés nourrissent une grande population ; la porte du Soleil en est le monument le plus célèbre.
+
+- id: wari
+  nom: Huari
+  court: Wari
+  wikipedia: Culture Huari
+  type: civilisation
+  debut: 600
+  fin: 1000
+  approx: true
+  niveau: 3
+  essentiel:
+    - Premier empire des Andes, au centre du Pérou ; ses routes et ses centres administratifs annoncent ceux des Incas.
+
+- id: tolteques
+  nom: Toltèques
+  type: civilisation
+  debut: 900
+  fin: 1168
+  approx: true
+  niveau: 2
+  essentiel:
+    - Peuple guerrier du centre du Mexique, capitale Tula, aux colonnes en forme de guerriers.
+    - Les Aztèques les considèrent comme des ancêtres prestigieux, modèles de civilisation.
+
+- id: chimu
+  nom: Chimú
+  type: etat
+  debut: 900
+  fin: 1470
+  approx: true
+  niveau: 2
+  suite: mochica
+  essentiel:
+    - Royaume de la côte nord du Pérou, capitale Chan Chan, la plus grande ville en adobe du monde.
+    - Les Incas le conquièrent vers 1470.
+
+- id: culture-du-mississippi
+  nom: Culture du Mississippi
+  wikipedia: Civilisation du Mississippi
+  court: Mississippiens
+  type: civilisation
+  debut: 800
+  fin: 1600
+  approx: true
+  niveau: 2
+  essentiel:
+    - Sociétés agricoles (maïs) de la vallée du Mississippi, qui bâtissent de grands tertres de terre.
+    - Leur principal centre, Cahokia (près de Saint-Louis), compte peut-être 15 000 habitants vers 1100.
+
+- id: anasazis
+  nom: Anasazis
+  court: Pueblos ancestraux
+  type: civilisation
+  debut: 750
+  fin: 1300
+  approx: true
+  niveau: 3
+  essentiel:
+    - Peuples du sud-ouest des États-Unis, bâtisseurs de grandes maisons collectives (Chaco Canyon) et d'habitations à flanc de falaise (Mesa Verde).
+    - Ancêtres des Pueblos actuels (Hopis, Zuñis).
+
+- id: empire-azteque
+  nom: Empire aztèque
+  court: Aztèques
+  wikipedia: Aztèques
+  type: etat
+  debut: 1428
+  fin: 1521
+  niveau: 1
+  essentiel:
+    - La Triple Alliance de Tenochtitlan, Texcoco et Tlacopan domine le centre du Mexique et prélève un tribut sur des centaines de cités.
+    - Tenochtitlan, bâtie sur une île du lac Texcoco, compte peut-être 200 000 habitants ; les sacrifices humains y nourrissent le Soleil.
+    - Hernán Cortés, allié aux Tlaxcaltèques, la prend en 1521, aidé par une épidémie de variole.
+
+- id: empire-inca
+  nom: Empire inca
+  court: Incas
+  type: etat
+  debut: 1438
+  fin: 1533
+  niveau: 1
+  essentiel:
+    - "Pachacutec fait de Cuzco la capitale d'un empire, le Tawantinsuyu, qui s'étend de l'Équateur au Chili : le plus grand des Amériques."
+    - Un réseau de 30 000 km de routes, des relais, des greniers ; une comptabilité par cordelettes à nœuds (quipus), sans écriture. Machu Picchu en est le joyau.
+    - Affaibli par la variole et une guerre civile, il tombe face à Francisco Pizarro, qui capture puis exécute Atahualpa (1532-1533).
+
+- id: amerique-espagnole
+  nom: Amérique espagnole
+  court: Am. espagnole
+  wikipedia: Empire colonial espagnol
+  type: etat
+  debut: 1493
+  fin: 1825
+  niveau: 1
+  essentiel:
+    - Après Colomb, l'Espagne conquiert les Antilles, le Mexique, le Pérou puis la majeure partie de l'Amérique du Sud, divisés en vice-royautés.
+    - Les épidémies font chuter la population amérindienne de près de 90 % ; l'argent de Potosí et du Mexique enrichit l'Europe et la Chine.
+    - Les guerres d'indépendance (1810-1825), menées par Bolívar et San Martín, donnent naissance aux républiques hispano-américaines.
+
+- id: bresil-colonial
+  nom: Brésil colonial
+  type: etat
+  debut: 1500
+  fin: 1822
+  niveau: 2
+  essentiel:
+    - Atteint par Pedro Álvares Cabral en 1500, le Brésil devient portugais ; ses plantations de sucre reposent sur le travail de millions d'esclaves africains.
+    - L'or du Minas Gerais au XVIIIe siècle ; la cour du Portugal s'y réfugie en 1808, fuyant Napoléon.
+
+- id: bresil
+  nom: Brésil
+  type: etat
+  debut: 1822
+  niveau: 2
+  suite: bresil-colonial
+  essentiel:
+    - Indépendant en 1822 sous la forme d'un empire, le dernier pays des Amériques à abolir l'esclavage (1888), puis république (1889).
+    - Le plus grand pays d'Amérique latine.
+
+- id: nouvelle-france
+  nom: Nouvelle-France
+  type: etat
+  debut: 1534
+  fin: 1763
+  niveau: 2
+  essentiel:
+    - Jacques Cartier explore le Saint-Laurent (1534) ; Champlain fonde Québec en 1608.
+    - Elle s'étend du Canada à la Louisiane, mais reste peu peuplée ; la France la cède au Royaume-Uni et à l'Espagne en 1763.
+
+- id: treize-colonies
+  nom: Treize colonies
+  type: etat
+  debut: 1607
+  fin: 1776
+  niveau: 2
+  essentiel:
+    - Colonies britanniques de la côte atlantique, de Jamestown (1607) et des pèlerins du Mayflower (1620) à la Géorgie.
+    - Elles se soulèvent contre les taxes de Londres et proclament leur indépendance en 1776.
+
+- id: etats-unis
+  nom: États-Unis
+  type: etat
+  debut: 1776
+  niveau: 1
+  suite: treize-colonies
+  essentiel:
+    - Indépendants en 1776, avec une Constitution fédérale (1787) toujours en vigueur ; ils s'étendent jusqu'au Pacifique en dépossédant les Amérindiens.
+    - La guerre de Sécession (1861-1865) abolit l'esclavage ; ils deviennent la première puissance industrielle du monde vers 1900.
+    - Vainqueurs des deux guerres mondiales, superpuissance de la guerre froide puis seule superpuissance après 1991.
+
+- id: mexique
+  nom: Mexique
+  type: etat
+  debut: 1821
+  niveau: 2
+  suite: amerique-espagnole
+  essentiel:
+    - Indépendant en 1821 ; il perd la moitié de son territoire au profit des États-Unis (1848).
+    - L'intervention française de Napoléon III (1861-1867) échoue ; la révolution mexicaine (1910-1920) façonne le pays moderne.
+
+- id: grande-colombie
+  nom: Grande Colombie
+  type: etat
+  debut: 1819
+  fin: 1831
+  niveau: 3
+  essentiel:
+    - République fondée par Simón Bolívar, qui réunit les actuels Colombie, Venezuela, Équateur et Panama ; elle éclate en 1831.
+
+- id: canada
+  nom: Canada
+  type: etat
+  debut: 1867
+  niveau: 3
+  suite: nouvelle-france
+  essentiel:
+    - La Confédération de 1867 unit les colonies britanniques d'Amérique du Nord ; le pays devient pleinement souverain par étapes (1931, 1982).
+    - Pays bilingue, anglais et français.

@@ -1,0 +1,944 @@
+# Les grands repères de l'histoire du monde, posés sur les couloirs de la frise.
+#
+#   - nom: Chute de Constantinople     # le titre affiché
+#     id: chute-de-constantinople      # facultatif : par défaut, le nom en minuscules avec des tirets.
+#                                      # Si une de mes fiches porte cet id, c'est elle qui s'ouvre.
+#     debut: 1453                      # année (négatif = av. J.-C.)
+#     fin: 1453                        # facultatif, pour un événement qui dure
+#     approx: true                     # facultatif, date approximative
+#     region: europe                   # le couloir (voir regions.yaml)
+#     niveau: 1                        # 1 : visible dès la vue d'ensemble ; 2 et 3 : en zoomant
+#     wikipedia: Siège de Constantinople (1453)   # facultatif : l'article, s'il ne porte pas le nom
+#     coords: [28.98, 41.01]           # facultatif : [longitude, latitude], pour « Voir sur la carte »
+#     resume: …                        # une phrase pour dire ce qu'il faut en retenir
+
+# --- Proche-Orient ------------------------------------------------------------
+
+- nom: Invention de l'écriture
+  debut: -3300
+  approx: true
+  region: orient
+  niveau: 1
+  wikipedia: Cunéiforme
+  coords: [45.64, 31.32]
+  resume: À Uruk, en Mésopotamie, des comptables tracent les premiers signes sur des tablettes d'argile ; l'écriture apparaît presque en même temps en Égypte.
+
+- nom: Pyramide de Khéops
+  debut: -2560
+  approx: true
+  region: orient
+  niveau: 1
+  coords: [31.134, 29.979]
+  resume: Le plus grand des monuments de l'Ancien Empire, seule des sept merveilles du monde antique encore debout.
+
+- nom: Code de Hammurabi
+  debut: -1750
+  approx: true
+  region: orient
+  niveau: 2
+  coords: [44.42, 32.54]
+  resume: Le roi de Babylone fait graver près de 300 lois sur une stèle de basalte, aujourd'hui au Louvre.
+
+- nom: Bataille de Qadesh
+  debut: -1274
+  region: orient
+  niveau: 2
+  coords: [36.51, 34.56]
+  resume: Ramsès II affronte les Hittites en Syrie ; l'issue indécise mène, quinze ans plus tard, à l'un des premiers traités de paix connus.
+
+- nom: Effondrement de l'âge du bronze
+  wikipedia: Effondrement de l'âge du bronze récent
+  debut: -1200
+  fin: -1150
+  approx: true
+  region: orient
+  niveau: 2
+  resume: En quelques décennies, les Hittites, les palais mycéniens et les cités du Levant s'effondrent ; l'Égypte repousse de justesse les « Peuples de la mer ».
+
+- nom: Destruction du Temple de Jérusalem par Nabuchodonosor
+  id: prise-de-jerusalem-587
+  wikipedia: Siège de Jérusalem (587/586 av. J.-C.)
+  debut: -587
+  region: orient
+  niveau: 2
+  coords: [35.235, 31.778]
+  resume: "Les Babyloniens détruisent le premier Temple et déportent les Judéens : l'exil à Babylone marque profondément la Bible."
+
+- nom: Prise de Babylone par Cyrus
+  wikipedia: Chute de Babylone
+  debut: -539
+  region: orient
+  niveau: 2
+  coords: [44.42, 32.54]
+  resume: Cyrus le Grand entre dans Babylone et permet aux Judéens exilés de rentrer à Jérusalem.
+
+- nom: Bataille de Gaugamèles
+  debut: -331
+  region: orient
+  niveau: 3
+  coords: [43.4, 36.5]
+  resume: Alexandre le Grand écrase l'armée de Darius III et s'ouvre l'Empire perse.
+
+- nom: Mort de Cléopâtre
+  wikipedia: Cléopâtre VII
+  debut: -30
+  region: orient
+  niveau: 2
+  coords: [29.92, 31.2]
+  resume: Après la défaite d'Actium, la dernière reine d'Égypte se donne la mort ; l'Égypte devient romaine.
+
+- nom: Crucifixion de Jésus
+  wikipedia: Jésus de Nazareth
+  debut: 30
+  approx: true
+  region: orient
+  niveau: 1
+  coords: [35.23, 31.78]
+  resume: Jésus de Nazareth, prédicateur juif de Galilée, est crucifié à Jérusalem sous Ponce Pilate ; ses disciples annoncent sa résurrection et fondent le christianisme.
+
+- nom: Destruction du second Temple
+  wikipedia: Siège de Jérusalem (70)
+  debut: 70
+  region: orient
+  niveau: 3
+  coords: [35.235, 31.778]
+  resume: Titus prend Jérusalem et détruit le Temple ; le judaïsme rabbinique se réorganise autour de la synagogue et des textes.
+
+- nom: Hégire
+  debut: 622
+  region: orient
+  niveau: 1
+  coords: [39.61, 24.47]
+  resume: Le prophète Mahomet quitte La Mecque pour Médine ; cette date ouvre le calendrier musulman.
+
+- nom: Bataille du Yarmouk
+  debut: 636
+  region: orient
+  niveau: 3
+  coords: [35.95, 32.8]
+  resume: Les armées arabes battent les Byzantins et s'emparent du Levant.
+
+- nom: Prise de Jérusalem par les croisés
+  wikipedia: Siège de Jérusalem (1099)
+  debut: 1099
+  region: orient
+  niveau: 2
+  coords: [35.23, 31.78]
+  resume: La première croisade s'achève par la prise de la ville et le massacre de ses habitants ; naissance du royaume de Jérusalem.
+
+- nom: Bataille de Hattin
+  debut: 1187
+  region: orient
+  niveau: 3
+  coords: [35.45, 32.8]
+  resume: Saladin écrase l'armée des croisés et reprend Jérusalem trois mois plus tard.
+
+- nom: Sac de Bagdad par les Mongols
+  wikipedia: Bataille de Bagdad (1258)
+  debut: 1258
+  region: orient
+  niveau: 1
+  coords: [44.36, 33.31]
+  resume: "Houlagou détruit la capitale abbasside et fait exécuter le dernier calife : la fin de l'âge d'or de Bagdad."
+
+- nom: Bataille d'Aïn Djalout
+  debut: 1260
+  region: orient
+  niveau: 3
+  coords: [35.35, 32.55]
+  resume: Les Mamelouks d'Égypte arrêtent pour la première fois l'avancée des Mongols.
+
+- nom: Ouverture du canal de Suez
+  wikipedia: Canal de Suez
+  debut: 1869
+  region: orient
+  niveau: 2
+  coords: [32.35, 30.6]
+  resume: Le canal de Ferdinand de Lesseps relie la Méditerranée à la mer Rouge et raccourcit de moitié la route de l'Europe vers l'Asie.
+
+- nom: Génocide arménien
+  debut: 1915
+  fin: 1916
+  region: orient
+  niveau: 2
+  coords: [39.0, 39.0]
+  resume: Le gouvernement jeune-turc organise la déportation et le massacre de 1,2 à 1,5 million d'Arméniens de l'Empire ottoman.
+
+- nom: Création de l'État d'Israël
+  wikipedia: Déclaration d'indépendance de l'État d'Israël
+  debut: 1948
+  region: orient
+  niveau: 2
+  coords: [34.78, 32.07]
+  resume: Ben Gourion proclame l'État d'Israël ; la première guerre israélo-arabe et l'exode palestinien suivent.
+
+- nom: Révolution iranienne
+  debut: 1979
+  region: orient
+  niveau: 2
+  coords: [51.39, 35.69]
+  resume: Le chah est renversé ; l'ayatollah Khomeyni fonde une république islamique.
+
+# --- Europe -------------------------------------------------------------------
+
+- nom: Stonehenge
+  debut: -2500
+  approx: true
+  region: europe
+  niveau: 2
+  coords: [-1.826, 51.179]
+  resume: Les grands trilithes de sarsen du monument sont dressés vers 2500 av. J.-C., dans un site sacré depuis des siècles.
+
+- nom: Premiers Jeux olympiques
+  wikipedia: Jeux olympiques antiques
+  debut: -776
+  region: europe
+  niveau: 2
+  coords: [21.63, 37.64]
+  resume: Selon la tradition, les premiers jeux en l'honneur de Zeus se tiennent à Olympie ; les Grecs comptent ensuite le temps en olympiades.
+
+- nom: Fondation de Rome
+  debut: -753
+  approx: true
+  region: europe
+  niveau: 2
+  coords: [12.485, 41.89]
+  resume: Date légendaire de la fondation de Rome par Romulus, le 21 avril 753 av. J.-C.
+
+- nom: Bataille de Marathon
+  debut: -490
+  region: europe
+  niveau: 2
+  coords: [23.97, 38.12]
+  resume: "Les Athéniens repoussent l'armée perse de Darius : première des guerres médiques."
+
+- nom: Mort de Socrate
+  wikipedia: Socrate
+  debut: -399
+  region: europe
+  niveau: 3
+  coords: [23.72, 37.97]
+  resume: Condamné à boire la ciguë par un tribunal athénien ; son disciple Platon fait de lui le héros de ses dialogues.
+
+- nom: Deuxième guerre punique
+  debut: -218
+  fin: -202
+  region: europe
+  niveau: 3
+  coords: [12.0, 42.0]
+  resume: Hannibal franchit les Alpes avec ses éléphants et écrase les Romains à Cannes (216), mais Scipion l'emporte à Zama (202).
+
+- nom: Conquête de la Gaule
+  wikipedia: Guerre des Gaules
+  debut: -58
+  fin: -50
+  region: europe
+  niveau: 2
+  coords: [4.5, 47.54]
+  resume: Jules César soumet la Gaule ; Vercingétorix capitule à Alésia en 52 av. J.-C.
+
+- nom: Assassinat de Jules César
+  debut: -44
+  region: europe
+  niveau: 1
+  coords: [12.477, 41.895]
+  resume: Le 15 mars 44 av. J.-C., César est poignardé en plein Sénat ; la guerre civile qui suit mène à l'Empire.
+
+- nom: Édit de Milan
+  debut: 313
+  region: europe
+  niveau: 2
+  coords: [9.19, 45.46]
+  resume: Constantin et Licinius accordent la liberté de culte aux chrétiens.
+
+- nom: Concile de Nicée
+  debut: 325
+  region: europe
+  niveau: 2
+  coords: [29.72, 40.43]
+  resume: Le premier concile œcuménique condamne l'arianisme et adopte le symbole de Nicée.
+
+- nom: Sac de Rome par Alaric
+  wikipedia: Sac de Rome (410)
+  debut: 410
+  region: europe
+  niveau: 2
+  coords: [12.49, 41.89]
+  resume: Pour la première fois depuis huit siècles, Rome est prise et pillée, par les Wisigoths ; le choc inspire « La Cité de Dieu » de saint Augustin.
+
+- nom: Bataille des champs Catalauniques
+  debut: 451
+  region: europe
+  niveau: 3
+  coords: [4.36, 48.96]
+  resume: Le général romain Aetius, allié aux Wisigoths, arrête Attila en Champagne.
+
+- nom: Fin de l'Empire romain d'Occident
+  wikipedia: Chute de l'Empire romain d'Occident
+  debut: 476
+  region: europe
+  niveau: 1
+  coords: [12.2, 44.42]
+  resume: Le chef germanique Odoacre dépose à Ravenne le jeune empereur Romulus Augustule ; date conventionnelle du début du Moyen Âge.
+
+- nom: Baptême de Clovis
+  wikipedia: Clovis Ier
+  debut: 496
+  approx: true
+  region: europe
+  niveau: 3
+  coords: [4.034, 49.254]
+  resume: Le roi des Francs est baptisé à Reims par saint Remi, un jour de Noël (entre 496 et 508).
+
+- nom: Bataille de Poitiers
+  wikipedia: Bataille de Poitiers (732)
+  debut: 732
+  region: europe
+  niveau: 2
+  coords: [0.4, 46.75]
+  resume: Charles Martel arrête une armée arabo-berbère venue d'al-Andalus.
+
+- nom: Couronnement de Charlemagne
+  wikipedia: Charlemagne
+  debut: 800
+  region: europe
+  niveau: 1
+  coords: [12.4534, 41.9022]
+  resume: "Le pape Léon III couronne Charlemagne empereur à Rome, le jour de Noël 800 : l'Empire renaît en Occident."
+
+- nom: Traité de Verdun
+  debut: 843
+  region: europe
+  niveau: 3
+  coords: [5.38, 49.16]
+  resume: Les petits-fils de Charlemagne se partagent l'Empire en trois royaumes.
+
+- nom: Schisme de 1054
+  debut: 1054
+  region: europe
+  niveau: 2
+  coords: [28.98, 41.01]
+  resume: "Rome et Constantinople s'excommunient mutuellement : séparation des Églises catholique et orthodoxe."
+
+- nom: Bataille d'Hastings
+  debut: 1066
+  region: europe
+  niveau: 2
+  coords: [0.49, 50.91]
+  resume: Guillaume, duc de Normandie, bat le roi Harold et devient roi d'Angleterre.
+
+- nom: Première croisade
+  debut: 1096
+  fin: 1099
+  region: europe
+  niveau: 2
+  coords: [3.08, 45.78]
+  resume: Lancée par le pape Urbain II à Clermont (1095), elle aboutit à la prise de Jérusalem.
+
+- nom: Prise de Constantinople par les croisés
+  wikipedia: Siège de Constantinople (1204)
+  debut: 1204
+  region: europe
+  niveau: 3
+  coords: [28.98, 41.01]
+  resume: Détournée par Venise, la quatrième croisade pille la capitale chrétienne de l'Orient.
+
+- nom: Magna Carta
+  debut: 1215
+  region: europe
+  niveau: 3
+  coords: [-0.56, 51.44]
+  resume: Les barons anglais imposent au roi Jean sans Terre une charte qui limite son pouvoir.
+
+- nom: Guerre de Cent Ans
+  debut: 1337
+  fin: 1453
+  region: europe
+  niveau: 2
+  coords: [1.9, 47.9]
+  resume: Les rois d'Angleterre disputent la couronne de France aux Valois ; Jeanne d'Arc délivre Orléans (1429).
+
+- nom: Peste noire
+  debut: 1347
+  fin: 1352
+  region: europe
+  niveau: 1
+  coords: [5.37, 43.3]
+  resume: Arrivée d'Asie par les routes du commerce, l'épidémie tue entre le tiers et la moitié des Européens.
+
+- nom: Chute de Constantinople
+  debut: 1453
+  region: europe
+  niveau: 1
+  coords: [28.9206, 41.021]
+  resume: "Le sultan Mehmed II prend la ville après 53 jours de siège : fin de l'Empire byzantin."
+
+- nom: Bible de Gutenberg
+  debut: 1455
+  approx: true
+  region: europe
+  niveau: 1
+  coords: [8.27, 50.0]
+  resume: À Mayence, le premier grand livre imprimé en Europe avec des caractères mobiles en métal.
+
+- nom: Prise de Grenade
+  debut: 1492
+  region: europe
+  niveau: 3
+  coords: [-3.59, 37.18]
+  resume: Les Rois catholiques prennent le dernier émirat musulman d'Espagne ; la même année, ils expulsent les Juifs.
+
+- nom: Quatre-vingt-quinze thèses de Luther
+  wikipedia: 95 thèses
+  debut: 1517
+  region: europe
+  niveau: 1
+  coords: [12.65, 51.87]
+  resume: 'À Wittemberg, Martin Luther dénonce le commerce des indulgences : début de la Réforme protestante.'
+
+- nom: Révolution copernicienne
+  wikipedia: De revolutionibus orbium coelestium
+  debut: 1543
+  region: europe
+  niveau: 3
+  coords: [19.69, 54.36]
+  resume: 'Copernic publie sa théorie : la Terre tourne autour du Soleil.'
+
+- nom: Massacre de la Saint-Barthélemy
+  debut: 1572
+  region: europe
+  niveau: 3
+  coords: [2.34, 48.86]
+  resume: Le 24 août 1572, des milliers de protestants sont massacrés à Paris puis en province.
+
+- nom: Édit de Nantes
+  debut: 1598
+  region: europe
+  niveau: 3
+  coords: [-1.55, 47.22]
+  resume: Henri IV accorde la liberté de culte aux protestants et met fin aux guerres de Religion.
+
+- nom: Guerre de Trente Ans
+  debut: 1618
+  fin: 1648
+  region: europe
+  niveau: 2
+  coords: [13.4, 50.1]
+  resume: Conflit religieux puis politique qui ravage l'Allemagne ; les traités de Westphalie (1648) fondent l'équilibre européen.
+
+- nom: Siège de Vienne
+  wikipedia: Siège de Vienne (1683)
+  debut: 1683
+  region: europe
+  niveau: 2
+  coords: [16.37, 48.21]
+  resume: 'Les Ottomans sont repoussés devant Vienne : le début de leur recul en Europe.'
+
+- nom: Révolution industrielle
+  debut: 1760
+  fin: 1840
+  region: europe
+  niveau: 1
+  coords: [-2.24, 53.48]
+  resume: En Grande-Bretagne, la machine à vapeur, le charbon et le coton font entrer le monde dans l'âge industriel.
+
+- nom: Révolution française
+  debut: 1789
+  fin: 1799
+  region: europe
+  niveau: 1
+  coords: [2.369, 48.853]
+  resume: La prise de la Bastille (14 juillet 1789) et la Déclaration des droits de l'homme ouvrent la fin de l'Ancien Régime ; la République est proclamée en 1792.
+
+- nom: Sacre de Napoléon
+  wikipedia: Sacre de Napoléon Ier
+  debut: 1804
+  region: europe
+  niveau: 2
+  coords: [2.35, 48.853]
+  resume: Le 2 décembre 1804, Napoléon se couronne lui-même empereur à Notre-Dame de Paris.
+
+- nom: Congrès de Vienne
+  debut: 1815
+  region: europe
+  niveau: 2
+  coords: [16.37, 48.21]
+  resume: Après Waterloo, les vainqueurs de Napoléon redessinent la carte de l'Europe.
+
+- nom: Printemps des peuples
+  debut: 1848
+  region: europe
+  niveau: 2
+  coords: [16.37, 48.21]
+  resume: Révolutions libérales et nationales de Paris à Budapest ; la plupart sont réprimées en un an.
+
+- nom: Première Guerre mondiale
+  debut: 1914
+  fin: 1918
+  region: europe
+  niveau: 1
+  coords: [5.39, 49.16]
+  resume: Dix millions de soldats tués ; la guerre emporte les empires allemand, austro-hongrois, russe et ottoman.
+
+- nom: Révolution russe
+  debut: 1917
+  region: europe
+  niveau: 2
+  coords: [30.31, 59.94]
+  resume: Le tsar abdique en février ; en octobre, les bolcheviks de Lénine prennent le pouvoir.
+
+- nom: Seconde Guerre mondiale
+  debut: 1939
+  fin: 1945
+  region: europe
+  niveau: 1
+  coords: [21.0, 52.23]
+  resume: Le conflit le plus meurtrier de l'histoire, 60 à 80 millions de morts, dont six millions de Juifs exterminés dans la Shoah.
+
+- nom: Traité de Rome
+  debut: 1957
+  region: europe
+  niveau: 3
+  coords: [12.48, 41.89]
+  resume: Six pays fondent la Communauté économique européenne.
+
+- nom: Chute du mur de Berlin
+  debut: 1989
+  region: europe
+  niveau: 1
+  coords: [13.377, 52.516]
+  resume: "Le 9 novembre 1989, le mur s'ouvre : fin de la guerre froide en Europe, réunification allemande l'année suivante."
+
+- nom: Dislocation de l'URSS
+  debut: 1991
+  region: europe
+  niveau: 2
+  coords: [37.62, 55.75]
+  resume: L'Union soviétique se dissout en quinze États indépendants.
+
+# --- Afrique ------------------------------------------------------------------
+
+- nom: Destruction de Carthage
+  wikipedia: Troisième guerre punique
+  debut: -146
+  region: afrique
+  niveau: 2
+  coords: [10.32, 36.85]
+  resume: Rome rase Carthage après trois ans de siège ; la région devient la province d'Afrique.
+
+- nom: Conversion d'Ezana
+  wikipedia: Ezana
+  debut: 330
+  approx: true
+  region: afrique
+  niveau: 3
+  coords: [38.72, 14.13]
+  resume: Le roi d'Aksoum adopte le christianisme, qui reste celui de l'Éthiopie.
+
+- nom: Pèlerinage de Mansa Moussa
+  wikipedia: Mansa Moussa
+  debut: 1324
+  region: afrique
+  niveau: 2
+  coords: [-3.0, 16.77]
+  resume: Le souverain du Mali traverse Le Caire avec tant d'or qu'il en fait baisser le cours ; l'Europe le dessine sur ses cartes.
+
+- nom: Prise de Ceuta
+  wikipedia: Conquête de Ceuta
+  debut: 1415
+  region: afrique
+  niveau: 3
+  coords: [-5.32, 35.89]
+  resume: "Les Portugais s'emparent du port marocain : début de l'expansion européenne outre-mer."
+
+- nom: Conférence de Berlin
+  debut: 1884
+  fin: 1885
+  region: afrique
+  niveau: 2
+  coords: [13.38, 52.51]
+  resume: Les puissances européennes fixent les règles du partage de l'Afrique, sans aucun Africain autour de la table.
+
+- nom: Bataille d'Adoua
+  debut: 1896
+  region: afrique
+  niveau: 3
+  coords: [38.9, 14.17]
+  resume: L'armée éthiopienne de Ménélik II écrase l'armée italienne.
+
+- nom: Année de l'Afrique
+  wikipedia: Décolonisation de l'Afrique
+  debut: 1960
+  region: afrique
+  niveau: 2
+  coords: [17.0, 4.0]
+  resume: Dix-sept pays d'Afrique, dont quatorze anciennes colonies françaises, deviennent indépendants.
+
+- nom: Génocide des Tutsi au Rwanda
+  debut: 1994
+  region: afrique
+  niveau: 2
+  coords: [30.06, -1.94]
+  resume: En cent jours, environ 800 000 personnes, en grande majorité tutsi, sont massacrées.
+
+- nom: Élection de Nelson Mandela
+  wikipedia: Nelson Mandela
+  debut: 1994
+  region: afrique
+  niveau: 2
+  coords: [28.19, -25.75]
+  resume: Libéré en 1990 après 27 ans de prison, Mandela devient le premier président noir de l'Afrique du Sud, après la fin de l'apartheid.
+
+# --- Steppes et Asie centrale -------------------------------------------------
+
+- nom: Bataille de Talas
+  debut: 751
+  region: steppes
+  niveau: 2
+  coords: [72.2, 42.5]
+  resume: Les Abbassides battent les Tang en Asie centrale ; selon la tradition, des prisonniers chinois transmettent le secret du papier aux Arabes.
+
+- nom: Gengis Khan
+  debut: 1206
+  region: steppes
+  niveau: 2
+  coords: [108.9, 47.9]
+  resume: Témudjin est proclamé Gengis Khan, souverain de tous les Mongols.
+
+- nom: Bataille d'Ankara
+  debut: 1402
+  region: steppes
+  niveau: 3
+  coords: [32.86, 39.93]
+  resume: Tamerlan capture le sultan ottoman Bayezid Ier, ce qui retarde d'un demi-siècle la chute de Constantinople.
+
+# --- Asie du Sud --------------------------------------------------------------
+
+- nom: Bouddha
+  wikipedia: Siddhartha Gautama
+  debut: -480
+  approx: true
+  region: inde
+  niveau: 1
+  coords: [84.99, 24.7]
+  resume: Siddhartha Gautama atteint l'Éveil à Bodh-Gaya et enseigne la voie du milieu ; ses dates exactes sont discutées (Ve siècle av. J.-C.).
+
+- nom: Guerre de Kalinga
+  wikipedia: Guerre du Kalinga
+  debut: -261
+  approx: true
+  region: inde
+  niveau: 3
+  coords: [85.83, 20.27]
+  resume: La conquête sanglante du Kalinga pousse l'empereur Ashoka vers le bouddhisme et la non-violence.
+
+- nom: Vasco de Gama à Calicut
+  wikipedia: Vasco de Gama
+  debut: 1498
+  region: inde
+  niveau: 2
+  coords: [75.78, 11.25]
+  resume: "Le navigateur portugais atteint l'Inde en contournant l'Afrique : la route maritime des épices est ouverte."
+
+- nom: Taj Mahal
+  debut: 1632
+  fin: 1653
+  region: inde
+  niveau: 2
+  coords: [78.042, 27.175]
+  resume: L'empereur moghol Shah Jahan fait bâtir à Agra un mausolée de marbre blanc pour son épouse Mumtaz Mahal.
+
+- nom: Révolte des cipayes
+  debut: 1857
+  region: inde
+  niveau: 2
+  coords: [77.21, 28.65]
+  resume: Les soldats indiens de la Compagnie se soulèvent ; la répression est féroce et la Couronne britannique prend le contrôle de l'Inde.
+
+- nom: Marche du sel
+  debut: 1930
+  region: inde
+  niveau: 3
+  coords: [72.8, 21.17]
+  resume: Gandhi marche 390 km jusqu'à la mer pour récolter du sel, défiant le monopole britannique.
+
+- nom: Indépendance et partition de l'Inde
+  wikipedia: Partition des Indes
+  debut: 1947
+  region: inde
+  niveau: 1
+  coords: [77.21, 28.61]
+  resume: L'Inde et le Pakistan deviennent indépendants ; la partition provoque l'exode de 15 millions de personnes et des centaines de milliers de morts.
+
+# --- Asie de l'Est ------------------------------------------------------------
+
+- nom: Confucius
+  debut: -551
+  fin: -479
+  region: asie-est
+  niveau: 1
+  coords: [116.99, 35.6]
+  resume: Le maître de Lu enseigne la vertu, le respect des rites et le gouvernement par l'exemple ; sa pensée façonne l'Asie de l'Est pour deux millénaires.
+
+- nom: Unification de la Chine
+  wikipedia: Qin Shi Huang
+  debut: -221
+  region: asie-est
+  niveau: 1
+  coords: [108.94, 34.27]
+  resume: Le roi de Qin achève la conquête des royaumes rivaux et se proclame premier empereur de Chine.
+
+- nom: Armée de terre cuite
+  debut: -210
+  approx: true
+  region: asie-est
+  niveau: 3
+  coords: [109.27, 34.38]
+  resume: Huit mille soldats d'argile gardent le tombeau du premier empereur ; ils ont été découverts en 1974.
+
+- nom: Invention du papier
+  wikipedia: Cai Lun
+  debut: 105
+  region: asie-est
+  niveau: 3
+  coords: [112.45, 34.62]
+  resume: Le fonctionnaire Cai Lun présente à l'empereur Han un procédé de fabrication du papier.
+
+- nom: Sūtra du diamant
+  debut: 868
+  region: asie-est
+  niveau: 3
+  coords: [94.8, 40.04]
+  resume: Plus ancien livre imprimé daté au monde, retrouvé dans les grottes de Dunhuang.
+
+- nom: Invasions mongoles du Japon
+  debut: 1274
+  fin: 1281
+  region: asie-est
+  niveau: 3
+  coords: [130.4, 33.6]
+  resume: Deux flottes de Kubilai Khan sont repoussées, la seconde détruite par un typhon, le « vent divin » (kamikaze).
+
+- nom: Expéditions de Zheng He
+  wikipedia: Zheng He
+  debut: 1405
+  fin: 1433
+  region: asie-est
+  niveau: 2
+  coords: [118.8, 32.06]
+  resume: Sept expéditions de grandes jonques chinoises atteignent l'Inde, l'Arabie et l'Afrique de l'Est, puis la Chine renonce à la mer.
+
+- nom: Bataille de Sekigahara
+  debut: 1600
+  region: asie-est
+  niveau: 3
+  coords: [136.47, 35.37]
+  resume: Tokugawa Ieyasu l'emporte et fonde le shogunat d'Edo.
+
+- nom: Guerres de l'opium
+  wikipedia: Première guerre de l'opium
+  debut: 1839
+  fin: 1842
+  region: asie-est
+  niveau: 2
+  coords: [113.26, 23.13]
+  resume: "Le Royaume-Uni impose à la Chine le commerce de l'opium et obtient Hong Kong : début du « siècle d'humiliation »."
+
+- nom: Restauration de Meiji
+  debut: 1868
+  region: asie-est
+  niveau: 2
+  coords: [139.75, 35.68]
+  resume: Le shogun rend le pouvoir à l'empereur ; le Japon se modernise à marche forcée.
+
+- nom: Révolution chinoise de 1911
+  debut: 1911
+  region: asie-est
+  niveau: 2
+  coords: [114.3, 30.59]
+  resume: Le soulèvement de Wuchang renverse la dynastie Qing ; la République est proclamée.
+
+- nom: Bombardements d'Hiroshima et Nagasaki
+  wikipedia: Bombardements atomiques d'Hiroshima et Nagasaki
+  debut: 1945
+  region: asie-est
+  niveau: 1
+  coords: [132.45, 34.39]
+  resume: Les deux premières bombes atomiques utilisées dans une guerre tuent plus de 100 000 personnes ; le Japon capitule.
+
+- nom: Guerre de Corée
+  debut: 1950
+  fin: 1953
+  region: asie-est
+  niveau: 2
+  coords: [126.98, 37.57]
+  resume: Le Nord communiste envahit le Sud ; trois ans de guerre laissent la péninsule divisée.
+
+- nom: Révolution culturelle
+  debut: 1966
+  fin: 1976
+  region: asie-est
+  niveau: 2
+  coords: [116.39, 39.9]
+  resume: 'Mao lance les Gardes rouges contre les « ennemis de classe » : persécutions, destructions et centaines de milliers à millions de morts.'
+
+# --- Asie du Sud-Est et Océanie -----------------------------------------------
+
+- nom: Borobudur
+  debut: 800
+  approx: true
+  region: sud-est
+  niveau: 2
+  coords: [110.204, -7.608]
+  resume: À Java, le plus grand monument bouddhiste du monde, une montagne sacrée de pierre couverte de bas-reliefs.
+
+- nom: Angkor Vat
+  debut: 1113
+  fin: 1150
+  region: sud-est
+  niveau: 2
+  coords: [103.867, 13.412]
+  resume: Suryavarman II fait bâtir le plus grand monument religieux du monde, dédié à Vishnou.
+
+- nom: Arrivée des Maoris en Nouvelle-Zélande
+  wikipedia: Maoris
+  debut: 1280
+  approx: true
+  region: sud-est
+  niveau: 3
+  coords: [174.78, -41.29]
+  resume: Les navigateurs polynésiens atteignent la dernière grande terre habitable du monde.
+
+- nom: Prise de Malacca
+  wikipedia: Prise de Malacca
+  debut: 1511
+  region: sud-est
+  niveau: 3
+  coords: [102.25, 2.19]
+  resume: Les Portugais s'emparent du grand port des épices.
+
+- nom: Expédition de Magellan
+  wikipedia: Circumnavigation Magellan-Elcano
+  debut: 1519
+  fin: 1522
+  region: sud-est
+  niveau: 2
+  coords: [123.9, 10.3]
+  resume: Premier tour du monde ; Magellan meurt aux Philippines (1521) et seuls 18 hommes rentrent en Espagne.
+
+- nom: First Fleet
+  debut: 1788
+  region: sud-est
+  niveau: 2
+  coords: [151.21, -33.86]
+  resume: "Onze navires britanniques débarquent plus de mille personnes, dont des bagnards, à Sydney : début de la colonisation de l'Australie."
+
+- nom: Bataille de Diên Biên Phu
+  debut: 1954
+  region: sud-est
+  niveau: 2
+  coords: [103.02, 21.39]
+  resume: La défaite française face au Viêt Minh met fin à l'Indochine française.
+
+- nom: Guerre du Viêt Nam
+  debut: 1955
+  fin: 1975
+  region: sud-est
+  niveau: 2
+  coords: [106.66, 10.76]
+  resume: Les États-Unis soutiennent le Sud contre le Nord communiste ; la chute de Saïgon (1975) réunifie le pays.
+
+# --- Amériques ----------------------------------------------------------------
+
+- nom: Les Vikings en Amérique
+  wikipedia: L'Anse aux Meadows
+  debut: 1000
+  approx: true
+  region: ameriques
+  niveau: 3
+  coords: [-55.53, 51.6]
+  resume: Leif Erikson et ses compagnons s'installent brièvement à Terre-Neuve, cinq siècles avant Colomb.
+
+- nom: Christophe Colomb aux Amériques
+  wikipedia: Christophe Colomb
+  debut: 1492
+  region: ameriques
+  niveau: 1
+  coords: [-74.5, 24.06]
+  resume: "Le 12 octobre 1492, l'expédition de Colomb, financée par les Rois catholiques, aborde aux Bahamas : début de la colonisation européenne des Amériques."
+
+- nom: Conquête de l'Empire aztèque
+  debut: 1519
+  fin: 1521
+  region: ameriques
+  niveau: 2
+  coords: [-99.13, 19.43]
+  resume: Cortés et ses alliés indigènes prennent Tenochtitlan, sur laquelle est bâtie Mexico.
+
+- nom: Capture d'Atahualpa
+  wikipedia: Bataille de Cajamarca
+  debut: 1532
+  region: ameriques
+  niveau: 3
+  coords: [-78.52, -7.16]
+  resume: Pizarro capture l'empereur inca par surprise à Cajamarca.
+
+- nom: Déclaration d'indépendance des États-Unis
+  debut: 1776
+  region: ameriques
+  niveau: 1
+  coords: [-75.15, 39.95]
+  resume: 'Le 4 juillet 1776, les Treize colonies proclament leur indépendance : « tous les hommes sont créés égaux ».'
+
+- nom: Révolution haïtienne
+  debut: 1791
+  fin: 1804
+  region: ameriques
+  niveau: 2
+  coords: [-72.34, 18.54]
+  resume: La seule révolte d'esclaves victorieuse de l'histoire fonde Haïti, première république noire.
+
+- nom: Indépendances hispano-américaines
+  wikipedia: Guerres d'indépendance hispano-américaines
+  debut: 1810
+  fin: 1825
+  region: ameriques
+  niveau: 2
+  coords: [-66.9, 10.5]
+  resume: Bolívar, San Martín et d'autres libèrent l'Amérique espagnole.
+
+- nom: Guerre de Sécession
+  debut: 1861
+  fin: 1865
+  region: ameriques
+  niveau: 2
+  coords: [-77.23, 39.82]
+  resume: Le Nord bat les États esclavagistes du Sud ; l'esclavage est aboli aux États-Unis.
+
+- nom: Krach de 1929
+  debut: 1929
+  region: ameriques
+  niveau: 2
+  coords: [-74.01, 40.71]
+  resume: L'effondrement de la Bourse de New York ouvre la Grande Dépression, qui gagne le monde entier.
+
+- nom: Crise des missiles de Cuba
+  debut: 1962
+  region: ameriques
+  niveau: 3
+  coords: [-82.37, 23.11]
+  resume: Les États-Unis et l'URSS au bord de la guerre nucléaire, à cause de missiles soviétiques installés à Cuba.
+
+- nom: Apollo 11
+  debut: 1969
+  region: ameriques
+  niveau: 2
+  coords: [-80.6, 28.57]
+  resume: Neil Armstrong et Buzz Aldrin sont les premiers humains à marcher sur la Lune.
+
+- nom: Attentats du 11 septembre 2001
+  debut: 2001
+  region: ameriques
+  niveau: 2
+  coords: [-74.01, 40.71]
+  resume: 'Al-Qaïda détourne quatre avions et frappe New York et Washington : près de 3 000 morts.'
