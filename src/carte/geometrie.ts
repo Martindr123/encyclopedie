@@ -53,3 +53,25 @@ export function pres<T extends Feature>(point: Position, features: T[]): T | und
   }
   return undefined
 }
+
+/**
+ * The frame around a shape: [west, south, east, north]. Undefined for a shape
+ * that crosses the 180th meridian (Russia, Fiji…): its frame would span the world.
+ */
+export function cadreDe(geometrie: Geometry): [number, number, number, number] | undefined {
+  let [o, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity]
+  const parcourir = (c: unknown): void => {
+    if (typeof (c as number[])[0] === 'number') {
+      const [x, y] = c as number[]
+      o = Math.min(o, x)
+      e = Math.max(e, x)
+      s = Math.min(s, y)
+      n = Math.max(n, y)
+    } else for (const sous of c as unknown[]) parcourir(sous)
+  }
+  if (geometrie.type === 'Polygon' || geometrie.type === 'MultiPolygon') {
+    parcourir(geometrie.coordinates)
+  }
+  if (o === Infinity || e - o > 180) return undefined
+  return [o, s, e, n]
+}

@@ -16,7 +16,7 @@
   import { periodeNotion, type Graphe, type Notion } from '../notions/notions'
   import type { Vue } from '../onglets/adresse'
   import { FIN } from '../temps/echelle'
-  import { capitaleA, type Entite } from '../territoires/territoires'
+  import { lieuDeLEntite, type Entite } from '../territoires/territoires'
   import ContexteEpoque from './ContexteEpoque.svelte'
   import Panneau from './Panneau.svelte'
   import Rattachements from './Rattachements.svelte'
@@ -81,10 +81,7 @@
   const lieu: VueCarte | undefined = $derived.by(() => {
     const item = periode ?? evenement
     if (item) return surLaCarte(item, frise)
-    if (!entite) return undefined
-    const a = Math.round(((entite.debut ?? FIN) + (entite.fin ?? FIN)) / 2) || 1
-    const capitale = capitaleA(entite, a) ?? entite.capitales[0]
-    return capitale ? { annee: a, coords: capitale.coords } : undefined
+    return entite ? lieuDeLEntite(entite, FIN) : undefined
   })
 
   // My fiches of this period: linked to it, or dated within it at one of its places.

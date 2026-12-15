@@ -82,3 +82,13 @@ export function capitaleA(entite: Entite, annee: number): Capitale | undefined {
       (b.debut ?? -Infinity) - (a.debut ?? -Infinity),
   )[0]
 }
+
+/** Where and when to show a state on the map: the middle of its years, at its capital then. */
+export function lieuDeLEntite(
+  entite: Entite,
+  aujourdhui: number,
+): { annee: number; coords: [number, number] } | undefined {
+  const annee = Math.round(((entite.debut ?? aujourdhui) + (entite.fin ?? aujourdhui)) / 2) || 1
+  const capitale = capitaleA(entite, annee) ?? entite.capitales[0]
+  return capitale && { annee, coords: capitale.coords }
+}
