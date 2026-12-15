@@ -17,6 +17,7 @@
   import type { Edition, LieuConnu } from './notes/edition'
   import Editeur from './interface/Editeur.svelte'
   import MesNotions from './interface/MesNotions.svelte'
+  import { Synchronisation } from './notes/synchronisation.svelte'
   import { presence } from './fiches/temporalite'
   import { frontieresHistoire } from './frontieres/histoire'
   import { instantanePour, type Instantane } from './frontieres/instantanes'
@@ -121,6 +122,8 @@
   // (notes/bibliotheque.svelte.ts). A fiche with "masque: true" hides the app's
   // notion of the same id from the timelines, the map and the search.
   const depot = new Bibliotheque()
+  // ...synced with my private notes repository (notes/synchronisation.svelte.ts).
+  const synchro = new Synchronisation(depot)
   $effect(() => {
     if (depot.pret && depot.erreurs.length) {
       console.warn('Fiches à corriger :\n' + depot.erreurs.join('\n'))
@@ -906,7 +909,7 @@
     actions={[
       {
         nom: 'Mes notions',
-        description: 'Celles que j’ai écrites ou complétées, et leur sauvegarde',
+        description: synchro.resume,
         onclick: () => {
           edition = null
           mesNotions = true
@@ -994,6 +997,7 @@
   {:else if mesNotions}
     <MesNotions
       bibliotheque={depot}
+      {synchro}
       onouvrir={(id) => ouvrirFiche(id)}
       onmodifier={modifier}
       oncreer={() => {

@@ -541,6 +541,7 @@
           bind:this={zoneTexte}
           bind:value={brouillon.corps}
           rows="9"
+          aria-label="Texte"
           placeholder="Ce que je sais, ce que j’en retiens. Markdown : **gras**, *italique*, ## titre."
         ></textarea>
         <div class="inserer">
@@ -580,8 +581,11 @@
 
       <details class="plus">
         <summary>Sources{sources.trim() ? ` (${sources.trim().split('\n').length})` : ''}</summary>
-        <textarea bind:value={sources} rows="3" placeholder="Une source par ligne (titre ou lien)"
-        ></textarea>
+        <textarea
+          bind:value={sources}
+          rows="3"
+          aria-label="Sources"
+          placeholder="Une source par ligne (titre ou lien)"></textarea>
       </details>
 
       {#if completee}

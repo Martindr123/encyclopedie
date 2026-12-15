@@ -1,22 +1,25 @@
 <script lang="ts">
   // "Mes notions" (menu ☰): the notions I wrote on this device, the public
-  // ones of contenu/, a button to create one, and a .zip export and import as
-  // a safety net until the sync with my private repository.
+  // ones of contenu/, a button to create one, the sync with my private
+  // repository, and a .zip export and import as a safety net.
   import { COULEURS_TYPES } from '../fiches/couleurs'
   import { LIBELLES_TYPES, type FicheIndex } from '../fiches/modele'
   import { formaterPeriode } from '../fiches/periode'
   import type { Bibliotheque } from '../notes/bibliotheque.svelte'
+  import type { Synchronisation } from '../notes/synchronisation.svelte'
   import Panneau from './Panneau.svelte'
+  import SynchroDepot from './SynchroDepot.svelte'
 
   interface Props {
     bibliotheque: Bibliotheque
+    synchro: Synchronisation
     onouvrir: (id: string) => void
     onmodifier: (id: string) => void
     oncreer: () => void
     onfermer: () => void
   }
 
-  let { bibliotheque, onouvrir, onmodifier, oncreer, onfermer }: Props = $props()
+  let { bibliotheque, synchro, onouvrir, onmodifier, oncreer, onfermer }: Props = $props()
 
   const miennes = $derived(bibliotheque.notionsDeLAppareil)
   const publiques = $derived(
@@ -129,11 +132,12 @@
       </ul>
     {/if}
     <p class="aide">
-      Elles sont gardées dans cet appareil et fonctionnent hors ligne. La synchronisation avec votre
-      dépôt privé GitHub arrive à l’étape suivante ; d’ici là, une sauvegarde de temps en temps est
-      prudente.
+      Elles sont gardées dans cet appareil et fonctionnent hors ligne, jamais dans le dépôt public
+      de l’app.
     </p>
   </section>
+
+  <SynchroDepot {bibliotheque} {synchro} />
 
   <section>
     <h3>Sauvegarde</h3>
