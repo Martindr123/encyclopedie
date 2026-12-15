@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Feature, FeatureCollection } from 'geojson'
-  import { cadreDe, pres } from './carte/geometrie'
+  import { cadreAutour, pres } from './carte/geometrie'
   import PanneauPays from './interface/PanneauPays.svelte'
   import {
     avecPeriodesEcrites,
@@ -849,7 +849,7 @@
     const pays = paysParIso.get(iso)
     if (!pays) return
     const forme = formesPays.find((f) => f.properties?.iso === iso)
-    const zone = forme?.geometry ? cadreDe(forme.geometry) : undefined
+    const zone = forme?.geometry ? cadreAutour(forme.geometry, pays.capitale.coords) : undefined
     cible = { zone, coords: zone ? undefined : pays.capitale.coords, demande: Date.now() }
   }
 

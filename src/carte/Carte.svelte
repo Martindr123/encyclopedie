@@ -12,6 +12,7 @@
   import type { Territoire } from '../frontieres/source'
   import { cleTerritoire } from '../territoires/territoires'
   import type { Cible, PointCapitale, QuizCarte, RepereFiche } from './reperes'
+  import { cadrer } from './cadrage'
   import { pres } from './geometrie'
   import { VIDE, chargerGeoJSON } from './geojson'
   import './reperes.css'
@@ -220,13 +221,14 @@
     // Leave room for the reading panel (right side, or bottom sheet on a phone)
     // and for the time slider.
     const telephone = window.innerWidth < 900
-    carte.fitBounds(cadre, {
-      padding: telephone
+    cadrer(
+      carte,
+      cadre,
+      telephone
         ? { top: 70, bottom: window.innerHeight * 0.68, left: 30, right: 30 }
         : { top: 80, bottom: 190, left: 60, right: 460 },
-      maxZoom: 6,
-      duration: 1400,
-    })
+      { maxZoom: 6, duration: 1400 },
+    )
   }
 
   // Light/dark switch: only colours change, the borders shown stay.
@@ -575,19 +577,19 @@
       if (c.zone) {
         // A frame (a period at its height): fit it in the part left visible.
         const [o, s, e, n] = c.zone
-        carte?.fitBounds(
-          [
-            [o, s],
-            [e, n],
-          ],
-          {
-            padding: telephone
+        if (carte) {
+          cadrer(
+            carte,
+            [
+              [o, s],
+              [e, n],
+            ],
+            telephone
               ? { top: 70, bottom: window.innerHeight * 0.55, left: 20, right: 20 }
               : { top: 80, bottom: 190, left: 40, right: 460 },
-            maxZoom: 6,
-            duration: 1600,
-          },
-        )
+            { maxZoom: 6, duration: 1600 },
+          )
+        }
       } else if (c.coords) {
         carte?.flyTo({
           center: c.coords,
