@@ -2,6 +2,8 @@
   // The reading panel's frame, shared by fiches and territories: a side panel on
   // wide screens, a sheet rising from the bottom on phones. It draws the label,
   // the close button, the title and the period; the content comes as children.
+  // On phones, pulling the sheet down (by its handle, or from the top of its
+  // text) closes it.
   import type { Snippet } from 'svelte'
 
   interface Props {
@@ -24,10 +26,110 @@
     void cle
     defilement?.scrollTo({ top: 0 })
   })
+
+  // --- Pull down to close (phone sheet only) ---
+  const telephone = () => matchMedia('(max-width: 899px)').matches
+  /** How far the sheet has been pulled down, in pixels. */
+  let decalage = $state(0)
+  /** True while a finger or the mouse holds the sheet (no animation then). */
+  let tenu = $state(false)
+  let fermeture = $state(false)
+  let departY = 0
+  let dernierY = 0
+  let dernierT = 0
+  let vitesse = 0
+
+  function commencer(y: number) {
+    departY = dernierY = y
+    dernierT = performance.now()
+    vitesse = 0
+    tenu = true
+  }
+
+  function suivre(y: number) {
+    const t = performance.now()
+    if (t > dernierT) vitesse = (y - dernierY) / (t - dernierT)
+    dernierY = y
+    dernierT = t
+    // The sheet follows the finger down, never above its place.
+    decalage = Math.max(0, y - departY)
+  }
+
+  function lacher() {
+    if (!tenu) return
+    tenu = false
+    // Far enough, or a quick flick: the sheet slides away, then closes.
+    if (decalage > 110 || (decalage > 20 && vitesse > 0.6)) {
+      fermeture = true
+      setTimeout(() => {
+        onfermer()
+        fermeture = false
+        decalage = 0
+      }, 200)
+    } else decalage = 0
+  }
+
+  // The handle: a mouse or a finger can always pull it.
+  function saisirPoignee(e: PointerEvent) {
+    if (!telephone()) return
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    commencer(e.clientY)
+  }
+
+  // The text: pulling down when it is scrolled to the top moves the sheet
+  // instead of scrolling. Touch listeners must not be passive to do that.
+  $effect(() => {
+    const zone = defilement
+    if (!zone) return
+    let possible = false
+    const debut = (e: TouchEvent) => {
+      possible = telephone() && zone.scrollTop <= 0 && e.touches.length === 1
+      if (possible) departY = e.touches[0].clientY
+    }
+    const deplacement = (e: TouchEvent) => {
+      if (!possible) return
+      const y = e.touches[0].clientY
+      if (!tenu) {
+        // Wait to see which way the finger goes: up scrolls the text.
+        if (y - departY < -4) possible = false
+        else if (y - departY > 6) commencer(y)
+        return
+      }
+      e.preventDefault()
+      suivre(y)
+    }
+    const fin = () => {
+      possible = false
+      lacher()
+    }
+    zone.addEventListener('touchstart', debut, { passive: true })
+    zone.addEventListener('touchmove', deplacement, { passive: false })
+    zone.addEventListener('touchend', fin)
+    zone.addEventListener('touchcancel', fin)
+    return () => {
+      zone.removeEventListener('touchstart', debut)
+      zone.removeEventListener('touchmove', deplacement)
+      zone.removeEventListener('touchend', fin)
+      zone.removeEventListener('touchcancel', fin)
+    }
+  })
 </script>
 
-<aside class="panneau" aria-label="{etiquette} : {titre}">
-  <div class="poignee" aria-hidden="true"></div>
+<aside
+  class="panneau"
+  class:tenu
+  class:relache={!tenu && (decalage > 0 || fermeture)}
+  style:transform={fermeture ? 'translateY(100%)' : decalage ? `translateY(${decalage}px)` : null}
+  aria-label="{etiquette} : {titre}"
+>
+  <div
+    class="poignee"
+    aria-hidden="true"
+    onpointerdown={saisirPoignee}
+    onpointermove={(e) => tenu && suivre(e.clientY)}
+    onpointerup={lacher}
+    onpointercancel={lacher}
+  ></div>
   <div class="defilement" bind:this={defilement}>
     <header>
       <div class="ligne-haut">
@@ -77,6 +179,11 @@
 
   .poignee {
     display: none;
+  }
+
+  /* Let go: the sheet slides back to its place, or away. */
+  .relache {
+    transition: transform 0.2s ease-out;
   }
 
   .defilement {
@@ -163,13 +270,30 @@
       border-bottom: none;
       animation-name: glisser-bas;
     }
+    /* A wide, invisible grip around the small bar, easy to catch with a thumb. */
     .poignee {
       display: block;
+      flex: none;
+      height: 1.25rem;
+      margin-bottom: -0.5rem;
+      position: relative;
+      z-index: 1;
+      cursor: grab;
+      touch-action: none;
+    }
+    .poignee::before {
+      content: '';
+      position: absolute;
+      top: 0.5rem;
+      left: 50%;
       width: 2.5rem;
       height: 4px;
-      margin: 0.5rem auto 0;
+      margin-left: -1.25rem;
       border-radius: 2px;
       background: var(--bordure-forte);
+    }
+    .tenu .poignee {
+      cursor: grabbing;
     }
     .defilement {
       padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
