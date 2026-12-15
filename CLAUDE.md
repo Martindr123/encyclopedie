@@ -37,9 +37,12 @@ Usage personnel. Je ne suis pas développeur professionnel : explique tes choix 
 - **Capitales dans le temps** : Wikidata (CC0), avec leurs dates de début et de fin. Pas de capitale connue, pas de point.
 - **Correspondances** : un fichier relie chaque territoire des frontières à son entité Wikidata et à son article, avec des corrections manuelles possibles et, si besoin, des entités différentes selon la période.
 - **Monde actuel (onglet Géographie)** : pays et capitales actuels de Natural Earth (domaine public).
-- **Stockage local** : les fiches sont lues depuis `contenu/` au build, derrière une petite interface (`DepotFiches`). Au démarrage, l'app ne charge qu'un **index léger** (en-têtes sans le texte, module virtuel `virtual:fiches`) ; le texte de chaque fiche est un petit fichier chargé à l'ouverture, et mis en cache pour le hors-ligne. Cela tient même avec des milliers de fiches. IndexedDB arrivera avec l'édition.
-- **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone. Le dépôt et le site sont publics : les fiches ne contiennent pour l'instant que des connaissances publiques. Plus tard, quand j'écrirai des notes personnelles, je passerai le dépôt en privé et j'hébergerai l'app sur Azure : ne rien lier en dur à GitHub Pages.
-- **Synchronisation (plus tard)** : à étudier, par exemple Git, un CRDT (Automerge) ou un petit backend. Ne rien figer maintenant qui l'empêcherait.
+- **Stockage local** : deux sources derrière la même interface (`DepotFiches`, `src/notes/bibliotheque.svelte.ts`).
+  - Les fiches **publiques** de `contenu/` sont lues au build. Au démarrage, l'app ne charge qu'un **index léger** (en-têtes sans le texte, module virtuel `virtual:fiches`) ; le texte de chaque fiche est un petit fichier chargé à l'ouverture, et mis en cache pour le hors-ligne.
+  - Mes notions **personnelles** sont écrites dans l'app et gardées sur l'appareil (IndexedDB, `src/notes/stockage.ts`), sous forme de fichiers identiques à ceux du dépôt privé : `fiches/<id>.md` et `medias/<nom>`. Une notion de l'appareil remplace la fiche de `contenu/` de même `id`. Une suppression laisse une trace (`supprime`) pour la synchronisation. Les photos sont allégées (1600 px, JPEG).
+  - Sauvegarde : export et import `.zip` (même rangement que le dépôt privé) ou `.md` (Obsidian), via la petite bibliothèque `fflate` chargée à la demande.
+- **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone. L'app et les données de référence sont publiques ; **mes notions personnelles n'y sont jamais** : elles vivent sur mes appareils et dans le dépôt privé `encyclopedie-notes`. Ne rien lier en dur à GitHub Pages.
+- **Synchronisation (étape 12)** : avec le dépôt privé GitHub `encyclopedie-notes` (API GitHub, jeton « fine-grained » limité à ce dépôt, que je crée et saisis moi-même sur chaque appareil). En cas de conflit, garder les deux versions et me demander. Derrière une petite interface, pour pouvoir changer de service plus tard.
 
 ## Modèle de données : les notions et leurs liens
 
@@ -83,6 +86,7 @@ importance: 4          # 1 à 5 : règle l'affichage selon le zoom
 liens: [constantin-ier, credo-de-nicee, arianisme]
 etats: [empire-romain] # liens typés (voir le tableau plus haut)
 zone: [26, 38, 33, 43] # facultatif : cadre de carte à montrer [ouest, sud, est, nord]
+masque: false          # facultatif : true cache la notion de l'app de même id (carte, frises, recherche)
 images:
   - fichier: medias/nicee.jpg
     source: Wikimedia Commons
@@ -134,7 +138,7 @@ Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 - **Étape 7 — Fiche pays en frise** ✓ Les États successifs, du plus récent au plus ancien, avec mes fiches dedans.
 - **Étape 8 — Onglets de savoir** : Littérature ✓ et Philosophie et théologie ✓ (frises en couloirs, fiches des personnes et des œuvres, vue carte) ; reste l'onglet Art, et les sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
 - **Étape 9 — Frise en couloirs et « Pendant ce temps-là… »** ✓ Frise du monde à huit couloirs, zoom par pincement, fiches de périodes (l'essentiel, repères, souverains, ailleurs au même moment), passage carte ↔ frise.
-- **Étape 10 — Édition** : créer et modifier une fiche et ses liens depuis l'app, avec des images.
+- **Étape 10 — Édition** ✓ (première partie) Créer, modifier, compléter (fiche de même `id` qu'une notion de l'app, montrée en « Mes notes » dans son panneau), masquer et supprimer une notion depuis l'app : titre, type, dates, lieux (nom, carte, position, capitales connues), thèmes, liens typés, texte avec liens `[[id]]`, images, sources. Gardé sur l'appareil, hors ligne ; panneau « Mes notions » (menu ☰), export et import `.zip`. Reste : la synchronisation (étape 12).
 - **Étape 11 — Révision** : questions et répétition espacée.
 - **Étape 12 — iPhone et synchronisation.**
 - **Plus tard** : couche OpenHistoricalMap, graphe.
