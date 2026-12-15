@@ -3,7 +3,15 @@
 
 import { parse } from 'yaml'
 import { TYPES_RELATIONS, idDeReference, type Relation } from '../notions/relations'
-import { TYPES, type Fiche, type ImageFiche, type Lieu, type TypeFiche } from './modele'
+import {
+  TYPES,
+  VECUS,
+  type Fiche,
+  type ImageFiche,
+  type Lieu,
+  type TypeFiche,
+  type Vecu,
+} from './modele'
 
 export interface Lecture {
   fiche?: Fiche
@@ -100,6 +108,9 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
   const importance = Number(entete.importance)
   const importanceValide = [1, 2, 3, 4, 5].includes(importance)
   if (!importanceValide) erreurs.push(`${nomFichier} : importance attendue entre 1 et 5`)
+  if (entete.vecu !== undefined && !VECUS.includes(entete.vecu as Vecu)) {
+    erreurs.push(`${nomFichier} : vecu « ${String(entete.vecu)} » inconnu (${VECUS.join(', ')})`)
+  }
 
   return {
     erreurs,
@@ -111,6 +122,7 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
       fin,
       approx: entete.approx === true,
       ...(lireJour(entete.date) && { date: lireJour(entete.date) }),
+      ...(VECUS.includes(entete.vecu as Vecu) && { vecu: entete.vecu as Vecu }),
       lieux,
       themes: liste(entete.themes),
       regions: liste(entete.regions),

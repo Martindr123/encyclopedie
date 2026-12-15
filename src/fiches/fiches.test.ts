@@ -161,4 +161,25 @@ describe('date vécue', () => {
     expect(formaterJour('2026-12-15/2026-12-22')).toBe('du 15 au 22 décembre 2026')
     expect(formaterJour('2026-12-28/2027-01-03')).toBe('du 28 décembre 2026 au 3 janvier 2027')
   })
+
+  it('lit, écrit et formate ce que j’ai lu, vu ou visité', async () => {
+    const { lireFiche } = await import('./lecture')
+    const { ecrireFiche } = await import('./ecriture')
+    const { formaterVecu } = await import('./periode')
+    const texte = '---\nid: l\ntitre: Le Comte de Monte-Cristo\ntype: oeuvre\nvecu: lu\n---\n'
+    const { fiche } = lireFiche('l.md', texte)
+    expect(fiche?.vecu).toBe('lu')
+    expect(ecrireFiche(fiche!)).toContain('vecu: lu')
+    expect(formaterVecu({ type: 'oeuvre', vecu: 'lu' })).toBe('Lu')
+    expect(formaterVecu({ type: 'oeuvre', vecu: 'lu', date: '2026-12-15' })).toBe(
+      'Lu le 15 décembre 2026',
+    )
+    expect(formaterVecu({ type: 'lieu', vecu: 'visite', date: '2026-12-15/2026-12-16' })).toBe(
+      'Visité du 15 au 16 décembre 2026',
+    )
+    expect(formaterVecu({ type: 'oeuvre', date: '2026-12-15' })).toBe('Vu le 15 décembre 2026')
+    expect(formaterVecu({ type: 'oeuvre' })).toBeUndefined()
+    const { erreurs } = lireFiche('x.md', '---\nid: x\ntitre: X\ntype: oeuvre\nvecu: adore\n---\n')
+    expect(erreurs.some((e) => e.includes('vecu « adore » inconnu'))).toBe(true)
+  })
 })

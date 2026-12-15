@@ -5,6 +5,7 @@
   import type { DepotFiches } from '../fiches/depot'
   import { rendreMarkdown } from '../fiches/markdown'
   import type { FicheIndex } from '../fiches/modele'
+  import { formaterVecu } from '../fiches/periode'
   import type { Graphe } from '../notions/notions'
 
   interface Props {
@@ -24,6 +25,8 @@
       if (fiche.id === id) corps = texte
     })
   })
+  /** "Lu le 15 décembre 2026": what I did with this notion. */
+  const vecu = $derived(formaterVecu(fiche))
   const html = $derived(corps ? rendreMarkdown(corps, (id) => graphe.trouver(id)?.titre) : '')
 
   function clic(e: MouseEvent) {
@@ -34,9 +37,10 @@
   }
 </script>
 
-{#if html || fiche.images.length}
+{#if html || fiche.images.length || vecu}
   <section class="notes">
     <h3>Mes notes</h3>
+    {#if vecu}<p class="vecu">{vecu}</p>{/if}
     {#each fiche.images as image (image.fichier)}
       <figure>
         <img
@@ -56,6 +60,11 @@
 {/if}
 
 <style>
+  .vecu {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
   .notes {
     margin: 0.9rem 0 0.4rem;
     padding: 0.7rem 0.9rem 0.2rem;

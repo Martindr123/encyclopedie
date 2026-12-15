@@ -7,11 +7,14 @@
   import { ecrireFiche, ouvrirTexte } from '../fiches/ecriture'
   import {
     LIBELLES_TYPES,
+    LIBELLES_VECU,
     TYPES,
+    VECUS,
     libelleTheme,
     type Fiche,
     type ImageFiche,
     type Lieu,
+    type Vecu,
   } from '../fiches/modele'
   import type { Bibliotheque, NouveauMedia } from '../notes/bibliotheque.svelte'
   import {
@@ -429,9 +432,24 @@
       <label class="case">
         <input type="checkbox" bind:checked={brouillon.approx} /> Dates approximatives
       </label>
+      {#if brouillon.type !== 'voyage'}
+        <label class="champ vecu">
+          <span class="libelle">Pour moi</span>
+          <select
+            value={brouillon.vecu ?? ''}
+            onchange={(e) => {
+              const v = e.currentTarget.value as Vecu | ''
+              brouillon.vecu = v || undefined
+            }}
+          >
+            <option value="">—</option>
+            {#each VECUS as v (v)}<option value={v}>{LIBELLES_VECU[v]}</option>{/each}
+          </select>
+        </label>
+      {/if}
       <label class="champ vecu">
         <span class="libelle">
-          {brouillon.type === 'voyage' ? 'Jour du voyage' : 'Vu ou visité le'}
+          {brouillon.type === 'voyage' ? 'Jour du voyage' : 'Le (facultatif)'}
         </span>
         <input
           type="date"

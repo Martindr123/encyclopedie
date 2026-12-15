@@ -3,6 +3,16 @@
 
 import type { Relation } from '../notions/relations'
 
+/** What I did with a notion: a book read, a film seen, a place visited, music heard. */
+export const VECUS = ['lu', 'vu', 'visite', 'ecoute'] as const
+export type Vecu = (typeof VECUS)[number]
+export const LIBELLES_VECU: Record<Vecu, string> = {
+  lu: 'Lu',
+  vu: 'Vu',
+  visite: 'Visité',
+  ecoute: 'Écouté',
+}
+
 export const TYPES = [
   'evenement',
   'personne',
@@ -60,6 +70,8 @@ export interface Fiche {
    * visit, a film seen. Not the notion's own dates (debut, fin).
    */
   date?: string
+  /** That I read, saw, visited or heard it ("lu"), with or without a date. */
+  vecu?: Vecu
   lieux: Lieu[]
   themes: string[]
   regions: string[]

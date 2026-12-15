@@ -79,6 +79,7 @@ debut: 325             # année ; négatif = av. J.-C.
 fin: 325
 approx: false          # true si la date est approximative (« vers », « IIIe siècle »)
 date: 2026-12-15       # facultatif : le jour où je l'ai vécu (vu, visité) ; un voyage : 2026-12-15/2026-12-22
+vecu: lu               # facultatif : lu | vu | visite | ecoute (« Lu », « Lu le 15 décembre 2026 »)
 lieux:
   - nom: Nicée (İznik)
     coords: [29.72, 40.43]   # [longitude, latitude]

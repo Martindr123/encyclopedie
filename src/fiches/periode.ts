@@ -1,4 +1,4 @@
-import type { Fiche } from './modele'
+import { LIBELLES_VECU, type Fiche } from './modele'
 import { formaterAnnee } from '../temps/dates'
 
 const JOUR = new Intl.DateTimeFormat('fr-FR', {
@@ -31,4 +31,17 @@ export function formaterPeriode(
   if (fin === undefined || fin === debut) return prefixe + formaterAnnee(debut)
   if (debut < 0 && fin < 0) return `${prefixe}${-debut} – ${formaterAnnee(fin)}`
   return `${prefixe}${formaterAnnee(debut)} – ${formaterAnnee(fin)}`
+}
+
+/**
+ * What I lived with a notion: "Lu", "Lu le 15 décembre 2026", "Vu du 15 au
+ * 22 décembre 2026"; a trip shows its days alone. Undefined when nothing.
+ */
+export function formaterVecu(f: Pick<Fiche, 'type' | 'date' | 'vecu'>): string | undefined {
+  if (f.type === 'voyage') return f.date ? formaterJour(f.date) : undefined
+  if (!f.vecu && !f.date) return undefined
+  const libelle = LIBELLES_VECU[f.vecu ?? 'vu']
+  if (!f.date) return libelle
+  const jour = formaterJour(f.date)
+  return jour.startsWith('du ') ? `${libelle} ${jour}` : `${libelle} le ${jour}`
 }

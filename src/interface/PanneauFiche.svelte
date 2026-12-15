@@ -6,7 +6,7 @@
   import { liensSortants } from '../fiches/liens'
   import { rendreMarkdown } from '../fiches/markdown'
   import { LIBELLES_TYPES, libelleTheme, type FicheIndex } from '../fiches/modele'
-  import { formaterJour, formaterPeriode } from '../fiches/periode'
+  import { formaterPeriode, formaterVecu } from '../fiches/periode'
   import type { DonneesFrise } from '../frise/modele'
   import type { Graphe } from '../notions/notions'
   import type { DonneesTheme, ItemTheme } from '../themes/modele'
@@ -92,10 +92,8 @@
   {onfermer}
 >
   <header>
-    {#if fiche.date}
-      <p class="vecu">
-        {fiche.type === 'voyage' ? '' : 'Vu le '}{formaterJour(fiche.date)}
-      </p>
+    {#if formaterVecu(fiche)}
+      <p class="vecu">{formaterVecu(fiche)}</p>
     {/if}
     {#if fiche.lieux.length}
       <ul class="lieux">
