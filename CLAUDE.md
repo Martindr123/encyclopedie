@@ -4,7 +4,7 @@
 
 Encyclopédie est mon espace personnel de connaissances, organisé dans le temps et l'espace. Une carte du monde avec un curseur de date montre les frontières qui évoluent. Sur cette carte, je rattache mes connaissances : histoire, art, littérature, théologie et voyages. Tout est relié au même endroit.
 
-C'est un **mini Wikipédia historique et artistique couplé à la carte**. L'app s'organise en **onglets** (menu ☰ en haut à gauche) qui changent la visualisation : Histoire, Géographie, Art, Théologie chrétienne… Ouvrir un article amène la carte sur sa zone et sa période.
+C'est un **mini Wikipédia historique et artistique couplé à la carte**. L'app s'organise en **onglets** (menu ☰ en haut à gauche) qui changent la visualisation : Histoire, Géographie, Littérature, Philosophie et théologie, Art… Ouvrir un article amène la carte sur sa zone et sa période.
 
 Objectifs :
 
@@ -107,15 +107,16 @@ Les **onglets** (menu ☰) :
 
 1. **Histoire** : la carte du temps avec les territoires et leurs capitales ; elle s'ouvre sur 2026. Un clic sur un territoire zoome dessus, montre sa capitale de l'époque et ouvre la fiche du pays actuel qui s'y trouve : sa frise, avec la période de l'année choisie mise en avant. Un sommaire d'articles retrace des périodes ; ouvrir un article amène la carte sur sa zone et sa période.
 2. **Géographie** : le monde actuel, pays et capitales, et un **quiz des capitales** façon Seterra (le jeu nomme une capitale, je touche le bon point en 3 essais au plus : 3, 2 ou 1 point ; score, chrono, choix par continent ; plus tard un niveau « placement libre »). Un clic sur un pays ouvre sa fiche en frise.
-3. **Art** et **Théologie chrétienne** (puis d'autres thèmes) : sommaires de fiches, reliés à la carte et au temps.
+3. **Littérature** ✓ et **Philosophie et théologie** ✓ : des frises en couloirs (écrivains, penseurs, œuvres, courants, conciles), écrites à la main dans `donnees/themes/` et complétées par Wikidata et Wikipédia ; chaque personne a sa fiche (l'essentiel, œuvres, lieux, l'État de sa naissance d'après les cartes, contemporains) ; vue Carte : ceux qui vivaient à l'année choisie. Mes fiches de même `id` les complètent.
+4. **Art** (puis d'autres thèmes) : sur le même modèle.
 
 Plus tard :
 
-4. **Frise du monde** ✓ (bouton Carte | Frise de l'onglet Histoire) : un couloir par grande région, en parallèle (esprit de l'Histomap de 1931), zoom sémantique (les dynasties apparaissent au zoom) et **« Pendant ce temps-là… »**. Données écrites à la main dans `donnees/frise/` (périodes, événements, « l'essentiel »), complétées par Wikidata ; mes fiches de même `id` complètent une période.
-5. **Vue région** : l'histoire d'un lieu en couches successives.
-6. **Graphe des liens** entre fiches.
-7. **Révision** : des questions générées depuis les fiches (« Où ? », « Quand ? », « Quoi d'autre à la même époque ? »), avec répétition espacée (FSRS).
-8. **Voyages** : mes voyages comme fiches de type `voyage`, reliés aux lieux et aux époques.
+5. **Frise du monde** ✓ (bouton Carte | Frise de l'onglet Histoire) : un couloir par grande région, en parallèle (esprit de l'Histomap de 1931), zoom sémantique (les dynasties apparaissent au zoom) et **« Pendant ce temps-là… »**. Données écrites à la main dans `donnees/frise/` (périodes, événements, « l'essentiel »), complétées par Wikidata ; mes fiches de même `id` complètent une période.
+6. **Vue région** : l'histoire d'un lieu en couches successives.
+7. **Graphe des liens** entre fiches.
+8. **Révision** : des questions générées depuis les fiches (« Où ? », « Quand ? », « Quoi d'autre à la même époque ? »), avec répétition espacée (FSRS).
+9. **Voyages** : mes voyages comme fiches de type `voyage`, reliés aux lieux et aux époques.
 
 ## Feuille de route
 
@@ -129,7 +130,7 @@ Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 - **Étape 5 — Onglet Géographie et quiz des capitales** ✓ Continent par continent, 3 essais (3, 2, 1 point), chrono, records sur l'appareil.
 - **Étape 6 — Notions et liens typés** ✓ Couche de référence + mes fiches, liens typés dans les deux sens, index léger des fiches.
 - **Étape 7 — Fiche pays en frise** ✓ Les États successifs, du plus récent au plus ancien, avec mes fiches dedans.
-- **Étape 8 — Articles, onglets Art et Théologie** : sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
+- **Étape 8 — Onglets de savoir** : Littérature ✓ et Philosophie et théologie ✓ (frises en couloirs, fiches des personnes et des œuvres, vue carte) ; reste l'onglet Art, et les sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
 - **Étape 9 — Frise en couloirs et « Pendant ce temps-là… »** ✓ Frise du monde à huit couloirs, zoom par pincement, fiches de périodes (l'essentiel, repères, souverains, ailleurs au même moment), passage carte ↔ frise.
 - **Étape 10 — Édition** : créer et modifier une fiche et ses liens depuis l'app, avec des images.
 - **Étape 11 — Révision** : questions et répétition espacée.

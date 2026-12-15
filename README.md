@@ -8,6 +8,7 @@ C'est une web app installable (PWA) qui fonctionne hors ligne, sur Mac comme sur
 
 - **Histoire** : la carte du monde, ouverte sur 2026, avec un curseur de date qui montre les frontières de chaque époque et les capitales. Un clic sur un pays ouvre sa **frise** : les États qui se sont succédé sur sa capitale, du plus récent au plus ancien, avec mes fiches placées dans chaque période.
 - **Frise du monde** (bouton Carte | Frise de l'onglet Histoire) : un couloir par grande région, de 3500 av. J.-C. à aujourd'hui, avec les civilisations, les États et les grands événements. On glisse pour avancer dans le temps, on pince ou on fait défiler pour zoomer : les dynasties et les petits États apparaissent au zoom. « Pendant ce temps-là… » montre ce qui existait ailleurs à l'année choisie. Chaque période a sa fiche : l'essentiel à retenir, ses capitales, ses repères, ses souverains, ce qui existait ailleurs, mes fiches, et un bouton pour la voir sur la carte.
+- **Littérature** et **Philosophie et théologie** : des frises en couloirs (Poésie française, Roman, Théâtre… ; Philosophie antique, Théologie latine et catholique, Réforme…), avec les écrivains, les penseurs, les courants, les œuvres et les conciles. Chaque personne a sa fiche : l'essentiel, ses œuvres principales, ses lieux, l'État où elle est née (d'après les cartes) et le pays d'aujourd'hui, ses contemporains, son courant, le résumé Wikipédia. Le bouton Carte montre ceux qui vivaient à l'année choisie, à leur lieu de naissance.
 - **Géographie** : les pays d'aujourd'hui et un **quiz des capitales**, continent par continent (3 essais, 3, 2 ou 1 point, chrono et records).
 - **Fiches** : mes notes Markdown de `contenu/`, reliées entre elles et aux États par des liens typés (`etats`, `mouvements`, `auteurs`, `partie-de`, `successeur-de`). Le détail est dans [CLAUDE.md](CLAUDE.md).
 
@@ -32,10 +33,11 @@ Autres commandes utiles :
 | `npm test`                                                | Lance les tests                                                   |
 | `npm run donnees`, `npm run monde`, `npm run territoires` | Régénèrent les données de `donnees/` (voir `scripts/README.md`)   |
 | `npm run frise`                                           | Prépare la frise du monde depuis `donnees/frise/*.yaml`           |
+| `npm run themes`                                          | Prépare les onglets Littérature et Philosophie (`donnees/themes`) |
 
 Le hors-ligne ne fonctionne qu'avec la version construite : `npm run build`, puis `npm run preview`, puis ouvrir http://localhost:4173/encyclopedie/.
 
-Le hors-ligne se prépare en deux temps : à la première ouverture, l'app enregistre le nécessaire pour démarrer (environ 4 Mo), puis les frontières de chaque époque, une par une, en arrière-plan. Le menu ☰ indique l'avancement, puis « Disponible hors ligne ».
+Le hors-ligne se prépare en deux temps : à la première ouverture, l'app enregistre le nécessaire pour démarrer (environ 6 Mo), puis les frontières de chaque époque, une par une, en arrière-plan. Le menu ☰ indique l'avancement, puis « Disponible hors ligne ».
 
 ## Déployer
 
