@@ -110,6 +110,8 @@ Les **onglets** (menu ☰) :
 3. **Littérature** ✓ et **Philosophie et théologie** ✓ : des frises en couloirs (écrivains, penseurs, œuvres, courants, conciles), écrites à la main dans `donnees/themes/` et complétées par Wikidata et Wikipédia ; chaque personne a sa fiche (l'essentiel, œuvres, lieux, l'État de sa naissance d'après les cartes, contemporains) ; vue Carte : ceux qui vivaient à l'année choisie. Mes fiches de même `id` les complètent.
 4. **Art** (puis d'autres thèmes) : sur le même modèle.
 
+La **recherche** ✓ (loupe à côté du menu, `/` ou ⌘K) couvre toute l'app : pays et capitales, États, périodes, événements, colonies, personnes, œuvres, courants, mes fiches et années. Un résultat s'ouvre dans l'onglet courant s'il y vit, sinon dans l'onglet où il vit le mieux, la carte ou la frise placée sur son lieu et son époque (`src/recherche/`, `allerA` dans `App.svelte`).
+
 Plus tard :
 
 5. **Frise du monde** ✓ (bouton Carte | Frise de l'onglet Histoire) : un couloir par grande région, en parallèle (esprit de l'Histomap de 1931), zoom sémantique (les dynasties apparaissent au zoom) et **« Pendant ce temps-là… »**. Données écrites à la main dans `donnees/frise/` (périodes, événements, « l'essentiel »), complétées par Wikidata ; mes fiches de même `id` complètent une période.
