@@ -60,6 +60,7 @@ Les liens typés s'écrivent dans l'en-tête des fiches (ajouter ou retirer un l
 | `auteurs`        | œuvre de                                     | `auteurs: [claude-monet]`    |
 | `partie-de`      | fait partie de                               | `partie-de: [concile-de-nicee]` |
 | `successeur-de`  | succède à                                    | `successeur-de: [empire-romain]` |
+| `voyages`        | vu ou appris pendant ce voyage               | `voyages: [sejour-chez-hamadi-tunis-2026]` |
 
 Une cible peut être un `id` de fiche, `[[id]]` (Obsidian) ou un identifiant Wikidata (`Q142`). Chaque lien s'affiche dans les deux sens ; une cible absente apparaît « à créer ». La table des types est dans `src/notions/relations.ts` : on y ajoute un type sans rien casser.
 
@@ -77,6 +78,7 @@ type: evenement        # evenement | personne | oeuvre | texte | concept | lieu 
 debut: 325             # année ; négatif = av. J.-C.
 fin: 325
 approx: false          # true si la date est approximative (« vers », « IIIe siècle »)
+date: 2026-12-15       # facultatif : le jour où je l'ai vécu (vu, visité) ; un voyage : 2026-12-15/2026-12-22
 lieux:
   - nom: Nicée (İznik)
     coords: [29.72, 40.43]   # [longitude, latitude]
@@ -112,7 +114,9 @@ Les **onglets** (menu ☰) :
 1. **Histoire** : la carte du temps avec les territoires et leurs capitales ; elle s'ouvre sur 2026. Un clic sur un territoire zoome dessus, montre sa capitale de l'époque et ouvre la fiche du pays actuel qui s'y trouve : sa frise, avec la période de l'année choisie mise en avant. Un sommaire d'articles retrace des périodes ; ouvrir un article amène la carte sur sa zone et sa période.
 2. **Géographie** : le monde actuel, pays et capitales, et un **quiz des capitales** façon Seterra (le jeu nomme une capitale, je touche le bon point en 3 essais au plus : 3, 2 ou 1 point ; score, chrono, choix par continent ; plus tard un niveau « placement libre »). Un clic sur un pays ouvre sa fiche en frise.
 3. **Littérature** ✓ et **Philosophie et théologie** ✓ : des frises en couloirs (écrivains, penseurs, œuvres, courants, conciles), écrites à la main dans `donnees/themes/` et complétées par Wikidata et Wikipédia ; chaque personne a sa fiche (l'essentiel, œuvres, lieux, l'État de sa naissance d'après les cartes, contemporains) ; vue Carte : ceux qui vivaient à l'année choisie. Mes fiches de même `id` les complètent.
-4. **Art** (puis d'autres thèmes) : sur le même modèle.
+4. **Arts** ✓ : un groupe de sous-onglets sur le même modèle (Peinture, Sculpture, Architecture, Musique, Cinéma ; `groupe: 'arts'` dans `src/onglets/onglets.ts`). Dans chaque onglet de savoir, un couloir « Mes notions » montre mes fiches qui portent son thème.
+
+**Avec Claude** ✓ : le serveur MCP `encyclopedie-mcp` (dépôt séparé, dossier voisin) laisse Claude ajouter des notions depuis le Mac (Claude Desktop) ou l'iPhone (connecteur sur Cloudflare Workers). Il cherche dans `catalogue.json` (toutes les notions de l'app, écrit au build par `src/notions/catalogue.ts`) et dans mes notions, puis écrit dans le dépôt privé ; l'app les reçoit à la synchronisation. Garder son écriture des fiches (`src/fiche.ts`) et sa liste de relations alignées sur celles de l'app.
 
 La **recherche** ✓ (loupe à côté du menu, `/` ou ⌘K) couvre toute l'app : pays et capitales, États, périodes, événements, colonies, personnes, œuvres, courants, mes fiches et années. Un résultat s'ouvre dans l'onglet courant s'il y vit, sinon dans l'onglet où il vit le mieux, la carte ou la frise placée sur son lieu et son époque (`src/recherche/`, `allerA` dans `App.svelte`).
 
@@ -122,7 +126,7 @@ Plus tard :
 6. **Vue région** : l'histoire d'un lieu en couches successives.
 7. **Graphe des liens** entre fiches.
 8. **Révision** : des questions générées depuis les fiches (« Où ? », « Quand ? », « Quoi d'autre à la même époque ? »), avec répétition espacée (FSRS).
-9. **Voyages** : mes voyages comme fiches de type `voyage`, reliés aux lieux et aux époques.
+9. **Voyages** (en partie ✓) : mes voyages comme fiches de type `voyage` (avec `date`), et ce que j'y ai vu relié par `voyages:` ; reste une vue dédiée (carte et frise de mes voyages).
 
 ## Feuille de route
 
@@ -136,11 +140,11 @@ Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 - **Étape 5 — Onglet Géographie et quiz des capitales** ✓ Continent par continent, 3 essais (3, 2, 1 point), chrono, records sur l'appareil.
 - **Étape 6 — Notions et liens typés** ✓ Couche de référence + mes fiches, liens typés dans les deux sens, index léger des fiches.
 - **Étape 7 — Fiche pays en frise** ✓ Les États successifs, du plus récent au plus ancien, avec mes fiches dedans.
-- **Étape 8 — Onglets de savoir** : Littérature ✓ et Philosophie et théologie ✓ (frises en couloirs, fiches des personnes et des œuvres, vue carte) ; reste l'onglet Art, et les sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
+- **Étape 8 — Onglets de savoir** : Littérature ✓, Philosophie et théologie ✓ et Arts ✓ (Peinture, Sculpture, Architecture, Musique, Cinéma : frises en couloirs, fiches des personnes et des œuvres, vue carte) ; restent les sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
 - **Étape 9 — Frise en couloirs et « Pendant ce temps-là… »** ✓ Frise du monde à huit couloirs, zoom par pincement, fiches de périodes (l'essentiel, repères, souverains, ailleurs au même moment), passage carte ↔ frise.
 - **Étape 10 — Édition** ✓ (première partie) Créer, modifier, compléter (fiche de même `id` qu'une notion de l'app, montrée en « Mes notes » dans son panneau), masquer et supprimer une notion depuis l'app : titre, type, dates, lieux (nom, carte, position, capitales connues), thèmes, liens typés, texte avec liens `[[id]]`, images, sources. Gardé sur l'appareil, hors ligne ; panneau « Mes notions » (menu ☰), export et import `.zip`. Synchronisation avec le dépôt privé ✓.
 - **Étape 11 — Révision** : questions et répétition espacée.
-- **Étape 12 — iPhone et synchronisation** : synchronisation ✓ ; reste l'usage réel sur iPhone.
+- **Étape 12 — iPhone et synchronisation** : synchronisation ✓ ; serveur MCP pour ajouter des notions en parlant à Claude ✓ ; reste l'usage réel sur iPhone (et le déploiement du serveur sur Cloudflare).
 - **Plus tard** : couche OpenHistoricalMap, graphe.
 
 ## Arborescence visée
