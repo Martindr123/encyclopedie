@@ -66,6 +66,8 @@ export interface Fiche {
   relations: Relation[]
   images: ImageFiche[]
   sources: string[]
+  /** Hides the app's notion of the same id (a writer, a period…) everywhere. */
+  masque: boolean
   /** Markdown body. */
   corps: string
 }

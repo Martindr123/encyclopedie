@@ -111,6 +111,7 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
       relations,
       images,
       sources: liste(entete.sources),
+      masque: entete.masque === true,
       corps: morceaux[2].trim(),
     },
   }

@@ -37,6 +37,7 @@ function fiche(id: string, autres: Partial<Fiche> = {}): Fiche {
     themes: [],
     regions: [],
     importance: 3,
+    masque: false,
     liens: [],
     relations: [],
     images: [],
