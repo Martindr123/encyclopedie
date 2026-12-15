@@ -42,7 +42,7 @@ Usage personnel. Je ne suis pas développeur professionnel : explique tes choix 
   - Mes notions **personnelles** sont écrites dans l'app et gardées sur l'appareil (IndexedDB, `src/notes/stockage.ts`), sous forme de fichiers identiques à ceux du dépôt privé : `fiches/<id>.md` et `medias/<nom>`. Une notion de l'appareil remplace la fiche de `contenu/` de même `id`. Une suppression laisse une trace (`supprime`) pour la synchronisation. Les photos sont allégées (1600 px, JPEG).
   - Sauvegarde : export et import `.zip` (même rangement que le dépôt privé) ou `.md` (Obsidian), via la petite bibliothèque `fflate` chargée à la demande.
 - **Hébergement** : GitHub Pages, en HTTPS, ce qui est nécessaire pour la PWA sur iPhone. L'app et les données de référence sont publiques ; **mes notions personnelles n'y sont jamais** : elles vivent sur mes appareils et dans le dépôt privé `encyclopedie-notes`. Ne rien lier en dur à GitHub Pages.
-- **Synchronisation (étape 12)** : avec le dépôt privé GitHub `encyclopedie-notes` (API GitHub, jeton « fine-grained » limité à ce dépôt, que je crée et saisis moi-même sur chaque appareil). En cas de conflit, garder les deux versions et me demander. Derrière une petite interface, pour pouvoir changer de service plus tard.
+- **Synchronisation** ✓ : avec le dépôt privé GitHub `encyclopedie-notes` (API GitHub appelée directement depuis l'app, jeton « fine-grained » limité à ce dépôt, que je crée et saisis moi-même sur chaque appareil ; il reste sur l'appareil). Chaque fichier est comparé par son empreinte Git sur trois versions : l'appareil, le dépôt et la dernière synchronisée ; ce qui a changé d'un seul côté est copié, un commit par synchronisation. Si une notion a changé des deux côtés, l'app garde les deux et me demande (Mes notions). Elle s'arrête si le dépôt semble vidé. Code : `src/notes/synchro.ts` (logique, testée), `github.ts` (le service, remplaçable), `synchronisation.svelte.ts` (quand : démarrage, après chaque modification, retour du réseau).
 
 ## Modèle de données : les notions et leurs liens
 
@@ -138,9 +138,9 @@ Chaque étape doit se terminer par quelque chose qui fonctionne, puis un commit.
 - **Étape 7 — Fiche pays en frise** ✓ Les États successifs, du plus récent au plus ancien, avec mes fiches dedans.
 - **Étape 8 — Onglets de savoir** : Littérature ✓ et Philosophie et théologie ✓ (frises en couloirs, fiches des personnes et des œuvres, vue carte) ; reste l'onglet Art, et les sommaires, articles de périodes qui amènent la carte sur leur zone et leur période (champ `zone`) ; frises des mouvements et des artistes.
 - **Étape 9 — Frise en couloirs et « Pendant ce temps-là… »** ✓ Frise du monde à huit couloirs, zoom par pincement, fiches de périodes (l'essentiel, repères, souverains, ailleurs au même moment), passage carte ↔ frise.
-- **Étape 10 — Édition** ✓ (première partie) Créer, modifier, compléter (fiche de même `id` qu'une notion de l'app, montrée en « Mes notes » dans son panneau), masquer et supprimer une notion depuis l'app : titre, type, dates, lieux (nom, carte, position, capitales connues), thèmes, liens typés, texte avec liens `[[id]]`, images, sources. Gardé sur l'appareil, hors ligne ; panneau « Mes notions » (menu ☰), export et import `.zip`. Reste : la synchronisation (étape 12).
+- **Étape 10 — Édition** ✓ (première partie) Créer, modifier, compléter (fiche de même `id` qu'une notion de l'app, montrée en « Mes notes » dans son panneau), masquer et supprimer une notion depuis l'app : titre, type, dates, lieux (nom, carte, position, capitales connues), thèmes, liens typés, texte avec liens `[[id]]`, images, sources. Gardé sur l'appareil, hors ligne ; panneau « Mes notions » (menu ☰), export et import `.zip`. Synchronisation avec le dépôt privé ✓.
 - **Étape 11 — Révision** : questions et répétition espacée.
-- **Étape 12 — iPhone et synchronisation.**
+- **Étape 12 — iPhone et synchronisation** : synchronisation ✓ ; reste l'usage réel sur iPhone.
 - **Plus tard** : couche OpenHistoricalMap, graphe.
 
 ## Arborescence visée
