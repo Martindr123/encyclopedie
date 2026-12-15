@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Feature, FeatureCollection } from 'geojson'
-  import { pres } from './carte/geometrie'
+  import { cadreDe, pres } from './carte/geometrie'
   import PanneauPays from './interface/PanneauPays.svelte'
   import {
     avecPeriodesEcrites,
@@ -25,6 +25,8 @@
   import Frise from './interface/Frise.svelte'
   import PanneauEpoque from './interface/PanneauEpoque.svelte'
   import PanneauSavoir from './interface/PanneauSavoir.svelte'
+  import Recherche from './interface/Recherche.svelte'
+  import { construireIndex, type Entree } from './recherche/recherche'
   import {
     anneeSurLaCarte,
     coordsDe,
@@ -37,7 +39,7 @@
     type LieuHistorique,
   } from './themes/modele'
   import { formaterAnnee } from './temps/dates'
-  import type { VueCarte } from './frise/contexte'
+  import { surLaCarte, type VueCarte } from './frise/contexte'
   import { regionDe, type DonneesFrise, type MarqueFiche } from './frise/modele'
   import { COULEURS_TYPES } from './fiches/couleurs'
   import { creerGraphe, notionDeFiche, notionsDeReference } from './notions/notions'
@@ -49,12 +51,13 @@
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
   import { suivreMisesAJour } from './lib/miseAJour.svelte'
   import { ecrireAdresse, lireAdresse, vueDe, type Vue } from './onglets/adresse'
-  import { ONGLETS_THEMES, ongletDe, type IdOnglet } from './onglets/onglets'
+  import { ONGLETS_THEMES, ongletDe, vueParDefaut, type IdOnglet } from './onglets/onglets'
   import { DEBUT, FIN } from './temps/echelle'
   import {
     capitaleA,
     cleTerritoire,
     entitePour,
+    lieuDeLEntite,
     nomFrancais,
     type DonneesTerritoires,
   } from './territoires/territoires'
@@ -458,8 +461,10 @@
       if (idOuvert && vue === 'frise') {
         // Tapped on the timeline: it is already in view, the timeline stays still.
         if (idOuvert !== ouvertSurLaFrise) focusFrise = { id: idOuvert, demande: Date.now() }
-      } else if (idOuvert) montrer(idOuvert, false)
+      } else if (idOuvert === resultatAMontrer) montrerResultat(idOuvert)
+      else if (idOuvert) montrer(idOuvert, false)
       ouvertSurLaFrise = ''
+      resultatAMontrer = ''
     }
     window.addEventListener('hashchange', suivre)
     return () => window.removeEventListener('hashchange', suivre)
@@ -601,6 +606,103 @@
     }
   }
 
+  // --- Search: where a result leads (see recherche/recherche.ts) --------------
+
+  /** The result being opened, to bring into view once its tab is shown. */
+  let resultatAMontrer = ''
+
+  function indexDeRecherche() {
+    return construireIndex({
+      graphe,
+      monde,
+      frise,
+      themes: listeThemes,
+      periodesPays: periodesEcrites,
+      onglet,
+    })
+  }
+
+  /**
+   * Opens a search result. It stays in the current tab when it lives there
+   * (a writer in Littérature, a period in Histoire, a country in Géographie);
+   * otherwise it goes to the tab where it lives best: a writer or a thinker to
+   * their theme's timeline, a period or an event to the world timeline, a
+   * state, a country or a colony to the History map, at its years. The panel
+   * opens, and the map or the timeline moves to it.
+   */
+  function allerA({ destination: d }: Entree) {
+    territoire = null
+    isoOuvert = null
+    if (d.sorte === 'annee') {
+      annee = Math.min(FIN, Math.max(DEBUT, d.annee))
+      if (onglet === 'geographie') location.hash = ecrireAdresse({ onglet: 'histoire' })
+      return
+    }
+    let vers: IdOnglet = 'histoire'
+    let vueVers: Vue = 'carte'
+    if (d.sorte === 'savoir') {
+      vers = d.onglets[0]
+      vueVers = vers === onglet ? vue : vueParDefaut(vers)
+    } else if (d.sorte === 'monde') {
+      vueVers = onglet === 'histoire' ? vue : 'frise'
+    } else if (d.sorte === 'pays') {
+      // A country opens as after a tap on the map: its timeline, at the year
+      // of the colony found, in Géographie if we are there, else in History.
+      if (d.annee !== undefined) annee = Math.min(FIN, Math.max(DEBUT, d.annee))
+      const ici: IdOnglet = onglet === 'geographie' ? 'geographie' : 'histoire'
+      montrerPays(d.iso)
+      if (ici !== onglet || idOuvert) {
+        garderPays = true
+        location.hash = ecrireAdresse({ onglet: ici })
+      }
+      isoOuvert = d.iso
+      return
+    } else if (d.sorte === 'fiche') {
+      // My fiche stays in a theme tab whose timeline shows it.
+      const dansLeTheme = marquesTheme.some((m) => m.id === d.id)
+      if (onglet === 'histoire' || (ongletDe(onglet).theme && dansLeTheme)) vers = onglet
+      vueVers = vers === onglet ? vue : 'carte'
+    }
+    const adresse = ecrireAdresse({ onglet: vers, vue: vueVers, fiche: d.id })
+    if (location.hash === adresse) {
+      // Already open: only bring it into view.
+      if (vueVers === 'frise') focusFrise = { id: d.id, demande: Date.now() }
+      else montrerResultat(d.id)
+      return
+    }
+    resultatAMontrer = d.id
+    location.hash = adresse
+  }
+
+  /** Brings a search result into view on the map: its year and its place. */
+  function montrerResultat(id: string) {
+    if (depot.parId.has(id) || itemsParTheme.get(themeCourant?.id ?? '')?.has(id)) {
+      return montrer(id, true)
+    }
+    const allerSur = (lieu: Partial<VueCarte>) => {
+      if (lieu.annee !== undefined) annee = Math.min(FIN, Math.max(DEBUT, lieu.annee))
+      if (lieu.zone || lieu.coords)
+        cible = { coords: lieu.coords, zone: lieu.zone, demande: Date.now() }
+    }
+    const item = periodeParId.get(id) ?? evenementParId.get(id)
+    if (item) return allerSur(surLaCarte(item, frise))
+    const notion = graphe.parId.get(id)
+    const entite = notion?.wikidata ? territoires?.entites[notion.wikidata] : undefined
+    if (entite) {
+      const lieu = lieuDeLEntite(entite, FIN)
+      if (lieu) allerSur(lieu)
+    }
+  }
+
+  /** Moves the map onto today's country: its whole shape, or its capital. */
+  function montrerPays(iso: string) {
+    const pays = paysParIso.get(iso)
+    if (!pays) return
+    const forme = formesPays.find((f) => f.properties?.iso === iso)
+    const zone = forme?.geometry ? cadreDe(forme.geometry) : undefined
+    cible = { zone, coords: zone ? undefined : pays.capitale.coords, demande: Date.now() }
+  }
+
   function choisirOnglet(id: IdOnglet) {
     if (id === onglet) return
     location.hash = ecrireAdresse({ onglet: id })
@@ -655,6 +757,7 @@
   <h1 class="visuellement-cache">Encyclopédie</h1>
   <Menu {onglet} enLigne={connexion.enLigne} {horsLigne} {miseAJour} onchoisir={choisirOnglet}>
     {#if vues.length > 1}<BasculeVue {vue} onchoisir={choisirVue} />{/if}
+    <Recherche index={indexDeRecherche} onchoisir={allerA} />
   </Menu>
 
   {#if vue === 'frise' && ongletDe(onglet).theme}
