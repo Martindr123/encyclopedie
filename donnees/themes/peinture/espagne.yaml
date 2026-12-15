@@ -1,0 +1,57 @@
+# Peinture espagnole. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Le Greco
+  debut: 1541
+  fin: 1614
+  niveau: 2
+  courants: [manierisme]
+  essentiel:
+    - Né en Crète, formé à Venise, installé à Tolède, il peint des figures étirées et des ciels tourmentés d'une ferveur mystique.
+  oeuvres:
+    - 1587 L'Enterrement du comte d'Orgaz
+
+- nom: Diego Vélasquez
+  court: Velázquez
+  wikipedia: Diego Vélasquez
+  debut: 1599
+  fin: 1660
+  niveau: 1
+  courants: [baroque]
+  essentiel:
+    - Peintre de la cour de Philippe IV à Madrid, d'une liberté de touche et d'un naturel qui fascineront Manet et Picasso.
+  oeuvres:
+    - titre: Les Ménines
+      annee: 1656
+      niveau: 1
+      resume: L'infante Marguerite et ses demoiselles d'honneur, avec le peintre à son chevalet et le roi et la reine dans un miroir ; un jeu vertigineux sur le regard.
+      lieu:
+        nom: Musée du Prado, Madrid
+        coords: [-3.692, 40.414]
+
+- nom: Bartolomé Esteban Murillo
+  court: Murillo
+  debut: 1617
+  fin: 1682
+  niveau: 3
+  courants: [baroque]
+  essentiel:
+    - Peintre de Séville aux Vierges tendres et aux enfants des rues pleins de vie.
+
+- nom: Francisco de Goya
+  court: Goya
+  debut: 1746
+  fin: 1828
+  niveau: 1
+  courants: [romantisme-pictural]
+  essentiel:
+    - Peintre de la cour d'Espagne devenu sourd, il dénonce les horreurs de la guerre contre Napoléon et peint à la fin de sa vie les sombres « peintures noires ».
+  oeuvres:
+    - 1800 La Maja nue
+    - titre: Tres de Mayo
+      wikipedia: Tres de mayo
+      annee: 1814
+      niveau: 2
+      resume: L'exécution de civils madrilènes par les soldats français, la nuit du 3 mai 1808, autour d'un homme en chemise blanche aux bras levés.
+      lieu:
+        nom: Musée du Prado, Madrid
+        coords: [-3.692, 40.414]

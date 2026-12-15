@@ -1,0 +1,117 @@
+# Europe. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Sergueï Eisenstein
+  court: Eisenstein
+  debut: 1898
+  fin: 1948
+  niveau: 2
+  courants: [cinema-muet]
+  essentiel:
+    - Cinéaste soviétique, théoricien du montage qui crée du sens en heurtant les images.
+  oeuvres:
+    - titre: Le Cuirassé Potemkine
+      annee: 1925
+      niveau: 1
+      resume: La mutinerie d'un navire en 1905 et le massacre de l'escalier d'Odessa, modèle du montage.
+      lieu:
+        nom: Escalier du Potemkine, Odessa
+        coords: [30.743, 46.488]
+
+- nom: Friedrich Wilhelm Murnau
+  court: Murnau
+  debut: 1888
+  fin: 1931
+  niveau: 3
+  courants: [expressionnisme-allemand]
+  essentiel:
+    - Maître de l'expressionnisme allemand, auteur de Nosferatu le vampire (1922).
+
+- nom: Fritz Lang
+  court: Lang
+  debut: 1890
+  fin: 1976
+  niveau: 2
+  courants: [expressionnisme-allemand]
+  essentiel:
+    - Viennois de l'expressionnisme allemand, qui fuit le nazisme et poursuit sa carrière à Hollywood.
+  oeuvres:
+    - titre: Metropolis
+      wikipedia: Metropolis (film, 1927)
+      annee: 1927
+      niveau: 1
+      resume: Une cité futuriste où les ouvriers travaillent sous terre pour les maîtres d'en haut.
+    - 1931 M le maudit
+
+- nom: Roberto Rossellini
+  court: Rossellini
+  debut: 1906
+  fin: 1977
+  niveau: 2
+  courants: [neorealisme-italien]
+  essentiel:
+    - Fondateur du néoréalisme avec Rome, ville ouverte, tourné en 1945 dans une ville à peine libérée.
+
+- nom: Vittorio De Sica
+  court: De Sica
+  debut: 1901
+  fin: 1974
+  niveau: 2
+  courants: [neorealisme-italien]
+  essentiel:
+    - Acteur et cinéaste du néoréalisme, attentif aux humbles.
+  oeuvres:
+    - titre: Le Voleur de bicyclette
+      annee: 1948
+      niveau: 2
+      resume: Dans Rome ruinée, un colleur d'affiches et son fils cherchent le vélo volé sans lequel il perd son travail.
+      lieu:
+        nom: Rome
+        coords: [12.496, 41.903]
+
+- nom: Federico Fellini
+  court: Fellini
+  debut: 1920
+  fin: 1993
+  niveau: 1
+  essentiel:
+    - Cinéaste italien du rêve, du souvenir et du cirque de la vie.
+  oeuvres:
+    - titre: La dolce vita
+      annee: 1960
+      niveau: 1
+      resume: Un journaliste mondain erre dans les nuits de Rome, jusqu'au bain dans la fontaine de Trevi.
+      lieu:
+        nom: Fontaine de Trevi, Rome
+        coords: [12.483, 41.901]
+    - 1963 Huit et demi
+
+- nom: Luchino Visconti
+  court: Visconti
+  debut: 1906
+  fin: 1976
+  niveau: 3
+  essentiel:
+    - Aristocrate marxiste, du néoréalisme aux fresques historiques comme Le Guépard (1963).
+
+- nom: Ingmar Bergman
+  court: Bergman
+  debut: 1918
+  fin: 2007
+  niveau: 1
+  essentiel:
+    - Cinéaste suédois de l'âme, du couple, de la foi et de la mort (Le Septième Sceau, Persona, Fanny et Alexandre).
+
+- nom: Andreï Tarkovski
+  court: Tarkovski
+  debut: 1932
+  fin: 1986
+  niveau: 2
+  essentiel:
+    - Cinéaste soviétique d'images méditatives et spirituelles, auteur d'Andreï Roublev et de Stalker.
+
+- nom: Pedro Almodóvar
+  court: Almodóvar
+  debut: 1949
+  niveau: 2
+  essentiel:
+    - Cinéaste espagnol de la Movida, aux mélodrames colorés et aux personnages de femmes.

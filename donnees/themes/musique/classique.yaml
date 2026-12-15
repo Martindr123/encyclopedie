@@ -1,0 +1,135 @@
+# Classiques et romantiques. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Joseph Haydn
+  court: Haydn
+  debut: 1732
+  fin: 1809
+  niveau: 2
+  courants: [classicisme-musical]
+  essentiel:
+    - Au service des princes Esterházy, il fixe la forme de la symphonie (il en écrit 104) et du quatuor à cordes.
+
+- nom: Wolfgang Amadeus Mozart
+  court: Mozart
+  debut: 1756
+  fin: 1791
+  niveau: 1
+  courants: [classicisme-musical]
+  essentiel:
+    - Enfant prodige de Salzbourg, il excelle dans tous les genres et meurt à 35 ans à Vienne, laissant son Requiem inachevé.
+  oeuvres:
+    - 1786 Les Noces de Figaro
+    - titre: Don Giovanni
+      annee: 1787
+      niveau: 2
+      resume: Opéra du séducteur puni, créé à Prague, mêlant comique et tragique.
+    - 1791 La Flûte enchantée
+    - 1791 Requiem
+
+- nom: Ludwig van Beethoven
+  court: Beethoven
+  debut: 1770
+  fin: 1827
+  niveau: 1
+  courants: [classicisme-musical, romantisme-musical]
+  essentiel:
+    - Né à Bonn, installé à Vienne, il compose malgré sa surdité des symphonies, sonates et quatuors qui ouvrent l'ère romantique.
+  oeuvres:
+    - 1804 Symphonie no 3 « Héroïque »
+    - 1808 Symphonie no 5
+    - titre: Symphonie no 9
+      wikipedia: Symphonie no 9 de Beethoven
+      annee: 1824
+      niveau: 1
+      resume: Sa dernière symphonie, qui fait entrer un chœur sur l'Ode à la joie de Schiller ; devenue l'hymne de l'Europe.
+
+- nom: Franz Schubert
+  court: Schubert
+  debut: 1797
+  fin: 1828
+  niveau: 2
+  courants: [romantisme-musical]
+  essentiel:
+    - Viennois mort à 31 ans, auteur de plus de six cents lieder, comme le Roi des aulnes et le Voyage d'hiver.
+
+- nom: Hector Berlioz
+  court: Berlioz
+  debut: 1803
+  fin: 1869
+  niveau: 2
+  courants: [romantisme-musical]
+  essentiel:
+    - Romantique français, génie de l'orchestre, auteur de la Symphonie fantastique (1830).
+
+- nom: Frédéric Chopin
+  court: Chopin
+  debut: 1810
+  fin: 1849
+  niveau: 1
+  courants: [romantisme-musical]
+  essentiel:
+    - Pianiste polonais installé à Paris, poète du piano (nocturnes, mazurkas, polonaises), compagnon de George Sand.
+
+- nom: Franz Liszt
+  court: Liszt
+  debut: 1811
+  fin: 1886
+  niveau: 3
+  courants: [romantisme-musical]
+  essentiel:
+    - Pianiste hongrois d'une virtuosité légendaire, inventeur du récital et du poème symphonique.
+
+- nom: Giuseppe Verdi
+  court: Verdi
+  debut: 1813
+  fin: 1901
+  niveau: 1
+  courants: [romantisme-musical]
+  essentiel:
+    - Le maître de l'opéra italien, symbole du Risorgimento ; il compose Aida pour l'opéra du Caire, inauguré au temps du canal de Suez.
+  oeuvres:
+    - 1851 Rigoletto
+    - titre: La traviata
+      annee: 1853
+      niveau: 2
+      resume: Une courtisane parisienne sacrifie son amour, d'après La Dame aux camélias de Dumas fils.
+    - 1871 Aida
+
+- nom: Richard Wagner
+  court: Wagner
+  debut: 1813
+  fin: 1883
+  niveau: 1
+  courants: [romantisme-musical]
+  essentiel:
+    - Il veut un « art total » et révolutionne l'opéra avec des leitmotive et une harmonie nouvelle ; il fait bâtir son théâtre à Bayreuth.
+  oeuvres:
+    - 1865 Tristan et Isolde
+    - 1876 L'Anneau du Nibelung
+
+- nom: Johannes Brahms
+  court: Brahms
+  debut: 1833
+  fin: 1897
+  niveau: 3
+  courants: [romantisme-musical]
+  essentiel:
+    - Romantique allemand attaché aux formes classiques, auteur de quatre symphonies et d'un Requiem allemand.
+
+- nom: Piotr Ilitch Tchaïkovski
+  court: Tchaïkovski
+  debut: 1840
+  fin: 1893
+  niveau: 2
+  courants: [romantisme-musical]
+  essentiel:
+    - Compositeur russe des grands ballets, Le Lac des cygnes, La Belle au bois dormant et Casse-Noisette.
+
+- nom: Gustav Mahler
+  court: Mahler
+  debut: 1860
+  fin: 1911
+  niveau: 3
+  courants: [romantisme-musical]
+  essentiel:
+    - Chef d'orchestre viennois et compositeur de symphonies immenses qui veulent « embrasser le monde ».

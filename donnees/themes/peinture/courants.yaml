@@ -1,0 +1,193 @@
+# Mouvements de la peinture. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Primitifs flamands
+  sorte: mouvement
+  debut: 1420
+  fin: 1530
+  approx: true
+  niveau: 2
+  essentiel:
+    - Peintres des Pays-Bas du XVe siècle (Van Eyck, Van der Weyden, Memling) qui perfectionnent la peinture à l'huile et rendent chaque détail avec une précision inouïe.
+
+- nom: Renaissance italienne
+  id: renaissance-italienne
+  wikipedia: Peinture de la Renaissance italienne
+  sorte: mouvement
+  debut: 1400
+  fin: 1580
+  approx: true
+  niveau: 1
+  essentiel:
+    - À Florence puis à Rome et Venise, les peintres redécouvrent l'Antiquité, inventent la perspective et placent l'homme au centre du monde.
+    - Ses grands noms sont Masaccio, Botticelli, Léonard de Vinci, Michel-Ange, Raphaël et Titien.
+
+- nom: Maniérisme
+  sorte: mouvement
+  debut: 1520
+  fin: 1600
+  approx: true
+  niveau: 3
+  essentiel:
+    - Après Raphaël, des peintres allongent les corps, compliquent les poses et cultivent l'étrangeté (Pontormo, Parmesan, le Greco).
+
+- nom: Peinture baroque
+  id: baroque
+  sorte: mouvement
+  debut: 1600
+  fin: 1750
+  approx: true
+  niveau: 1
+  essentiel:
+    - Mouvement, contrastes violents d'ombre et de lumière et émotion intense, au service de l'Église de la Contre-Réforme et des monarchies.
+    - Le Caravage, Rubens, Rembrandt et Velázquez en sont les maîtres.
+
+- nom: Âge d'or de la peinture néerlandaise
+  court: Âge d'or néerlandais
+  sorte: mouvement
+  debut: 1600
+  fin: 1700
+  approx: true
+  niveau: 2
+  essentiel:
+    - Dans les Provinces-Unies marchandes et protestantes, les peintres vendent à des bourgeois des portraits, des paysages, des natures mortes et des scènes de la vie quotidienne.
+
+- nom: Classicisme
+  wikipedia: Classicisme français
+  sorte: mouvement
+  debut: 1630
+  fin: 1700
+  approx: true
+  niveau: 3
+  essentiel:
+    - En France surtout, un art d'ordre, de mesure et de clarté inspiré de Raphaël et de l'Antique, dont Poussin est le modèle.
+
+- nom: Rococo
+  sorte: mouvement
+  debut: 1720
+  fin: 1780
+  approx: true
+  niveau: 2
+  essentiel:
+    - Art léger, gracieux et galant du XVIIIe siècle, aux tons clairs et aux courbes capricieuses (Watteau, Boucher, Fragonard).
+
+- nom: Néoclassicisme
+  sorte: mouvement
+  debut: 1760
+  fin: 1830
+  approx: true
+  niveau: 2
+  essentiel:
+    - Retour à la sévérité de l'Antiquité grecque et romaine, avec un dessin net et des sujets héroïques ; David en est le chef de file.
+
+- nom: Romantisme
+  id: romantisme-pictural
+  wikipedia: Peinture romantique
+  sorte: mouvement
+  debut: 1800
+  fin: 1850
+  approx: true
+  niveau: 1
+  essentiel:
+    - La passion, le drame, la nature sauvage et l'histoire contemporaine l'emportent sur la règle (Géricault, Delacroix, Turner, Friedrich, Goya).
+
+- nom: Réalisme
+  id: realisme-pictural
+  wikipedia: Réalisme (peinture)
+  sorte: mouvement
+  debut: 1845
+  fin: 1880
+  approx: true
+  niveau: 2
+  essentiel:
+    - Courbet et Millet peignent sans les embellir les paysans, les ouvriers et la vie ordinaire, en grand format comme des sujets d'histoire.
+
+- nom: Impressionnisme
+  sorte: mouvement
+  debut: 1872
+  fin: 1890
+  approx: true
+  niveau: 1
+  essentiel:
+    - Peindre en plein air la lumière qui change, par petites touches de couleur pure ; le nom vient d'Impression, soleil levant de Monet, moqué en 1874.
+    - Monet, Renoir, Degas, Pissarro, Sisley et Berthe Morisot exposent ensemble hors du Salon officiel.
+
+- nom: Postimpressionnisme
+  sorte: mouvement
+  debut: 1886
+  fin: 1905
+  approx: true
+  niveau: 2
+  essentiel:
+    - Après l'impressionnisme, des peintres très différents cherchent la structure (Cézanne), l'émotion (Van Gogh), le symbole (Gauguin) ou la science des couleurs (Seurat).
+
+- nom: Symbolisme
+  wikipedia: Symbolisme (art)
+  sorte: mouvement
+  debut: 1880
+  fin: 1910
+  approx: true
+  niveau: 3
+  essentiel:
+    - Contre le réalisme, une peinture du rêve, du mythe et de l'âme (Gustave Moreau, Odilon Redon, Klimt).
+
+- nom: Fauvisme
+  sorte: mouvement
+  debut: 1905
+  fin: 1910
+  approx: true
+  niveau: 2
+  essentiel:
+    - Au Salon d'automne de 1905, Matisse et Derain choquent par des couleurs pures et violentes ; un critique parle d'une « cage aux fauves ».
+
+- nom: Expressionnisme
+  sorte: mouvement
+  debut: 1905
+  fin: 1925
+  approx: true
+  niveau: 2
+  essentiel:
+    - En Allemagne et en Europe du Nord, des formes déformées et des couleurs crues disent l'angoisse et la violence intérieures (Munch, Kirchner, Schiele).
+
+- nom: Cubisme
+  sorte: mouvement
+  debut: 1907
+  fin: 1920
+  approx: true
+  niveau: 1
+  essentiel:
+    - Picasso et Braque brisent la perspective et montrent un objet sous plusieurs angles à la fois, en facettes géométriques.
+
+- nom: Art abstrait
+  sorte: mouvement
+  debut: 1910
+  approx: true
+  niveau: 2
+  essentiel:
+    - La peinture ne représente plus rien de reconnaissable ; formes et couleurs suffisent (Kandinsky, Malevitch, Mondrian).
+
+- nom: Surréalisme
+  sorte: mouvement
+  debut: 1924
+  fin: 1966
+  approx: true
+  niveau: 1
+  essentiel:
+    - Autour d'André Breton, les peintres explorent le rêve et l'inconscient en associant des images que rien ne relie (Dalí, Magritte, Ernst, Miró).
+
+- nom: Expressionnisme abstrait
+  sorte: mouvement
+  debut: 1943
+  fin: 1965
+  approx: true
+  niveau: 2
+  essentiel:
+    - À New York, devenue capitale de l'art, de grandes toiles abstraites où compte le geste (Pollock) ou la couleur (Rothko).
+
+- nom: Pop art
+  sorte: mouvement
+  debut: 1955
+  fin: 1975
+  approx: true
+  niveau: 2
+  essentiel:
+    - Warhol, Lichtenstein et Hockney prennent pour sujets la publicité, les vedettes et les objets de la consommation de masse.

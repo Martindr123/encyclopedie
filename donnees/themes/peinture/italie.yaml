@@ -1,0 +1,165 @@
+# Peinture italienne. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Giotto di Bondone
+  court: Giotto
+  wikipedia: Giotto di Bondone
+  debut: 1267
+  fin: 1337
+  approx: true
+  niveau: 1
+  essentiel:
+    - Il rompt avec les figures plates de l'art byzantin et donne aux personnages du poids, des gestes et des émotions humaines ; on le tient pour le père de la peinture occidentale.
+  oeuvres:
+    - titre: Fresques de la chapelle Scrovegni
+      court: Chapelle Scrovegni
+      wikipedia: Chapelle des Scrovegni
+      annee: 1303
+      fin: 1305
+      approx: true
+      niveau: 2
+      resume: La vie de la Vierge et du Christ sur un fond bleu intense, dont le célèbre Baiser de Judas.
+      lieu:
+        nom: Padoue
+        coords: [11.879, 45.412]
+
+- nom: Fra Angelico
+  debut: 1395
+  fin: 1455
+  approx: true
+  niveau: 3
+  courants: [renaissance-italienne]
+  essentiel:
+    - Moine dominicain de Florence aux couleurs limpides, qui peint les fresques du couvent San Marco, dont une Annonciation célèbre.
+
+- nom: Sandro Botticelli
+  court: Botticelli
+  debut: 1445
+  fin: 1510
+  niveau: 1
+  courants: [renaissance-italienne]
+  essentiel:
+    - Peintre de la Florence des Médicis, à la ligne gracieuse et mélancolique, qui ose de grands sujets mythologiques païens.
+  oeuvres:
+    - 1482 Le Printemps
+    - titre: La Naissance de Vénus
+      wikipedia: La Naissance de Vénus (Botticelli)
+      annee: 1485
+      approx: true
+      niveau: 1
+      resume: Vénus nue sort de la mer sur une coquille, poussée par les vents ; une des images les plus célèbres de la Renaissance.
+      lieu:
+        nom: Galerie des Offices, Florence
+        coords: [11.255, 43.768]
+
+- nom: Léonard de Vinci
+  court: Léonard
+  role: Peintre, ingénieur et savant
+  debut: 1452
+  fin: 1519
+  niveau: 1
+  courants: [renaissance-italienne]
+  essentiel:
+    - Génie universel, peintre, ingénieur et anatomiste, qui invente le sfumato, un modelé vaporeux sans contours ; il meurt en France au service de François Ier.
+  oeuvres:
+    - titre: La Cène
+      wikipedia: La Cène (Léonard de Vinci)
+      annee: 1495
+      fin: 1498
+      niveau: 2
+      resume: Le dernier repas du Christ, au moment où il annonce qu'un apôtre va le trahir, peint sur le mur d'un réfectoire.
+      lieu:
+        nom: Santa Maria delle Grazie, Milan
+        coords: [9.171, 45.466]
+    - titre: La Joconde
+      id: la-joconde
+      annee: 1503
+      fin: 1519
+      niveau: 1
+      resume: Le portrait de Lisa Gherardini, au sourire énigmatique, que Léonard garda et retoucha jusqu'à sa mort ; le tableau le plus célèbre du monde.
+      lieu:
+        nom: Musée du Louvre, Paris
+        coords: [2.338, 48.861]
+
+- nom: Michel-Ange
+  role: Sculpteur, peintre et architecte
+  debut: 1475
+  fin: 1564
+  niveau: 1
+  courants: [renaissance-italienne]
+  essentiel:
+    - Sculpteur avant tout, il peint pourtant pour le pape Jules II le plafond de la chapelle Sixtine, puis le Jugement dernier ; ses corps puissants dominent l'art de son siècle.
+  oeuvres:
+    - titre: Plafond de la chapelle Sixtine
+      court: Chapelle Sixtine
+      wikipedia: Plafond de la chapelle Sixtine
+      annee: 1508
+      fin: 1512
+      niveau: 1
+      resume: La Genèse en neuf scènes, dont la Création d'Adam, peinte à fresque presque seul pendant quatre ans.
+      lieu:
+        nom: Chapelle Sixtine, Vatican
+        coords: [12.454, 41.903]
+
+- nom: Raphaël
+  wikipedia: Raphaël (peintre)
+  debut: 1483
+  fin: 1520
+  niveau: 1
+  courants: [renaissance-italienne]
+  essentiel:
+    - Le peintre de l'harmonie et de la grâce, aux Madones célèbres, mort à 37 ans ; il fut longtemps le modèle absolu des académies.
+  oeuvres:
+    - titre: L'École d'Athènes
+      annee: 1509
+      fin: 1511
+      niveau: 2
+      resume: Platon, Aristote et les philosophes grecs réunis sous une architecture antique, sur un mur des appartements du pape.
+      lieu:
+        nom: Chambres de Raphaël, Vatican
+        coords: [12.456, 41.904]
+
+- nom: Titien
+  debut: 1488
+  fin: 1576
+  approx: true
+  niveau: 2
+  courants: [renaissance-italienne]
+  essentiel:
+    - Le maître de Venise, où la couleur compte plus que le dessin ; portraitiste de Charles Quint et auteur de la Vénus d'Urbino.
+  oeuvres:
+    - 1538 Vénus d'Urbino
+
+- nom: Le Tintoret
+  debut: 1518
+  fin: 1594
+  niveau: 3
+  courants: [manierisme]
+  essentiel:
+    - Peintre vénitien d'une énergie fiévreuse, aux mises en scène spectaculaires, qui couvre de toiles la Scuola di San Rocco.
+
+- nom: Le Caravage
+  debut: 1571
+  fin: 1610
+  niveau: 1
+  courants: [baroque]
+  essentiel:
+    - Il peint les saints sous les traits de gens du peuple, dans un clair-obscur violent ; sa vie de bagarres finit par une condamnation pour meurtre et une mort précoce.
+  oeuvres:
+    - 1600 La Vocation de saint Matthieu
+    - 1606 La Mort de la Vierge
+
+- nom: Artemisia Gentileschi
+  debut: 1593
+  fin: 1656
+  approx: true
+  niveau: 3
+  courants: [baroque]
+  essentiel:
+    - Disciple du Caravage, première femme admise à l'Académie de dessin de Florence, connue pour ses héroïnes puissantes comme Judith décapitant Holopherne.
+
+- nom: Canaletto
+  debut: 1697
+  fin: 1768
+  niveau: 3
+  essentiel:
+    - Peintre de vues de Venise d'une précision lumineuse, très recherchées par les voyageurs anglais du Grand Tour.

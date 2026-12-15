@@ -1,0 +1,294 @@
+# Peinture française. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Jean Fouquet
+  debut: 1420
+  fin: 1481
+  approx: true
+  niveau: 3
+  essentiel:
+    - Le grand peintre français du XVe siècle, portraitiste de Charles VII et enlumineur des Grandes Chroniques de France.
+
+- nom: Georges de La Tour
+  debut: 1593
+  fin: 1652
+  niveau: 3
+  courants: [baroque]
+  essentiel:
+    - Peintre lorrain de scènes nocturnes éclairées par une seule bougie, d'un calme méditatif ; oublié pendant trois siècles.
+
+- nom: Nicolas Poussin
+  court: Poussin
+  debut: 1594
+  fin: 1665
+  niveau: 1
+  courants: [classicisme]
+  essentiel:
+    - Français installé à Rome, il compose des tableaux savants et ordonnés sur des sujets antiques et bibliques ; il devient le modèle de l'Académie royale.
+  oeuvres:
+    - 1638 Les Bergers d'Arcadie
+
+- nom: Claude Gellée
+  court: Le Lorrain
+  wikipedia: Claude Gellée
+  debut: 1600
+  fin: 1682
+  approx: true
+  niveau: 3
+  courants: [classicisme]
+  essentiel:
+    - Dit le Lorrain, peintre de ports et de paysages idéaux baignés de lumière dorée, souvent au soleil couchant.
+
+- nom: Antoine Watteau
+  court: Watteau
+  debut: 1684
+  fin: 1721
+  niveau: 2
+  courants: [rococo]
+  essentiel:
+    - Il invente la « fête galante », des scènes de conversation amoureuse dans des parcs, empreintes de mélancolie.
+  oeuvres:
+    - 1717 Pèlerinage à l'île de Cythère
+
+- nom: Jean Siméon Chardin
+  court: Chardin
+  debut: 1699
+  fin: 1779
+  niveau: 3
+  essentiel:
+    - Peintre de natures mortes et de scènes domestiques silencieuses, admiré par Diderot pour sa vérité.
+
+- nom: Jean-Honoré Fragonard
+  court: Fragonard
+  debut: 1732
+  fin: 1806
+  niveau: 3
+  courants: [rococo]
+  essentiel:
+    - Peintre virtuose et léger des plaisirs et de l'amour à la fin de l'Ancien Régime, auteur de L'Escarpolette.
+
+- nom: Élisabeth Vigée Le Brun
+  court: Vigée Le Brun
+  debut: 1755
+  fin: 1842
+  niveau: 3
+  essentiel:
+    - Portraitiste de Marie-Antoinette, l'une des femmes peintres les plus célèbres de son temps, exilée pendant la Révolution.
+
+- nom: Jacques-Louis David
+  court: David
+  debut: 1748
+  fin: 1825
+  niveau: 1
+  courants: [neoclassicisme]
+  essentiel:
+    - Chef de file du néoclassicisme, révolutionnaire régicide puis premier peintre de Napoléon, dont il fixe l'image officielle.
+  oeuvres:
+    - 1784 Le Serment des Horaces
+    - 1793 La Mort de Marat
+    - titre: Le Sacre de Napoléon
+      annee: 1805
+      fin: 1807
+      niveau: 2
+      resume: Immense tableau du couronnement de 1804 à Notre-Dame, où Napoléon couronne lui-même Joséphine.
+      lieu:
+        nom: Musée du Louvre, Paris
+        coords: [2.338, 48.861]
+
+- nom: Jean-Auguste-Dominique Ingres
+  court: Ingres
+  debut: 1780
+  fin: 1867
+  niveau: 2
+  courants: [neoclassicisme]
+  essentiel:
+    - Défenseur du dessin et de la ligne pure contre les romantiques, aux nus orientalistes aux formes allongées.
+  oeuvres:
+    - 1814 La Grande Odalisque
+    - 1862 Le Bain turc
+
+- nom: Théodore Géricault
+  court: Géricault
+  debut: 1791
+  fin: 1824
+  niveau: 2
+  courants: [romantisme-pictural]
+  essentiel:
+    - Peintre passionné de chevaux et de drames contemporains, mort à 32 ans après une chute de cheval.
+  oeuvres:
+    - titre: Le Radeau de La Méduse
+      annee: 1819
+      niveau: 2
+      resume: Les naufragés d'une frégate abandonnés sur un radeau, au moment où ils aperçoivent un navire ; un scandale politique.
+      lieu:
+        nom: Musée du Louvre, Paris
+        coords: [2.338, 48.861]
+
+- nom: Eugène Delacroix
+  court: Delacroix
+  debut: 1798
+  fin: 1863
+  niveau: 1
+  courants: [romantisme-pictural]
+  essentiel:
+    - Chef de file des romantiques, coloriste ardent, inspiré par la littérature, l'histoire et un voyage au Maroc et en Algérie en 1832.
+  oeuvres:
+    - titre: La Liberté guidant le peuple
+      annee: 1830
+      niveau: 1
+      resume: La Liberté, drapeau tricolore en main, entraîne les insurgés de la révolution de Juillet sur une barricade parisienne.
+      lieu:
+        nom: Musée du Louvre, Paris
+        coords: [2.338, 48.861]
+    - 1834 Femmes d'Alger dans leur appartement
+
+- nom: Jean-François Millet
+  court: Millet
+  debut: 1814
+  fin: 1875
+  niveau: 3
+  courants: [realisme-pictural]
+  essentiel:
+    - Peintre des paysans de Barbizon, avec une gravité presque religieuse, comme dans Les Glaneuses et L'Angélus.
+
+- nom: Gustave Courbet
+  court: Courbet
+  debut: 1819
+  fin: 1877
+  niveau: 2
+  courants: [realisme-pictural]
+  essentiel:
+    - Chef de file du réalisme, provocateur, communard exilé en Suisse ; il peint la vie ordinaire en format monumental.
+  oeuvres:
+    - titre: Un enterrement à Ornans
+      annee: 1849
+      fin: 1850
+      niveau: 2
+      resume: L'enterrement d'un villageois du Doubs, grandeur nature, comme un tableau d'histoire ; un scandale au Salon.
+      lieu:
+        nom: Musée d'Orsay, Paris
+        coords: [2.327, 48.86]
+
+- nom: Édouard Manet
+  court: Manet
+  debut: 1832
+  fin: 1883
+  niveau: 1
+  courants: [realisme-pictural]
+  essentiel:
+    - Peintre de la vie moderne parisienne, qui fait scandale et ouvre la voie aux impressionnistes sans jamais exposer avec eux.
+  oeuvres:
+    - titre: Le Déjeuner sur l'herbe
+      annee: 1863
+      niveau: 2
+      resume: Une femme nue pique-nique avec deux hommes habillés ; refusé au Salon, il fait scandale au Salon des refusés.
+      lieu:
+        nom: Musée d'Orsay, Paris
+        coords: [2.327, 48.86]
+    - 1863 Olympia
+    - 1882 Un bar aux Folies Bergère
+
+- nom: Edgar Degas
+  court: Degas
+  debut: 1834
+  fin: 1917
+  niveau: 2
+  courants: [impressionnisme]
+  essentiel:
+    - Peintre des danseuses, des champs de courses et des femmes à leur toilette, aux cadrages audacieux inspirés de la photographie.
+
+- nom: Claude Monet
+  court: Monet
+  debut: 1840
+  fin: 1926
+  niveau: 1
+  courants: [impressionnisme]
+  essentiel:
+    - Le peintre impressionniste par excellence, qui peint en séries la même cathédrale ou les mêmes meules à différentes heures, puis les nymphéas de son jardin de Giverny.
+  oeuvres:
+    - titre: Impression, soleil levant
+      annee: 1872
+      niveau: 1
+      resume: Le port du Havre dans la brume du matin ; le titre a donné son nom à l'impressionnisme.
+      lieu:
+        nom: Musée Marmottan Monet, Paris
+        coords: [2.267, 48.859]
+    - 1893–1894 Série des cathédrales de Rouen
+    - titre: Les Nymphéas
+      wikipedia: Les Nymphéas
+      annee: 1914
+      fin: 1926
+      niveau: 2
+      resume: Les grands panneaux du bassin aux nymphéas de Giverny, offerts à la France au lendemain de la Grande Guerre.
+      lieu:
+        nom: Musée de l'Orangerie, Paris
+        coords: [2.323, 48.864]
+
+- nom: Berthe Morisot
+  debut: 1841
+  fin: 1895
+  niveau: 3
+  courants: [impressionnisme]
+  essentiel:
+    - Seule femme de la première exposition impressionniste, peintre de scènes intimes d'une touche très libre.
+
+- nom: Pierre-Auguste Renoir
+  court: Renoir
+  debut: 1841
+  fin: 1919
+  niveau: 2
+  courants: [impressionnisme]
+  essentiel:
+    - Peintre impressionniste de la joie de vivre, des fêtes populaires et des visages féminins.
+  oeuvres:
+    - 1876 Bal du moulin de la Galette
+
+- nom: Paul Cézanne
+  court: Cézanne
+  debut: 1839
+  fin: 1906
+  niveau: 1
+  courants: [postimpressionnisme]
+  essentiel:
+    - Il cherche sous la lumière la structure géométrique des choses ; ses montagnes Sainte-Victoire et ses natures mortes annoncent le cubisme.
+  oeuvres:
+    - 1895 Les Joueurs de cartes
+    - 1904 La Montagne Sainte-Victoire
+
+- nom: Paul Gauguin
+  court: Gauguin
+  debut: 1848
+  fin: 1903
+  niveau: 2
+  courants: [postimpressionnisme]
+  essentiel:
+    - Ancien agent de change parti peindre en Bretagne puis à Tahiti, aux aplats de couleurs vives et symboliques.
+  oeuvres:
+    - 1897 D'où venons-nous ? Que sommes-nous ? Où allons-nous ?
+
+- nom: Georges Seurat
+  court: Seurat
+  debut: 1859
+  fin: 1891
+  niveau: 3
+  courants: [postimpressionnisme]
+  essentiel:
+    - Inventeur du pointillisme, qui juxtapose de petits points de couleur pure que l'œil mélange.
+  oeuvres:
+    - 1886 Un dimanche après-midi à l'Île de la Grande Jatte
+
+- nom: Henri de Toulouse-Lautrec
+  court: Toulouse-Lautrec
+  debut: 1864
+  fin: 1901
+  niveau: 3
+  courants: [postimpressionnisme]
+  essentiel:
+    - Peintre et affichiste de Montmartre, des cabarets et du Moulin-Rouge, au trait incisif.
+
+- nom: Gustave Moreau
+  debut: 1826
+  fin: 1898
+  niveau: 3
+  courants: [symbolisme]
+  essentiel:
+    - Peintre symboliste de mythes chargés d'or et de pierreries ; sa maison-atelier est devenue un musée à Paris.

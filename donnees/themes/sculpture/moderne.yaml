@@ -1,0 +1,55 @@
+# Moderne et contemporain. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Constantin Brâncuși
+  court: Brancusi
+  debut: 1876
+  fin: 1957
+  niveau: 1
+  essentiel:
+    - Roumain installé à Paris, il simplifie les formes jusqu'à l'essence, comme ses Oiseau dans l'espace en bronze poli ; son atelier est reconstitué près du Centre Pompidou.
+
+- nom: Henry Moore
+  debut: 1898
+  fin: 1986
+  niveau: 2
+  essentiel:
+    - Sculpteur britannique de grandes figures couchées percées de vides, faites pour le plein air.
+
+- nom: Alberto Giacometti
+  court: Giacometti
+  debut: 1901
+  fin: 1966
+  niveau: 1
+  essentiel:
+    - Sculpteur suisse de figures filiformes et fragiles, comme rongées par l'espace autour d'elles.
+  oeuvres:
+    - 1960 L'Homme qui marche
+
+- nom: Alexander Calder
+  court: Calder
+  debut: 1898
+  fin: 1976
+  niveau: 3
+  essentiel:
+    - Américain inventeur du mobile, une sculpture suspendue qui bouge avec l'air.
+
+- nom: Niki de Saint Phalle
+  debut: 1930
+  fin: 2002
+  niveau: 3
+  essentiel:
+    - Sculptrice des Nanas, femmes géantes et colorées, et du Jardin des Tarots en Toscane.
+
+- nom: Louise Bourgeois
+  wikipedia: Louise Bourgeois (plasticienne)
+  debut: 1911
+  fin: 2010
+  niveau: 2
+  essentiel:
+    - Française installée à New York, qui sculpte la mémoire de son enfance, dont l'araignée géante Maman, hommage à sa mère.
+
+- nom: Anish Kapoor
+  debut: 1954
+  niveau: 3
+  essentiel:
+    - Sculpteur britannique d'origine indienne d'œuvres monumentales qui jouent avec le vide et le reflet, comme Cloud Gate à Chicago.

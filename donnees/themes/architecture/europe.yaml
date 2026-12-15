@@ -1,0 +1,139 @@
+# Europe, du Moyen Âge au XIXe siècle. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Sainte-Sophie
+  wikipedia: Sainte-Sophie (Istanbul)
+  sorte: oeuvre
+  debut: 532
+  fin: 537
+  niveau: 1
+  lieu:
+    nom: Istanbul
+    coords: [28.98, 41.009]
+  essentiel:
+    - Basilique de Justinien à Constantinople, dont la coupole semble flotter sur la lumière ; mosquée après 1453, musée en 1934, de nouveau mosquée en 2020.
+
+- nom: Abbaye du Mont-Saint-Michel
+  court: Mont-Saint-Michel
+  sorte: oeuvre
+  debut: 1023
+  fin: 1520
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Le Mont-Saint-Michel
+    coords: [-1.511, 48.636]
+  essentiel:
+    - Abbaye bâtie sur un îlot rocheux entre Normandie et Bretagne, mêlant roman et gothique en une pyramide de pierre.
+
+- nom: Cathédrale Notre-Dame de Paris
+  court: Notre-Dame de Paris
+  sorte: oeuvre
+  debut: 1163
+  fin: 1345
+  niveau: 1
+  courants: [architecture-gothique]
+  lieu:
+    nom: Paris
+    coords: [2.35, 48.853]
+  essentiel:
+    - Chef-d'œuvre du gothique, sauvée de la ruine par Viollet-le-Duc au XIXe siècle, incendiée en 2019 et rouverte en décembre 2024.
+
+- nom: Cathédrale Notre-Dame de Chartres
+  court: Chartres
+  sorte: oeuvre
+  debut: 1194
+  fin: 1220
+  niveau: 2
+  courants: [architecture-gothique]
+  lieu:
+    nom: Chartres
+    coords: [1.487, 48.448]
+  essentiel:
+    - Rebâtie en moins de trente ans après un incendie, elle a gardé presque tous ses vitraux d'origine et le labyrinthe de son pavement.
+
+- nom: Filippo Brunelleschi
+  court: Brunelleschi
+  debut: 1377
+  fin: 1446
+  niveau: 1
+  courants: [architecture-de-la-renaissance]
+  essentiel:
+    - Orfèvre devenu architecte, il retrouve la perspective et réussit la coupole de la cathédrale de Florence, la plus grande depuis l'Antiquité.
+  oeuvres:
+    - titre: Dôme de Florence
+      wikipedia: Coupole de Santa Maria del Fiore
+      annee: 1420
+      fin: 1436
+      niveau: 2
+      resume: Une double coupole de briques montée sans cintre de bois, prouesse technique de la Renaissance.
+      lieu:
+        nom: Florence
+        coords: [11.256, 43.773]
+
+- nom: Andrea Palladio
+  court: Palladio
+  debut: 1508
+  fin: 1580
+  niveau: 2
+  courants: [architecture-de-la-renaissance]
+  essentiel:
+    - Architecte des villas de Vénétie à portique de temple, imité dans toute l'Europe et jusqu'aux États-Unis.
+
+- nom: Basilique Saint-Pierre
+  wikipedia: Basilique Saint-Pierre
+  sorte: oeuvre
+  debut: 1506
+  fin: 1626
+  niveau: 2
+  lieu:
+    nom: Vatican
+    coords: [12.453, 41.902]
+  essentiel:
+    - Rebâtie pendant plus d'un siècle par Bramante, Michel-Ange (la coupole), Maderno puis le Bernin (la place).
+
+- nom: Château de Versailles
+  court: Versailles
+  sorte: oeuvre
+  debut: 1661
+  fin: 1710
+  niveau: 1
+  courants: [architecture-baroque]
+  lieu:
+    nom: Versailles
+    coords: [2.12, 48.805]
+  essentiel:
+    - Le pavillon de chasse de Louis XIII devenu, avec Le Vau, Hardouin-Mansart et Le Nôtre, le palais modèle de la monarchie absolue.
+
+- nom: Antoni Gaudí
+  court: Gaudí
+  debut: 1852
+  fin: 1926
+  niveau: 1
+  courants: [art-nouveau]
+  essentiel:
+    - Architecte catalan aux formes organiques et colorées, inspiré par la nature et la foi, qui a façonné Barcelone.
+  oeuvres:
+    - titre: Sagrada Família
+      annee: 1882
+      niveau: 1
+      resume: Basilique de Barcelone commencée en 1882, à laquelle Gaudí consacra sa vie et qui est toujours en chantier.
+      lieu:
+        nom: Barcelone
+        coords: [2.174, 41.404]
+
+- nom: Gustave Eiffel
+  role: Ingénieur
+  debut: 1832
+  fin: 1923
+  niveau: 2
+  essentiel:
+    - Ingénieur des grandes structures métalliques, ponts, viaducs et armature de la statue de la Liberté.
+  oeuvres:
+    - titre: Tour Eiffel
+      annee: 1887
+      fin: 1889
+      niveau: 1
+      resume: Tour de fer de 300 mètres bâtie pour l'Exposition universelle de 1889, d'abord décriée puis symbole de Paris.
+      lieu:
+        nom: Paris
+        coords: [2.294, 48.858]

@@ -1,6 +1,8 @@
-# Les onglets de savoir : Littérature, Philosophie et théologie
+# Les onglets de savoir : Littérature, Philosophie et théologie, Arts
 
-Un dossier par onglet (`litterature/`, `philosophie/`). Les fichiers YAML sont écrits à la main ;
+Un dossier par onglet : `litterature/`, `philosophie/`, et les sous-onglets du groupe Arts
+(`peinture/`, `sculpture/`, `architecture/`, `musique/`, `cinema/` ; le groupe est déclaré dans
+`src/onglets/onglets.ts`). Les fichiers YAML sont écrits à la main ;
 `npm run themes` les vérifie, les complète avec Wikidata et Wikipédia, et écrit ce que lit l'app
 (voir `scripts/README.md`). Pour un seul onglet : `npm run themes -- litterature`.
 
@@ -37,6 +39,9 @@ Chaque fichier porte le nom d'un couloir (`poesie.yaml`) et contient une liste d
       annee: 1862
       niveau: 1 # avec un niveau…
       resume: Une ou deux phrases. # …et un résumé
+      lieu: # facultatif : où la voir (un tableau dans son musée, un monument)
+        nom: Musée du Louvre, Paris
+        coords: [2.338, 48.861]
 ```
 
 Règles :
@@ -46,7 +51,9 @@ Règles :
   (Pascal, les Lumières) est une seule notion dans l'app, avec les liens des deux.
 - Une de mes fiches de `contenu/` qui porte le même `id` qu'une entrée la complète : son texte
   s'affiche en premier, avec « L'essentiel » de l'onglet. Une fiche qui cite une entrée dans
-  `auteurs:` ou `mouvements:` apparaît sur la frise de l'onglet, dans le couloir de l'entrée.
+  `auteurs:` ou `mouvements:` apparaît sur la frise de l'onglet, dans le couloir de l'entrée ;
+  une fiche qui porte seulement le thème de l'onglet (`themes: [cinema]`) apparaît dans le
+  couloir « Mes notions ».
 
 ## Ce que le script écrit (à ne pas modifier)
 

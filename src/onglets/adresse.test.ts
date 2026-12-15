@@ -15,8 +15,13 @@ describe('address', () => {
     })
   })
 
-  it('does not open a tab that is not available yet', () => {
-    expect(lireAdresse('#art')).toEqual({ onglet: 'histoire' })
+  it('does not open a tab that does not exist', () => {
+    expect(lireAdresse('#inconnu')).toEqual({ onglet: 'histoire' })
+  })
+
+  it('opens the old Art tab as Arts › Peinture', () => {
+    expect(lireAdresse('#art')).toEqual({ onglet: 'peinture' })
+    expect(lireAdresse('#arts')).toEqual({ onglet: 'peinture' })
   })
 
   it('reads and writes the timeline view', () => {

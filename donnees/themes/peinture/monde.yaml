@@ -1,0 +1,65 @@
+# Asie, Islam, Amériques. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Fan Kuan
+  debut: 960
+  fin: 1030
+  approx: true
+  niveau: 3
+  essentiel:
+    - Maître chinois du paysage monumental à l'encre, dont les Voyageurs parmi les montagnes et les ruisseaux écrasent l'homme sous la montagne.
+
+- nom: Kamāl ud-Dīn Behzād
+  court: Behzad
+  wikipedia: Kamaleddin Behzad
+  role: Peintre miniaturiste
+  debut: 1450
+  fin: 1535
+  approx: true
+  niveau: 3
+  essentiel:
+    - Le plus grand maître de la miniature persane, à Hérat puis Tabriz, aux compositions vivantes et aux couleurs subtiles.
+
+- nom: Katsushika Hokusai
+  court: Hokusai
+  debut: 1760
+  fin: 1849
+  niveau: 2
+  essentiel:
+    - Peintre et graveur japonais d'estampes (ukiyo-e), qui fascinera les impressionnistes et Van Gogh.
+  oeuvres:
+    - titre: La Grande Vague de Kanagawa
+      annee: 1831
+      approx: true
+      niveau: 2
+      resume: Une vague géante, prête à engloutir trois barques, devant le mont Fuji minuscule ; l'estampe japonaise la plus célèbre.
+
+- nom: Utagawa Hiroshige
+  court: Hiroshige
+  debut: 1797
+  fin: 1858
+  niveau: 3
+  essentiel:
+    - Graveur japonais des Cinquante-trois Stations du Tōkaidō, copié par Van Gogh.
+
+- nom: Raja Ravi Varma
+  debut: 1848
+  fin: 1906
+  niveau: 3
+  essentiel:
+    - Peintre indien qui unit la peinture à l'huile européenne et les épopées hindoues ; ses chromolithographies ont popularisé l'image des dieux en Inde.
+
+- nom: Diego Rivera
+  court: Rivera
+  debut: 1886
+  fin: 1957
+  niveau: 2
+  essentiel:
+    - Le grand muraliste mexicain, qui peint sur les murs des édifices publics l'histoire du peuple et de la révolution.
+
+- nom: Frida Kahlo
+  court: Kahlo
+  debut: 1907
+  fin: 1954
+  niveau: 2
+  essentiel:
+    - Peintre mexicaine d'autoportraits nés de sa souffrance physique et de son identité, épouse de Diego Rivera ; sa Maison bleue est un musée à Mexico.

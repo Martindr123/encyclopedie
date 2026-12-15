@@ -1,0 +1,40 @@
+# Onglet Arts › Cinéma : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir.
+
+nom: Cinéma
+description: Cinéastes, films et mouvements, des frères Lumière à nos jours
+etendue: [1890, 2026]
+metier: Cinéaste
+
+eres:
+  - nom: Muet
+    debut: 1895
+    fin: 1929
+  - nom: Âge d'or des studios
+    debut: 1929
+    fin: 1958
+  - nom: Nouvelles vagues
+    debut: 1958
+    fin: 1980
+  - nom: Contemporain
+    debut: 1980
+
+couloirs:
+  - id: courants
+    nom: Mouvements
+    couleur: '#8a7650'
+  - id: france
+    nom: France
+    couleur: '#5a6fb0'
+  - id: ameriques
+    nom: États-Unis et Amériques
+    couleur: '#a33f3d'
+  - id: europe
+    nom: Europe
+    couleur: '#6b8f47'
+  - id: asie
+    nom: Asie
+    couleur: '#b25d3c'
+  - id: afrique-orient
+    nom: Afrique et Moyen-Orient
+    couleur: '#3a8580'

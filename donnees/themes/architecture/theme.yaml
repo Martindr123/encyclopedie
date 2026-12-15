@@ -1,0 +1,40 @@
+# Onglet Arts › Architecture : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir.
+
+nom: Architecture
+description: Édifices, architectes et styles, des pyramides aux musées d'aujourd'hui
+etendue: [-2700, 2026]
+metier: Architecte
+
+eres:
+  - nom: Antiquité
+    debut: -3300
+    fin: 476
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1400
+  - nom: Renaissance et classicisme
+    debut: 1400
+    fin: 1800
+  - nom: XIXe siècle
+    debut: 1800
+    fin: 1914
+  - nom: Moderne et contemporain
+    debut: 1914
+
+couloirs:
+  - id: styles
+    nom: Styles
+    couleur: '#8a7650'
+  - id: antiquite
+    nom: Antiquité
+    couleur: '#b9823a'
+  - id: europe
+    nom: Europe, du Moyen Âge au XIXe siècle
+    couleur: '#4d7397'
+  - id: islam-asie
+    nom: Islam et Asie
+    couleur: '#3a8580'
+  - id: moderne
+    nom: Moderne et contemporain
+    couleur: '#b0517a'

@@ -1,0 +1,93 @@
+# Préhistoire et Antiquité. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Vénus de Willendorf
+  sorte: oeuvre
+  debut: -25000
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Muséum d'histoire naturelle, Vienne
+    coords: [16.36, 48.205]
+  essentiel:
+    - Statuette de femme aux formes généreuses de 11 cm, sculptée il y a environ 25 000 ans et trouvée en Autriche en 1908 ; symbole probable de fécondité.
+
+- nom: Buste de Néfertiti
+  sorte: oeuvre
+  debut: -1345
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Neues Museum, Berlin
+    coords: [13.398, 52.52]
+  essentiel:
+    - Portrait peint de la reine d'Égypte, épouse d'Akhenaton, trouvé à Amarna en 1912 par une fouille allemande ; l'Égypte en réclame le retour.
+
+- nom: Phidias
+  debut: -490
+  fin: -430
+  approx: true
+  niveau: 1
+  essentiel:
+    - Le plus célèbre sculpteur grec, qui dirige le décor du Parthénon sous Périclès et réalise les statues colossales d'Athéna et de Zeus à Olympie.
+
+- nom: Polyclète
+  debut: -480
+  fin: -420
+  approx: true
+  niveau: 3
+  essentiel:
+    - Sculpteur d'Argos qui fixe les proportions idéales du corps humain, comme dans le Doryphore.
+
+- nom: Praxitèle
+  debut: -400
+  fin: -326
+  approx: true
+  niveau: 2
+  essentiel:
+    - Sculpteur athénien de la grâce et de la sensualité, auteur de la première grande statue de femme nue, l'Aphrodite de Cnide.
+
+- nom: Victoire de Samothrace
+  sorte: oeuvre
+  debut: -190
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Musée du Louvre, Paris
+    coords: [2.338, 48.861]
+  essentiel:
+    - Une déesse ailée posée à la proue d'un navire, ses vêtements plaqués par le vent ; trouvée en morceaux sur l'île de Samothrace en 1863.
+
+- nom: Vénus de Milo
+  sorte: oeuvre
+  debut: -150
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Musée du Louvre, Paris
+    coords: [2.338, 48.861]
+  essentiel:
+    - Aphrodite sans bras découverte sur l'île de Milo en 1820 et achetée par la France.
+
+- nom: Armée de terre cuite
+  sorte: oeuvre
+  debut: -210
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Xi'an (Chine)
+    coords: [109.273, 34.385]
+  essentiel:
+    - Plus de 8 000 soldats grandeur nature, tous différents, enterrés pour garder le tombeau du premier empereur de Chine ; découverts par des paysans en 1974.
+
+- nom: Laocoon et ses fils
+  court: Laocoon
+  wikipedia: Groupe du Laocoon
+  sorte: oeuvre
+  debut: -40
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Musées du Vatican
+    coords: [12.454, 41.906]
+  essentiel:
+    - Le prêtre troyen et ses fils étouffés par des serpents ; sa découverte à Rome en 1506 bouleverse Michel-Ange.

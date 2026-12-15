@@ -1,0 +1,50 @@
+# Afrique et Moyen-Orient. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Youssef Chahine
+  court: Chahine
+  debut: 1926
+  fin: 2008
+  niveau: 1
+  essentiel:
+    - Le grand cinéaste égyptien, d'Alexandrie, qui accompagne et interroge l'Égypte de Nasser puis défend la tolérance contre l'intégrisme.
+  oeuvres:
+    - 1958 Gare centrale
+    - 1979 Alexandrie... pourquoi ?
+    - 1997 Le Destin
+
+- nom: Ousmane Sembène
+  court: Sembène
+  debut: 1923
+  fin: 2007
+  niveau: 2
+  essentiel:
+    - Écrivain et cinéaste sénégalais, « père du cinéma africain », auteur de La Noire de… (1966).
+
+- nom: Férid Boughedir
+  debut: 1944
+  niveau: 3
+  essentiel:
+    - Cinéaste et critique tunisien, auteur d'Halfaouine, l'enfant des terrasses (1990), sur l'enfance dans la médina de Tunis.
+  oeuvres:
+    - titre: Halfaouine, l'enfant des terrasses
+      annee: 1990
+      niveau: 3
+      resume: Un garçon de Tunis, entre le monde des femmes du hammam et celui des hommes, à l'âge où l'on doit choisir.
+      lieu:
+        nom: Halfaouine, Tunis
+        coords: [10.166, 36.805]
+
+- nom: Moufida Tlatli
+  debut: 1947
+  fin: 2021
+  niveau: 3
+  essentiel:
+    - Monteuse et cinéaste tunisienne, auteure des Silences du palais (1994), sur des servantes d'un palais beylical à la veille de l'indépendance.
+
+- nom: Abbas Kiarostami
+  court: Kiarostami
+  debut: 1940
+  fin: 2016
+  niveau: 2
+  essentiel:
+    - Cinéaste iranien de la simplicité et du questionnement, Palme d'or pour Le Goût de la cerise (1997).

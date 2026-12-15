@@ -1,0 +1,121 @@
+# Du Moyen Âge au XIXe siècle. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Tympan de Conques
+  wikipedia: Abbatiale Sainte-Foy de Conques
+  sorte: oeuvre
+  debut: 1107
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Conques (Aveyron)
+    coords: [2.398, 44.6]
+  essentiel:
+    - Un Jugement dernier sculpté au-dessus du portail de l'abbatiale, chef-d'œuvre de la sculpture romane sur le chemin de Compostelle.
+
+- nom: Lorenzo Ghiberti
+  court: Ghiberti
+  debut: 1378
+  fin: 1455
+  niveau: 3
+  essentiel:
+    - Auteur des portes en bronze doré du baptistère de Florence, que Michel-Ange aurait appelées « portes du Paradis ».
+
+- nom: Donatello
+  debut: 1386
+  fin: 1466
+  niveau: 1
+  essentiel:
+    - Le grand sculpteur de la Renaissance florentine, qui renoue avec la statue antique libre, comme son David en bronze, premier nu depuis l'Antiquité.
+
+- nom: Michel-Ange
+  role: Sculpteur, peintre et architecte
+  debut: 1475
+  fin: 1564
+  niveau: 1
+  essentiel:
+    - Pour lui, la statue est enfermée dans le bloc de marbre et il suffit de la libérer ; ses corps puissants et tourmentés dominent la sculpture occidentale.
+  oeuvres:
+    - titre: La Pietà
+      wikipedia: Pietà (Michel-Ange)
+      annee: 1499
+      niveau: 2
+      resume: La Vierge tenant le Christ mort sur ses genoux, sculptée à 24 ans ; la seule œuvre qu'il ait signée.
+      lieu:
+        nom: Basilique Saint-Pierre, Rome
+        coords: [12.453, 41.902]
+    - titre: David
+      wikipedia: David (Michel-Ange)
+      annee: 1504
+      niveau: 1
+      resume: Un géant de marbre de plus de cinq mètres, le jeune héros avant son combat contre Goliath, symbole de la république de Florence.
+      lieu:
+        nom: Galleria dell'Accademia, Florence
+        coords: [11.259, 43.777]
+    - 1515 Moïse
+
+- nom: Le Bernin
+  role: Sculpteur et architecte
+  debut: 1598
+  fin: 1680
+  niveau: 1
+  essentiel:
+    - Le maître du baroque romain, sculpteur virtuose qui fait du marbre une chair vivante et dessine la colonnade de Saint-Pierre.
+  oeuvres:
+    - 1625 Apollon et Daphné
+    - titre: L'Extase de sainte Thérèse
+      annee: 1652
+      niveau: 2
+      resume: La sainte en extase mystique, transpercée par la flèche d'un ange, dans une mise en scène de théâtre.
+      lieu:
+        nom: Santa Maria della Vittoria, Rome
+        coords: [12.494, 41.905]
+
+- nom: Antonio Canova
+  court: Canova
+  debut: 1757
+  fin: 1822
+  niveau: 2
+  essentiel:
+    - Le grand sculpteur néoclassique, au marbre lisse et idéal, auteur de Psyché ranimée par le baiser de l'Amour.
+
+- nom: François Rude
+  court: Rude
+  debut: 1784
+  fin: 1855
+  niveau: 3
+  essentiel:
+    - Auteur du Départ des volontaires de 1792, dit La Marseillaise, sur l'Arc de triomphe de l'Étoile.
+
+- nom: Auguste Bartholdi
+  court: Bartholdi
+  wikipedia: Frédéric Auguste Bartholdi
+  debut: 1834
+  fin: 1904
+  niveau: 3
+  essentiel:
+    - Sculpteur alsacien du Lion de Belfort et de la statue de la Liberté offerte par la France aux États-Unis en 1886.
+
+- nom: Auguste Rodin
+  court: Rodin
+  debut: 1840
+  fin: 1917
+  niveau: 1
+  essentiel:
+    - Le père de la sculpture moderne, qui laisse voir la matière et le geste, du Baiser aux Bourgeois de Calais.
+  oeuvres:
+    - titre: Le Penseur
+      annee: 1880
+      niveau: 1
+      resume: Un homme nu, le menton sur la main, d'abord conçu pour représenter Dante en haut de La Porte de l'Enfer.
+      lieu:
+        nom: Musée Rodin, Paris
+        coords: [2.316, 48.855]
+    - 1882 Le Baiser
+    - 1889 Les Bourgeois de Calais
+
+- nom: Camille Claudel
+  debut: 1864
+  fin: 1943
+  niveau: 2
+  essentiel:
+    - Élève et compagne de Rodin, sculptrice de génie (La Valse, L'Âge mûr), internée pendant les trente dernières années de sa vie.

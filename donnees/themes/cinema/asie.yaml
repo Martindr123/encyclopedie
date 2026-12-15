@@ -1,0 +1,67 @@
+# Asie. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Kenji Mizoguchi
+  court: Mizoguchi
+  debut: 1898
+  fin: 1956
+  niveau: 3
+  essentiel:
+    - Cinéaste japonais des destins de femmes, aux longs plans-séquences (Les Contes de la lune vague après la pluie).
+
+- nom: Yasujirō Ozu
+  court: Ozu
+  debut: 1903
+  fin: 1963
+  niveau: 2
+  essentiel:
+    - Cinéaste japonais de la famille et du temps qui passe, à la caméra posée à hauteur de tatami.
+  oeuvres:
+    - titre: Voyage à Tokyo
+      annee: 1953
+      niveau: 2
+      resume: Un vieux couple rend visite à ses enfants trop occupés à Tokyo.
+
+- nom: Akira Kurosawa
+  court: Kurosawa
+  debut: 1910
+  fin: 1998
+  niveau: 1
+  essentiel:
+    - Le cinéaste japonais le plus connu en Occident, maître du film de samouraïs et de la mise en scène épique.
+  oeuvres:
+    - titre: Rashōmon
+      wikipedia: Rashōmon (film)
+      annee: 1950
+      niveau: 2
+      resume: Un crime raconté par quatre témoins aux versions contradictoires ; Lion d'or à Venise.
+    - titre: Les Sept Samouraïs
+      annee: 1954
+      niveau: 1
+      resume: Des paysans engagent sept samouraïs pour défendre leur village contre des bandits.
+
+- nom: Satyajit Ray
+  debut: 1921
+  fin: 1992
+  niveau: 2
+  essentiel:
+    - Le grand cinéaste indien du Bengale, révélé par la trilogie d'Apu (La Complainte du sentier, 1955).
+
+- nom: Hayao Miyazaki
+  court: Miyazaki
+  debut: 1941
+  niveau: 2
+  essentiel:
+    - Cofondateur du studio Ghibli, maître du film d'animation japonais (Mon voisin Totoro, Princesse Mononoké).
+  oeuvres:
+    - titre: Le Voyage de Chihiro
+      annee: 2001
+      niveau: 2
+      resume: Une fillette prisonnière d'un monde d'esprits travaille dans des bains pour sauver ses parents changés en cochons.
+
+- nom: Wong Kar-wai
+  debut: 1958
+  niveau: 3
+  essentiel:
+    - Cinéaste de Hong Kong aux images somptueuses du désir et de la mélancolie.
+  oeuvres:
+    - 2000 In the Mood for Love

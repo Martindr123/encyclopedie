@@ -1,0 +1,207 @@
+# Art moderne et contemporain. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Edvard Munch
+  court: Munch
+  debut: 1863
+  fin: 1944
+  niveau: 2
+  courants: [expressionnisme]
+  essentiel:
+    - Peintre norvégien de l'angoisse, de l'amour et de la mort, précurseur de l'expressionnisme.
+  oeuvres:
+    - titre: Le Cri
+      annee: 1893
+      niveau: 1
+      resume: Une figure aux mains sur les joues hurle sous un ciel rouge ; l'image même de l'angoisse moderne.
+      lieu:
+        nom: Musée national, Oslo
+        coords: [10.727, 59.911]
+
+- nom: Gustav Klimt
+  court: Klimt
+  debut: 1862
+  fin: 1918
+  niveau: 2
+  courants: [symbolisme]
+  essentiel:
+    - Fondateur de la Sécession viennoise, aux figures féminines sensuelles serties d'or et d'ornements.
+  oeuvres:
+    - titre: Le Baiser
+      wikipedia: Le Baiser (Klimt)
+      annee: 1908
+      fin: 1909
+      niveau: 2
+      resume: Un couple enlacé, vêtu d'or et de motifs, au bord d'un précipice fleuri.
+      lieu:
+        nom: Palais du Belvédère, Vienne
+        coords: [16.381, 48.192]
+
+- nom: Henri Matisse
+  court: Matisse
+  debut: 1869
+  fin: 1954
+  niveau: 1
+  courants: [fauvisme]
+  essentiel:
+    - Chef de file des fauves, il libère la couleur et cherche toute sa vie un art d'équilibre et de joie, jusqu'aux papiers découpés de sa vieillesse.
+  oeuvres:
+    - 1910 La Danse
+    - 1952 Nu bleu
+
+- nom: Pablo Picasso
+  court: Picasso
+  role: Peintre et sculpteur
+  debut: 1881
+  fin: 1973
+  niveau: 1
+  courants: [cubisme]
+  essentiel:
+    - Espagnol installé en France, il traverse tous les styles (périodes bleue et rose, cubisme, retour au classicisme) et domine l'art du XXe siècle.
+  oeuvres:
+    - titre: Les Demoiselles d'Avignon
+      annee: 1907
+      niveau: 2
+      resume: Cinq prostituées aux corps anguleux et aux visages inspirés des masques africains ; l'acte de naissance du cubisme.
+      lieu:
+        nom: Museum of Modern Art, New York
+        coords: [-73.978, 40.761]
+    - titre: Guernica
+      wikipedia: Guernica (Picasso)
+      annee: 1937
+      niveau: 1
+      resume: Immense toile en noir et blanc contre le bombardement de la ville basque de Guernica par l'aviation allemande pendant la guerre d'Espagne.
+      lieu:
+        nom: Musée Reina Sofía, Madrid
+        coords: [-3.694, 40.408]
+
+- nom: Georges Braque
+  court: Braque
+  debut: 1882
+  fin: 1963
+  niveau: 3
+  courants: [cubisme, fauvisme]
+  essentiel:
+    - Inventeur du cubisme avec Picasso, puis peintre de natures mortes et d'oiseaux d'une grande sérénité.
+
+- nom: Vassily Kandinsky
+  court: Kandinsky
+  debut: 1866
+  fin: 1944
+  niveau: 2
+  courants: [art-abstrait, expressionnisme]
+  essentiel:
+    - Russe passé par Munich et le Bauhaus, il peint vers 1910 parmi les premières toiles abstraites et théorise le lien entre couleurs et musique.
+
+- nom: Kasimir Malevitch
+  court: Malevitch
+  debut: 1879
+  fin: 1935
+  niveau: 3
+  courants: [art-abstrait]
+  essentiel:
+    - Fondateur du suprématisme, auteur du Carré noir (1915), une abstraction géométrique radicale.
+
+- nom: Piet Mondrian
+  court: Mondrian
+  debut: 1872
+  fin: 1944
+  niveau: 3
+  courants: [art-abstrait]
+  essentiel:
+    - Néerlandais qui réduit la peinture à des lignes noires et à des rectangles de couleurs primaires.
+
+- nom: Paul Klee
+  court: Klee
+  debut: 1879
+  fin: 1940
+  niveau: 3
+  essentiel:
+    - Peintre et poète des formes, professeur au Bauhaus, révélé par un voyage en Tunisie en 1914 où il écrit « la couleur et moi sommes un ».
+
+- nom: Marc Chagall
+  court: Chagall
+  debut: 1887
+  fin: 1985
+  niveau: 3
+  essentiel:
+    - Peintre né en Biélorussie, d'un monde de rêve où volent des amoureux, des violonistes et des chèvres ; il peint le plafond de l'Opéra Garnier.
+
+- nom: René Magritte
+  court: Magritte
+  debut: 1898
+  fin: 1967
+  niveau: 2
+  courants: [surrealisme]
+  essentiel:
+    - Surréaliste belge qui interroge les images et les mots, comme dans « Ceci n'est pas une pipe ».
+
+- nom: Salvador Dalí
+  court: Dalí
+  debut: 1904
+  fin: 1989
+  niveau: 2
+  courants: [surrealisme]
+  essentiel:
+    - Surréaliste catalan au talent de dessinateur académique mis au service du délire et de la provocation.
+  oeuvres:
+    - titre: La Persistance de la mémoire
+      annee: 1931
+      niveau: 2
+      resume: Des montres molles fondent dans un paysage désertique de Catalogne.
+      lieu:
+        nom: Museum of Modern Art, New York
+        coords: [-73.978, 40.761]
+
+- nom: Edward Hopper
+  court: Hopper
+  debut: 1882
+  fin: 1967
+  niveau: 3
+  essentiel:
+    - Peintre américain de la solitude urbaine, des diners de nuit et des stations-service désertes.
+  oeuvres:
+    - 1942 Nighthawks
+
+- nom: Jackson Pollock
+  court: Pollock
+  debut: 1912
+  fin: 1956
+  niveau: 2
+  courants: [expressionnisme-abstrait]
+  essentiel:
+    - Il pose ses toiles au sol et y fait couler la peinture (dripping), en dansant autour.
+
+- nom: Mark Rothko
+  court: Rothko
+  debut: 1903
+  fin: 1970
+  niveau: 3
+  courants: [expressionnisme-abstrait]
+  essentiel:
+    - Peintre de grands rectangles de couleurs flottantes, qui cherchait à provoquer une émotion presque religieuse.
+
+- nom: Pierre Soulages
+  court: Soulages
+  debut: 1919
+  fin: 2022
+  niveau: 3
+  essentiel:
+    - Peintre abstrait français de l'« outrenoir », la lumière reflétée par le noir ; il a aussi créé les vitraux de l'abbatiale de Conques.
+
+- nom: Andy Warhol
+  court: Warhol
+  debut: 1928
+  fin: 1987
+  niveau: 2
+  courants: [pop-art]
+  essentiel:
+    - Figure du pop art, qui sérigraphie en série les boîtes de soupe Campbell et les visages de Marilyn Monroe.
+
+- nom: David Hockney
+  court: Hockney
+  debut: 1937
+  fin: 2026
+  niveau: 3
+  courants: [pop-art]
+  essentiel:
+    - Peintre britannique des piscines californiennes et des paysages du Yorkshire, qui dessine aussi sur iPad.

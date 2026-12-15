@@ -1,4 +1,4 @@
-// Prepares the thematic tabs (Littérature, Philosophie et théologie): the
+// Prepares the thematic tabs (Littérature, Philosophie et théologie, the Arts): the
 // writers, thinkers, movements and works written by hand in donnees/themes/,
 // checked and completed with Wikidata (CC0) and Wikipedia (CC BY-SA).
 //
@@ -65,6 +65,7 @@ const CHAMPS_OEUVRE = new Set([
   'niveau',
   'wikipedia',
   'resume',
+  'lieu',
 ])
 
 const slug = (texte) =>
@@ -183,6 +184,7 @@ async function lireTheme(dossier) {
           niveau: o.niveau,
           auteur: id,
           resume: o.resume,
+          lieu: o.lieu,
           wikipedia: o.wikipedia ?? o.titre,
         })
         if (!o.resume) erreurs.push(`${ou} › ${o.titre} : œuvre sur la frise sans résumé`)
@@ -328,7 +330,9 @@ async function preparer(nomDossier) {
         courants: x.courants,
         essentiel: x.essentiel,
         resume: x.resume,
-        oeuvres: x.oeuvres?.map((o) => sansVide({ ...o, niveau: undefined, resume: undefined })),
+        oeuvres: x.oeuvres?.map((o) =>
+          sansVide({ ...o, niveau: undefined, resume: undefined, lieu: undefined }),
+        ),
         lieu: x.lieu,
         naissance: x.naissance && Object.keys(x.naissance).length ? x.naissance : undefined,
         mort: x.mort && Object.keys(x.mort).length ? x.mort : undefined,

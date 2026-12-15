@@ -48,6 +48,11 @@ export const NOMS_GROUPES: Record<string, string> = {
   histoire: 'Histoire',
   litterature: 'Littérature',
   philosophie: 'Philosophie et théologie',
+  peinture: 'Peinture',
+  sculpture: 'Sculpture',
+  architecture: 'Architecture',
+  musique: 'Musique',
+  cinema: 'Cinéma',
   creer: 'Nouvelle notion',
 }
 

@@ -1,0 +1,93 @@
+# Islam et Asie. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Grande Mosquée de Kairouan
+  sorte: oeuvre
+  debut: 670
+  fin: 863
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Kairouan (Tunisie)
+    coords: [10.103, 35.681]
+  essentiel:
+    - Fondée en 670 et rebâtie au IXe siècle, l'une des plus anciennes mosquées d'Afrique du Nord, modèle des mosquées du Maghreb avec son minaret carré.
+
+- nom: Mosquée Zitouna
+  sorte: oeuvre
+  debut: 698
+  fin: 864
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Médina de Tunis
+    coords: [10.171, 36.797]
+  essentiel:
+    - La grande mosquée au cœur de la médina de Tunis, siège d'une université religieuse parmi les plus anciennes du monde musulman.
+
+- nom: Mosquée-cathédrale de Cordoue
+  court: Mosquée de Cordoue
+  sorte: oeuvre
+  debut: 785
+  fin: 987
+  niveau: 2
+  lieu:
+    nom: Cordoue
+    coords: [-4.779, 37.879]
+  essentiel:
+    - Forêt de colonnes aux arcs rayés rouge et blanc, agrandie par les califes omeyyades, où une cathédrale fut bâtie au XVIe siècle.
+
+- nom: Angkor Vat
+  sorte: oeuvre
+  debut: 1113
+  fin: 1150
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Angkor (Cambodge)
+    coords: [103.867, 13.413]
+  essentiel:
+    - Le plus grand monument religieux du monde, temple hindou puis bouddhiste de l'Empire khmer, image du mont Meru.
+
+- nom: Alhambra
+  wikipedia: Alhambra de Grenade
+  sorte: oeuvre
+  debut: 1238
+  fin: 1391
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Grenade
+    coords: [-3.588, 37.176]
+  essentiel:
+    - Palais des sultans nasrides de Grenade, aux stucs ciselés, aux fontaines et aux jardins ; le chef-d'œuvre de l'Espagne musulmane.
+
+- nom: Mimar Sinan
+  court: Sinan
+  debut: 1489
+  fin: 1588
+  approx: true
+  niveau: 2
+  essentiel:
+    - Architecte de Soliman le Magnifique, auteur de plus de trois cents édifices, dont la Süleymaniye d'Istanbul et la Selimiye d'Edirne.
+
+- nom: Taj Mahal
+  sorte: oeuvre
+  debut: 1632
+  fin: 1653
+  niveau: 1
+  lieu:
+    nom: Agra (Inde)
+    coords: [78.042, 27.175]
+  essentiel:
+    - Mausolée de marbre blanc élevé par l'empereur moghol Shah Jahan pour son épouse Mumtaz Mahal.
+
+- nom: Cité interdite
+  sorte: oeuvre
+  debut: 1406
+  fin: 1420
+  niveau: 2
+  lieu:
+    nom: Pékin
+    coords: [116.397, 39.917]
+  essentiel:
+    - Le palais impérial des dynasties Ming et Qing, près d'un millier de bâtiments derrière des murailles pourpres.

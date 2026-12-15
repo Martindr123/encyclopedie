@@ -1,0 +1,87 @@
+# Styles d'architecture. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Architecture romane
+  court: Roman
+  sorte: mouvement
+  debut: 1000
+  fin: 1150
+  approx: true
+  niveau: 1
+  essentiel:
+    - Églises aux murs épais, aux arcs en plein cintre et aux voûtes de pierre, sur les routes de pèlerinage de l'Europe de l'an mil.
+
+- nom: Architecture gothique
+  court: Gothique
+  sorte: mouvement
+  debut: 1140
+  fin: 1500
+  approx: true
+  niveau: 1
+  essentiel:
+    - Né à Saint-Denis vers 1140, il élève les cathédrales grâce à la croisée d'ogives et aux arcs-boutants, et ouvre les murs aux vitraux.
+
+- nom: Architecture de la Renaissance
+  court: Renaissance
+  sorte: mouvement
+  debut: 1420
+  fin: 1600
+  approx: true
+  niveau: 2
+  essentiel:
+    - À Florence, Brunelleschi et Alberti reprennent les colonnes, les coupoles et les proportions de l'Antiquité romaine.
+
+- nom: Architecture baroque
+  court: Baroque
+  sorte: mouvement
+  debut: 1600
+  fin: 1750
+  approx: true
+  niveau: 2
+  essentiel:
+    - Façades courbes, effets de lumière et de théâtre, dans la Rome du Bernin et de Borromini puis dans toute l'Europe catholique.
+
+- nom: Art nouveau
+  sorte: mouvement
+  debut: 1890
+  fin: 1914
+  approx: true
+  niveau: 2
+  essentiel:
+    - Lignes courbes inspirées des plantes, fer et verre, à Bruxelles (Horta), Paris (Guimard), Barcelone (Gaudí) et Vienne.
+
+- nom: Bauhaus
+  sorte: mouvement
+  debut: 1919
+  fin: 1933
+  niveau: 2
+  essentiel:
+    - École allemande d'architecture et de design fondée par Walter Gropius, qui unit art, artisanat et industrie ; fermée par les nazis.
+
+- nom: Mouvement moderne
+  wikipedia: Architecture moderne
+  sorte: mouvement
+  debut: 1920
+  fin: 1970
+  approx: true
+  niveau: 1
+  essentiel:
+    - Béton, acier et verre, plans libres et refus de l'ornement ; « la forme suit la fonction » (Le Corbusier, Mies van der Rohe).
+
+- nom: Brutalisme
+  sorte: mouvement
+  debut: 1950
+  fin: 1980
+  approx: true
+  niveau: 3
+  essentiel:
+    - Béton brut laissé visible, volumes massifs, pour les logements et les bâtiments publics de l'après-guerre.
+
+- nom: Architecture déconstructiviste
+  court: Déconstructivisme
+  wikipedia: Déconstructivisme
+  sorte: mouvement
+  debut: 1980
+  approx: true
+  niveau: 3
+  essentiel:
+    - Volumes fragmentés et courbes libres rendus possibles par l'ordinateur (Gehry, Zaha Hadid).

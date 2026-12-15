@@ -1,0 +1,80 @@
+# XXe siècle et contemporains. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Claude Debussy
+  court: Debussy
+  debut: 1862
+  fin: 1918
+  niveau: 1
+  courants: [impressionnisme-musical]
+  essentiel:
+    - Il libère l'harmonie et le timbre et ouvre la musique moderne ; La Mer et Pelléas et Mélisande sont ses chefs-d'œuvre.
+  oeuvres:
+    - titre: Prélude à l'après-midi d'un faune
+      annee: 1894
+      niveau: 2
+      resume: Une rêverie pour orchestre d'après un poème de Mallarmé, ouverte par une flûte seule.
+
+- nom: Erik Satie
+  court: Satie
+  debut: 1866
+  fin: 1925
+  niveau: 3
+  essentiel:
+    - Compositeur facétieux et dépouillé des Gymnopédies, ami des avant-gardes de Montmartre.
+
+- nom: Maurice Ravel
+  court: Ravel
+  debut: 1875
+  fin: 1937
+  niveau: 2
+  courants: [impressionnisme-musical]
+  essentiel:
+    - Basque d'origine, orfèvre de l'orchestre, auteur du Boléro et de L'Enfant et les Sortilèges.
+  oeuvres:
+    - 1928 Boléro
+
+- nom: Igor Stravinsky
+  court: Stravinsky
+  debut: 1882
+  fin: 1971
+  niveau: 1
+  essentiel:
+    - Russe établi en France puis aux États-Unis, dont les rythmes nouveaux bouleversent la musique du XXe siècle.
+  oeuvres:
+    - titre: Le Sacre du printemps
+      annee: 1913
+      niveau: 1
+      resume: Ballet des Ballets russes sur un sacrifice païen ; sa création houleuse à Paris fit scandale.
+      lieu:
+        nom: Théâtre des Champs-Élysées, Paris
+        coords: [2.302, 48.866]
+
+- nom: Arnold Schönberg
+  court: Schönberg
+  debut: 1874
+  fin: 1951
+  niveau: 2
+  essentiel:
+    - Viennois qui abandonne la tonalité et invente le dodécaphonisme, une série des douze notes de la gamme.
+
+- nom: Dmitri Chostakovitch
+  court: Chostakovitch
+  debut: 1906
+  fin: 1975
+  niveau: 2
+  essentiel:
+    - Compositeur soviétique tantôt célébré, tantôt menacé par Staline ; sa Septième Symphonie salue Léningrad assiégée.
+
+- nom: Olivier Messiaen
+  court: Messiaen
+  debut: 1908
+  fin: 1992
+  niveau: 3
+  essentiel:
+    - Organiste catholique, ornithologue, auteur du Quatuor pour la fin du temps composé en captivité en 1941.
+
+- nom: Philip Glass
+  debut: 1937
+  niveau: 3
+  essentiel:
+    - Américain, figure de la musique minimaliste aux motifs répétés, compositeur d'opéras et de musiques de films.

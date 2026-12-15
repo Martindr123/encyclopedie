@@ -1,0 +1,48 @@
+# Onglet Arts › Musique : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir.
+
+nom: Musique
+description: Compositeurs, interprètes, œuvres et courants
+etendue: [1100, 2026]
+metier: Compositeur
+
+eres:
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1400
+  - nom: Renaissance
+    debut: 1400
+    fin: 1600
+  - nom: Baroque
+    debut: 1600
+    fin: 1750
+  - nom: Classique
+    debut: 1750
+    fin: 1820
+  - nom: Romantique
+    debut: 1820
+    fin: 1900
+  - nom: XXe et XXIe siècles
+    debut: 1900
+
+couloirs:
+  - id: courants
+    nom: Courants
+    couleur: '#8a7650'
+  - id: ancienne
+    nom: Moyen Âge, Renaissance, baroque
+    couleur: '#b9823a'
+  - id: classique
+    nom: Classiques et romantiques
+    couleur: '#4d7397'
+  - id: moderne
+    nom: XXe siècle et contemporains
+    couleur: '#b0517a'
+  - id: populaire
+    nom: Jazz, chanson, musiques populaires
+    couleur: '#5a6fb0'
+    metier: Musicien
+  - id: monde
+    nom: Musiques du monde
+    couleur: '#3a8580'
+    metier: Musicien

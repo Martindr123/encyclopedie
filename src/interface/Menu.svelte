@@ -4,7 +4,7 @@
   import type { Snippet } from 'svelte'
   import type { EtatHorsLigne } from '../lib/horsLigne.svelte'
   import type { EtatMiseAJour } from '../lib/miseAJour.svelte'
-  import { ONGLETS, type IdOnglet } from '../onglets/onglets'
+  import { GROUPES, ONGLETS, type IdOnglet, type Onglet } from '../onglets/onglets'
 
   interface Props {
     onglet: IdOnglet
@@ -39,6 +39,17 @@
   let racine: HTMLElement
 
   const actuel = $derived(ONGLETS.find((o) => o.id === onglet)!)
+
+  // The menu's entries: a tab, or a family of tabs (Arts) shown as one entry.
+  type Entree =
+    { sorte: 'onglet'; onglet: Onglet } | { sorte: 'groupe'; id: string; onglets: Onglet[] }
+  const entrees: Entree[] = ONGLETS.reduce<Entree[]>((liste, o) => {
+    if (!o.groupe) return [...liste, { sorte: 'onglet', onglet: o }]
+    const groupe = liste.find((e) => e.sorte === 'groupe' && e.id === o.groupe)
+    if (groupe?.sorte === 'groupe') groupe.onglets.push(o)
+    else liste.push({ sorte: 'groupe', id: o.groupe, onglets: [o] })
+    return liste
+  }, [])
 
   function choisir(id: IdOnglet) {
     ouvert = false
@@ -91,22 +102,44 @@
 
   {#if ouvert}
     <ul id="liste-onglets" class="liste">
-      {#each ONGLETS as o (o.id)}
-        <li>
-          <button
-            type="button"
-            class:actif={o.id === onglet}
-            disabled={!o.disponible}
-            aria-current={o.id === onglet ? 'page' : undefined}
-            onclick={() => choisir(o.id)}
-          >
-            <span class="titre-onglet">
-              {o.nom}
-              {#if !o.disponible}<span class="bientot">bientôt</span>{/if}
-            </span>
-            <span class="description">{o.description}</span>
-          </button>
-        </li>
+      {#each entrees as e (e.sorte === 'onglet' ? e.onglet.id : e.id)}
+        {#if e.sorte === 'onglet'}
+          {@const o = e.onglet}
+          <li>
+            <button
+              type="button"
+              class:actif={o.id === onglet}
+              disabled={!o.disponible}
+              aria-current={o.id === onglet ? 'page' : undefined}
+              onclick={() => choisir(o.id)}
+            >
+              <span class="titre-onglet">
+                {o.nom}
+                {#if !o.disponible}<span class="bientot">bientôt</span>{/if}
+              </span>
+              <span class="description">{o.description}</span>
+            </button>
+          </li>
+        {:else}
+          {@const dedans = e.onglets.some((o) => o.id === onglet)}
+          <li class="groupe" class:actif={dedans}>
+            <span class="titre-onglet">{GROUPES[e.id]?.nom ?? e.id}</span>
+            <div class="sous-onglets" role="group" aria-label={GROUPES[e.id]?.nom}>
+              {#each e.onglets as o (o.id)}
+                <button
+                  type="button"
+                  class="sous"
+                  class:actif={o.id === onglet}
+                  aria-current={o.id === onglet ? 'page' : undefined}
+                  title={o.description}
+                  onclick={() => choisir(o.id)}
+                >
+                  {o.nom}
+                </button>
+              {/each}
+            </div>
+          </li>
+        {/if}
       {/each}
       {#each actions as a, i (a.nom)}
         <li class:separation={i === 0}>
@@ -288,6 +321,34 @@
   }
   .actif .titre-onglet {
     color: var(--accent);
+  }
+
+  .groupe {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.6rem 0.75rem 0.55rem;
+    border-radius: 10px;
+  }
+  .groupe.actif {
+    background: var(--accent-doux);
+  }
+  .sous-onglets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .liste .sous {
+    display: inline-block;
+    width: auto;
+    padding: 0.28rem 0.6rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--bordure-forte);
+    border-radius: 999px;
+  }
+  .liste .sous.actif {
+    color: var(--surface-forte);
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   .bientot {

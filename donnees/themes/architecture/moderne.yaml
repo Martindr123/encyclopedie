@@ -1,0 +1,110 @@
+# Moderne et contemporain. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Frank Lloyd Wright
+  debut: 1867
+  fin: 1959
+  niveau: 2
+  essentiel:
+    - Le grand architecte américain de l'« architecture organique », en harmonie avec son site, auteur du musée Guggenheim de New York.
+  oeuvres:
+    - titre: Maison sur la cascade
+      annee: 1936
+      fin: 1939
+      niveau: 2
+      resume: Une maison de terrasses de béton suspendues au-dessus d'une cascade, en Pennsylvanie.
+      lieu:
+        nom: Mill Run (Pennsylvanie)
+        coords: [-79.468, 39.906]
+
+- nom: Walter Gropius
+  debut: 1883
+  fin: 1969
+  niveau: 3
+  courants: [bauhaus]
+  essentiel:
+    - Fondateur du Bauhaus à Weimar en 1919, puis professeur à Harvard.
+
+- nom: Le Corbusier
+  debut: 1887
+  fin: 1965
+  niveau: 1
+  courants: [mouvement-moderne]
+  essentiel:
+    - Architecte et urbaniste suisse naturalisé français, qui définit les « cinq points d'une architecture nouvelle » et invente l'unité d'habitation.
+  oeuvres:
+    - titre: Villa Savoye
+      annee: 1928
+      fin: 1931
+      niveau: 2
+      resume: Une maison blanche sur pilotis à Poissy, manifeste des cinq points de l'architecture moderne.
+      lieu:
+        nom: Poissy
+        coords: [2.028, 48.924]
+    - 1955 Chapelle Notre-Dame-du-Haut de Ronchamp
+
+- nom: Ludwig Mies van der Rohe
+  court: Mies van der Rohe
+  debut: 1886
+  fin: 1969
+  niveau: 2
+  courants: [bauhaus, mouvement-moderne]
+  essentiel:
+    - Dernier directeur du Bauhaus, maître du verre et de l'acier ; « less is more ».
+
+- nom: Oscar Niemeyer
+  court: Niemeyer
+  debut: 1907
+  fin: 2012
+  niveau: 2
+  courants: [mouvement-moderne]
+  essentiel:
+    - Architecte brésilien des courbes de béton, qui dessine les bâtiments de Brasília, nouvelle capitale inaugurée en 1960.
+
+- nom: Jørn Utzon
+  court: Utzon
+  debut: 1918
+  fin: 2008
+  niveau: 3
+  essentiel:
+    - Architecte danois de l'opéra de Sydney.
+  oeuvres:
+    - titre: Opéra de Sydney
+      annee: 1959
+      fin: 1973
+      niveau: 2
+      resume: Des coques blanches comme des voiles au bord de la baie de Sydney.
+      lieu:
+        nom: Sydney
+        coords: [151.215, -33.857]
+
+- nom: Frank Gehry
+  debut: 1929
+  fin: 2025
+  niveau: 2
+  courants: [architecture-deconstructiviste]
+  essentiel:
+    - Architecte canado-américain aux formes libres et métalliques, conçues à l'ordinateur.
+  oeuvres:
+    - titre: Musée Guggenheim de Bilbao
+      wikipedia: Musée Guggenheim (Bilbao)
+      annee: 1993
+      fin: 1997
+      niveau: 2
+      resume: Un musée de titane aux courbes de navire, qui a transformé l'image de Bilbao.
+      lieu:
+        nom: Bilbao
+        coords: [-2.934, 43.269]
+
+- nom: Zaha Hadid
+  debut: 1950
+  fin: 2016
+  niveau: 2
+  courants: [architecture-deconstructiviste]
+  essentiel:
+    - Architecte irako-britannique aux formes fluides, première femme à recevoir le prix Pritzker (2004).
+
+- nom: Tadao Ando
+  debut: 1941
+  niveau: 3
+  essentiel:
+    - Architecte japonais autodidacte du béton lisse et de la lumière, auteur de la Bourse de commerce rénovée à Paris.

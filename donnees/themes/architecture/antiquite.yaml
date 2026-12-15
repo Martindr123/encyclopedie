@@ -1,0 +1,68 @@
+# Antiquité. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Pyramides de Gizeh
+  wikipedia: Nécropole de Gizeh
+  sorte: oeuvre
+  debut: -2600
+  fin: -2500
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Gizeh (Égypte)
+    coords: [31.134, 29.979]
+  essentiel:
+    - Les tombeaux de Khéops, Khéphren et Mykérinos ; la grande pyramide fut le plus haut édifice humain pendant près de 4 000 ans.
+
+- nom: Parthénon
+  sorte: oeuvre
+  debut: -447
+  fin: -432
+  niveau: 1
+  lieu:
+    nom: Acropole, Athènes
+    coords: [23.727, 37.972]
+  essentiel:
+    - Temple d'Athéna sur l'Acropole, voulu par Périclès et décoré par Phidias ; le modèle de l'architecture classique.
+
+- nom: Vitruve
+  debut: -90
+  fin: -20
+  approx: true
+  niveau: 3
+  essentiel:
+    - Architecte romain dont le traité De architectura, redécouvert à la Renaissance, définit l'architecture par la solidité, l'utilité et la beauté.
+
+- nom: Colisée
+  sorte: oeuvre
+  debut: 70
+  fin: 80
+  niveau: 1
+  lieu:
+    nom: Rome
+    coords: [12.492, 41.89]
+  essentiel:
+    - Le plus grand amphithéâtre romain, pour environ 50 000 spectateurs venus voir combats de gladiateurs et chasses.
+
+- nom: Panthéon de Rome
+  sorte: oeuvre
+  debut: 113
+  fin: 125
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Rome
+    coords: [12.477, 41.899]
+  essentiel:
+    - Temple à la coupole de béton percée d'un oculus, la plus grande du monde pendant plus d'un millénaire.
+
+- nom: Pont du Gard
+  sorte: oeuvre
+  debut: 40
+  fin: 60
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Vers-Pont-du-Gard
+    coords: [4.535, 43.947]
+  essentiel:
+    - Pont-aqueduc romain à trois étages qui portait l'eau jusqu'à Nîmes.

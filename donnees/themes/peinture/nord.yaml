@@ -1,0 +1,182 @@
+# Flandres, Pays-Bas, Allemagne. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Jan van Eyck
+  court: Van Eyck
+  debut: 1390
+  fin: 1441
+  approx: true
+  niveau: 1
+  courants: [primitifs-flamands]
+  essentiel:
+    - Peintre de la cour de Bourgogne qui porte la peinture à l'huile à une perfection jamais vue, jusqu'au reflet dans un miroir.
+  oeuvres:
+    - titre: L'Agneau mystique
+      wikipedia: Retable de l'Agneau mystique
+      annee: 1432
+      niveau: 2
+      resume: Immense retable peint avec son frère Hubert, chef-d'œuvre de la peinture flamande.
+      lieu:
+        nom: Cathédrale Saint-Bavon, Gand
+        coords: [3.727, 51.053]
+    - titre: Les Époux Arnolfini
+      annee: 1434
+      niveau: 2
+      resume: Un marchand italien et sa femme dans leur chambre de Bruges, avec un miroir convexe où le peintre s'est glissé.
+      lieu:
+        nom: National Gallery, Londres
+        coords: [-0.128, 51.509]
+
+- nom: Rogier van der Weyden
+  debut: 1400
+  fin: 1464
+  approx: true
+  niveau: 3
+  courants: [primitifs-flamands]
+  essentiel:
+    - Peintre de Bruxelles à l'émotion intense, auteur de la Descente de croix du Prado et du Jugement dernier des Hospices de Beaune.
+
+- nom: Jérôme Bosch
+  court: Bosch
+  debut: 1450
+  fin: 1516
+  approx: true
+  niveau: 2
+  essentiel:
+    - Peintre des Pays-Bas aux visions fantastiques peuplées de monstres, de péchés et de supplices, qui fascinera les surréalistes.
+  oeuvres:
+    - titre: Le Jardin des délices
+      annee: 1500
+      approx: true
+      niveau: 2
+      resume: Triptyque du paradis, d'un étrange jardin des plaisirs et de l'enfer.
+      lieu:
+        nom: Musée du Prado, Madrid
+        coords: [-3.692, 40.414]
+
+- nom: Albrecht Dürer
+  court: Dürer
+  debut: 1471
+  fin: 1528
+  niveau: 2
+  essentiel:
+    - Le grand artiste de la Renaissance allemande, peintre et graveur de génie, qui rapporte d'Italie la perspective et l'idéal humaniste.
+  oeuvres:
+    - 1500 Autoportrait à la fourrure
+    - 1514 Melencolia I
+
+- nom: Hans Holbein le Jeune
+  court: Holbein
+  debut: 1497
+  fin: 1543
+  niveau: 3
+  essentiel:
+    - Portraitiste d'Érasme, de Thomas More et d'Henri VIII, d'une précision sans flatterie.
+  oeuvres:
+    - 1533 Les Ambassadeurs
+
+- nom: Pieter Bruegel l'Ancien
+  court: Bruegel
+  debut: 1525
+  fin: 1569
+  approx: true
+  niveau: 1
+  essentiel:
+    - Il peint la vie des paysans flamands, leurs fêtes, leurs proverbes et leurs saisons, avec humour et une vaste vision du paysage.
+  oeuvres:
+    - 1563 La Tour de Babel
+    - titre: Chasseurs dans la neige
+      wikipedia: Chasseurs dans la neige (Brueghel)
+      annee: 1565
+      niveau: 2
+      resume: Le retour de chasseurs fatigués au-dessus d'un village gelé, l'un des tableaux des Saisons.
+      lieu:
+        nom: Kunsthistorisches Museum, Vienne
+        coords: [16.362, 48.204]
+
+- nom: Pierre Paul Rubens
+  court: Rubens
+  debut: 1577
+  fin: 1640
+  niveau: 1
+  courants: [baroque]
+  essentiel:
+    - Le maître du baroque flamand, peintre et diplomate, aux corps sensuels et aux compositions tourbillonnantes ; son atelier d'Anvers produit pour toutes les cours d'Europe.
+  oeuvres:
+    - 1610 L'Érection de la Croix
+    - 1625 Galerie Médicis
+
+- nom: Antoine van Dyck
+  court: Van Dyck
+  debut: 1599
+  fin: 1641
+  niveau: 3
+  courants: [baroque]
+  essentiel:
+    - Élève de Rubens devenu le portraitiste élégant de Charles Ier d'Angleterre et de sa cour.
+
+- nom: Rembrandt
+  debut: 1606
+  fin: 1669
+  niveau: 1
+  courants: [baroque, age-d-or-de-la-peinture-neerlandaise]
+  essentiel:
+    - Le maître du clair-obscur à Amsterdam, qui sonde l'âme humaine dans ses portraits, ses scènes bibliques et une centaine d'autoportraits, de la gloire à la ruine.
+  oeuvres:
+    - 1632 La Leçon d'anatomie du docteur Tulp
+    - titre: La Ronde de nuit
+      annee: 1642
+      niveau: 1
+      resume: La compagnie de milice du capitaine Banninck Cocq surprise en mouvement, dans une lumière dramatique.
+      lieu:
+        nom: Rijksmuseum, Amsterdam
+        coords: [4.885, 52.36]
+
+- nom: Johannes Vermeer
+  court: Vermeer
+  debut: 1632
+  fin: 1675
+  niveau: 1
+  courants: [age-d-or-de-la-peinture-neerlandaise]
+  essentiel:
+    - Peintre de Delft d'à peine quarante tableaux, des intérieurs silencieux baignés d'une lumière douce venue d'une fenêtre.
+  oeuvres:
+    - titre: La Jeune Fille à la perle
+      annee: 1665
+      approx: true
+      niveau: 1
+      resume: Une jeune fille au turban bleu et jaune qui se retourne vers nous, la bouche entrouverte.
+      lieu:
+        nom: Mauritshuis, La Haye
+        coords: [4.314, 52.08]
+    - 1660 Vue de Delft
+
+- nom: Caspar David Friedrich
+  court: Friedrich
+  debut: 1774
+  fin: 1840
+  niveau: 2
+  courants: [romantisme-pictural]
+  essentiel:
+    - Peintre romantique allemand de paysages méditatifs, où de petites silhouettes de dos contemplent l'immensité de la nature.
+  oeuvres:
+    - 1818 Le Voyageur contemplant une mer de nuages
+
+- nom: Vincent van Gogh
+  court: Van Gogh
+  debut: 1853
+  fin: 1890
+  niveau: 1
+  courants: [postimpressionnisme]
+  essentiel:
+    - Néerlandais venu à Paris puis à Arles, il peint en dix ans environ 900 tableaux aux couleurs intenses et à la touche tourmentée, sans en vendre presque aucun de son vivant.
+    - Ses lettres à son frère Théo racontent sa vie et sa peinture ; il meurt à Auvers-sur-Oise à 37 ans.
+  oeuvres:
+    - 1888 Les Tournesols
+    - titre: La Nuit étoilée
+      wikipedia: La Nuit étoilée (1889)
+      annee: 1889
+      niveau: 1
+      resume: Un ciel nocturne tourbillonnant au-dessus d'un village, peint de mémoire depuis l'asile de Saint-Rémy-de-Provence.
+      lieu:
+        nom: Museum of Modern Art, New York
+        coords: [-73.978, 40.761]

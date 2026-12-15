@@ -1,0 +1,37 @@
+# Onglet Arts › Sculpture : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir.
+
+nom: Sculpture
+description: Sculpteurs et œuvres, des Vénus préhistoriques à nos jours
+etendue: [-3000, 2026]
+metier: Sculpteur
+
+eres:
+  - nom: Préhistoire
+    debut: -30000
+    fin: -3300
+  - nom: Antiquité
+    debut: -3300
+    fin: 476
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1400
+  - nom: Renaissance et baroque
+    debut: 1400
+    fin: 1750
+  - nom: Néoclassicisme et XIXe
+    debut: 1750
+    fin: 1900
+  - nom: Moderne et contemporain
+    debut: 1900
+
+couloirs:
+  - id: antiquite
+    nom: Préhistoire et Antiquité
+    couleur: '#b9823a'
+  - id: europe
+    nom: Du Moyen Âge au XIXe siècle
+    couleur: '#4d7397'
+  - id: moderne
+    nom: Moderne et contemporain
+    couleur: '#b0517a'

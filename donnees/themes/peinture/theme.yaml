@@ -1,0 +1,55 @@
+# Onglet Arts › Peinture : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir (italie.yaml…).
+
+nom: Peinture
+description: Peintres, tableaux et mouvements, de la grotte Chauvet à nos jours
+etendue: [1250, 2026]
+metier: Peintre
+
+eres:
+  - nom: Préhistoire et Antiquité
+    debut: -40000
+    fin: 476
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1400
+  - nom: Renaissance
+    debut: 1400
+    fin: 1600
+  - nom: Baroque et classicisme
+    debut: 1600
+    fin: 1750
+  - nom: Des Lumières au réalisme
+    debut: 1750
+    fin: 1870
+  - nom: Modernité
+    debut: 1870
+    fin: 1945
+  - nom: Art contemporain
+    debut: 1945
+
+couloirs:
+  - id: courants
+    nom: Mouvements
+    couleur: '#8a7650'
+  - id: origines
+    nom: Préhistoire, Antiquité, Moyen Âge
+    couleur: '#9a6b3a'
+  - id: italie
+    nom: Italie
+    couleur: '#b25d3c'
+  - id: nord
+    nom: Flandres, Pays-Bas, Allemagne
+    couleur: '#4d7397'
+  - id: espagne
+    nom: Espagne
+    couleur: '#a33f3d'
+  - id: france
+    nom: France
+    couleur: '#5a6fb0'
+  - id: moderne
+    nom: Art moderne et contemporain
+    couleur: '#b0517a'
+  - id: monde
+    nom: Asie, Islam, Amériques
+    couleur: '#3a8580'

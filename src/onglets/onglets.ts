@@ -1,7 +1,16 @@
 // The app's tabs. Each one is a way of looking at the map and the timeline;
 // the ☰ menu lists them.
 
-export type IdOnglet = 'histoire' | 'geographie' | 'litterature' | 'philosophie' | 'art'
+export type IdOnglet =
+  | 'histoire'
+  | 'geographie'
+  | 'litterature'
+  | 'philosophie'
+  | 'peinture'
+  | 'sculpture'
+  | 'architecture'
+  | 'musique'
+  | 'cinema'
 
 /** How a tab is seen: on the map or on the timeline. */
 export type Vue = 'carte' | 'frise'
@@ -16,6 +25,16 @@ export interface Onglet {
   vues: Vue[]
   /** A tab of knowledge (donnees/themes/<id>/): its people, works and movements. */
   theme?: boolean
+  /** Tabs of one family share an entry of the menu ("Arts": Peinture, Cinéma…). */
+  groupe?: string
+}
+
+/** The families of tabs, as the menu shows them. */
+export const GROUPES: Record<string, { nom: string; description: string }> = {
+  arts: {
+    nom: 'Arts',
+    description: 'Peinture, sculpture, architecture, musique et cinéma',
+  },
 }
 
 export const ONGLETS: Onglet[] = [
@@ -49,19 +68,33 @@ export const ONGLETS: Onglet[] = [
     vues: ['frise', 'carte'],
     theme: true,
   },
-  {
-    id: 'art',
-    nom: 'Art',
-    description: 'Œuvres et artistes sur la carte',
-    disponible: false,
-    vues: ['carte'],
-  },
+  ...(
+    [
+      ['peinture', 'Peinture', 'Peintres, tableaux et mouvements'],
+      ['sculpture', 'Sculpture', 'Sculpteurs et œuvres, de l’Antiquité à nos jours'],
+      ['architecture', 'Architecture', 'Édifices, architectes et styles'],
+      ['musique', 'Musique', 'Compositeurs, œuvres et courants'],
+      ['cinema', 'Cinéma', 'Cinéastes, films et mouvements'],
+    ] as const
+  ).map(([id, nom, description]): Onglet => ({
+    id,
+    nom,
+    description,
+    disponible: true,
+    vues: ['frise', 'carte'],
+    theme: true,
+    groupe: 'arts',
+  })),
 ]
 
 export const ONGLET_PAR_DEFAUT: IdOnglet = 'histoire'
 
 /** Old addresses that still lead somewhere. */
-const ANCIENS: Record<string, IdOnglet> = { theologie: 'philosophie' }
+const ANCIENS: Record<string, IdOnglet> = {
+  theologie: 'philosophie',
+  art: 'peinture',
+  arts: 'peinture',
+}
 
 export function ongletDisponible(id: string): IdOnglet | undefined {
   const vrai = ANCIENS[id] ?? id

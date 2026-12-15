@@ -1,0 +1,68 @@
+# Préhistoire, Antiquité, Moyen Âge. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Grotte Chauvet
+  sorte: oeuvre
+  debut: -36000
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Vallon-Pont-d'Arc (Ardèche)
+    coords: [4.416, 44.388]
+  essentiel:
+    - Les plus anciennes grandes peintures connues, environ 36 000 ans avant notre ère, découvertes en 1994 ; lions, rhinocéros et chevaux y sont tracés au charbon avec un sens étonnant du mouvement.
+
+- nom: Grotte de Lascaux
+  court: Lascaux
+  sorte: oeuvre
+  debut: -17000
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Montignac (Dordogne)
+    coords: [1.176, 45.054]
+  essentiel:
+    - Taureaux, chevaux et cerfs peints vers 17 000 ans avant notre ère, découverts par des adolescents en 1940 ; la grotte originale est fermée et l'on visite des copies.
+
+- nom: Fresques de Pompéi
+  wikipedia: Peinture romaine
+  sorte: oeuvre
+  debut: -100
+  fin: 79
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Pompéi
+    coords: [14.485, 40.75]
+  essentiel:
+    - Ensevelies par le Vésuve en 79, les maisons de Pompéi ont gardé leurs murs peints, notre meilleure image de la peinture romaine, comme la villa des Mystères.
+
+- nom: Portraits du Fayoum
+  sorte: oeuvre
+  debut: 50
+  fin: 300
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Fayoum (Égypte)
+    coords: [30.84, 29.31]
+  essentiel:
+    - Portraits peints sur bois et posés sur les momies de l'Égypte romaine ; leurs regards vivants les rendent saisissants de modernité.
+
+- nom: Andreï Roublev
+  role: Peintre d'icônes
+  debut: 1360
+  fin: 1430
+  approx: true
+  niveau: 2
+  essentiel:
+    - Moine et plus grand peintre d'icônes russe ; sa Trinité, d'une douceur et d'une harmonie de couleurs uniques, est le modèle de l'icône orthodoxe.
+  oeuvres:
+    - titre: La Trinité
+      wikipedia: Icône de la Trinité
+      annee: 1411
+      approx: true
+      niveau: 2
+      resume: Les trois anges reçus par Abraham, figure de la Trinité, assis en cercle autour d'une coupe.
+      lieu:
+        nom: Galerie Tretiakov, Moscou
+        coords: [37.621, 55.741]

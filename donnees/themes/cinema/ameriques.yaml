@@ -1,0 +1,125 @@
+# États-Unis et Amériques. Format expliqué dans ../LISEZMOI.md.
+
+- nom: D. W. Griffith
+  court: Griffith
+  wikipedia: David Wark Griffith
+  debut: 1875
+  fin: 1948
+  niveau: 3
+  courants: [cinema-muet]
+  essentiel:
+    - Pionnier du langage du cinéma (montage, gros plans) dont Naissance d'une nation (1915) est aussi un film raciste qui glorifie le Ku Klux Klan.
+
+- nom: Charlie Chaplin
+  court: Chaplin
+  role: Acteur et cinéaste
+  debut: 1889
+  fin: 1977
+  niveau: 1
+  courants: [cinema-muet]
+  essentiel:
+    - Créateur de Charlot, le vagabond au chapeau melon, mêlant le burlesque, l'émotion et la critique sociale.
+  oeuvres:
+    - 1921 Le Kid
+    - titre: Les Temps modernes
+      wikipedia: Les Temps modernes (film)
+      annee: 1936
+      niveau: 1
+      resume: Charlot ouvrier broyé par le travail à la chaîne et la crise économique.
+    - 1940 Le Dictateur
+
+- nom: Buster Keaton
+  court: Keaton
+  role: Acteur et cinéaste
+  debut: 1895
+  fin: 1966
+  niveau: 3
+  courants: [cinema-muet]
+  essentiel:
+    - Le comique au visage impassible du muet, aux cascades réglées au millimètre (Le Mécano de la « General »).
+
+- nom: John Ford
+  court: Ford
+  debut: 1894
+  fin: 1973
+  niveau: 2
+  essentiel:
+    - Le maître du western et de l'Amérique des pionniers, de La Chevauchée fantastique à La Prisonnière du désert.
+
+- nom: Alfred Hitchcock
+  court: Hitchcock
+  debut: 1899
+  fin: 1980
+  niveau: 1
+  essentiel:
+    - Britannique installé à Hollywood, « maître du suspense », dont les films jouent avec la peur et le désir du spectateur.
+  oeuvres:
+    - titre: Sueurs froides
+      annee: 1958
+      niveau: 2
+      resume: Un policier sujet au vertige obsédé par une femme qu'il croit morte, à San Francisco.
+    - 1960 Psychose
+
+- nom: Orson Welles
+  court: Welles
+  debut: 1915
+  fin: 1985
+  niveau: 2
+  essentiel:
+    - Prodige du théâtre et de la radio qui réalise à 25 ans un film souvent tenu pour le plus grand de l'histoire.
+  oeuvres:
+    - titre: Citizen Kane
+      annee: 1941
+      niveau: 1
+      resume: La vie d'un magnat de la presse racontée par ceux qui l'ont connu, autour de son dernier mot, « Rosebud ».
+
+- nom: Billy Wilder
+  court: Wilder
+  debut: 1906
+  fin: 2002
+  niveau: 3
+  essentiel:
+    - Viennois exilé à Hollywood, maître du film noir et de la comédie (Assurance sur la mort, Certains l'aiment chaud).
+
+- nom: Stanley Kubrick
+  court: Kubrick
+  debut: 1928
+  fin: 1999
+  niveau: 1
+  essentiel:
+    - Cinéaste perfectionniste qui explore tous les genres, de la guerre à la science-fiction et à l'horreur.
+  oeuvres:
+    - titre: 2001, l'Odyssée de l'espace
+      annee: 1968
+      niveau: 1
+      resume: De l'aube de l'humanité à un voyage vers Jupiter, guidé par un mystérieux monolithe et l'ordinateur HAL.
+
+- nom: Francis Ford Coppola
+  court: Coppola
+  debut: 1939
+  niveau: 2
+  courants: [nouvel-hollywood]
+  essentiel:
+    - Figure du Nouvel Hollywood, auteur de la saga du Parrain et d'Apocalypse Now.
+  oeuvres:
+    - titre: Le Parrain
+      wikipedia: Le Parrain (film)
+      annee: 1972
+      niveau: 2
+      resume: La famille mafieuse Corleone, de Vito à son fils Michael, d'après le roman de Mario Puzo.
+
+- nom: Martin Scorsese
+  court: Scorsese
+  debut: 1942
+  niveau: 2
+  courants: [nouvel-hollywood]
+  essentiel:
+    - Cinéaste de New York, de la violence et de la culpabilité (Taxi Driver, Les Affranchis).
+
+- nom: Steven Spielberg
+  court: Spielberg
+  debut: 1946
+  niveau: 2
+  courants: [nouvel-hollywood]
+  essentiel:
+    - Le plus grand succès populaire du cinéma, des Dents de la mer à E.T. et à La Liste de Schindler.

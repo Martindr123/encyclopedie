@@ -439,7 +439,9 @@
   })
 
   // On a theme's timeline, my fiches linked to one of its items (by their
-  // author, their movement…), in that item's lane.
+  // author, their movement…), in that item's lane; the others of the theme
+  // (themes: [cinema]) in a lane of their own, "Mes notions".
+  const COULOIR_MIENNES = 'mes-notions'
   const marquesTheme: MarqueFiche[] = $derived.by(() => {
     const items = themeCourant && itemsParTheme.get(themeCourant.id)
     if (!items) return []
@@ -448,7 +450,7 @@
       const lie = f.relations
         .map((r) => graphe.trouver(r.vers)?.id)
         .find((id) => id && items.has(id))
-      if (!lie) return []
+      if (!lie && !f.themes.includes(themeCourant!.id)) return []
       return [
         {
           id: f.id,
@@ -456,11 +458,22 @@
           couleur: COULEURS_TYPES[f.type],
           debut: f.debut,
           fin: f.fin,
-          region: items.get(lie)!.couloir,
+          region: lie ? items.get(lie)!.couloir : COULOIR_MIENNES,
         },
       ]
     })
   })
+  const friseThemeAvecMiennes = $derived(
+    friseTheme && marquesTheme.some((m) => m.region === COULOIR_MIENNES)
+      ? {
+          ...friseTheme,
+          regions: [
+            ...friseTheme.regions,
+            { id: COULOIR_MIENNES, nom: 'Mes notions', couleur: '#c08a4a', zones: [] },
+          ],
+        }
+      : friseTheme,
+  )
 
   /**
    * Brings a fiche into view: if it is not visible at the current year, the date
@@ -930,7 +943,7 @@
     {#if themeCourant && friseTheme}
       {#key onglet}
         <Frise
-          donnees={friseTheme}
+          donnees={friseThemeAvecMiennes!}
           bind:annee
           marques={marquesTheme}
           selection={idOuvert || undefined}

@@ -1,0 +1,87 @@
+# Jazz, chanson, musiques populaires. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Louis Armstrong
+  role: Trompettiste et chanteur
+  debut: 1901
+  fin: 1971
+  niveau: 1
+  courants: [jazz]
+  essentiel:
+    - Trompettiste de La Nouvelle-Orléans à la voix rauque, qui fait du jazz un art de soliste.
+
+- nom: Duke Ellington
+  role: Pianiste, compositeur et chef d'orchestre
+  debut: 1899
+  fin: 1974
+  niveau: 2
+  courants: [jazz]
+  essentiel:
+    - Chef du grand orchestre du Cotton Club de Harlem et compositeur de plus d'un millier de pièces.
+
+- nom: Billie Holiday
+  role: Chanteuse
+  debut: 1915
+  fin: 1959
+  niveau: 3
+  courants: [jazz]
+  essentiel:
+    - Chanteuse de jazz bouleversante, qui fait de Strange Fruit un chant contre les lynchages.
+
+- nom: Miles Davis
+  role: Trompettiste
+  debut: 1926
+  fin: 1991
+  niveau: 2
+  courants: [jazz]
+  essentiel:
+    - Trompettiste qui renouvelle le jazz à chaque décennie, du cool au jazz-rock.
+  oeuvres:
+    - titre: Kind of Blue
+      annee: 1959
+      niveau: 2
+      resume: L'album de jazz le plus vendu, fondé sur l'improvisation modale.
+
+- nom: Édith Piaf
+  role: Chanteuse
+  debut: 1915
+  fin: 1963
+  niveau: 1
+  essentiel:
+    - La voix de la chanson française, de La Vie en rose à Non, je ne regrette rien.
+
+- nom: Georges Brassens
+  role: Auteur-compositeur-interprète
+  debut: 1921
+  fin: 1981
+  niveau: 3
+  essentiel:
+    - Poète à la guitare, anarchiste tendre, qui met aussi en musique Villon, Hugo et Aragon.
+
+- nom: Elvis Presley
+  role: Chanteur
+  debut: 1935
+  fin: 1977
+  niveau: 2
+  courants: [rock]
+  essentiel:
+    - Le « roi du rock'n'roll », qui mêle musique noire et country dans les années 1950.
+
+- nom: The Beatles
+  wikipedia: The Beatles
+  role: Groupe de rock
+  debut: 1960
+  fin: 1970
+  niveau: 1
+  courants: [rock]
+  essentiel:
+    - Les quatre de Liverpool, groupe le plus célèbre de l'histoire de la musique populaire.
+  oeuvres:
+    - 1967 Sgt. Pepper's Lonely Hearts Club Band
+
+- nom: Bob Dylan
+  role: Auteur-compositeur-interprète
+  debut: 1941
+  niveau: 3
+  courants: [rock]
+  essentiel:
+    - Chanteur des droits civiques et de la contestation des années 1960, prix Nobel de littérature en 2016.

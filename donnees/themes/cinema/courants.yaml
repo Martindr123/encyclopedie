@@ -1,0 +1,57 @@
+# Mouvements du cinéma. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Cinéma muet
+  sorte: mouvement
+  debut: 1895
+  fin: 1929
+  approx: true
+  niveau: 1
+  essentiel:
+    - Les films sans paroles enregistrées, accompagnés d'un pianiste ou d'un orchestre, avec des intertitres ; le parlant s'impose à partir de 1927.
+
+- nom: Expressionnisme allemand
+  wikipedia: Cinéma expressionniste
+  sorte: mouvement
+  debut: 1919
+  fin: 1927
+  approx: true
+  niveau: 2
+  essentiel:
+    - Dans l'Allemagne de Weimar, décors déformés et ombres menaçantes disent l'angoisse (Le Cabinet du docteur Caligari, Nosferatu, Metropolis).
+
+- nom: Réalisme poétique
+  sorte: mouvement
+  debut: 1930
+  fin: 1945
+  approx: true
+  niveau: 3
+  essentiel:
+    - Le cinéma français des années 1930, ses quais brumeux et ses héros condamnés (Carné, Prévert, Jean Gabin).
+
+- nom: Néoréalisme italien
+  wikipedia: Néoréalisme (cinéma)
+  sorte: mouvement
+  debut: 1943
+  fin: 1955
+  approx: true
+  niveau: 1
+  essentiel:
+    - Dans l'Italie ruinée de l'après-guerre, des films tournés dans la rue avec des acteurs non professionnels (Rossellini, De Sica).
+
+- nom: Nouvelle Vague
+  sorte: mouvement
+  debut: 1958
+  fin: 1968
+  approx: true
+  niveau: 1
+  essentiel:
+    - De jeunes critiques des Cahiers du cinéma passent à la réalisation avec peu d'argent, caméra à l'épaule, en décors réels (Truffaut, Godard, Varda, Rohmer).
+
+- nom: Nouvel Hollywood
+  sorte: mouvement
+  debut: 1967
+  fin: 1980
+  approx: true
+  niveau: 2
+  essentiel:
+    - Une génération de cinéastes formés à l'université et nourris de cinéma européen renouvelle Hollywood (Coppola, Scorsese, Spielberg).

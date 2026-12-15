@@ -1,0 +1,105 @@
+# Moyen Âge, Renaissance, baroque. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Hildegarde de Bingen
+  role: Abbesse, compositrice et mystique
+  debut: 1098
+  fin: 1179
+  niveau: 2
+  essentiel:
+    - Abbesse bénédictine rhénane, visionnaire et savante, qui compose des chants liturgiques d'une grande liberté mélodique.
+
+- nom: Pérotin
+  debut: 1160
+  fin: 1230
+  approx: true
+  niveau: 3
+  essentiel:
+    - Maître de l'école de Notre-Dame de Paris, qui écrit parmi les premières grandes œuvres à quatre voix.
+
+- nom: Josquin des Prés
+  debut: 1450
+  fin: 1521
+  approx: true
+  niveau: 3
+  essentiel:
+    - Le plus admiré des compositeurs de la Renaissance, maître de la polyphonie vocale.
+
+- nom: Giovanni Pierluigi da Palestrina
+  court: Palestrina
+  debut: 1525
+  fin: 1594
+  approx: true
+  niveau: 3
+  essentiel:
+    - Compositeur romain de messes d'une pureté sereine, modèle de la musique d'Église de la Contre-Réforme.
+
+- nom: Claudio Monteverdi
+  court: Monteverdi
+  debut: 1567
+  fin: 1643
+  niveau: 2
+  courants: [musique-baroque]
+  essentiel:
+    - Il fait passer la musique de la Renaissance au baroque et donne avec L'Orfeo (1607) le premier chef-d'œuvre de l'opéra.
+
+- nom: Jean-Baptiste Lully
+  court: Lully
+  debut: 1632
+  fin: 1687
+  niveau: 3
+  courants: [musique-baroque]
+  essentiel:
+    - Florentin devenu surintendant de la musique de Louis XIV, inventeur de l'opéra français et collaborateur de Molière.
+
+- nom: Antonio Vivaldi
+  court: Vivaldi
+  debut: 1678
+  fin: 1741
+  niveau: 1
+  courants: [musique-baroque]
+  essentiel:
+    - Prêtre vénitien et violoniste virtuose, auteur de centaines de concertos.
+  oeuvres:
+    - titre: Les Quatre Saisons
+      annee: 1725
+      niveau: 2
+      resume: Quatre concertos pour violon qui décrivent le printemps, l'été, l'automne et l'hiver.
+
+- nom: Jean-Sébastien Bach
+  court: Bach
+  debut: 1685
+  fin: 1750
+  niveau: 1
+  courants: [musique-baroque]
+  essentiel:
+    - Cantor de Leipzig, sommet de l'art du contrepoint, qui compose pour l'Église luthérienne, l'orgue et le clavier une œuvre immense.
+  oeuvres:
+    - 1722 Le Clavier bien tempéré
+    - titre: Passion selon saint Matthieu
+      annee: 1727
+      niveau: 2
+      resume: Le récit de la Passion du Christ en chœurs, airs et récitatifs, créé à Leipzig un Vendredi saint.
+      lieu:
+        nom: Église Saint-Thomas, Leipzig
+        coords: [12.372, 51.339]
+    - 1741 Variations Goldberg
+
+- nom: Georg Friedrich Haendel
+  court: Haendel
+  debut: 1685
+  fin: 1759
+  niveau: 2
+  courants: [musique-baroque]
+  essentiel:
+    - Allemand installé à Londres, maître de l'opéra italien puis de l'oratorio anglais.
+  oeuvres:
+    - 1742 Le Messie
+
+- nom: Jean-Philippe Rameau
+  court: Rameau
+  debut: 1683
+  fin: 1764
+  niveau: 3
+  courants: [musique-baroque]
+  essentiel:
+    - Théoricien de l'harmonie et grand compositeur d'opéras français, comme Les Indes galantes.

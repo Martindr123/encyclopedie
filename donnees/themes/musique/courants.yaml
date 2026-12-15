@@ -1,0 +1,67 @@
+# Courants de la musique. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Chant grégorien
+  sorte: mouvement
+  debut: 750
+  fin: 1100
+  approx: true
+  niveau: 2
+  essentiel:
+    - Le chant liturgique de l'Église latine, à une seule voix et sans instruments, dont l'écriture sur portées donne naissance à notre notation musicale.
+
+- nom: Musique baroque
+  sorte: mouvement
+  debut: 1600
+  fin: 1750
+  approx: true
+  niveau: 1
+  essentiel:
+    - Naissance de l'opéra, de la basse continue et du concerto ; contrastes, ornements et virtuosité (Monteverdi, Vivaldi, Bach, Haendel).
+
+- nom: Classicisme
+  id: classicisme-musical
+  wikipedia: Musique de la période classique
+  sorte: mouvement
+  debut: 1750
+  fin: 1820
+  approx: true
+  niveau: 1
+  essentiel:
+    - Clarté, équilibre et formes nouvelles (symphonie, quatuor, sonate), à Vienne autour de Haydn, Mozart et du jeune Beethoven.
+
+- nom: Romantisme
+  id: romantisme-musical
+  wikipedia: Musique romantique
+  sorte: mouvement
+  debut: 1820
+  fin: 1900
+  approx: true
+  niveau: 1
+  essentiel:
+    - L'expression des passions et du moi, le virtuose et le grand orchestre, la musique à programme et les écoles nationales.
+
+- nom: Impressionnisme musical
+  wikipedia: Musique impressionniste
+  sorte: mouvement
+  debut: 1890
+  fin: 1920
+  approx: true
+  niveau: 3
+  essentiel:
+    - Debussy et Ravel cherchent des couleurs et des atmosphères plutôt que des développements, avec des gammes nouvelles.
+
+- nom: Jazz
+  sorte: mouvement
+  debut: 1910
+  approx: true
+  niveau: 1
+  essentiel:
+    - Né à La Nouvelle-Orléans chez les Afro-Américains, du blues et du ragtime ; l'improvisation et le swing en sont le cœur.
+
+- nom: Rock
+  sorte: mouvement
+  debut: 1954
+  approx: true
+  niveau: 2
+  essentiel:
+    - Né aux États-Unis du rhythm and blues et de la country, avec Elvis Presley, puis réinventé par les groupes anglais des années 1960.

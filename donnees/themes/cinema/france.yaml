@@ -1,0 +1,133 @@
+# Cinéma français. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Première projection publique du cinématographe
+  court: Première séance Lumière
+  wikipedia: Auguste et Louis Lumière
+  sorte: evenement
+  debut: 1895
+  niveau: 1
+  lieu:
+    nom: Salon indien du Grand Café, Paris
+    coords: [2.331, 48.871]
+  essentiel:
+    - Le 28 décembre 1895, les frères Lumière projettent dix films devant trente-trois spectateurs payants, boulevard des Capucines ; c'est la naissance du cinéma en salle.
+
+- nom: Louis Lumière
+  role: Inventeur et cinéaste
+  debut: 1864
+  fin: 1948
+  niveau: 2
+  courants: [cinema-muet]
+  essentiel:
+    - Avec son frère Auguste, il invente le cinématographe à Lyon et tourne les premiers films, comme La Sortie de l'usine Lumière.
+  oeuvres:
+    - 1896 L'Arrivée d'un train en gare de La Ciotat
+
+- nom: Georges Méliès
+  court: Méliès
+  debut: 1861
+  fin: 1938
+  niveau: 1
+  courants: [cinema-muet]
+  essentiel:
+    - Illusionniste devenu cinéaste, inventeur des trucages et du cinéma de fiction et de spectacle.
+  oeuvres:
+    - titre: Le Voyage dans la Lune
+      annee: 1902
+      niveau: 1
+      resume: Des savants envoyés par un obus dans l'œil de la Lune ; l'un des premiers films de science-fiction.
+
+- nom: Jean Renoir
+  debut: 1894
+  fin: 1979
+  niveau: 1
+  courants: [realisme-poetique]
+  essentiel:
+    - Fils du peintre, grand humaniste du cinéma français, auteur de La Grande Illusion et de La Règle du jeu.
+  oeuvres:
+    - titre: La Grande Illusion
+      annee: 1937
+      niveau: 2
+      resume: Des officiers prisonniers pendant la Grande Guerre, où les classes sociales rapprochent plus que les nations.
+    - 1939 La Règle du jeu
+
+- nom: Marcel Carné
+  court: Carné
+  debut: 1906
+  fin: 1996
+  niveau: 3
+  courants: [realisme-poetique]
+  essentiel:
+    - Réalisateur, avec le poète Jacques Prévert, de Quai des brumes et des Enfants du paradis (1945).
+
+- nom: Jean Cocteau
+  role: Poète et cinéaste
+  debut: 1889
+  fin: 1963
+  niveau: 3
+  essentiel:
+    - Poète touche-à-tout, auteur au cinéma de La Belle et la Bête (1946) et d'Orphée.
+
+- nom: Robert Bresson
+  court: Bresson
+  debut: 1901
+  fin: 1999
+  niveau: 3
+  essentiel:
+    - Cinéaste austère et spirituel, qui fait jouer des « modèles » non professionnels (Pickpocket, Au hasard Balthazar).
+
+- nom: Jacques Tati
+  court: Tati
+  debut: 1907
+  fin: 1982
+  niveau: 3
+  essentiel:
+    - Mime et cinéaste de la comédie presque muette, créateur de M. Hulot face à la modernité (Mon oncle, Playtime).
+
+- nom: François Truffaut
+  court: Truffaut
+  debut: 1932
+  fin: 1984
+  niveau: 1
+  courants: [nouvelle-vague]
+  essentiel:
+    - Critique devenu cinéaste, figure de la Nouvelle Vague, qui suit son double Antoine Doinel de film en film.
+  oeuvres:
+    - titre: Les Quatre Cents Coups
+      annee: 1959
+      niveau: 1
+      resume: L'enfance malheureuse et fugueuse d'Antoine Doinel à Paris, prix de la mise en scène à Cannes.
+    - 1962 Jules et Jim
+
+- nom: Jean-Luc Godard
+  court: Godard
+  debut: 1930
+  fin: 2022
+  niveau: 1
+  courants: [nouvelle-vague]
+  essentiel:
+    - Le plus radical de la Nouvelle Vague, qui casse les règles du montage et ne cesse d'inventer.
+  oeuvres:
+    - titre: À bout de souffle
+      annee: 1960
+      niveau: 2
+      resume: Un petit voyou et une étudiante américaine à Paris, monté en sautes brusques ; le manifeste de la Nouvelle Vague.
+    - 1963 Le Mépris
+
+- nom: Agnès Varda
+  court: Varda
+  debut: 1928
+  fin: 2019
+  niveau: 2
+  courants: [nouvelle-vague]
+  essentiel:
+    - Photographe et cinéaste libre, « grand-mère de la Nouvelle Vague », de Cléo de 5 à 7 aux Glaneurs et la Glaneuse.
+
+- nom: Éric Rohmer
+  court: Rohmer
+  debut: 1920
+  fin: 2010
+  niveau: 3
+  courants: [nouvelle-vague]
+  essentiel:
+    - Cinéaste des conversations amoureuses et des contes moraux (Ma nuit chez Maud, Le Rayon vert).
