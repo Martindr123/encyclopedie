@@ -9,6 +9,7 @@
   import { formaterPeriode } from '../fiches/periode'
   import type { DonneesFrise } from '../frise/modele'
   import type { Graphe } from '../notions/notions'
+  import type { DonneesTheme, ItemTheme } from '../themes/modele'
   import ContexteEpoque from './ContexteEpoque.svelte'
   import Panneau from './Panneau.svelte'
   import Rattachements from './Rattachements.svelte'
@@ -19,12 +20,14 @@
     graphe: Graphe
     /** The world timeline: when this fiche is about one of its periods or events. */
     frise?: DonneesFrise
+    /** A theme tab's item of the same id (Dante's Divine Comedy…). */
+    savoir?: { item: ItemTheme; theme: DonneesTheme }
     annee: number
     onouvrir: (id: string) => void
     onfermer: () => void
   }
 
-  let { fiche, depot, graphe, frise, annee, onouvrir, onfermer }: Props = $props()
+  let { fiche, depot, graphe, frise, savoir, annee, onouvrir, onfermer }: Props = $props()
 
   const periodeFrise = $derived(frise?.periodes.find((p) => p.id === fiche.id))
   const evenementFrise = $derived(frise?.evenements.find((e) => e.id === fiche.id))
@@ -117,6 +120,18 @@
 
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- my own fiches, see fiches/markdown.ts -->
   <div class="texte" onclick={clicTexte} role="presentation">{@html html}</div>
+
+  {#if savoir && !periodeFrise?.essentiel.length}
+    {@const phrases = savoir.item.essentiel ?? (savoir.item.resume ? [savoir.item.resume] : [])}
+    {#if phrases.length}
+      <details class="essentiel-app">
+        <summary>L'essentiel, selon l'onglet {savoir.theme.nom}</summary>
+        <ul>
+          {#each phrases as phrase, i (i)}<li>{phrase}</li>{/each}
+        </ul>
+      </details>
+    {/if}
+  {/if}
 
   {#if frise && (periodeFrise || evenementFrise)}
     {#if periodeFrise?.essentiel.length}

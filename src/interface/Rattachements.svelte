@@ -13,16 +13,18 @@
     onouvrir: (id: string) => void
     /** Relation types not to list (shown elsewhere, e.g. successions in a timeline). */
     sauf?: string[]
+    /** Notions already listed elsewhere in the panel (an author's works). */
+    deja?: string[]
   }
 
-  let { id, graphe, onouvrir, sauf = [] }: Props = $props()
+  let { id, graphe, onouvrir, sauf = [], deja = [] }: Props = $props()
 
   const groupes = $derived.by(() => {
     const sortants = graphe.sortants(id)
     const entrants = graphe.entrants(id)
     return TYPES_RELATIONS.filter((t) => !sauf.includes(t)).flatMap((type) => {
       const vers = sortants.filter((l) => l.type === type)
-      const depuis = entrants.filter((l) => l.type === type)
+      const depuis = entrants.filter((l) => l.type === type && !deja.includes(l.notion.id))
       const liste = []
       if (vers.length) {
         liste.push({

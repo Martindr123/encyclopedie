@@ -18,6 +18,19 @@
   import BasculeVue from './interface/BasculeVue.svelte'
   import Frise from './interface/Frise.svelte'
   import PanneauEpoque from './interface/PanneauEpoque.svelte'
+  import PanneauSavoir from './interface/PanneauSavoir.svelte'
+  import {
+    anneeSurLaCarte,
+    coordsDe,
+    friseDuTheme,
+    lieuEtAnnee,
+    presenceItem,
+    IMPORTANCE_NIVEAUX,
+    type DonneesTheme,
+    type ItemTheme,
+    type LieuHistorique,
+  } from './themes/modele'
+  import { formaterAnnee } from './temps/dates'
   import type { VueCarte } from './frise/contexte'
   import { regionDe, type DonneesFrise, type MarqueFiche } from './frise/modele'
   import { COULEURS_TYPES } from './fiches/couleurs'
@@ -29,8 +42,8 @@
   import { suivreConnexion } from './lib/connexion.svelte'
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
   import { suivreMisesAJour } from './lib/miseAJour.svelte'
-  import { ecrireAdresse, lireAdresse, type Vue } from './onglets/adresse'
-  import type { IdOnglet } from './onglets/onglets'
+  import { ecrireAdresse, lireAdresse, vueDe, type Vue } from './onglets/adresse'
+  import { ONGLETS_THEMES, ongletDe, type IdOnglet } from './onglets/onglets'
   import { DEBUT, FIN } from './temps/echelle'
   import {
     capitaleA,
@@ -47,9 +60,10 @@
   // the browser's back button goes back to the previous fiche.
   const depart = lireAdresse(location.hash)
   let onglet: IdOnglet = $state(depart.onglet)
-  // The History tab is seen on the map or on the timeline.
-  let vueChoisie: Vue = $state(depart.vue ?? 'carte')
-  const vue: Vue = $derived(onglet === 'histoire' ? vueChoisie : 'carte')
+  // History and the theme tabs are seen on the map or on the timeline.
+  let vueChoisie: Vue = $state(vueDe(depart))
+  const vues = $derived(ongletDe(onglet).vues)
+  const vue: Vue = $derived(vues.includes(vueChoisie) ? vueChoisie : vues[0])
 
   // The app opens on today's world.
   let annee = $state(FIN)
@@ -99,6 +113,41 @@
     .catch(() => console.warn('Frise indisponible'))
   const periodeParId = $derived(new Map(frise?.periodes.map((p) => [p.id, p])))
   const evenementParId = $derived(new Map(frise?.evenements.map((e) => [e.id, e])))
+
+  // The theme tabs (Littérature, Philosophie et théologie): their people, works
+  // and movements (donnees/themes/). All load at startup, so links between tabs
+  // work; the Wikipedia summaries load when one is opened.
+  let themes: Partial<Record<IdOnglet, DonneesTheme>> = $state({})
+  for (const id of ONGLETS_THEMES) {
+    fetch(`${import.meta.env.BASE_URL}donnees/themes/${id}/${id}.json`)
+      .then((r) => r.json())
+      .then((d: DonneesTheme) => (themes = { ...themes, [id]: d }))
+      .catch(() => console.warn(`Onglet ${id} indisponible`))
+  }
+  const listeThemes = $derived(ONGLETS_THEMES.flatMap((id) => themes[id] ?? []))
+  const themeCourant = $derived(themes[onglet])
+  const friseTheme = $derived(themeCourant && friseDuTheme(themeCourant))
+  const itemsParTheme = $derived(
+    new Map(listeThemes.map((t) => [t.id, new Map(t.items.map((i) => [i.id, i]))])),
+  )
+  /** A theme's item: in the current tab first, then in the others. */
+  function trouverSavoir(id: string): { item: ItemTheme; theme: DonneesTheme } | undefined {
+    for (const t of themeCourant ? [themeCourant, ...listeThemes] : listeThemes) {
+      const item = itemsParTheme.get(t.id)?.get(id)
+      if (item) return { item, theme: t }
+    }
+  }
+  let resumes: Record<string, Record<string, string>> = $state({})
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity -- requests made, not shown
+  const resumesDemandes = new Set<string>()
+  function chargerResumes(theme: string) {
+    if (resumesDemandes.has(theme)) return
+    resumesDemandes.add(theme)
+    fetch(`${import.meta.env.BASE_URL}donnees/themes/${theme}/resumes.json`)
+      .then((r) => r.json())
+      .then((d: Record<string, string>) => (resumes = { ...resumes, [theme]: d }))
+      .catch(() => resumesDemandes.delete(theme))
+  }
 
   // Today's countries and capitals (Natural Earth).
   let monde: DonneesMonde | undefined = $state()
@@ -173,7 +222,7 @@
   if (depot.erreurs.length) console.warn('Fiches à corriger :\n' + depot.erreurs.join('\n'))
 
   // Every fiche active at the chosen year, at each of its places.
-  const reperes: RepereFiche[] = $derived(
+  const reperesFiches: RepereFiche[] = $derived(
     onglet === 'geographie'
       ? []
       : depot.fiches.flatMap((f) => {
@@ -196,7 +245,33 @@
           )
         }),
   )
-  const nombreDeFiches = $derived(new Set(reperes.map((r) => r.id)).size)
+  const nombreDeFiches = $derived(new Set(reperesFiches.map((r) => r.id)).size)
+  // In a theme tab, its people, works and events of the chosen year, where they
+  // were born or took place (my fiche of the same id takes their place).
+  const reperes: RepereFiche[] = $derived(
+    themeCourant
+      ? [
+          ...reperesFiches,
+          ...themeCourant.items.flatMap((i) => {
+            const coords = coordsDe(i)
+            const p = presenceItem(i, annee, FIN)
+            if (!coords || p === undefined || depot.parId.has(i.id)) return []
+            const type = i.sorte
+            return [
+              {
+                cle: `${i.id}#t`,
+                id: i.id,
+                titre: i.nom,
+                type,
+                importance: IMPORTANCE_NIVEAUX[i.niveau],
+                coords,
+                presence: p,
+              },
+            ]
+          }),
+        ]
+      : reperesFiches,
+  )
 
   // The open fiche, from the address.
   let idOuvert = $state(depart.fiche ?? '')
@@ -205,9 +280,74 @@
   // Every notion the app knows: the reference layer (states, countries) and my
   // fiches, in one network of typed links.
   const fichesNotions = depot.fiches.map(notionDeFiche)
-  const graphe = $derived(creerGraphe(notionsDeReference(territoires, monde, frise), fichesNotions))
+  const graphe = $derived(
+    creerGraphe(notionsDeReference(territoires, monde, frise, listeThemes), fichesNotions),
+  )
   /** An open notion that is not one of my fiches (a state from Wikidata…). */
   const notionOuverte = $derived(ficheOuverte ? undefined : graphe.parId.get(idOuvert))
+  /**
+   * An open writer, thinker, work or movement of a theme tab. A period or an
+   * event of the world timeline opens as such outside its theme tab.
+   */
+  const savoirOuvert = $derived.by(() => {
+    if (ficheOuverte || !idOuvert) return undefined
+    const ici = themeCourant && itemsParTheme.get(themeCourant.id)?.get(idOuvert)
+    if (ici) return { item: ici, theme: themeCourant! }
+    if (periodeParId.has(idOuvert) || evenementParId.has(idOuvert)) return undefined
+    return trouverSavoir(idOuvert)
+  })
+  $effect(() => {
+    if (savoirOuvert) chargerResumes(savoirOuvert.theme.id)
+  })
+
+  // Where the open item's place lay in history: the territory under it on the
+  // borders map of its time (as a tap on the map would find it), and today's
+  // country. "Victor Hugo, born in Besançon: France in 1802; France today."
+  let histoireSavoir: LieuHistorique[] = $state([])
+  $effect(() => {
+    const item = savoirOuvert?.item
+    const ou = item && lieuEtAnnee(item, FIN)
+    void territoires // again once the names are known
+    histoireSavoir = []
+    if (!item || !ou || !instantanes.length) return
+    const instantane = instantanePour(ou.annee, instantanes)
+    const pays = pres(ou.coords, formesPays)?.properties?.iso as string | undefined
+    const aujourdhui = pays ? paysParIso.get(pays) : undefined
+    const ligneAujourdhui: LieuHistorique[] = aujourdhui
+      ? [
+          {
+            quand: "Aujourd'hui",
+            nom: aujourdhui.nom,
+            id: aujourdhui.wikidata ? graphe.trouver(aujourdhui.wikidata)?.id : undefined,
+          },
+        ]
+      : []
+    if (!instantane || instantane.annee >= DEBUT_MONDE_ACTUEL) {
+      histoireSavoir = ligneAujourdhui
+      return
+    }
+    void chargerGeoJSON(new URL(source.url(instantane), document.baseURI).href).then((geo) => {
+      if (savoirOuvert?.item !== item) return
+      const t = pres(ou.coords, geo.features)?.properties as Territoire | undefined
+      const cle = t && cleTerritoire(t)
+      const entite = territoires && cle ? entitePour(territoires, cle, ou.annee) : undefined
+      const nom = entite
+        ? entite.nom.charAt(0).toUpperCase() + entite.nom.slice(1)
+        : cle && nomFrancais(territoires, cle)
+      const alors: LieuHistorique[] = nom
+        ? [
+            {
+              quand: `${ou.naissance ? 'Naissance,' : 'En'} ${formaterAnnee(ou.annee)}`,
+              nom,
+              id: entite && graphe.trouver(entite.id)?.id,
+              carte: instantane.annee,
+            },
+          ]
+        : []
+      // Today's country, when its name differs (Prague: Austria-Hungary, then Czechia).
+      histoireSavoir = [...alors, ...ligneAujourdhui.filter((l) => l.nom !== alors[0]?.nom)]
+    })
+  })
   let cible: Cible | undefined = $state()
   /** Asks the timeline to bring a period, an event or a fiche into view. */
   let focusFrise: { id: string; demande: number } | undefined = $state()
@@ -238,6 +378,30 @@
     })
   })
 
+  // On a theme's timeline, my fiches linked to one of its items (by their
+  // author, their movement…), in that item's lane.
+  const marquesTheme: MarqueFiche[] = $derived.by(() => {
+    const items = themeCourant && itemsParTheme.get(themeCourant.id)
+    if (!items) return []
+    return depot.fiches.flatMap((f) => {
+      if (f.debut === undefined || items.has(f.id)) return []
+      const lie = f.relations
+        .map((r) => graphe.trouver(r.vers)?.id)
+        .find((id) => id && items.has(id))
+      if (!lie) return []
+      return [
+        {
+          id: f.id,
+          titre: f.titre,
+          couleur: COULEURS_TYPES[f.type],
+          debut: f.debut,
+          fin: f.fin,
+          region: items.get(lie)!.couloir,
+        },
+      ]
+    })
+  })
+
   /**
    * Brings a fiche into view: if it is not visible at the current year, the date
    * jumps to it and the map moves to its place. `toujoursDeplacer` moves the map
@@ -245,13 +409,24 @@
    */
   function montrer(id: string, toujoursDeplacer: boolean) {
     const fiche = depot.parId.get(id)
-    if (!fiche) return
+    if (!fiche) return montrerSavoir(id, toujoursDeplacer)
     const invisible = fiche.debut !== undefined && presence(fiche, annee) === undefined
     if (invisible) annee = Math.min(FIN, Math.max(DEBUT, fiche.debut === 0 ? 1 : fiche.debut!))
     const lieu = fiche.lieux.find((l) => l.coords)
     if (lieu?.coords && (invisible || toujoursDeplacer)) {
       cible = { coords: lieu.coords, demande: Date.now() }
     }
+  }
+
+  /** The same for a theme's item: the year of its life, the place of its birth. */
+  function montrerSavoir(id: string, toujoursDeplacer: boolean) {
+    if (!themeCourant) return
+    const item = itemsParTheme.get(themeCourant.id)?.get(id)
+    if (!item) return
+    const invisible = presenceItem(item, annee, FIN) === undefined
+    if (invisible) annee = Math.min(FIN, Math.max(DEBUT, anneeSurLaCarte(item, FIN)))
+    const coords = coordsDe(item)
+    if (coords && (invisible || toujoursDeplacer)) cible = { coords, demande: Date.now() }
   }
 
   // Address changes (back button, shared link) open the matching fiche.
@@ -266,7 +441,7 @@
       garderPays = false
       onglet = nouvel
       const adresse = lireAdresse(location.hash)
-      vueChoisie = adresse.vue ?? 'carte'
+      vueChoisie = vueDe(adresse)
       idOuvert = adresse.fiche ?? ''
       if (idOuvert && vue === 'frise') {
         // Tapped on the timeline: it is already in view, the timeline stays still.
@@ -279,7 +454,7 @@
   })
 
   // A fiche in the address at startup (shared link, reload).
-  if (depart.fiche && depart.vue === 'frise') focusFrise = { id: depart.fiche, demande: 0 }
+  if (depart.fiche && vueDe(depart) === 'frise') focusFrise = { id: depart.fiche, demande: 0 }
   else if (depart.fiche) montrer(depart.fiche, false)
 
   /** A fiche opened by a tap on the timeline (it needs no moving). */
@@ -311,16 +486,29 @@
     location.hash = ecrireAdresse({ onglet, vue: v, fiche: idOuvert || undefined })
   }
 
-  /** "Voir sur la carte" from a period or an event: its year, its place. */
+  /**
+   * "Voir sur la carte" from a period, an event or a theme's item: its year,
+   * its place. A theme tab shows it on its own map, the others on History's.
+   */
   function voirSurLaCarte(lieu: VueCarte) {
     annee = Math.min(FIN, Math.max(DEBUT, lieu.annee))
     if (lieu.zone || lieu.coords)
       cible = { coords: lieu.coords, zone: lieu.zone, demande: Date.now() }
-    location.hash = ecrireAdresse({ onglet: 'histoire', fiche: idOuvert || undefined })
+    location.hash = ecrireAdresse({
+      onglet: themeCourant ? onglet : 'histoire',
+      vue: 'carte',
+      fiche: idOuvert || undefined,
+    })
   }
 
+  /** "Voir sur la frise": the theme's timeline for its items, the world's for the rest. */
   function voirSurLaFrise(id: string) {
-    location.hash = ecrireAdresse({ onglet: 'histoire', vue: 'frise', fiche: id })
+    const duTheme = themeCourant && itemsParTheme.get(themeCourant.id)?.has(id)
+    location.hash = ecrireAdresse({
+      onglet: duTheme ? onglet : 'histoire',
+      vue: 'frise',
+      fiche: id,
+    })
   }
 
   // --- Country fiche: the timeline of the country under a tap ---------------
@@ -343,7 +531,7 @@
 
   /** The country shown: tapped on the map, or opened as a notion (from a link). */
   const paysAffiche = $derived.by(() => {
-    if (ficheOuverte) return undefined
+    if (ficheOuverte || savoirOuvert) return undefined
     // A period of the timeline (France since 1792…) opens as a period.
     if (notionOuverte && periodeParId.has(notionOuverte.id)) return undefined
     if (notionOuverte?.wikidata) return paysParWikidata.get(notionOuverte.wikidata)
@@ -425,7 +613,11 @@
 
 <div
   class="app"
-  class:avec-panneau={!!ficheOuverte || !!notionOuverte || !!paysAffiche || !!territoire}
+  class:avec-panneau={!!ficheOuverte ||
+    !!savoirOuvert ||
+    !!notionOuverte ||
+    !!paysAffiche ||
+    !!territoire}
 >
   <Carte
     {frontieres}
@@ -446,10 +638,29 @@
 
   <h1 class="visuellement-cache">Encyclopédie</h1>
   <Menu {onglet} enLigne={connexion.enLigne} {horsLigne} {miseAJour} onchoisir={choisirOnglet}>
-    {#if onglet === 'histoire'}<BasculeVue {vue} onchoisir={choisirVue} />{/if}
+    {#if vues.length > 1}<BasculeVue {vue} onchoisir={choisirVue} />{/if}
   </Menu>
 
-  {#if vue === 'frise'}
+  {#if vue === 'frise' && ongletDe(onglet).theme}
+    {#if themeCourant && friseTheme}
+      {#key onglet}
+        <Frise
+          donnees={friseTheme}
+          bind:annee
+          marques={marquesTheme}
+          selection={idOuvert || undefined}
+          focus={focusFrise}
+          etendue={themeCourant.etendue}
+          etendueTelephone={[1450, FIN]}
+          titre="Frise : {themeCourant.nom}"
+          importantsDabord
+          onouvrir={(id) => ouvrirFiche(id, true)}
+        />
+      {/key}
+    {:else}
+      <p class="erreur">Chargement de la frise…</p>
+    {/if}
+  {:else if vue === 'frise'}
     {#if frise}
       <Frise
         donnees={frise}
@@ -480,8 +691,22 @@
       {depot}
       {graphe}
       {frise}
+      savoir={trouverSavoir(ficheOuverte.id)}
       annee={anneeAffichee}
       onouvrir={(id) => ouvrirFiche(id)}
+      onfermer={fermerFiche}
+    />
+  {:else if savoirOuvert}
+    <PanneauSavoir
+      item={savoirOuvert.item}
+      theme={savoirOuvert.theme}
+      {graphe}
+      {vue}
+      histoire={histoireSavoir}
+      resume={resumes[savoirOuvert.theme.id]?.[savoirOuvert.item.id]}
+      onouvrir={(id) => ouvrirFiche(id)}
+      onvoircarte={voirSurLaCarte}
+      onvoirfrise={voirSurLaFrise}
       onfermer={fermerFiche}
     />
   {:else if paysAffiche}
@@ -507,7 +732,7 @@
       {graphe}
       fiches={depot.fiches}
       annee={anneeAffichee}
-      {vue}
+      vue={ongletDe(onglet).theme ? 'carte' : vue}
       onouvrir={(id) => ouvrirFiche(id)}
       onvoircarte={voirSurLaCarte}
       onvoirfrise={voirSurLaFrise}

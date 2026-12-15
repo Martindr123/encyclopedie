@@ -44,7 +44,8 @@ export interface CapitalePeriode {
   fin?: number
 }
 
-export type TypePeriode = 'etat' | 'civilisation' | 'periode'
+/** 'personne', 'mouvement' and 'oeuvre': the bars of a theme's timeline (themes/modele.ts). */
+export type TypePeriode = 'etat' | 'civilisation' | 'periode' | 'personne' | 'mouvement' | 'oeuvre'
 
 export interface PeriodeMonde {
   id: string
@@ -116,6 +117,9 @@ export const LIBELLES_PERIODES: Record<TypePeriode, string> = {
   etat: 'État',
   civilisation: 'Civilisation',
   periode: 'Période',
+  personne: 'Personne',
+  mouvement: 'Courant',
+  oeuvre: 'Œuvre',
 }
 
 /** Where a point lies: the lane of its region, or undefined (in the ocean…). */

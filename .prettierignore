@@ -10,3 +10,5 @@ donnees/territoires/A-VERIFIER.md
 donnees/monde/
 donnees/frise/frise.json
 donnees/frise/A-VERIFIER.md
+donnees/themes/*/*.json
+donnees/themes/*/A-VERIFIER.md

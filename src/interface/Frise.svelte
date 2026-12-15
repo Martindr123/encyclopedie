@@ -31,9 +31,31 @@
     /** Changes to bring a period or an event into view. */
     focus?: { id: string; demande: number }
     onouvrir: (id: string) => void
+    /** Years shown at first and by "Tout voir" (the whole timeline by default). */
+    etendue?: [number, number]
+    /** The same on a phone, where the whole span is too cramped to read. */
+    etendueTelephone?: [number, number]
+    /** Its name for screen readers. */
+    titre?: string
+    /**
+     * "Pendant ce temps-là…": the most important first (a theme's great authors),
+     * rather than the most detailed (the world's dynasties).
+     */
+    importantsDabord?: boolean
   }
 
-  let { donnees, annee = $bindable(), marques, selection, focus, onouvrir }: Props = $props()
+  let {
+    donnees,
+    annee = $bindable(),
+    marques,
+    selection,
+    focus,
+    onouvrir,
+    etendue,
+    etendueTelephone,
+    titre = 'Frise du monde',
+    importantsDabord = false,
+  }: Props = $props()
 
   // --- Geometry -------------------------------------------------------------
 
@@ -45,7 +67,14 @@
   const PORTEE_MIN = 0.0035 // narrowest window: a few years around 1900
 
   let largeur = $state(800)
-  let fenetre = $state({ debut: 0, fin: 1 })
+  /** The window shown at first: the whole timeline, or the theme's years. */
+  const depart = () => {
+    const annees = (telephone && etendueTelephone) || etendue
+    return annees
+      ? { debut: Math.max(0, position(annees[0]) - 0.012), fin: position(annees[1]) }
+      : { debut: 0, fin: 1 }
+  }
+  let fenetre = $state(depart())
   const portee = $derived(fenetre.fin - fenetre.debut)
   const ppu = $derived(largeur / portee) // pixels per unit of position
   const niveau = $derived(niveauPour(ppu))
@@ -211,7 +240,9 @@
     regions
       .map((r) => {
         const visibles = periodesVisibles(parRegion.get(r.id) ?? [], Math.max(niveau, 2) as 2 | 3)
-        return { region: r, periodes: periodesA(visibles, annee).slice(0, 2) }
+        const alors = periodesA(visibles, annee)
+        if (importantsDabord) alors.sort((a, b) => a.niveau - b.niveau || a.debut - b.debut)
+        return { region: r, periodes: alors.slice(0, 2) }
       })
       .filter((p) => p.periodes.length),
   )
@@ -464,7 +495,7 @@
     `${p.nom}, ${p.approx ? 'vers ' : ''}${formaterAnnee(p.debut)} – ${p.fin === null ? "aujourd'hui" : formaterAnnee(p.fin)}`
 </script>
 
-<section class="frise" aria-label="Frise du monde">
+<section class="frise" aria-label={titre}>
   <div class="entete" aria-hidden="true">
     <div class="eres">
       {#each eres as e (e.nom)}
@@ -605,7 +636,7 @@
       <span class="ere-annee">{affichage.ere}</span>
     </div>
     <div class="pendant">
-      <span class="titre-pendant">Pendant ce temps-là…</span>
+      {#if pendant.length}<span class="titre-pendant">Pendant ce temps-là…</span>{/if}
       <ul>
         {#each pendant as p (p.region.id)}
           {#each p.periodes as q (q.id)}
@@ -638,9 +669,7 @@
       >
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
       </button>
-      <button type="button" class="tout" onclick={() => animer({ debut: 0, fin: 1 })}>
-        Tout voir
-      </button>
+      <button type="button" class="tout" onclick={() => animer(depart())}> Tout voir </button>
     </div>
   </footer>
 </section>
@@ -873,13 +902,20 @@
   .barre.mineure {
     background: color-mix(in srgb, var(--couleur) 15%, var(--fond-frise));
   }
-  /* Periods that are not states (the slave trade, the Silk Road…): hatched. */
-  .barre.periode {
+  /* Periods that are not states (the slave trade, the Silk Road…) and the
+     movements of a theme: hatched. */
+  .barre.periode,
+  .barre.mouvement {
     background: repeating-linear-gradient(
       -45deg,
       color-mix(in srgb, var(--couleur) 22%, var(--fond-frise)) 0 6px,
       color-mix(in srgb, var(--couleur) 10%, var(--fond-frise)) 6px 10px
     );
+  }
+  /* A long work of a theme (the Bible, the Upanishads): a dotted outline. */
+  .barre.oeuvre {
+    border-style: dotted;
+    border-width: 1.5px;
   }
   /* Approximate dates: the ends fade out. */
   .barre.approx {

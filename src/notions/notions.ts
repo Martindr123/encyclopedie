@@ -21,6 +21,7 @@ import { formaterPeriode } from '../fiches/periode'
 import { formaterAnnee } from '../temps/dates'
 import type { DonneesMonde } from '../monde/monde'
 import type { DonneesTerritoires } from '../territoires/territoires'
+import { notionsDuTheme, type DonneesTheme } from '../themes/modele'
 import type { Relation, TypeRelation } from './relations'
 
 export interface Notion {
@@ -58,8 +59,9 @@ export function slug(texte: string): string {
 const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
 /**
- * The reference notions: the periods and events of the world timeline, every
- * state known by the territories script, and today's countries. Timeline ids
+ * The reference notions: the periods and events of the world timeline, the
+ * people, works and movements of the theme tabs, every state known by the
+ * territories script, and today's countries. Timeline ids
  * are written by hand; the others are made from French names, and when two
  * states share a name, the later ones get their Wikidata id appended
  * ("royaume-d-italie-q172579"). A state that is also a period of the timeline
@@ -69,6 +71,7 @@ export function notionsDeReference(
   territoires: DonneesTerritoires | undefined,
   monde: DonneesMonde | undefined,
   frise?: DonneesFrise,
+  themes: DonneesTheme[] = [],
 ): Notion[] {
   const notions: Notion[] = []
   const pris = new Set<string>()
@@ -107,6 +110,28 @@ export function notionsDeReference(
       relations: [],
     })
     pris.add(e.id)
+  }
+
+  // The themes' items. One that two tabs share (Pascal, the Enlightenment) is one
+  // notion, with the links of both; one the world timeline already has (the
+  // council of Nicaea) keeps the timeline's notion, enriched with its links.
+  const parId = new Map(notions.map((n) => [n.id, n]))
+  for (const theme of themes) {
+    for (const n of notionsDuTheme(theme)) {
+      const deja = parId.get(n.id)
+      if (deja) {
+        for (const r of n.relations) {
+          if (!deja.relations.some((q) => q.type === r.type && q.vers === r.vers)) {
+            deja.relations.push(r)
+          }
+        }
+        continue
+      }
+      notions.push(n)
+      parId.set(n.id, n)
+      pris.add(n.id)
+      if (n.wikidata && !parQ.has(n.wikidata)) parQ.set(n.wikidata, n)
+    }
   }
 
   function ajouter(q: string, nom: string, debut?: number, fin?: number) {
