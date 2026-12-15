@@ -5,6 +5,8 @@ import { join, relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { indexer, lireDossier } from './src/fiches/dossier'
+import { construireCatalogue } from './src/notions/catalogue'
+import { ONGLETS_THEMES } from './src/onglets/onglets'
 
 // Map data lives in donnees/ and fiche images in contenu/medias/ (outside src/ and
 // public/, as the project brief asks). This small plugin serves them in dev and
@@ -85,6 +87,40 @@ function indexFiches(): Plugin {
   }
 }
 
+// catalogue.json: every notion of the app, for other tools (the
+// encyclopedie-mcp server finds ids in it). See src/notions/catalogue.ts.
+function catalogue(): Plugin {
+  const lire = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8'))
+  const construire = () => {
+    const fichiers = Object.fromEntries(
+      readdirSync('contenu')
+        .filter((nom) => nom.endsWith('.md'))
+        .map((nom) => [`/contenu/${nom}`, readFileSync(join('contenu', nom), 'utf8')]),
+    )
+    return JSON.stringify(
+      construireCatalogue({
+        territoires: lire('donnees/territoires/territoires.json'),
+        monde: lire('donnees/monde/pays.json'),
+        frise: lire('donnees/frise/frise.json'),
+        themes: ONGLETS_THEMES.map((id) => lire(`donnees/themes/${id}/${id}.json`)),
+        fiches: lireDossier(fichiers).fiches.map(indexer),
+      }),
+    )
+  }
+  return {
+    name: 'catalogue',
+    configureServer(serveur) {
+      serveur.middlewares.use('/catalogue.json', (_, reponse) => {
+        reponse.setHeader('Content-Type', 'application/json')
+        reponse.end(construire())
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'catalogue.json', source: construire() })
+    },
+  }
+}
+
 // Borders of history (about 6 MB) are not part of the first download: the app
 // starts offline with its light shell, then stores the borders one file at a
 // time in the background (src/lib/horsLigne.svelte.ts). Their cache is named
@@ -112,6 +148,7 @@ export default defineConfig(({ command, isPreview }) => ({
     svelte(),
     servirDonnees(),
     indexFiches(),
+    catalogue(),
     VitePWA({
       // A new version is downloaded in the background, then applied by
       // src/lib/miseAJour.svelte.ts: at launch, or from the ☰ menu. Never a
@@ -141,7 +178,8 @@ export default defineConfig(({ command, isPreview }) => ({
         // The app's shell is cached at install time (about 4 MB), so it starts
         // offline. A small first download finishes before iOS pauses the app.
         globPatterns: ['**/*.{js,mjs,css,html,svg,png,jpg,jpeg,webp,ico,webmanifest,json,geojson}'],
-        globIgnores: ['donnees/frontieres/*.geojson'],
+        // catalogue.json is for other tools, not the app.
+        globIgnores: ['donnees/frontieres/*.geojson', 'catalogue.json'],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         // The first install takes control of the open page at once, so the
         // background download of the borders goes through the cache.
