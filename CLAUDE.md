@@ -60,7 +60,7 @@ Les liens typés s'écrivent dans l'en-tête des fiches (ajouter ou retirer un l
 
 Une cible peut être un `id` de fiche, `[[id]]` (Obsidian) ou un identifiant Wikidata (`Q142`). Chaque lien s'affiche dans les deux sens ; une cible absente apparaît « à créer ». La table des types est dans `src/notions/relations.ts` : on y ajoute un type sans rien casser.
 
-La **fiche d'un pays** est une frise verticale (le plus récent en haut) : les États qui ont tenu sa capitale actuelle sur les cartes (`donnees/monde/lignees.json`), chacun avec sa capitale, son résumé Wikipédia replié et mes fiches de la période.
+La **fiche d'un pays** est une frise verticale (le plus récent en haut) : les États qui ont tenu sa capitale actuelle sur les cartes (`donnees/monde/lignees.json`), chacun avec sa capitale, son résumé Wikipédia replié et mes fiches de la période. Quand le territoire dépendait d'un autre État, la frise ne montre pas cet État (la France pour la Tunisie de 1950) mais le territoire tel qu'il était alors (le protectorat français de Tunisie), avec son histoire : ces périodes sont écrites à la main dans `donnees/monde/periodes.yaml`.
 
 ## Modèle de données : la fiche
 

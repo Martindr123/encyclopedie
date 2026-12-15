@@ -2,7 +2,13 @@
   import type { Feature, FeatureCollection } from 'geojson'
   import { pres } from './carte/geometrie'
   import PanneauPays from './interface/PanneauPays.svelte'
-  import { construireFrise, type Lignees } from './pays/frise'
+  import {
+    avecPeriodesEcrites,
+    construireFrise,
+    marquerDependances,
+    type DonneesPeriodes,
+    type Lignees,
+  } from './pays/frise'
   import { DEBUT_MONDE_ACTUEL } from './frontieres/histoire'
   import Carte from './carte/Carte.svelte'
   import { chargerGeoJSON } from './carte/geojson'
@@ -167,6 +173,12 @@
     .then((r) => r.json())
     .then((d: Lignees) => (lignees = d))
     .catch(() => console.warn('Lignées des pays indisponibles'))
+  // Colonies, protectorates, mandates… written by hand (donnees/monde/periodes.yaml).
+  let periodesEcrites: DonneesPeriodes | undefined = $state()
+  fetch(`${import.meta.env.BASE_URL}donnees/monde/periodes.json`)
+    .then((r) => r.json())
+    .then((d: DonneesPeriodes) => (periodesEcrites = d))
+    .catch(() => console.warn('Périodes écrites des pays indisponibles'))
 
   // Capitals quiz (Geography tab).
   const jeu = creerJeu(() => monde?.pays ?? [])
@@ -537,11 +549,15 @@
     if (notionOuverte?.wikidata) return paysParWikidata.get(notionOuverte.wikidata)
     return isoOuvert ? paysParIso.get(isoOuvert) : undefined
   })
-  const friseDuPays = $derived(
-    paysAffiche && lignees
-      ? construireFrise(lignees[paysAffiche.iso] ?? [], territoires, paysAffiche)
-      : [],
-  )
+  const friseDuPays = $derived.by(() => {
+    if (!paysAffiche || !lignees) return []
+    const forme = formesPays.find((f) => f.properties?.iso === paysAffiche.iso)
+    const frise = avecPeriodesEcrites(
+      construireFrise(lignees[paysAffiche.iso] ?? [], territoires, paysAffiche),
+      periodesEcrites?.pays[paysAffiche.iso],
+    )
+    return forme ? marquerDependances(frise, (c) => !!pres(c, [forme])) : frise
+  })
   // My fiches in this country: placed inside it, or hung on one of its states.
   const fichesDuPays = $derived.by(() => {
     if (!paysAffiche) return []

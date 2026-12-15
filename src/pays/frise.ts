@@ -2,12 +2,19 @@
 // oldest border map to today. The lineage comes from scripts/preparer-monde.mjs
 // (which territory of each map contains the capital); here each period is
 // matched with its Wikidata state (dates, capitals, Wikipedia summary).
+//
+// The maps often draw a colony in the colours of its ruling state (Tunisia in
+// 1945 is "France"). The periods written by hand in donnees/monde/periodes.yaml
+// (the protectorate, the colony, the mandate…) replace the maps during their
+// years, under their own name and with their own summary.
 
 import { DEBUT_MONDE_ACTUEL } from '../frontieres/histoire'
 import type { Pays } from '../monde/monde'
 import {
+  capitaleA,
   entitePour,
   nomFrancais,
+  type Capitale,
   type DonneesTerritoires,
   type Entite,
 } from '../territoires/territoires'
@@ -29,6 +36,32 @@ export interface PeriodeFrise {
   cle: string | null
   entite?: Entite & { id: string }
   titre: string
+  /** What the territory was then (written by hand): "Protectorat français". */
+  statut?: string
+  /** The state it depended on (written by hand): "France". */
+  puissance?: string
+  /**
+   * The state's capital lay outside the country: the territory was ruled from
+   * elsewhere (set by marquerDependances, for periods not written by hand).
+   */
+  gouverneDepuis?: string
+}
+
+/** A period written by hand, as prepared by scripts/preparer-periodes.mjs. */
+export interface PeriodeEcrite {
+  nom: string
+  debut: number
+  fin: number
+  statut: string
+  puissance?: string
+  wikidata?: string
+  article?: string
+  resume?: string
+  capitales: Capitale[]
+}
+
+export interface DonneesPeriodes {
+  pays: Record<string, PeriodeEcrite[]>
 }
 
 const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
@@ -112,6 +145,101 @@ export function construireFrise(
     })
   }
   return periodes
+}
+
+/** Same state on the maps: same Wikidata entity, or same name when none. */
+const identite = (p: PeriodeFrise) => p.entite?.id ?? p.cle
+
+/**
+ * Puts the periods written by hand into a country's timeline. During each of
+ * them, what the maps drew is replaced. The maps' snapshots lag behind
+ * history, so just after it, what they go on drawing of the ruling state is
+ * dropped, and so is anything drawn before today's country when that country
+ * was born as the written period ended (its independence). Today's country
+ * always stays.
+ */
+export function avecPeriodesEcrites(
+  frise: PeriodeFrise[],
+  ecrites: PeriodeEcrite[] | undefined,
+): PeriodeFrise[] {
+  let liste = frise
+  for (const e of ecrites ?? []) {
+    const avant: PeriodeFrise[] = []
+    const apres: PeriodeFrise[] = []
+    // What the maps drew during the written period.
+    const remplaces = new Set<string | null>()
+    for (const p of liste) {
+      const fin = p.fin ?? Infinity
+      // Two written periods share the year one ends and the next begins.
+      if (fin < e.debut || (p.statut && fin === e.debut)) avant.push(p)
+      else if (p.debut > e.fin) apres.push(p)
+      else {
+        if (!p.statut) remplaces.add(identite(p))
+        if (p.debut < e.debut) avant.push({ ...p, fin: e.debut - 1 })
+        if (p.fin === null) apres.push({ ...p, debut: Math.max(p.debut, e.fin) })
+        else if (fin > e.fin) apres.push({ ...p, debut: e.fin + 1 })
+      }
+    }
+
+    // A scrap of a year or two left before it is a map lagging too: the
+    // period before stretches to meet the written one.
+    const juste = avant.at(-1)
+    if (juste && juste.fin === e.debut - 1 && juste.fin - juste.debut < 2 && avant.length > 1) {
+      avant.pop()
+      avant[avant.length - 1] = { ...avant.at(-1)!, fin: e.debut - 1 }
+    }
+
+    const actuel = apres.at(-1)?.fin === null ? apres.at(-1) : undefined
+    const neALaFin = actuel?.entite?.debut !== undefined && actuel.entite.debut <= e.fin + 2
+    while (
+      apres[0] &&
+      apres[0] !== actuel &&
+      !apres[0].statut &&
+      (neALaFin || remplaces.has(identite(apres[0])))
+    ) {
+      apres.shift()
+    }
+    // No gap: what follows starts the year the written period ends (the year of
+    // an independence is shared by the colony and the new state).
+    const suivante = apres[0]
+    if (suivante && suivante.debut > e.fin + 1) apres[0] = { ...suivante, debut: e.fin }
+    if (suivante && suivante.debut < e.fin) apres[0] = { ...suivante, debut: e.fin }
+
+    const ecrite: PeriodeFrise = {
+      debut: e.debut,
+      fin: e.fin,
+      cle: null,
+      titre: e.nom,
+      statut: e.statut,
+      puissance: e.puissance,
+      entite: e.wikidata
+        ? {
+            id: e.wikidata,
+            nom: e.nom,
+            article: e.article,
+            resume: e.resume,
+            capitales: e.capitales,
+          }
+        : undefined,
+    }
+    liste = [...avant, ecrite, ...apres]
+  }
+  return liste
+}
+
+/**
+ * Marks the periods ruled from a capital outside the country (the Ottoman
+ * Empire in Bulgaria, Austria in Bohemia…), unless written by hand.
+ */
+export function marquerDependances(
+  frise: PeriodeFrise[],
+  dansLePays: (coords: [number, number]) => boolean,
+): PeriodeFrise[] {
+  return frise.map((p) => {
+    if (p.statut || !p.entite || p.fin === null) return p
+    const capitale = capitaleA(p.entite, p.fin)
+    return capitale && !dansLePays(capitale.coords) ? { ...p, gouverneDepuis: capitale.nom } : p
+  })
 }
 
 /** The period of the timeline that includes a year. */

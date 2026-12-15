@@ -89,7 +89,9 @@
   cle={pays.iso}
   {onfermer}
 >
-  {#if ici && ici.id !== active?.entite?.id}
+  <!-- What the map draws there, unless the timeline knows better (a colony the
+       map draws in the colours of its ruling state). -->
+  {#if ici && ici.id !== active?.entite?.id && !active?.statut}
     <p class="ici">
       En {formaterAnnee(annee)}, ici :
       {#if notionIci}
@@ -110,6 +112,8 @@
       {@const notion = notionDe(p.entite?.id)}
       {@const essentiel = periodeMonde(p.entite?.id)?.essentiel}
       {@const dedans = fichesDe(p)}
+      {@const paragraphes = p.entite?.resume?.split('\n\n') ?? []}
+      {@const suite = p.statut ? paragraphes.slice(1) : paragraphes}
       <li class="periode" class:active={p === active} class:vide={!p.entite && !p.cle}>
         <span class="jalon" aria-hidden="true"></span>
         <p class="dates">{bornes(p)}</p>
@@ -122,7 +126,17 @@
             {p.titre}
           {/if}
         </h4>
-        {#if capitale}<p class="capitale">Capitale : {capitale.nom}</p>{/if}
+        {#if p.statut}
+          <p class="statut">{p.statut}</p>
+        {:else if p.gouverneDepuis}
+          <p class="statut">Territoire gouverné depuis {p.gouverneDepuis}, hors du pays actuel</p>
+        {/if}
+        {#if capitale && !p.gouverneDepuis}<p class="capitale">Capitale : {capitale.nom}</p>{/if}
+        {#if p.statut && paragraphes.length}
+          <!-- A period written by hand: its article tells this territory's own
+               history then, so its first paragraph is shown open. -->
+          <p class="raconte">{paragraphes[0]}</p>
+        {/if}
         {#if essentiel?.length}
           <ul class="essentiel">
             {#each essentiel as phrase, i (i)}<li>{phrase}</li>{/each}
@@ -146,8 +160,14 @@
         <div class="actions">
           {#if p.entite?.resume}
             <details>
-              <summary>Résumé Wikipédia</summary>
-              {#each p.entite.resume.split('\n\n') as paragraphe, i (i)}<p>{paragraphe}</p>{/each}
+              <summary>
+                {!suite.length
+                  ? 'Source'
+                  : p.statut
+                    ? 'Suite du résumé Wikipédia'
+                    : 'Résumé Wikipédia'}
+              </summary>
+              {#each suite as paragraphe, i (i)}<p>{paragraphe}</p>{/each}
               {#if p.entite.article}
                 <p class="source">
                   Wikipédia,
@@ -192,7 +212,11 @@
   <section class="sources">
     <h3>Sources</h3>
     <p>
-      Frise : les États qui ont tenu la capitale actuelle sur les cartes de
+      Frise : les colonies, protectorats, mandats et républiques soviétiques sont écrits pour l'app,
+      avec leurs dates et leur article de
+      <a href="https://fr.wikipedia.org/" target="_blank" rel="noreferrer">Wikipédia</a>
+      (CC BY-SA 4.0) ; les autres périodes sont les États qui ont tenu la capitale actuelle sur les cartes
+      de
       <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noreferrer">
         historical-basemaps
       </a>
@@ -239,6 +263,17 @@
   .lien-ici:hover,
   .titre-etat:hover {
     color: var(--accent);
+  }
+  .statut {
+    margin: 0.1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+  .raconte {
+    margin: 0.45rem 0 0;
+    font-family: var(--police-titre);
+    font-size: 0.98rem;
+    line-height: 1.5;
   }
   .essentiel {
     margin: 0.4rem 0 0;

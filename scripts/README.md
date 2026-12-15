@@ -86,6 +86,23 @@ Il écrit `<onglet>.json` (lu par l'app au démarrage), `resumes.json` (chargé 
 
 **Ajouter un écrivain ou un penseur** : une entrée dans le fichier de son couloir, puis `npm run themes`. Si l'article Wikipédia porte un autre nom, l'indiquer dans `wikipedia:`.
 
+## `preparer-periodes.mjs` : colonies, protectorats et mandats dans la frise des pays
+
+```bash
+npm run periodes
+```
+
+Les cartes de historical-basemaps dessinent souvent une colonie aux couleurs de sa métropole : Tunis est « France » sur la carte de 1945. La frise de la Tunisie montrait donc la France et son résumé. `donnees/monde/periodes.yaml`, écrit à la main, donne pour chaque pays les périodes où son territoire dépendait d'un autre État, sous leur vrai nom et à leurs vraies dates : régences ottomanes, colonies, protectorats, mandats, vice-royautés espagnoles, républiques soviétiques. Le script :
+
+1. vérifie le fichier (pays connus, dates, périodes dans l'ordre) ;
+2. trouve l'entité Wikidata de l'article de Wikipédia de chaque période (`wikipedia: false` quand aucun article ne la traite) ;
+3. récupère ses capitales (Wikidata) et l'introduction de l'article (Wikipédia) ;
+4. écrit `donnees/monde/periodes.json` et `donnees/monde/A-VERIFIER-PERIODES.md`, où sont listées les dates qui diffèrent de Wikidata. Beaucoup d'écarts sont normaux : la vice-royauté du Pérou dure jusqu'en 1824, mais l'Argentine la quitte en 1776.
+
+Dans l'app (`src/pays/frise.ts`), ces périodes remplacent ce que dessinent les cartes pendant leurs années ; ce que les cartes continuent de dessiner juste après (leurs instantanés ont du retard sur l'histoire) disparaît, et le pays actuel commence à l'indépendance. Les autres périodes gouvernées depuis une capitale hors du pays (l'Empire ottoman en Bulgarie…) sont signalées comme telles.
+
+**Ajouter une période** : une entrée dans `periodes.yaml`, sous le code du pays (celui de `pays.json`), puis `npm run periodes`.
+
 ## `preparer-monde.mjs` : pays et capitales d'aujourd'hui
 
 ```bash
@@ -98,7 +115,7 @@ Il écrit aussi `donnees/monde/lignees.json`, la base de la frise de chaque pays
 
 **Corriger un nom, une capitale ou un continent** : les tables en tête du script (`NOMS`, `CAPITALES_CHOISIES`, `NOMS_DE_CAPITALES`, `CONTINENTS_CHOISIS`…), puis relancer.
 
-**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`, puis `npm run frise`. `npm run themes` ne dépend d'aucun autre.
+**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`, puis `npm run frise`. `npm run themes` et `npm run periodes` ne dépendent d'aucun autre.
 
 ## `generer-icones.sh` : icônes de l'app
 

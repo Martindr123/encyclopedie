@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { Pays } from '../monde/monde'
 import type { DonneesTerritoires } from '../territoires/territoires'
-import { construireFrise, periodeA } from './frise'
+import {
+  avecPeriodesEcrites,
+  construireFrise,
+  marquerDependances,
+  periodeA,
+  type PeriodeFrise,
+} from './frise'
 
 const territoires = {
   sources: {},
@@ -81,5 +87,70 @@ describe('frise d’un pays', () => {
       [1945, 2012, 'USA'],
       [2013, null, 'Pays'],
     ])
+  })
+})
+
+describe('périodes écrites à la main (colonies, protectorats…)', () => {
+  // Tunisia as the maps draw it: "France" from 1945 to 1959.
+  const cartes: PeriodeFrise[] = [
+    { debut: 1530, fin: 1870, cle: 'Ottoman Empire', titre: 'Empire ottoman' },
+    { debut: 1871, fin: 1899, cle: 'Ottoman Empire', titre: 'Empire ottoman' },
+    { debut: 1900, fin: 1944, cle: 'Tunisia', titre: 'Tunisie' },
+    { debut: 1945, fin: 1959, cle: 'France', titre: 'France' },
+    { debut: 1960, fin: null, cle: null, titre: 'Tunisie' },
+  ]
+  const protectorat = {
+    nom: 'Protectorat français de Tunisie',
+    debut: 1881,
+    fin: 1956,
+    statut: 'Protectorat français',
+    puissance: 'France',
+    wikidata: 'Q2017684',
+    resume: 'Le protectorat…',
+    capitales: [{ nom: 'Tunis', coords: [10.18, 36.8] as [number, number] }],
+  }
+  const frise = avecPeriodesEcrites(cartes, [protectorat])
+
+  it('remplace ce que dessinent les cartes, à ses vraies dates', () => {
+    expect(frise.map((p) => [p.titre, p.debut, p.fin])).toEqual([
+      ['Empire ottoman', 1530, 1870],
+      ['Empire ottoman', 1871, 1880],
+      ['Protectorat français de Tunisie', 1881, 1956],
+      ['Tunisie', 1956, null],
+    ])
+    expect(frise[2]).toMatchObject({ statut: 'Protectorat français', puissance: 'France' })
+    expect(frise[2].entite?.resume).toBe('Le protectorat…')
+    expect(periodeA(frise, 1950)?.titre).toBe('Protectorat français de Tunisie')
+  })
+
+  it('garde le pays actuel même quand la période écrite finit à sa naissance', () => {
+    const urss = avecPeriodesEcrites(
+      [
+        { debut: 1938, fin: 1990, cle: 'USSR', titre: 'URSS' },
+        { debut: 1991, fin: null, cle: null, titre: 'Kazakhstan' },
+      ],
+      [{ ...protectorat, nom: 'RSS kazakhe', debut: 1936, fin: 1991 }],
+    )
+    expect(urss.map((p) => [p.titre, p.debut, p.fin])).toEqual([
+      ['RSS kazakhe', 1936, 1991],
+      ['Kazakhstan', 1991, null],
+    ])
+  })
+
+  it('signale un État gouverné depuis une capitale hors du pays', () => {
+    const ottomans: PeriodeFrise = {
+      debut: 1400,
+      fin: 1877,
+      cle: 'Ottoman Empire',
+      titre: 'Empire ottoman',
+      entite: {
+        id: 'Q12560',
+        nom: 'Empire ottoman',
+        capitales: [{ nom: 'Constantinople', coords: [28.97, 41.01] }],
+      },
+    }
+    const [p] = marquerDependances([ottomans], ([x]) => x < 28)
+    expect(p.gouverneDepuis).toBe('Constantinople')
+    expect(marquerDependances([ottomans], () => true)[0].gouverneDepuis).toBeUndefined()
   })
 })
