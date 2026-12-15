@@ -55,6 +55,11 @@ export interface Fiche {
   debut?: number
   fin?: number
   approx: boolean
+  /**
+   * The day I lived it: a trip ("2026-12-15", or "2026-12-15/2026-12-22"), a
+   * visit, a film seen. Not the notion's own dates (debut, fin).
+   */
+  date?: string
   lieux: Lieu[]
   themes: string[]
   regions: string[]
@@ -84,6 +89,12 @@ export type FicheIndex = Omit<Fiche, 'corps'> & {
 /** French labels of the usual themes; other themes are shown capitalised. */
 const LIBELLES_THEMES: Record<string, string> = {
   art: 'Art',
+  peinture: 'Peinture',
+  sculpture: 'Sculpture',
+  architecture: 'Architecture',
+  musique: 'Musique',
+  cinema: 'Cinéma',
+  photographie: 'Photographie',
   litterature: 'Littérature',
   theologie: 'Théologie',
   philosophie: 'Philosophie',

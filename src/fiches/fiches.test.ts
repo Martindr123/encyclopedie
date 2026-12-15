@@ -149,3 +149,16 @@ describe('formaterPeriode', () => {
     expect(formaterPeriode({ approx: false })).toBeUndefined()
   })
 })
+
+describe('date vécue', () => {
+  it('lit et formate le jour d’un voyage', async () => {
+    const { lireFiche } = await import('./lecture')
+    const { formaterJour } = await import('./periode')
+    const texte =
+      '---\nid: v\ntitre: V\ntype: voyage\ndebut: 2026\ndate: 2026-12-15/2026-12-22\n---\n'
+    expect(lireFiche('v.md', texte).fiche?.date).toBe('2026-12-15/2026-12-22')
+    expect(formaterJour('2026-12-15')).toBe('15 décembre 2026')
+    expect(formaterJour('2026-12-15/2026-12-22')).toBe('du 15 au 22 décembre 2026')
+    expect(formaterJour('2026-12-28/2027-01-03')).toBe('du 28 décembre 2026 au 3 janvier 2027')
+  })
+})

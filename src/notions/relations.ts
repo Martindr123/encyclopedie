@@ -34,6 +34,12 @@ export const RELATIONS = {
     libelles: 'Succède à',
     inverse: 'Lui succède',
   },
+  // What I saw, visited or learnt during a trip of mine (a fiche of type voyage).
+  voyages: {
+    libelle: 'Voyage',
+    libelles: 'Voyages',
+    inverse: 'Vu pendant ce voyage',
+  },
 } as const
 
 export type TypeRelation = keyof typeof RELATIONS

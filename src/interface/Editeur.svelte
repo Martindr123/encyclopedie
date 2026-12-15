@@ -63,6 +63,11 @@
   const THEMES_USUELS = [
     'histoire',
     'art',
+    'peinture',
+    'sculpture',
+    'architecture',
+    'musique',
+    'cinema',
     'litterature',
     'philosophie',
     'theologie',
@@ -423,6 +428,20 @@
       </div>
       <label class="case">
         <input type="checkbox" bind:checked={brouillon.approx} /> Dates approximatives
+      </label>
+      <label class="champ vecu">
+        <span class="libelle">
+          {brouillon.type === 'voyage' ? 'Jour du voyage' : 'Vu ou visité le'}
+        </span>
+        <input
+          type="date"
+          value={brouillon.date?.split('/')[0] ?? ''}
+          onchange={(e) => {
+            const jour = e.currentTarget.value
+            const fin = brouillon.date?.split('/')[1]
+            brouillon.date = jour ? (fin && fin > jour ? `${jour}/${fin}` : jour) : undefined
+          }}
+        />
       </label>
 
       <fieldset>

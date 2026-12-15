@@ -6,7 +6,7 @@
   import { liensSortants } from '../fiches/liens'
   import { rendreMarkdown } from '../fiches/markdown'
   import { LIBELLES_TYPES, libelleTheme, type FicheIndex } from '../fiches/modele'
-  import { formaterPeriode } from '../fiches/periode'
+  import { formaterJour, formaterPeriode } from '../fiches/periode'
   import type { DonneesFrise } from '../frise/modele'
   import type { Graphe } from '../notions/notions'
   import type { DonneesTheme, ItemTheme } from '../themes/modele'
@@ -92,6 +92,11 @@
   {onfermer}
 >
   <header>
+    {#if fiche.date}
+      <p class="vecu">
+        {fiche.type === 'voyage' ? '' : 'Vu le '}{formaterJour(fiche.date)}
+      </p>
+    {/if}
     {#if fiche.lieux.length}
       <ul class="lieux">
         {#each fiche.lieux as lieu (lieu.nom)}
@@ -184,6 +189,11 @@
 </Panneau>
 
 <style>
+  .vecu {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
   .essentiel-app {
     margin-top: 1.3rem;
   }

@@ -20,6 +20,13 @@ function annee(valeur: unknown): number | undefined {
   return typeof valeur === 'number' && Number.isFinite(valeur) ? Math.round(valeur) : undefined
 }
 
+/** "2026-12-15" or "2026-12-15/2026-12-22" (YAML may give a Date). */
+function lireJour(valeur: unknown): string | undefined {
+  const texte = valeur instanceof Date ? valeur.toISOString().slice(0, 10) : valeur
+  if (typeof texte !== 'string') return undefined
+  return /^\d{4}-\d{2}-\d{2}(\/\d{4}-\d{2}-\d{2})?$/.test(texte.trim()) ? texte.trim() : undefined
+}
+
 export function lireFiche(nomFichier: string, texte: string): Lecture {
   const erreurs: string[] = []
   const morceaux = texte.match(ENTETE)
@@ -103,6 +110,7 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
       debut,
       fin,
       approx: entete.approx === true,
+      ...(lireJour(entete.date) && { date: lireJour(entete.date) }),
       lieux,
       themes: liste(entete.themes),
       regions: liste(entete.regions),

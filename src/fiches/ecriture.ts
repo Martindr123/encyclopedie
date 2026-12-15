@@ -17,6 +17,7 @@ const CLES_CONNUES = new Set<string>([
   'debut',
   'fin',
   'approx',
+  'date',
   'lieux',
   'themes',
   'regions',
@@ -60,6 +61,7 @@ export function ecrireFiche(f: Fiche, autres: Record<string, unknown> = {}): str
     debut: f.debut,
     fin: si(f.debut !== undefined || f.fin !== undefined, f.fin ?? f.debut),
     approx: si(f.approx, true),
+    date: f.date,
     lieux: si(
       f.lieux.length > 0,
       f.lieux.map((l) => (l.coords ? { nom: l.nom, coords: l.coords } : { nom: l.nom })),
