@@ -138,3 +138,92 @@ export const libelle = (entite) => entite?.labels?.fr?.value ?? entite?.labels?.
 
 export const urlArticle = (titre) =>
   `https://fr.wikipedia.org/wiki/${encodeURIComponent(titre.replaceAll(' ', '_'))}`
+
+// --- French Wikipedia articles ---------------------------------------------
+
+/** Title -> { wikidata, titre } (the article's real title, after redirects). */
+export async function entitesDesArticles(titres) {
+  const trouves = new Map()
+  for (const paquet of paquets([...new Set(titres)], 50)) {
+    const r = await wikidata({
+      action: 'wbgetentities',
+      sites: 'frwiki',
+      titles: paquet.join('|'),
+      props: 'sitelinks',
+      sitefilter: 'frwiki',
+      redirects: 'yes',
+    })
+    for (const e of Object.values(r.entities)) {
+      if (e.missing !== undefined || !e.sitelinks?.frwiki) continue
+      const titre = e.sitelinks.frwiki.title
+      // The answer gives the target of redirects: match it back to what was asked.
+      const demande = paquet.find((t) => t === titre) ?? null
+      trouves.set(demande ?? titre, { wikidata: e.id, titre })
+    }
+    // Redirected titles are not named in the answer: ask them one by one.
+    for (const t of paquet.filter((t) => !trouves.has(t))) {
+      const seul = await wikidata({
+        action: 'wbgetentities',
+        sites: 'frwiki',
+        titles: t,
+        props: 'sitelinks',
+        sitefilter: 'frwiki',
+        redirects: 'yes',
+        normalize: '1',
+      })
+      const e = Object.values(seul.entities)[0]
+      if (e && e.missing === undefined && e.sitelinks?.frwiki) {
+        trouves.set(t, { wikidata: e.id, titre: e.sitelinks.frwiki.title })
+      }
+    }
+  }
+  return trouves
+}
+
+/** Plain-text introduction, cleaned and shortened at the end of a paragraph. */
+function resume(texte, longueur) {
+  const paragraphes = texte
+    .replace(/\(\s*[;,]?\s*\)/g, '') // parentheses emptied by the plain-text export
+    .replace(/[ \t]+([,.])/g, '$1') // (French keeps its space before : and ;)
+    .replace(/[ \t]{2,}/g, ' ')
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+  const garde = [paragraphes[0]]
+  for (const p of paragraphes.slice(1)) {
+    if (garde.join('\n\n').length + p.length > longueur) break
+    garde.push(p)
+  }
+  return garde.join('\n\n')
+}
+
+/**
+ * Introductions of French Wikipedia articles, by title, cut at the end of a
+ * paragraph after `longueur` characters.
+ */
+export async function introductions(titres, longueur) {
+  const textes = new Map()
+  for (const paquet of paquets([...new Set(titres)], 20)) {
+    const r = await wikipedia({
+      action: 'query',
+      prop: 'extracts',
+      exintro: '1',
+      explaintext: '1',
+      exlimit: '20',
+      redirects: '1',
+      titles: paquet.join('|'),
+    })
+    // The answer may use another title (normalised or redirected): follow it back.
+    const vers = new Map()
+    for (const { from, to } of [...(r.query.normalized ?? []), ...(r.query.redirects ?? [])]) {
+      vers.set(from, to)
+    }
+    const parTitre = new Map(Object.values(r.query.pages).map((p) => [p.title, p.extract]))
+    for (const titre of paquet) {
+      let t = titre
+      while (vers.has(t)) t = vers.get(t)
+      if (parTitre.get(t)) textes.set(titre, resume(parTitre.get(t), longueur))
+    }
+  }
+  return textes
+}

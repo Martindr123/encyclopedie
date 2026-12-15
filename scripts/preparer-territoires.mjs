@@ -32,7 +32,7 @@ import {
   urlArticle,
   valeur,
   wikidata,
-  wikipedia,
+  introductions,
 } from './wikimedia.mjs'
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -233,50 +233,6 @@ function successions(entite) {
   }
 }
 
-/** Plain-text introduction, cleaned and shortened at the end of a paragraph. */
-function resume(texte) {
-  const paragraphes = texte
-    .replace(/\(\s*[;,]?\s*\)/g, '') // parentheses emptied by the plain-text export
-    .replace(/[ \t]+([,.])/g, '$1') // (French keeps its space before : and ;)
-    .replace(/[ \t]{2,}/g, ' ')
-    .split(/\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-  const garde = [paragraphes[0]]
-  for (const p of paragraphes.slice(1)) {
-    if (garde.join('\n\n').length + p.length > LONGUEUR_RESUME) break
-    garde.push(p)
-  }
-  return garde.join('\n\n')
-}
-
-async function introductions(titres) {
-  const textes = new Map()
-  for (const paquet of paquets([...new Set(titres)], 20)) {
-    const r = await wikipedia({
-      action: 'query',
-      prop: 'extracts',
-      exintro: '1',
-      explaintext: '1',
-      exlimit: '20',
-      redirects: '1',
-      titles: paquet.join('|'),
-    })
-    // The answer may use another title (normalised or redirected): follow it back.
-    const vers = new Map()
-    for (const { from, to } of [...(r.query.normalized ?? []), ...(r.query.redirects ?? [])]) {
-      vers.set(from, to)
-    }
-    const parTitre = new Map(Object.values(r.query.pages).map((p) => [p.title, p.extract]))
-    for (const titre of paquet) {
-      let t = titre
-      while (vers.has(t)) t = vers.get(t)
-      if (parTitre.get(t)) textes.set(titre, resume(parTitre.get(t)))
-    }
-  }
-  return textes
-}
-
 // --- 4. Output --------------------------------------------------------------
 
 async function principal() {
@@ -346,7 +302,7 @@ async function principal() {
   const titres = Object.values(etats)
     .map((e) => e.sitelinks?.frwiki?.title)
     .filter(Boolean)
-  const textes = await introductions(titres)
+  const textes = await introductions(titres, LONGUEUR_RESUME)
 
   const sortieEntites = {}
   for (const id of new Set(ids)) {

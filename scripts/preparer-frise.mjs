@@ -23,6 +23,7 @@ import { parse } from 'yaml'
 import {
   annee,
   entites,
+  entitesDesArticles,
   libelle,
   paquets,
   premiereAnnee,
@@ -30,7 +31,6 @@ import {
   sparql,
   urlArticle,
   valeur,
-  wikidata,
 } from './wikimedia.mjs'
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -153,48 +153,7 @@ async function lire() {
   return { regions, ordreZones, eres, periodes, evenements }
 }
 
-// --- 2. From French Wikipedia articles to Wikidata entities -----------------
-
-/** Title -> { wikidata, titre } (the article's real title, after redirects). */
-async function entitesDesArticles(titres) {
-  const trouves = new Map()
-  for (const paquet of paquets([...new Set(titres)], 50)) {
-    const r = await wikidata({
-      action: 'wbgetentities',
-      sites: 'frwiki',
-      titles: paquet.join('|'),
-      props: 'sitelinks',
-      sitefilter: 'frwiki',
-      redirects: 'yes',
-    })
-    for (const e of Object.values(r.entities)) {
-      if (e.missing !== undefined || !e.sitelinks?.frwiki) continue
-      const titre = e.sitelinks.frwiki.title
-      // The answer gives the target of redirects: match it back to what was asked.
-      const demande = paquet.find((t) => t === titre) ?? null
-      trouves.set(demande ?? titre, { wikidata: e.id, titre })
-    }
-    // Redirected titles are not named in the answer: ask them one by one.
-    for (const t of paquet.filter((t) => !trouves.has(t))) {
-      const seul = await wikidata({
-        action: 'wbgetentities',
-        sites: 'frwiki',
-        titles: t,
-        props: 'sitelinks',
-        sitefilter: 'frwiki',
-        redirects: 'yes',
-        normalize: '1',
-      })
-      const e = Object.values(seul.entities)[0]
-      if (e && e.missing === undefined && e.sitelinks?.frwiki) {
-        trouves.set(t, { wikidata: e.id, titre: e.sitelinks.frwiki.title })
-      }
-    }
-  }
-  return trouves
-}
-
-// --- 3. Capitals, rulers and events -----------------------------------------
+// --- 2. Capitals, rulers and events -----------------------------------------
 
 async function capitalesDe(entitesPeriodes) {
   const ids = Object.values(entitesPeriodes).flatMap((e) =>
@@ -332,7 +291,7 @@ function garderEvenements(liste, debut, fin, periodesConnues) {
   )
 }
 
-// --- 4. The periods on the border maps --------------------------------------
+// --- 3. The periods on the border maps --------------------------------------
 
 /** Bounding box of a GeoJSON geometry: [west, south, east, north]. */
 function cadre(geometrie, cadreActuel = [Infinity, Infinity, -Infinity, -Infinity]) {
@@ -400,7 +359,7 @@ async function surLesCartes(periodes) {
   return resultat
 }
 
-// --- 5. Output --------------------------------------------------------------
+// --- 4. Output --------------------------------------------------------------
 
 const sansVide = (o) =>
   Object.fromEntries(
