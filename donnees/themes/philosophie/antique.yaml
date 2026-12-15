@@ -1,0 +1,369 @@
+# Philosophie grecque et romaine. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Présocratiques
+  sorte: mouvement
+  debut: -600
+  fin: -400
+  approx: true
+  niveau: 1
+  essentiel:
+    - Premiers philosophes grecs, en Ionie puis en Grande-Grèce, qui cherchent le principe (arkhè) de toutes choses par la raison plutôt que par les mythes.
+    - 'Eau, infini, feu, être, atomes : leurs réponses ne nous restent que par fragments, cités par des auteurs plus tardifs.'
+
+- nom: Thalès
+  court: Thalès
+  role: Philosophe et savant
+  wikipedia: Thalès
+  debut: -625
+  fin: -547
+  approx: true
+  niveau: 3
+  courants: [presocratiques]
+  essentiel:
+    - Marchand et savant de Milet, compté parmi les Sept Sages, il passe pour le premier philosophe.
+    - Il fait de l'eau le principe de toutes choses et aurait prédit l'éclipse de 585 av. J.-C.
+
+- nom: Anaximandre
+  debut: -610
+  fin: -546
+  approx: true
+  niveau: 3
+  courants: [presocratiques]
+  essentiel:
+    - Élève de Thalès à Milet, il fait de l'apeiron, l'illimité, le principe d'où tout naît et où tout retourne.
+    - Il dessine la première carte du monde grec et imagine une Terre suspendue sans appui au centre du monde.
+
+- nom: Pythagore
+  role: Philosophe et mathématicien
+  debut: -580
+  fin: -495
+  approx: true
+  niveau: 2
+  courants: [presocratiques]
+  essentiel:
+    - Né à Samos, il fonde à Crotone, en Italie du Sud, une communauté religieuse et savante aux règles strictes.
+    - Pour lui, tout est nombre, et l'âme passe d'un corps à l'autre ; ses disciples font progresser les mathématiques et l'harmonie musicale.
+
+- nom: Héraclite
+  debut: -544
+  fin: -480
+  approx: true
+  niveau: 2
+  courants: [presocratiques]
+  essentiel:
+    - Aristocrate d'Éphèse, surnommé « l'Obscur », qui voit dans le feu et le conflit des contraires la loi du monde (le logos).
+    - "« On ne se baigne jamais deux fois dans le même fleuve » : tout s'écoule et change."
+
+- nom: Parménide
+  debut: -515
+  fin: -450
+  approx: true
+  niveau: 2
+  courants: [presocratiques]
+  essentiel:
+    - Philosophe d'Élée, en Italie du Sud, qui expose dans un poème la voie de la vérité.
+    - "« L'être est, le non-être n'est pas » : l'être est un, immobile et éternel, et le changement que nous voyons n'est qu'opinion. Il ouvre l'ontologie."
+
+- nom: Empédocle
+  debut: -490
+  fin: -430
+  approx: true
+  niveau: 3
+  courants: [presocratiques]
+  essentiel:
+    - Philosophe, médecin et mage d'Agrigente, en Sicile.
+    - Le monde naît du mélange de quatre éléments (terre, eau, air, feu), unis par l'Amour et séparés par la Haine ; la légende veut qu'il se soit jeté dans l'Etna.
+
+- nom: Protagoras
+  debut: -490
+  fin: -420
+  approx: true
+  niveau: 3
+  courants: [sophistique]
+  essentiel:
+    - Le plus célèbre des sophistes, maîtres payés qui enseignent l'art de parler à la jeunesse d'Athènes.
+    - "« L'homme est la mesure de toutes choses » : il n'y a pas de vérité absolue, seulement des points de vue."
+
+- nom: Sophistique
+  sorte: mouvement
+  debut: -450
+  fin: -380
+  approx: true
+  niveau: 3
+  essentiel:
+    - Maîtres itinérants (Protagoras, Gorgias) qui enseignent contre salaire la rhétorique utile à la démocratie athénienne.
+    - Platon les combat comme marchands d'opinions, mais ils posent les questions du langage, de la loi et de la relativité des valeurs.
+
+- nom: Démocrite
+  debut: -460
+  fin: -370
+  approx: true
+  niveau: 2
+  courants: [presocratiques]
+  essentiel:
+    - Philosophe d'Abdère, élève de Leucippe, qui explique tout par des atomes, particules insécables, qui s'agitent dans le vide.
+    - Cette physique sans dieux est reprise par Épicure et Lucrèce.
+
+- nom: Socrate
+  debut: -470
+  fin: -399
+  niveau: 1
+  essentiel:
+    - Athénien qui n'a rien écrit, connu par Platon et Xénophon, il interroge chacun dans la rue pour lui montrer qu'il ne sait pas ce qu'il croit savoir.
+    - "« Connais-toi toi-même » : il ramène la philosophie du ciel vers l'homme et la morale, et cherche ce qu'est la justice, le courage ou le bien."
+    - Accusé d'impiété et de corruption de la jeunesse, il est condamné à boire la ciguë et refuse de s'enfuir.
+
+- nom: Platon
+  debut: -428
+  fin: -348
+  approx: true
+  niveau: 1
+  courants: [academie]
+  essentiel:
+    - Aristocrate athénien, disciple de Socrate, dont la mort le détourne de la politique, il fonde l'Académie vers 387 av. J.-C.
+    - Ses dialogues, où Socrate est le personnage principal, distinguent le monde sensible, changeant, du monde des Idées, éternelles et vraies (l'allégorie de la caverne).
+    - Il pense la cité juste gouvernée par des philosophes ; toute la philosophie occidentale a été dite « une série de notes de bas de page à Platon ».
+  oeuvres:
+    - ~-399 Apologie de Socrate
+    - ~-385 Le Banquet
+    - ~-380 Phédon
+    - titre: La République
+      annee: -375
+      approx: true
+      niveau: 2
+      wikipedia: La République
+      resume: "Dialogue en dix livres sur la justice, qui imagine une cité idéale gouvernée par des philosophes-rois, et contient l'allégorie de la caverne : les hommes ne voient que les ombres des vraies réalités."
+    - ~-360 Timée
+
+- id: academie
+  nom: Académie de Platon
+  court: Académie
+  sorte: mouvement
+  debut: -387
+  fin: -86
+  approx: true
+  niveau: 2
+  essentiel:
+    - École fondée par Platon dans un jardin d'Athènes dédié au héros Académos ; Aristote y étudie vingt ans.
+    - Elle passe au scepticisme au IIIe siècle av. J.-C. et disparaît avec le sac d'Athènes par Sylla (86 av. J.-C.) ; le néoplatonisme en reprend le nom.
+
+- nom: Diogène de Sinope
+  court: Diogène
+  debut: -413
+  fin: -323
+  approx: true
+  niveau: 3
+  courants: [cynisme]
+  essentiel:
+    - Le plus célèbre des cyniques, qui vit dans une jarre à Athènes et cherche « un homme » en plein jour avec une lanterne.
+    - Il méprise les conventions et les richesses pour vivre selon la nature ; à Alexandre qui lui offre ce qu'il veut, il répond « Ôte-toi de mon soleil ».
+
+- nom: Cynisme
+  sorte: mouvement
+  debut: -400
+  fin: 500
+  approx: true
+  niveau: 3
+  essentiel:
+    - École fondée par Antisthène, disciple de Socrate, et illustrée par Diogène, qui veut vivre comme un chien (kuôn), selon la nature, sans honte ni besoins.
+    - Sa critique provocante des conventions influence le stoïcisme.
+
+- nom: Aristote
+  debut: -384
+  fin: -322
+  niveau: 1
+  courants: [lycee]
+  essentiel:
+    - Né à Stagire, élève de Platon pendant vingt ans, précepteur d'Alexandre le Grand, il fonde à Athènes sa propre école, le Lycée.
+    - Il crée la logique et étudie tout le réel, de la physique et des animaux à l'éthique, la politique et la poétique, en partant de l'observation.
+    - Traduit en arabe puis en latin, il devient « le Philosophe » des penseurs musulmans, juifs et chrétiens du Moyen Âge.
+  oeuvres:
+    - ~-350 Organon
+    - ~-340 Physique
+    - ~-335 Poétique
+    - titre: Éthique à Nicomaque
+      annee: -330
+      approx: true
+      niveau: 2
+      resume: "Le bonheur est le but de la vie humaine ; il consiste dans l'activité conforme à la vertu, qui est un juste milieu entre deux excès (le courage entre lâcheté et témérité) et s'acquiert par l'habitude."
+    - ~-330 Métaphysique
+    - ~-330 Politique
+
+- nom: Lycée
+  sorte: mouvement
+  debut: -335
+  fin: -86
+  approx: true
+  niveau: 3
+  wikipedia: Lycée (école philosophique)
+  essentiel:
+    - École fondée par Aristote près du sanctuaire d'Apollon Lycien ; ses membres sont appelés péripatéticiens, car on y enseigne en se promenant.
+    - Théophraste, son successeur, y poursuit l'étude des plantes et des caractères.
+
+- nom: Pyrrhon
+  debut: -360
+  fin: -270
+  approx: true
+  niveau: 3
+  essentiel:
+    - Peintre d'Élis devenu philosophe après avoir suivi Alexandre jusqu'en Inde, il fonde le scepticisme.
+    - Comme on ne peut rien savoir avec certitude, il faut suspendre son jugement et trouver ainsi la tranquillité de l'âme.
+
+- nom: Épicure
+  debut: -342
+  fin: -270
+  niveau: 2
+  courants: [epicurisme]
+  essentiel:
+    - Il fonde à Athènes le Jardin, communauté d'amis ouverte aux femmes et aux esclaves.
+    - Le bonheur est le plaisir, entendu comme absence de douleur et de trouble ; il faut ne pas craindre les dieux, indifférents, ni la mort, qui n'est rien pour nous.
+  oeuvres:
+    - ~-300 Lettre à Ménécée
+
+- nom: Épicurisme
+  sorte: mouvement
+  debut: -306
+  fin: 250
+  approx: true
+  niveau: 2
+  essentiel:
+    - École d'Épicure, qui allie la physique des atomes de Démocrite à une sagesse du plaisir mesuré et de l'amitié.
+    - Elle se diffuse à Rome avec Lucrèce ; les chrétiens la combattent, et elle renaît à la Renaissance.
+
+- nom: Zénon de Citium
+  court: Zénon
+  debut: -334
+  fin: -262
+  approx: true
+  niveau: 2
+  courants: [stoicisme]
+  essentiel:
+    - Marchand chypriote ruiné par un naufrage, il fonde à Athènes le stoïcisme, sous le Portique peint (Stoa poikilè).
+    - Le sage vit selon la nature et la raison qui gouverne le monde ; il distingue ce qui dépend de lui de ce qui n'en dépend pas.
+
+- nom: Stoïcisme
+  sorte: mouvement
+  debut: -301
+  fin: 250
+  approx: true
+  niveau: 1
+  essentiel:
+    - École fondée par Zénon de Citium à Athènes, qui enseigne que le bonheur est dans la vertu et l'accord avec la raison universelle.
+    - "Il faut accepter ce qui ne dépend pas de nous et maîtriser ce qui en dépend : nos jugements. La plus influente des écoles à Rome, de l'esclave Épictète à l'empereur Marc Aurèle."
+
+- nom: Cicéron
+  role: Orateur et philosophe
+  debut: -106
+  fin: -43
+  niveau: 3
+  essentiel:
+    - Avocat, consul et grand orateur, il transmet aux Romains la philosophie grecque dans des traités en latin, dont il invente le vocabulaire.
+    - Éclectique, proche de l'Académie sceptique et des stoïciens, il est lu pendant tout le Moyen Âge et la Renaissance.
+  oeuvres:
+    - -54 De la République
+    - -45 Tusculanes
+    - -44 Des devoirs
+
+- nom: Lucrèce
+  role: Poète et philosophe
+  debut: -98
+  fin: -55
+  approx: true
+  niveau: 3
+  courants: [epicurisme]
+  essentiel:
+    - Poète latin qui expose la physique d'Épicure dans De la nature, pour libérer les hommes de la peur des dieux et de la mort.
+    - Le manuscrit, retrouvé en 1417, nourrit la pensée de la Renaissance et des matérialistes.
+  oeuvres:
+    - ~-55 De la nature
+
+- nom: Sénèque
+  role: Philosophe et homme d'État
+  debut: -4
+  fin: 65
+  approx: true
+  niveau: 2
+  courants: [stoicisme]
+  essentiel:
+    - Stoïcien né à Cordoue, précepteur puis ministre de Néron, immensément riche, il prêche la sagesse au milieu du pouvoir.
+    - Ses Lettres à Lucilius enseignent à vivre et à mourir ; accusé de complot, il s'ouvre les veines sur ordre de Néron.
+  oeuvres:
+    - ~49 De la brièveté de la vie
+    - ~64 Lettres à Lucilius
+
+- nom: Épictète
+  debut: 50
+  fin: 135
+  approx: true
+  niveau: 2
+  courants: [stoicisme]
+  essentiel:
+    - Esclave phrygien boiteux, affranchi, il enseigne le stoïcisme à Rome puis à Nicopolis, en Épire.
+    - 'Son disciple Arrien rédige ses Entretiens et le Manuel : « Il y a ce qui dépend de nous et ce qui ne dépend pas de nous ».'
+  oeuvres:
+    - ~125 Manuel
+
+- nom: Marc Aurèle
+  role: Empereur et philosophe
+  debut: 121
+  fin: 180
+  niveau: 2
+  courants: [stoicisme]
+  essentiel:
+    - Empereur romain de 161 à 180, il passe une grande partie de son règne à défendre la frontière du Danube.
+    - Sous la tente, il écrit en grec des notes pour lui-même, les Pensées, examen de conscience stoïcien sur le devoir, l'impermanence et la mort.
+  oeuvres:
+    - ~175 Pensées pour moi-même
+
+- nom: Plotin
+  debut: 205
+  fin: 270
+  niveau: 2
+  courants: [neoplatonisme]
+  essentiel:
+    - Né en Égypte, il enseigne à Rome une philosophie qui fait tout procéder de l'Un, au-delà de l'être, par degrés (l'Intellect, l'Âme, le monde).
+    - L'âme peut remonter vers l'Un par la contemplation ; ses Ennéades, éditées par Porphyre, influencent fortement les Pères de l'Église et Augustin.
+  oeuvres:
+    - ~270 Ennéades
+
+- nom: Néoplatonisme
+  sorte: mouvement
+  debut: 245
+  fin: 529
+  approx: true
+  niveau: 2
+  essentiel:
+    - Dernière grande école de l'Antiquité, fondée par Plotin, qui fait de la philosophie un chemin spirituel de retour à l'Un.
+    - Elle se poursuit à Athènes et à Alexandrie (Hypatie, Proclus) jusqu'à la fermeture des écoles païennes par Justinien en 529, et marque durablement la théologie chrétienne et musulmane.
+
+- nom: Hypatie
+  role: Philosophe et mathématicienne
+  debut: 355
+  fin: 415
+  approx: true
+  niveau: 3
+  courants: [neoplatonisme]
+  essentiel:
+    - Mathématicienne, astronome et philosophe néoplatonicienne d'Alexandrie, très respectée de ses élèves, païens comme chrétiens.
+    - Elle est massacrée en 415 par une foule de chrétiens, dans les conflits qui opposent le préfet et l'évêque Cyrille.
+
+- nom: Proclus
+  debut: 412
+  fin: 485
+  niveau: 3
+  courants: [neoplatonisme]
+  essentiel:
+    - Chef de l'école néoplatonicienne d'Athènes, il systématise toute la philosophie grecque en une immense construction.
+    - Le Pseudo-Denys et le Livre des causes transmettent sa pensée au Moyen Âge.
+
+- nom: Boèce
+  role: Philosophe et homme d'État
+  debut: 480
+  fin: 524
+  approx: true
+  niveau: 2
+  essentiel:
+    - Aristocrate romain, ministre du roi ostrogoth Théodoric, il veut traduire en latin tout Platon et tout Aristote ; ses traductions de logique sont les seules connues en Occident jusqu'au XIIe siècle.
+    - Accusé de trahison et emprisonné, il écrit avant son exécution La Consolation de philosophie, l'un des livres les plus lus du Moyen Âge.
+  oeuvres:
+    - 524 La Consolation de philosophie

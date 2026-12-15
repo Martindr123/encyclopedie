@@ -1,0 +1,79 @@
+# Onglet Philosophie et théologie : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir (antique.yaml…).
+# Les couloirs suivent à peu près l'ordre où ces traditions apparaissent.
+
+nom: Philosophie et théologie
+description: Les grands philosophes et les théologiens chrétiens
+etendue: [-950, 2026]
+metier: Penseur
+
+eres:
+  - nom: Antiquité
+    debut: -3300
+    fin: 476
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1450
+  - nom: Renaissance
+    debut: 1450
+    fin: 1600
+  - nom: Âge classique
+    debut: 1600
+    fin: 1715
+  - nom: Lumières
+    debut: 1715
+    fin: 1789
+  - nom: XIXe siècle
+    debut: 1789
+    fin: 1914
+  - nom: XXe siècle
+    debut: 1914
+    fin: 2000
+  - nom: XXIe
+    debut: 2000
+
+couloirs:
+  - id: asie
+    nom: Inde et Chine
+    couleur: '#a33f3d'
+    metier: Philosophe
+  - id: antique
+    nom: Philosophie grecque et romaine
+    couleur: '#b9823a'
+    metier: Philosophe
+  - id: bible
+    nom: Bible et premiers chrétiens
+    couleur: '#8a7650'
+    metier: Auteur chrétien
+  - id: orient
+    nom: Pères grecs et orthodoxie
+    couleur: '#b25d3c'
+    metier: Théologien
+  - id: latine
+    nom: Théologie latine et catholique
+    couleur: '#4d7397'
+    metier: Théologien
+  - id: islam
+    nom: Pensée islamique et juive
+    couleur: '#3a8580'
+    metier: Philosophe
+  - id: reforme
+    nom: Réforme et protestantisme
+    couleur: '#6b8f47'
+    metier: Théologien
+  - id: europe
+    nom: Renaissance et autres pays d'Europe
+    couleur: '#9a5b2e'
+    metier: Philosophe
+  - id: france
+    nom: Philosophie française
+    couleur: '#5a6fb0'
+    metier: Philosophe
+  - id: allemagne
+    nom: Philosophie de langue allemande
+    couleur: '#8b4fa8'
+    metier: Philosophe
+  - id: anglo
+    nom: Philosophie anglaise et américaine
+    couleur: '#b0517a'
+    metier: Philosophe

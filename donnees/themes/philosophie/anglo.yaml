@@ -1,0 +1,358 @@
+# Philosophie anglaise, écossaise et américaine. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Thomas More
+  role: Humaniste et homme d'État
+  debut: 1478
+  fin: 1535
+  niveau: 2
+  courants: [humanisme]
+  essentiel:
+    - Juriste londonien, ami d'Érasme, chancelier d'Henri VIII.
+    - Utopie décrit une île imaginaire sans propriété privée, où règnent la tolérance et la raison ; il refuse de reconnaître le roi comme chef de l'Église d'Angleterre et il est décapité.
+  oeuvres:
+    - 1516 Utopie
+
+- nom: Francis Bacon
+  court: Bacon
+  role: Philosophe et homme d'État
+  wikipedia: Francis Bacon (philosophe)
+  debut: 1561
+  fin: 1626
+  niveau: 2
+  courants: [empirisme]
+  essentiel:
+    - Chancelier d'Angleterre sous Jacques Ier, disgracié pour corruption.
+    - "Il veut refonder la science sur l'observation et l'expérience méthodique (l'induction), pour que l'homme devienne maître de la nature : « savoir, c'est pouvoir »."
+  oeuvres:
+    - 1620 Novum Organum
+
+- nom: Empirisme
+  sorte: mouvement
+  debut: 1620
+  fin: 1776
+  approx: true
+  niveau: 2
+  essentiel:
+    - Courant surtout britannique (Bacon, Locke, Berkeley, Hume) pour qui toutes nos connaissances viennent de l'expérience des sens, l'esprit étant au départ une « page blanche ».
+    - Il s'oppose au rationalisme continental et inspire la méthode des sciences expérimentales.
+
+- nom: Thomas Hobbes
+  court: Hobbes
+  role: Philosophe
+  debut: 1588
+  fin: 1679
+  niveau: 1
+  essentiel:
+    - Précepteur de grandes familles anglaises, exilé en France pendant la guerre civile.
+    - "À l'état de nature, « l'homme est un loup pour l'homme » et la vie est une guerre de tous contre tous ; pour la paix, les hommes confient par contrat tout pouvoir à un souverain absolu, le Léviathan."
+  oeuvres:
+    - titre: Léviathan
+      annee: 1651
+      niveau: 2
+      wikipedia: Léviathan (Hobbes)
+      resume: "Traité qui fonde l'État sur un contrat par lequel les hommes, pour échapper à la peur de la mort violente, remettent leur pouvoir à un souverain absolu, comparé au monstre biblique Léviathan."
+
+- nom: John Locke
+  court: Locke
+  role: Philosophe et médecin
+  debut: 1632
+  fin: 1704
+  niveau: 1
+  courants: [empirisme]
+  essentiel:
+    - Médecin et conseiller du comte de Shaftesbury, exilé en Hollande, il revient avec la Glorieuse Révolution de 1688.
+    - L'esprit est une page blanche que l'expérience remplit ; le gouvernement repose sur le consentement des gouvernés et doit protéger la vie, la liberté et la propriété, sinon le peuple peut lui résister.
+    - Sa Lettre sur la tolérance et ses Traités inspirent les Lumières et la Déclaration d'indépendance américaine.
+  oeuvres:
+    - 1689 Lettre sur la tolérance
+    - 1689 Essai sur l'entendement humain
+    - 1690 Deux traités du gouvernement civil
+
+- nom: Isaac Newton
+  court: Newton
+  role: Savant
+  debut: 1642
+  fin: 1727
+  niveau: 2
+  essentiel:
+    - Professeur à Cambridge, il découvre la gravitation universelle, la décomposition de la lumière et le calcul infinitésimal.
+    - Ses Principes mathématiques de la philosophie naturelle unifient la physique du ciel et de la Terre ; il devient le modèle de la science pour les Lumières.
+  oeuvres:
+    - 1687 Principes mathématiques de la philosophie naturelle
+
+- nom: George Berkeley
+  court: Berkeley
+  role: Philosophe et évêque
+  debut: 1685
+  fin: 1753
+  niveau: 3
+  courants: [empirisme]
+  essentiel:
+    - Évêque anglican irlandais qui pousse l'empirisme à l'extrême.
+    - "« Être, c'est être perçu » : il n'existe pas de matière hors des esprits, et le monde subsiste parce que Dieu le perçoit."
+
+- nom: David Hume
+  court: Hume
+  role: Philosophe et historien
+  debut: 1711
+  fin: 1776
+  niveau: 1
+  courants: [empirisme, lumieres]
+  essentiel:
+    - Écossais d'Édimbourg, historien de l'Angleterre, ami de Rousseau puis brouillé avec lui.
+    - "Sceptique, il montre que la causalité n'est qu'une habitude de l'esprit et que la raison est « l'esclave des passions » ; il critique les preuves de l'existence de Dieu et les miracles."
+  oeuvres:
+    - 1739 Traité de la nature humaine
+    - 1748 Enquête sur l'entendement humain
+    - 1779 Dialogues sur la religion naturelle
+
+- nom: Adam Smith
+  court: Smith
+  role: Philosophe et économiste
+  debut: 1723
+  fin: 1790
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Professeur de philosophie morale à Glasgow, ami de Hume.
+    - La Richesse des nations fonde l'économie politique moderne ; la division du travail et l'échange libre, guidés comme par une « main invisible », enrichissent les nations.
+  oeuvres:
+    - 1759 Théorie des sentiments moraux
+    - 1776 La Richesse des nations
+
+- nom: Edmund Burke
+  court: Burke
+  role: Homme politique et penseur
+  debut: 1729
+  fin: 1797
+  niveau: 3
+  essentiel:
+    - Député irlandais à Londres, défenseur des colons américains.
+    - Ses Réflexions sur la Révolution en France condamnent la table rase révolutionnaire au nom de la tradition et de la prudence ; il est le père du conservatisme.
+  oeuvres:
+    - 1790 Réflexions sur la Révolution en France
+
+- nom: Mary Wollstonecraft
+  court: Wollstonecraft
+  role: Philosophe et écrivaine
+  debut: 1759
+  fin: 1797
+  niveau: 3
+  essentiel:
+    - Écrivaine londonienne, mère de Mary Shelley, l'autrice de Frankenstein.
+    - Sa Défense des droits de la femme réclame l'éducation des filles et l'égalité ; c'est l'un des textes fondateurs du féminisme.
+  oeuvres:
+    - 1792 Défense des droits de la femme
+
+- nom: Utilitarisme
+  sorte: mouvement
+  debut: 1789
+  fin: 1900
+  approx: true
+  niveau: 3
+  essentiel:
+    - Morale fondée par Bentham et développée par John Stuart Mill, pour qui une action est bonne si elle produit « le plus grand bonheur du plus grand nombre ».
+    - Elle inspire de nombreuses réformes sociales et juridiques en Grande-Bretagne.
+
+- nom: Jeremy Bentham
+  court: Bentham
+  role: Philosophe et juriste
+  debut: 1748
+  fin: 1832
+  niveau: 3
+  courants: [utilitarisme]
+  essentiel:
+    - Juriste londonien, réformateur infatigable du droit et des prisons (il imagine le Panoptique).
+    - Il fonde l'utilitarisme, qui calcule les plaisirs et les peines pour juger les lois et les actions.
+
+- nom: John Stuart Mill
+  court: Mill
+  role: Philosophe et économiste
+  debut: 1806
+  fin: 1873
+  niveau: 2
+  courants: [utilitarisme]
+  essentiel:
+    - Élevé par son père pour être un génie (grec à 3 ans), il fait une dépression à 20 ans et découvre la poésie.
+    - De la liberté défend la liberté individuelle tant qu'elle ne nuit pas à autrui ; député, il réclame le droit de vote des femmes.
+  oeuvres:
+    - 1859 De la liberté
+    - 1863 L'Utilitarisme
+    - 1869 De l'assujettissement des femmes
+
+- nom: Ralph Waldo Emerson
+  court: Emerson
+  role: Philosophe et poète
+  debut: 1803
+  fin: 1882
+  niveau: 3
+  essentiel:
+    - Pasteur unitarien de Boston qui quitte son Église pour fonder le transcendantalisme, avec son ami Thoreau.
+    - La Confiance en soi invite chacun à suivre sa propre voix et à trouver Dieu dans la nature.
+  oeuvres:
+    - 1841 La Confiance en soi
+
+- nom: Henry David Thoreau
+  court: Thoreau
+  role: Philosophe et écrivain
+  debut: 1817
+  fin: 1862
+  niveau: 3
+  essentiel:
+    - Disciple d'Emerson qui vit deux ans dans une cabane au bord de l'étang de Walden, et raconte cette vie simple dans la nature.
+    - La Désobéissance civile, écrite après une nuit en prison pour refus de payer l'impôt (contre l'esclavage et la guerre), inspire Gandhi et Martin Luther King.
+  oeuvres:
+    - 1849 La Désobéissance civile
+    - 1854 Walden ou la Vie dans les bois
+
+- nom: Charles Darwin
+  court: Darwin
+  role: Naturaliste
+  debut: 1809
+  fin: 1882
+  niveau: 2
+  essentiel:
+    - Naturaliste anglais qui fait le tour du monde sur le Beagle (1831-1836), aux Galápagos notamment.
+    - L'Origine des espèces explique l'évolution des êtres vivants par la sélection naturelle ; elle bouleverse la place de l'homme dans la nature et suscite un long débat avec les théologiens.
+  oeuvres:
+    - 1859 L'Origine des espèces
+    - 1871 La Filiation de l'homme
+
+- nom: Pragmatisme
+  sorte: mouvement
+  debut: 1870
+  fin: 1950
+  approx: true
+  niveau: 3
+  essentiel:
+    - Philosophie américaine (Peirce, William James, Dewey) pour laquelle le sens et la vérité d'une idée se jugent à ses conséquences pratiques.
+    - Elle marque la pédagogie, la psychologie et la démocratie américaines.
+
+- nom: William James
+  court: James
+  role: Philosophe et psychologue
+  debut: 1842
+  fin: 1910
+  niveau: 3
+  courants: [pragmatisme]
+  essentiel:
+    - Professeur à Harvard, frère du romancier Henry James, l'un des fondateurs de la psychologie scientifique.
+    - Les Variétés de l'expérience religieuse étudient la religion vécue par les mystiques et les convertis.
+  oeuvres:
+    - 1902 Les Variétés de l'expérience religieuse
+    - 1907 Le Pragmatisme
+
+- nom: John Dewey
+  court: Dewey
+  role: Philosophe et pédagogue
+  debut: 1859
+  fin: 1952
+  niveau: 3
+  courants: [pragmatisme]
+  essentiel:
+    - Philosophe pragmatiste de Chicago puis de New York, grand réformateur de l'école.
+    - Il veut une éducation active, par l'expérience, au service d'une démocratie vivante.
+  oeuvres:
+    - 1916 Démocratie et Éducation
+
+- nom: G. K. Chesterton
+  court: Chesterton
+  role: Écrivain et apologiste
+  wikipedia: G. K. Chesterton
+  debut: 1874
+  fin: 1936
+  niveau: 3
+  essentiel:
+    - Journaliste et romancier londonien, créateur du père Brown, maître du paradoxe.
+    - Orthodoxie défend la foi chrétienne avec humour comme la plus raisonnable des aventures ; il se convertit au catholicisme en 1922.
+  oeuvres:
+    - 1908 Orthodoxie
+
+- nom: Philosophie analytique
+  sorte: mouvement
+  debut: 1900
+  approx: true
+  niveau: 2
+  essentiel:
+    - Courant né avec Frege, Russell, Moore et Wittgenstein, qui veut clarifier les problèmes philosophiques par l'analyse logique du langage.
+    - Il domine la philosophie universitaire anglophone, en dialogue parfois tendu avec la philosophie « continentale ».
+
+- nom: Bertrand Russell
+  court: Russell
+  role: Philosophe et logicien
+  debut: 1872
+  fin: 1970
+  niveau: 2
+  courants: [philosophie-analytique]
+  essentiel:
+    - Aristocrate anglais, logicien qui veut fonder les mathématiques sur la logique (les Principia Mathematica avec Whitehead).
+    - Pacifiste emprisonné en 1918, militant contre l'arme nucléaire, prix Nobel de littérature en 1950 ; Pourquoi je ne suis pas chrétien défend l'athéisme.
+  oeuvres:
+    - 1910 Principia Mathematica
+    - 1927 Pourquoi je ne suis pas chrétien
+    - 1945 Histoire de la philosophie occidentale
+
+- nom: C. S. Lewis
+  court: Lewis
+  role: Écrivain et apologiste
+  wikipedia: C. S. Lewis
+  debut: 1898
+  fin: 1963
+  niveau: 3
+  essentiel:
+    - Professeur de littérature médiévale à Oxford et Cambridge, ami de Tolkien, revenu au christianisme à 31 ans.
+    - Ses conférences à la radio pendant la guerre, réunies dans Les Fondements du christianisme, en font le plus lu des apologistes ; il écrit aussi Le Monde de Narnia.
+  oeuvres:
+    - 1942 Tactique du diable
+    - 1952 Les Fondements du christianisme
+
+- nom: Karl Popper
+  court: Popper
+  role: Philosophe des sciences
+  debut: 1902
+  fin: 1994
+  niveau: 2
+  essentiel:
+    - Viennois exilé en Nouvelle-Zélande puis à Londres.
+    - Une théorie est scientifique si elle peut être réfutée par l'expérience ; La Société ouverte et ses ennemis critique Platon, Hegel et Marx comme sources des totalitarismes.
+  oeuvres:
+    - 1934 La Logique de la découverte scientifique
+    - 1945 La Société ouverte et ses ennemis
+
+- nom: John Rawls
+  wikipedia: John Rawls (philosophe)
+  court: Rawls
+  role: Philosophe politique
+  debut: 1921
+  fin: 2002
+  niveau: 2
+  essentiel:
+    - Professeur à Harvard, qui renouvelle la philosophie politique après des décennies de silence.
+    - Théorie de la justice imagine des principes choisis sous un « voile d'ignorance » ; les inégalités ne sont justes que si elles profitent aux plus défavorisés.
+  oeuvres:
+    - 1971 Théorie de la justice
+
+- nom: Alasdair MacIntyre
+  court: MacIntyre
+  role: Philosophe
+  debut: 1929
+  fin: 2025
+  niveau: 3
+  essentiel:
+    - Écossais, marxiste puis converti au catholicisme, professeur aux États-Unis.
+    - Après la vertu montre la confusion de la morale moderne et propose un retour à l'éthique des vertus d'Aristote et de Thomas d'Aquin.
+  oeuvres:
+    - 1981 Après la vertu
+
+- nom: Charles Taylor
+  court: Taylor
+  role: Philosophe
+  wikipedia: Charles Taylor (philosophe)
+  debut: 1931
+  niveau: 3
+  essentiel:
+    - Philosophe catholique canadien de Montréal, penseur du multiculturalisme et de l'identité moderne.
+    - L'Âge séculier raconte comment l'Occident est passé d'un monde où il était impossible de ne pas croire en Dieu à un monde où la foi est une option parmi d'autres.
+  oeuvres:
+    - 1989 Les Sources du moi
+    - 2007 L'Âge séculier

@@ -1,0 +1,167 @@
+# La Bible et les premiers chrétiens (jusque vers 200). Format expliqué dans ../LISEZMOI.md.
+
+- nom: Bible hébraïque
+  sorte: oeuvre
+  debut: -900
+  fin: -150
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Jérusalem
+    coords: [35.23, 31.78]
+  essentiel:
+    - Ensemble de livres écrits en hébreu (et un peu en araméen) pendant près de mille ans, réunis en trois parties, la Loi (Torah), les Prophètes et les Écrits ; c'est l'Ancien Testament des chrétiens.
+    - Rédigée et mise en forme surtout à partir de l'exil à Babylone (VIe siècle av. J.-C.), elle raconte l'alliance entre Dieu et le peuple d'Israël, des origines au retour d'exil.
+    - Le monothéisme qu'elle affirme est à la source du judaïsme, du christianisme et de l'islam.
+
+- nom: Isaïe
+  role: Prophète
+  debut: -765
+  fin: -700
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Jérusalem
+    coords: [35.23, 31.78]
+  essentiel:
+    - Prophète de Jérusalem au temps de la menace assyrienne, qui annonce la sainteté de Dieu, la justice et un messie de paix.
+    - Le livre qui porte son nom, prolongé par des disciples jusqu'après l'exil, est le prophète le plus cité par le Nouveau Testament (le « Serviteur souffrant »).
+
+- nom: Jérémie
+  role: Prophète
+  debut: -650
+  fin: -570
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Jérusalem
+    coords: [35.23, 31.78]
+  essentiel:
+    - Prophète des dernières années du royaume de Juda, qui annonce la destruction de Jérusalem par Babylone (587 av. J.-C.) et est persécuté pour cela.
+    - Il annonce aussi une « nouvelle alliance » inscrite dans les cœurs ; ses lamentations ont donné le mot « jérémiade ».
+
+- nom: Septante
+  sorte: oeuvre
+  debut: -270
+  fin: -130
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Alexandrie
+    coords: [29.92, 31.2]
+  essentiel:
+    - Traduction grecque de la Bible hébraïque faite à Alexandrie pour les Juifs de langue grecque ; la légende l'attribue à soixante-douze sages.
+    - C'est la Bible des premiers chrétiens et des Pères grecs ; elle reste celle de l'Église orthodoxe.
+
+- nom: Jésus de Nazareth
+  court: Jésus
+  role: Prédicateur juif, Christ des chrétiens
+  debut: -6
+  fin: 30
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Galilée
+    coords: [35.3, 32.7]
+  essentiel:
+    - Juif de Galilée qui, vers l'âge de trente ans, prêche l'arrivée du royaume de Dieu, l'amour du prochain et des ennemis, le pardon, et s'entoure de disciples.
+    - Il est crucifié à Jérusalem sur ordre du préfet romain Ponce Pilate, vers l'an 30 ; ses disciples affirment qu'il est ressuscité et le reconnaissent comme le Christ (le Messie) et le Fils de Dieu.
+    - Les historiens s'accordent sur son existence ; sa vie est connue surtout par les Évangiles.
+
+- nom: Simon-Pierre
+  court: Pierre
+  wikipedia: Pierre (apôtre)
+  role: Apôtre
+  debut: -1
+  fin: 64
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Capharnaüm
+    coords: [35.57, 32.88]
+  essentiel:
+    - Simon, pêcheur du lac de Galilée, que Jésus surnomme Pierre (le roc), premier des douze apôtres et chef de la première communauté de Jérusalem.
+    - Selon la tradition, il meurt martyr à Rome sous Néron ; l'Église catholique voit en lui le premier pape.
+
+- nom: Paul de Tarse
+  court: Paul
+  role: Apôtre
+  debut: 5
+  fin: 64
+  approx: true
+  niveau: 1
+  essentiel:
+    - Juif pharisien de Tarse, citoyen romain, d'abord persécuteur des chrétiens, il se convertit après une vision du Christ sur le chemin de Damas.
+    - Il fonde des Églises dans tout le monde grec et ouvre le christianisme aux non-Juifs ; ses lettres, les plus anciens textes chrétiens, en fondent la théologie (le salut par la foi, la grâce, l'Église corps du Christ).
+    - Arrêté à Jérusalem, il est conduit à Rome, où il meurt martyr selon la tradition.
+  oeuvres:
+    - ~50 Première épître aux Thessaloniciens
+    - ~55 Épîtres aux Corinthiens
+    - ~57 Épître aux Romains
+
+- nom: Évangiles
+  sorte: oeuvre
+  debut: 65
+  fin: 100
+  approx: true
+  niveau: 1
+  wikipedia: Évangiles canoniques
+  lieu:
+    nom: Jérusalem
+    coords: [35.23, 31.78]
+  essentiel:
+    - Quatre récits de la vie, de l'enseignement, de la mort et de la résurrection de Jésus, attribués à Marc (vers 70), Matthieu, Luc et Jean (vers 90-100).
+    - Écrits en grec à partir de témoignages et de traditions orales, ils forment le cœur du Nouveau Testament.
+
+- nom: Apocalypse
+  sorte: oeuvre
+  debut: 95
+  approx: true
+  niveau: 3
+  wikipedia: Apocalypse
+  lieu:
+    nom: Patmos
+    coords: [26.55, 37.31]
+  essentiel:
+    - Dernier livre du Nouveau Testament, attribué à un certain Jean exilé à Patmos, écrit pendant les persécutions des chrétiens.
+    - Ses visions symboliques (les quatre cavaliers, la Bête, la Jérusalem céleste) annoncent la victoire finale du Christ ; elles ont nourri l'art et l'imaginaire de la fin des temps.
+
+- nom: Ignace d'Antioche
+  role: Évêque et martyr
+  debut: 35
+  fin: 110
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Antioche
+    coords: [36.16, 36.2]
+  essentiel:
+    - Évêque d'Antioche, conduit à Rome pour y être livré aux bêtes, il écrit en chemin sept lettres aux Églises.
+    - Il y défend l'unité autour de l'évêque et emploie le premier l'expression « Église catholique », c'est-à-dire universelle.
+
+- nom: Justin de Naplouse
+  court: Justin
+  role: Philosophe chrétien et martyr
+  debut: 100
+  fin: 165
+  approx: true
+  niveau: 3
+  essentiel:
+    - Philosophe platonicien converti, il ouvre une école à Rome et écrit des Apologies pour défendre les chrétiens devant l'empereur.
+    - Il voit dans le Christ le Logos, la Raison divine dont les philosophes grecs n'avaient que des « semences » ; il meurt martyr vers 165.
+
+- nom: Irénée de Lyon
+  court: Irénée
+  role: Évêque et théologien
+  debut: 130
+  fin: 202
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Lyon
+    coords: [4.83, 45.76]
+  essentiel:
+    - Venu d'Asie Mineure, disciple de Polycarpe, lui-même disciple de l'apôtre Jean, il devient évêque de Lyon après le martyre des chrétiens de 177.
+    - Contre les hérésies réfute les gnostiques et fixe des repères de la foi (les quatre Évangiles, la succession des évêques) ; « la gloire de Dieu, c'est l'homme vivant ».
+  oeuvres:
+    - ~180 Contre les hérésies

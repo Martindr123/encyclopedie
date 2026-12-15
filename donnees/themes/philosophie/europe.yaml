@@ -1,0 +1,185 @@
+# La Renaissance et les penseurs d'Europe hors de France, d'Allemagne et du monde
+# anglophone (Italie, Pays-Bas, Danemark, Espagne…). Format expliqué dans ../LISEZMOI.md.
+
+- nom: Humanisme
+  sorte: mouvement
+  debut: 1400
+  fin: 1600
+  approx: true
+  niveau: 1
+  essentiel:
+    - Mouvement intellectuel né en Italie avec Pétrarque, qui retourne aux textes antiques dans leur langue pour former un homme libre, cultivé et vertueux.
+    - L'imprimerie le diffuse dans toute l'Europe ; Érasme en est le « prince », et il prépare à la fois la Réforme et la science moderne.
+
+- nom: Marsile Ficin
+  court: Ficin
+  role: Philosophe et traducteur
+  debut: 1433
+  fin: 1499
+  niveau: 3
+  courants: [humanisme]
+  essentiel:
+    - Protégé de Cosme de Médicis, il dirige l'Académie platonicienne de Florence et traduit en latin tout Platon et Plotin.
+    - Il veut accorder Platon et le christianisme ; sa pensée de l'amour marque l'art de la Renaissance (Botticelli).
+
+- nom: Pic de la Mirandole
+  court: Pic
+  role: Philosophe
+  wikipedia: Jean Pic de la Mirandole
+  debut: 1463
+  fin: 1494
+  niveau: 3
+  courants: [humanisme]
+  essentiel:
+    - Jeune prince italien d'une érudition prodigieuse, qui veut réconcilier toutes les sagesses, de Platon à la Kabbale, dans 900 thèses.
+    - Son Discours sur la dignité de l'homme fait de l'homme l'être libre de se façonner lui-même ; il meurt à 31 ans.
+  oeuvres:
+    - 1486 Discours sur la dignité de l'homme
+
+- nom: Érasme
+  role: Humaniste et théologien
+  debut: 1466
+  fin: 1536
+  approx: true
+  niveau: 1
+  courants: [humanisme]
+  lieu:
+    nom: Rotterdam
+    coords: [4.48, 51.92]
+  essentiel:
+    - Chanoine de Rotterdam, voyageur de toute l'Europe, ami de Thomas More, il est le « prince des humanistes ».
+    - Il édite le Nouveau Testament en grec (1516) et rêve d'une Église réformée par le retour à l'Évangile et la paix ; il refuse pourtant de suivre Luther, avec qui il polémique sur le libre arbitre.
+  oeuvres:
+    - 1511 Éloge de la folie
+    - 1516 Nouveau Testament grec
+    - 1524 Du libre arbitre
+
+- nom: Nicolas Machiavel
+  court: Machiavel
+  role: Penseur politique
+  debut: 1469
+  fin: 1527
+  niveau: 1
+  lieu:
+    nom: Florence
+    coords: [11.26, 43.77]
+  essentiel:
+    - Secrétaire de la République de Florence, écarté du pouvoir au retour des Médicis (1512), il écrit en exil sur sa terre.
+    - Le Prince étudie le pouvoir tel qu'il est, et non tel qu'il devrait être, et sépare la politique de la morale ; « machiavélique » en vient, à tort, à désigner la ruse sans scrupule.
+  oeuvres:
+    - titre: Le Prince
+      annee: 1513
+      niveau: 2
+      wikipedia: Le Prince
+      resume: "Petit traité écrit en 1513 et publié en 1532, qui explique comment conquérir et garder un État : le prince doit savoir être lion et renard, et il vaut mieux être craint qu'aimé si l'on ne peut être les deux."
+    - 1519 Discours sur la première décade de Tite-Live
+
+- nom: Giordano Bruno
+  court: Bruno
+  role: Philosophe
+  debut: 1548
+  fin: 1600
+  niveau: 3
+  essentiel:
+    - Dominicain italien défroqué, errant dans toute l'Europe, qui défend un univers infini peuplé de mondes innombrables.
+    - Condamné par l'Inquisition, il est brûlé vif à Rome en 1600.
+
+- nom: Galilée
+  wikipedia: Galilée (savant)
+  role: Savant
+  debut: 1564
+  fin: 1642
+  niveau: 2
+  essentiel:
+    - Mathématicien toscan qui pointe le premier une lunette vers le ciel (1609) et fonde la physique moderne sur l'expérience et les mathématiques.
+    - "Il défend que la Terre tourne autour du Soleil ; condamné par l'Inquisition en 1633, il doit abjurer et finit sa vie en résidence surveillée. L'Église reconnaît son erreur en 1992."
+  oeuvres:
+    - 1610 Le Messager des étoiles
+    - 1632 Dialogue sur les deux grands systèmes du monde
+
+- nom: Hugo Grotius
+  court: Grotius
+  role: Juriste et philosophe
+  debut: 1583
+  fin: 1645
+  niveau: 3
+  essentiel:
+    - Juriste hollandais, condamné puis évadé dans un coffre à livres, ambassadeur de Suède à Paris.
+    - Le Droit de la guerre et de la paix fonde le droit international sur un droit naturel valable « même si Dieu n'existait pas ».
+  oeuvres:
+    - 1625 Le Droit de la guerre et de la paix
+
+- nom: Baruch Spinoza
+  court: Spinoza
+  role: Philosophe
+  debut: 1632
+  fin: 1677
+  niveau: 1
+  lieu:
+    nom: Amsterdam
+    coords: [4.9, 52.37]
+  essentiel:
+    - Juif d'Amsterdam exclu de la synagogue à 23 ans, polisseur de lentilles, il vit modestement en refusant une chaire.
+    - Pour lui, Dieu et la Nature ne font qu'un ; l'homme se libère en comprenant les causes qui le déterminent, et la joie naît de la connaissance.
+    - Son Traité théologico-politique fonde la critique historique de la Bible et défend la liberté de penser.
+  oeuvres:
+    - 1670 Traité théologico-politique
+    - titre: Éthique
+      annee: 1677
+      niveau: 2
+      wikipedia: Éthique (Spinoza)
+      resume: 'Ouvrage posthume, démontré « à la manière des géomètres », qui va de Dieu (la substance unique) aux passions humaines et à la liberté, qui est connaissance de la nécessité et amour intellectuel de Dieu.'
+
+- nom: Giambattista Vico
+  court: Vico
+  role: Philosophe
+  debut: 1668
+  fin: 1744
+  niveau: 3
+  essentiel:
+    - Professeur de rhétorique à Naples, il oppose à Descartes une science de l'histoire humaine.
+    - Les peuples traversent un âge des dieux, des héros et des hommes, avant de recommencer ; on ne connaît vraiment que ce que l'on a fait.
+  oeuvres:
+    - 1725 La Science nouvelle
+
+- nom: Søren Kierkegaard
+  court: Kierkegaard
+  role: Philosophe et théologien
+  debut: 1813
+  fin: 1855
+  niveau: 1
+  lieu:
+    nom: Copenhague
+    coords: [12.57, 55.68]
+  essentiel:
+    - Danois qui rompt ses fiançailles pour se consacrer à l'écriture, sous de nombreux pseudonymes, et attaque l'Église officielle.
+    - Contre Hegel, il défend l'individu seul devant Dieu, l'angoisse et le saut de la foi ; il est regardé comme le père de l'existentialisme.
+  oeuvres:
+    - 1843 Ou bien… ou bien
+    - 1843 Crainte et Tremblement
+    - 1844 Le Concept d'angoisse
+    - 1849 Traité du désespoir
+
+- nom: José Ortega y Gasset
+  court: Ortega y Gasset
+  role: Philosophe
+  debut: 1883
+  fin: 1955
+  niveau: 3
+  essentiel:
+    - Philosophe et essayiste de Madrid, qui ouvre l'Espagne à la pensée européenne.
+    - "« Je suis moi et ma circonstance » ; La Révolte des masses analyse l'homme-masse des sociétés modernes."
+  oeuvres:
+    - 1930 La Révolte des masses
+
+- nom: Antonio Gramsci
+  court: Gramsci
+  role: Philosophe et homme politique
+  debut: 1891
+  fin: 1937
+  niveau: 3
+  essentiel:
+    - Fondateur du Parti communiste italien, emprisonné par Mussolini de 1926 à sa mort.
+    - Ses Cahiers de prison montrent que le pouvoir tient aussi par l'« hégémonie » culturelle, et pas seulement par la force.
+  oeuvres:
+    - 1948 Cahiers de prison

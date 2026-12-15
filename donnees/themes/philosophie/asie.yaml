@@ -1,0 +1,201 @@
+# Pensées de l'Inde et de la Chine (et du Japon). Format expliqué dans ../LISEZMOI.md.
+
+- nom: Upanishad
+  court: Upanishad
+  sorte: oeuvre
+  debut: -800
+  fin: -200
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Vallée du Gange
+    coords: [82.99, 25.32]
+  essentiel:
+    - Textes sanskrits qui concluent les Veda, composés par des maîtres et des ascètes de l'Inde ancienne sur plusieurs siècles.
+    - "Ils enseignent que le soi profond de chacun (l'atman) ne fait qu'un avec le principe de tout l'univers (le brahman) : la délivrance vient de cette connaissance. Ils sont la source du Vedanta."
+
+- nom: Bouddha
+  wikipedia: Siddhartha Gautama
+  role: Sage, fondateur du bouddhisme
+  debut: -563
+  fin: -483
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Bodh-Gaya
+    coords: [84.99, 24.7]
+  essentiel:
+    - Siddhartha Gautama, prince du clan des Shakya, au pied de l'Himalaya, quitte sa vie de palais pour trouver la fin de la souffrance ; il devient l'« Éveillé » (Bouddha) sous un arbre à Bodh-Gaya.
+    - 'Il enseigne les quatre nobles vérités (la souffrance, sa cause, le désir, sa cessation et le chemin qui y mène) et une voie du milieu entre plaisirs et ascèse. Ses dates exactes sont discutées (vers 563-483 ou vers 480-400 av. J.-C.).'
+
+- nom: Confucius
+  role: Philosophe et maître
+  debut: -552
+  fin: -479
+  niveau: 1
+  essentiel:
+    - Lettré du petit État de Lu, conseiller sans grand succès des princes, il forme des disciples qui rassemblent ses paroles dans les Entretiens.
+    - Il enseigne une morale de l'humanité (ren), du respect des rites, de la piété filiale et du gouvernement par la vertu ; le confucianisme devient la doctrine officielle de l'empire chinois pendant deux mille ans.
+  oeuvres:
+    - ~-450 Entretiens
+
+- nom: Laozi
+  court: Laozi
+  role: Sage
+  debut: -571
+  fin: -471
+  approx: true
+  niveau: 1
+  wikipedia: Lao Tseu
+  lieu:
+    nom: Luoyang
+    coords: [112.45, 34.62]
+  essentiel:
+    - Sage légendaire, archiviste de la cour des Zhou selon la tradition, à qui l'on attribue le Daodejing, rédigé sans doute plus tard.
+    - Le livre enseigne à suivre la Voie (le Dao), principe de toutes choses, par le non-agir, la simplicité et la souplesse de l'eau ; il fonde le taoïsme.
+  oeuvres:
+    - ~-400 Daodejing
+
+- nom: Cent écoles de pensée
+  court: Cent écoles
+  sorte: mouvement
+  debut: -551
+  fin: -221
+  approx: true
+  niveau: 2
+  essentiel:
+    - Âge d'or de la philosophie chinoise, pendant les guerres entre royaumes, où confucéens, taoïstes, moïstes, légistes et logiciens rivalisent pour conseiller les princes.
+    - Il prend fin avec l'unification de la Chine par le Premier Empereur, qui impose le légisme et fait brûler des livres (213 av. J.-C.).
+
+- nom: Mozi
+  debut: -470
+  fin: -391
+  approx: true
+  niveau: 3
+  essentiel:
+    - Penseur venu des artisans, grand rival des confucéens, il prône l'« amour universel » de tous les hommes sans distinction, contre l'esprit de clan.
+    - Il condamne la guerre d'agression et le luxe des rites ; ses disciples sont aussi ingénieurs des fortifications défensives.
+
+- nom: Mencius
+  debut: -372
+  fin: -289
+  approx: true
+  niveau: 2
+  essentiel:
+    - Le plus grand disciple de Confucius, après la mort du maître, qui affirme que la nature humaine est bonne et qu'il suffit de la cultiver.
+    - Il donne au peuple le droit de renverser un tyran qui a perdu le « mandat du Ciel ».
+
+- nom: Zhuangzi
+  wikipedia: Tchouang-tseu
+  debut: -369
+  fin: -286
+  approx: true
+  niveau: 2
+  essentiel:
+    - Deuxième maître du taoïsme, conteur plein d'humour et de paradoxes.
+    - "Il se moque des certitudes et des conventions et invite à la liberté spontanée : « Je ne sais plus si je suis Zhuangzi qui rêve d'être un papillon, ou un papillon qui rêve d'être Zhuangzi »."
+
+- nom: Xunzi
+  debut: -310
+  fin: -235
+  approx: true
+  niveau: 3
+  essentiel:
+    - Confucéen qui pense, contre Mencius, que la nature humaine est mauvaise et que seuls l'éducation et les rites la redressent.
+    - Ses élèves, Han Fei et Li Si, fondent le légisme qui inspire le Premier Empereur.
+
+- nom: Han Fei
+  debut: -280
+  fin: -233
+  approx: true
+  niveau: 3
+  essentiel:
+    - Prince de l'État de Han, principal penseur du légisme, qui veut gouverner par des lois strictes, des récompenses et des châtiments plutôt que par la vertu.
+    - Ses idées guident l'unification de la Chine par Qin ; il est poussé au suicide par son ancien condisciple Li Si.
+
+- nom: Nagarjuna
+  role: Philosophe bouddhiste
+  debut: 150
+  fin: 250
+  approx: true
+  niveau: 2
+  essentiel:
+    - Moine indien, fondateur de l'école du Milieu (Madhyamaka) du bouddhisme du Grand Véhicule.
+    - Il montre que rien n'existe par soi-même, que toute chose est « vide » car dépendante des autres ; il influence tout le bouddhisme tibétain, chinois et japonais.
+
+- nom: Huineng
+  role: Maître bouddhiste
+  debut: 638
+  fin: 713
+  niveau: 3
+  essentiel:
+    - Bûcheron illettré devenu sixième patriarche du bouddhisme chan (zen), en Chine.
+    - Il enseigne l'éveil subit, en voyant directement sa propre nature, plutôt que par l'étude ou les étapes graduelles.
+
+- nom: Adi Shankara
+  court: Shankara
+  role: Philosophe
+  debut: 788
+  fin: 820
+  approx: true
+  niveau: 2
+  essentiel:
+    - Penseur brahmane du Kerala qui parcourt l'Inde, fonde des monastères et donne au Vedanta sa forme la plus influente, l'Advaita (non-dualité).
+    - Pour lui, seul le brahman est réel ; le monde multiple est une apparence et le soi n'est autre que le brahman.
+
+- nom: Ramanuja
+  role: Philosophe et théologien
+  debut: 1017
+  fin: 1137
+  niveau: 3
+  essentiel:
+    - Théologien du sud de l'Inde qui fonde un Vedanta de la dévotion (bhakti) à un Dieu personnel, Vishnou.
+    - Contre Shankara, il tient le monde et les âmes pour réels, comme le corps de Dieu.
+
+- nom: Néoconfucianisme
+  sorte: mouvement
+  debut: 960
+  fin: 1912
+  approx: true
+  niveau: 2
+  essentiel:
+    - Renouveau du confucianisme sous les Song, qui répond au bouddhisme et au taoïsme par une métaphysique du principe (li) et de l'énergie (qi).
+    - Dans la synthèse de Zhu Xi, il devient la base des examens impériaux jusqu'en 1905 et s'étend à la Corée, au Japon et au Vietnam.
+
+- nom: Zhu Xi
+  debut: 1130
+  fin: 1200
+  niveau: 2
+  courants: [neoconfucianisme]
+  essentiel:
+    - Le plus grand penseur du néoconfucianisme, qui choisit les Quatre Livres classiques et les commente.
+    - Ses commentaires sont le programme officiel des examens impériaux chinois de 1313 à 1905.
+
+- nom: Dōgen
+  role: Maître bouddhiste
+  debut: 1200
+  fin: 1253
+  niveau: 3
+  essentiel:
+    - Moine japonais qui rapporte de Chine l'école zen Sōtō et fonde le temple d'Eihei-ji.
+    - Il enseigne la méditation assise (zazen) pour elle-même, sans but, comme réalisation de l'éveil.
+
+- nom: Wang Yangming
+  debut: 1472
+  fin: 1529
+  niveau: 3
+  courants: [neoconfucianisme]
+  essentiel:
+    - Lettré, général et haut fonctionnaire des Ming, il oppose à Zhu Xi une philosophie de l'esprit.
+    - Le principe moral est en nous, et savoir le bien, c'est déjà le faire (« unité de la connaissance et de l'action »).
+
+- nom: Kitarō Nishida
+  court: Nishida
+  debut: 1870
+  fin: 1945
+  niveau: 3
+  essentiel:
+    - Fondateur de l'école de Kyōto, il construit une philosophie japonaise moderne en faisant dialoguer le zen et la philosophie occidentale.
+    - Il part de l'« expérience pure », antérieure à la séparation du sujet et de l'objet.
+  oeuvres:
+    - 1911 Essai sur le bien

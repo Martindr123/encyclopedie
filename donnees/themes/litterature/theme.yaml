@@ -1,0 +1,71 @@
+# Onglet Littérature : ses couloirs, ses ères et l'étendue de sa frise.
+# Format expliqué dans ../LISEZMOI.md. Un fichier par couloir (poesie.yaml…).
+
+nom: Littérature
+description: Courants, écrivains et œuvres, surtout de langue française
+# Années montrées par « Tout voir ».
+etendue: [-900, 2026]
+# Ce qu'on fait d'abord dans ce domaine (sur la carte : « Poète », « Romancier »…).
+metier: Écrivain
+
+eres:
+  - nom: Antiquité
+    debut: -3300
+    fin: 476
+  - nom: Moyen Âge
+    debut: 476
+    fin: 1500
+  - nom: Renaissance
+    debut: 1500
+    fin: 1600
+  - nom: Grand Siècle
+    debut: 1600
+    fin: 1715
+  - nom: Lumières
+    debut: 1715
+    fin: 1789
+  - nom: XIXe siècle
+    debut: 1789
+    fin: 1914
+  - nom: XXe siècle
+    debut: 1914
+    fin: 2000
+  - nom: XXIe
+    debut: 2000
+
+couloirs:
+  - id: courants
+    nom: Courants littéraires
+    couleur: '#8a7650'
+  - id: poesie
+    nom: Poésie française
+    couleur: '#b0517a'
+    metier: Poète
+  - id: roman
+    nom: Roman et récit français
+    couleur: '#4d7397'
+    metier: Romancier
+  - id: theatre
+    nom: Théâtre français
+    couleur: '#b25d3c'
+    metier: Dramaturge
+  - id: idees
+    nom: Essais, moralistes, mémoires
+    couleur: '#3a8580'
+    metier: Écrivain
+  - id: antiquite
+    nom: Antiquité
+    couleur: '#b9823a'
+    metier: Écrivain
+  - id: europe
+    nom: Europe
+    couleur: '#6b8f47'
+    metier: Écrivain
+  - id: ameriques
+    nom: Amériques
+    couleur: '#5a6fb0'
+    metier: Écrivain
+  - id: orient
+    nom: Asie et Afrique
+    couleur: '#a33f3d'
+    metier: Écrivain

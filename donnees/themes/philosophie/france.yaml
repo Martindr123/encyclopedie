@@ -1,0 +1,492 @@
+# Philosophie française. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Michel de Montaigne
+  court: Montaigne
+  role: Écrivain et philosophe
+  debut: 1533
+  fin: 1592
+  niveau: 2
+  essentiel:
+    - Magistrat bordelais retiré dans sa tour, il invente l'essai pour s'observer lui-même et comprendre l'homme, divers et ondoyant.
+    - 'Son scepticisme (« Que sais-je ? ») invite à la modestie, à la tolérance et à bien vivre ; il est lu par Pascal, Descartes et toute la pensée moderne.'
+  oeuvres:
+    - 1580 Essais
+
+- nom: René Descartes
+  court: Descartes
+  role: Philosophe et savant
+  debut: 1596
+  fin: 1650
+  niveau: 1
+  courants: [rationalisme]
+  essentiel:
+    - Gentilhomme tourangeau, soldat puis savant installé en Hollande, il veut refonder tout le savoir sur des bases certaines.
+    - "Par le doute méthodique, il trouve une première vérité, « je pense, donc je suis », puis Dieu et le monde ; il sépare l'âme, qui pense, et le corps, qui est une machine."
+    - Il invente la géométrie analytique et écrit en français pour être lu de tous ; il meurt à Stockholm, invité par la reine Christine.
+  oeuvres:
+    - titre: Discours de la méthode
+      annee: 1637
+      niveau: 1
+      resume: "Récit de son itinéraire intellectuel et exposé de sa méthode en quatre règles, écrit en français : c'est là qu'apparaît le « je pense, donc je suis ». Il sert de préface à trois traités scientifiques."
+    - 1641 Méditations métaphysiques
+    - 1644 Principes de la philosophie
+    - 1649 Les Passions de l'âme
+
+- nom: Rationalisme
+  sorte: mouvement
+  debut: 1637
+  fin: 1720
+  approx: true
+  niveau: 2
+  wikipedia: Rationalisme
+  essentiel:
+    - La philosophie de l'âge classique qui, après Descartes, fait de la raison et de ses idées claires la source de la connaissance (Spinoza, Malebranche, Leibniz).
+    - Elle s'oppose à l'empirisme anglais, pour qui tout vient de l'expérience ; Kant tentera de les réconcilier.
+
+- nom: Blaise Pascal
+  court: Pascal
+  role: Savant, philosophe et apologiste
+  debut: 1623
+  fin: 1662
+  niveau: 1
+  courants: [jansenisme]
+  essentiel:
+    - Mathématicien et physicien précoce, il se convertit lors de la « nuit de feu » de 1654 et se lie à Port-Royal.
+    - "Contre Descartes, il pense que la raison ne suffit pas : « le cœur a ses raisons ». Ses Pensées montrent l'homme, misérable et grand, qui ne trouve son repos qu'en Dieu, et proposent le pari."
+  oeuvres:
+    - 1656 Les Provinciales
+    - 1670 Pensées
+
+- nom: Nicolas Malebranche
+  court: Malebranche
+  role: Philosophe et théologien
+  debut: 1638
+  fin: 1715
+  niveau: 3
+  courants: [rationalisme]
+  essentiel:
+    - Prêtre de l'Oratoire converti à la philosophie par la lecture de Descartes.
+    - Pour lui, Dieu est la seule vraie cause et nous voyons toutes choses en Dieu (l'occasionnalisme).
+  oeuvres:
+    - 1674 De la recherche de la vérité
+
+- nom: Pierre Bayle
+  court: Bayle
+  role: Philosophe
+  debut: 1647
+  fin: 1706
+  niveau: 3
+  essentiel:
+    - Protestant réfugié à Rotterdam après la révocation de l'édit de Nantes, il défend la tolérance, même envers les athées.
+    - Son Dictionnaire historique et critique, arsenal de l'esprit critique, est le livre le plus lu des bibliothèques du XVIIIe siècle.
+  oeuvres:
+    - 1697 Dictionnaire historique et critique
+
+- nom: Lumières
+  sorte: mouvement
+  debut: 1715
+  fin: 1789
+  niveau: 1
+  wikipedia: Lumières (philosophie)
+  essentiel:
+    - Mouvement européen qui veut éclairer les hommes par la raison et la science, contre les préjugés, l'intolérance et le despotisme.
+    - "« Ose savoir ! » (Kant) : de Montesquieu et Voltaire à Rousseau, Diderot et Hume, il pose les droits de l'homme, la tolérance et la séparation des pouvoirs, qui inspirent les révolutions américaine et française."
+
+- nom: Montesquieu
+  role: Philosophe et magistrat
+  debut: 1689
+  fin: 1755
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Président au parlement de Bordeaux, il étudie les lois de tous les peuples selon leur climat, leurs mœurs et leur régime.
+    - "De l'esprit des lois pose la séparation des pouvoirs : « il faut que le pouvoir arrête le pouvoir »."
+  oeuvres:
+    - 1721 Lettres persanes
+    - 1748 De l'esprit des lois
+
+- nom: Voltaire
+  role: Écrivain et philosophe
+  debut: 1694
+  fin: 1778
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Le plus célèbre des philosophes des Lumières, admirateur de Newton et de Locke, déiste qui combat l'intolérance religieuse.
+    - Il défend Calas et la liberté de penser dans le Traité sur la tolérance et le Dictionnaire philosophique, et ridiculise l'optimisme de Leibniz dans Candide.
+  oeuvres:
+    - 1734 Lettres philosophiques
+    - 1759 Candide
+    - 1763 Traité sur la tolérance
+    - 1764 Dictionnaire philosophique
+
+- nom: Jean-Jacques Rousseau
+  court: Rousseau
+  role: Philosophe et écrivain
+  debut: 1712
+  fin: 1778
+  niveau: 1
+  courants: [lumieres]
+  essentiel:
+    - Genevois, il soutient que l'homme, naturellement bon, a été corrompu par la société et la propriété, source de l'inégalité.
+    - Du contrat social fonde la légitimité politique sur la volonté générale du peuple souverain ; Émile pense une éducation qui suit la nature de l'enfant.
+    - Sa pensée inspire la Révolution française, la pédagogie moderne et le romantisme.
+  oeuvres:
+    - 1755 Discours sur l'origine et les fondements de l'inégalité parmi les hommes
+    - titre: Du contrat social
+      annee: 1762
+      niveau: 2
+      resume: "Traité qui cherche une forme d'association où chacun, s'unissant à tous, n'obéit pourtant qu'à lui-même : la souveraineté appartient au peuple et s'exprime par la volonté générale."
+    - 1762 Émile ou De l'éducation
+
+- nom: Denis Diderot
+  court: Diderot
+  role: Philosophe et écrivain
+  debut: 1713
+  fin: 1784
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Directeur de l'Encyclopédie, qui veut rassembler et diffuser tous les savoirs, y compris ceux des métiers.
+    - Matérialiste et athée, il pense la nature en mouvement, la sensibilité de la matière et l'évolution des espèces avant Darwin.
+  oeuvres:
+    - 1749 Lettre sur les aveugles
+    - 1751 Encyclopédie
+    - 1769 Le Rêve de d'Alembert
+
+- nom: Étienne Bonnot de Condillac
+  court: Condillac
+  role: Philosophe
+  debut: 1714
+  fin: 1780
+  niveau: 3
+  courants: [lumieres]
+  essentiel:
+    - Abbé, disciple de Locke, il montre que toutes nos connaissances viennent des sensations.
+    - Dans le Traité des sensations, une statue reçoit les sens un à un et construit ainsi toute sa pensée.
+  oeuvres:
+    - 1754 Traité des sensations
+
+- nom: Nicolas de Condorcet
+  court: Condorcet
+  role: Philosophe et mathématicien
+  debut: 1743
+  fin: 1794
+  niveau: 3
+  courants: [lumieres]
+  essentiel:
+    - Mathématicien, dernier des encyclopédistes, député de la Révolution, défenseur de l'instruction publique, des droits des femmes et de l'abolition de l'esclavage.
+    - Proscrit sous la Terreur, il écrit en se cachant une Esquisse sur le progrès de l'esprit humain, puis meurt en prison.
+  oeuvres:
+    - 1795 Esquisse d'un tableau historique des progrès de l'esprit humain
+
+- nom: Auguste Comte
+  court: Comte
+  role: Philosophe
+  debut: 1798
+  fin: 1857
+  niveau: 2
+  courants: [positivisme]
+  essentiel:
+    - Polytechnicien, fondateur du positivisme et de la sociologie, dont il invente le mot.
+    - Selon sa « loi des trois états », l'humanité passe de l'explication théologique à l'explication métaphysique, puis à la science positive ; il finit par fonder une « religion de l'Humanité ».
+  oeuvres:
+    - 1830 Cours de philosophie positive
+
+- nom: Positivisme
+  sorte: mouvement
+  debut: 1830
+  fin: 1900
+  approx: true
+  niveau: 3
+  essentiel:
+    - Doctrine d'Auguste Comte selon laquelle seule la science, qui établit des lois à partir des faits, donne une connaissance valable.
+    - Elle marque la IIIe République, la médecine et les débuts des sciences sociales.
+
+- nom: Alexis de Tocqueville
+  court: Tocqueville
+  role: Penseur politique et historien
+  debut: 1805
+  fin: 1859
+  niveau: 2
+  essentiel:
+    - Magistrat envoyé étudier les prisons aux États-Unis (1831), puis député et ministre.
+    - De la démocratie en Amérique montre la marche irrésistible vers l'égalité et ses dangers (tyrannie de la majorité, individualisme) ; L'Ancien Régime et la Révolution montre la continuité de la centralisation française.
+  oeuvres:
+    - 1835 De la démocratie en Amérique
+    - 1856 L'Ancien Régime et la Révolution
+
+- nom: Émile Durkheim
+  court: Durkheim
+  role: Sociologue
+  debut: 1858
+  fin: 1917
+  niveau: 3
+  essentiel:
+    - Fondateur de la sociologie universitaire en France, qui veut traiter « les faits sociaux comme des choses ».
+    - Il étudie le suicide comme fait social et voit dans la religion la société qui se célèbre elle-même.
+  oeuvres:
+    - 1897 Le Suicide
+    - 1912 Les Formes élémentaires de la vie religieuse
+
+- nom: Henri Bergson
+  court: Bergson
+  role: Philosophe
+  debut: 1859
+  fin: 1941
+  niveau: 1
+  essentiel:
+    - Professeur au Collège de France, dont les cours attirent le Tout-Paris, prix Nobel de littérature en 1927.
+    - Il oppose au temps mesuré des horloges la durée vécue de la conscience, et voit la vie comme un « élan vital » créateur ; il saisit le réel par l'intuition plus que par l'intelligence.
+  oeuvres:
+    - 1889 Essai sur les données immédiates de la conscience
+    - 1896 Matière et Mémoire
+    - 1907 L'Évolution créatrice
+    - 1932 Les Deux Sources de la morale et de la religion
+
+- nom: Alain
+  role: Philosophe et professeur
+  wikipedia: Alain (philosophe)
+  debut: 1868
+  fin: 1951
+  niveau: 3
+  essentiel:
+    - Émile Chartier, professeur de khâgne au lycée Henri-IV, maître de Simone Weil, Raymond Aron et Georges Canguilhem.
+    - Ses Propos, courts articles de journal, enseignent le jugement libre et la résistance aux pouvoirs.
+  oeuvres:
+    - 1928 Propos sur le bonheur
+
+- nom: Gaston Bachelard
+  court: Bachelard
+  role: Philosophe des sciences
+  debut: 1884
+  fin: 1962
+  niveau: 3
+  essentiel:
+    - Postier devenu professeur à la Sorbonne, il montre que la science progresse en rompant avec les évidences de l'expérience commune (l'« obstacle épistémologique »).
+    - Il écrit aussi une poétique de l'imagination des éléments (l'eau, le feu, l'espace).
+  oeuvres:
+    - 1938 La Formation de l'esprit scientifique
+    - 1957 La Poétique de l'espace
+
+- nom: Existentialisme
+  sorte: mouvement
+  debut: 1943
+  fin: 1960
+  approx: true
+  niveau: 2
+  essentiel:
+    - "Courant philosophique issu de Kierkegaard, Husserl et Heidegger, qui part de l'existence concrète de l'homme, jeté dans le monde sans essence fixée d'avance : il est ce qu'il se fait."
+    - En France, Sartre, Simone de Beauvoir et Merleau-Ponty en font une philosophie de la liberté et de l'engagement ; on parle aussi d'existentialisme chrétien (Gabriel Marcel).
+
+- nom: Jean-Paul Sartre
+  court: Sartre
+  role: Philosophe et écrivain
+  debut: 1905
+  fin: 1980
+  niveau: 1
+  courants: [existentialisme]
+  essentiel:
+    - Normalien, prisonnier de guerre, il devient après 1945 l'intellectuel le plus célèbre du monde.
+    - "L'homme est « condamné à être libre » : il n'a pas de nature, il est responsable de ce qu'il fait de lui-même, et la « mauvaise foi » consiste à le fuir."
+    - Il fait de l'engagement politique un devoir de l'écrivain, se rapproche du marxisme et refuse le prix Nobel (1964).
+  oeuvres:
+    - titre: L'Être et le Néant
+      annee: 1943
+      niveau: 2
+      resume: "Grand traité d'« ontologie phénoménologique » : la conscience, néant au cœur de l'être, est pure liberté ; autrui est celui dont le regard me fige. Le livre fondateur de l'existentialisme français."
+    - 1946 L'existentialisme est un humanisme
+    - 1960 Critique de la raison dialectique
+
+- nom: Raymond Aron
+  court: Aron
+  role: Philosophe et sociologue
+  debut: 1905
+  fin: 1983
+  niveau: 3
+  essentiel:
+    - Camarade de Sartre à l'École normale, il défend contre lui un libéralisme lucide pendant la guerre froide.
+    - L'Opium des intellectuels critique la fascination de ses contemporains pour le communisme.
+  oeuvres:
+    - 1955 L'Opium des intellectuels
+
+- nom: Emmanuel Levinas
+  court: Levinas
+  role: Philosophe
+  debut: 1906
+  fin: 1995
+  niveau: 2
+  essentiel:
+    - Juif lituanien naturalisé français, élève de Husserl et de Heidegger, qui fait connaître la phénoménologie en France ; sa famille est assassinée pendant la Shoah.
+    - Pour lui, l'éthique est la philosophie première ; le visage d'autrui me commande « Tu ne tueras point » et m'appelle à la responsabilité.
+  oeuvres:
+    - 1961 Totalité et Infini
+
+- nom: Maurice Merleau-Ponty
+  court: Merleau-Ponty
+  role: Philosophe
+  debut: 1908
+  fin: 1961
+  niveau: 2
+  courants: [existentialisme]
+  essentiel:
+    - Normalien, cofondateur des Temps modernes avec Sartre, professeur au Collège de France.
+    - "Il fait du corps vécu le lieu de notre rapport au monde : nous ne pensons pas le monde de haut, nous l'habitons par la perception."
+  oeuvres:
+    - 1945 Phénoménologie de la perception
+
+- nom: Simone de Beauvoir
+  court: Beauvoir
+  role: Philosophe et écrivaine
+  debut: 1908
+  fin: 1986
+  niveau: 2
+  courants: [existentialisme]
+  essentiel:
+    - Agrégée de philosophie, compagne de Sartre, elle applique l'existentialisme à la condition des femmes.
+    - '« On ne naît pas femme : on le devient » : Le Deuxième Sexe montre que la féminité est une construction sociale et devient un texte fondateur du féminisme.'
+  oeuvres:
+    - 1947 Pour une morale de l'ambiguïté
+    - 1949 Le Deuxième Sexe
+
+- nom: Simone Weil
+  role: Philosophe
+  wikipedia: Simone Weil
+  debut: 1909
+  fin: 1943
+  niveau: 2
+  essentiel:
+    - Normalienne qui travaille en usine et rejoint les républicains en Espagne pour partager la condition des malheureux.
+    - Juive d'origine attirée par le Christ, mystique sans baptême, elle pense l'attention, le malheur et l'enracinement ; elle meurt d'épuisement en Angleterre, au service de la France libre.
+  oeuvres:
+    - 1947 La Pesanteur et la Grâce
+    - 1949 L'Enracinement
+
+- nom: Claude Lévi-Strauss
+  court: Lévi-Strauss
+  role: Anthropologue
+  debut: 1908
+  fin: 2009
+  niveau: 2
+  courants: [structuralisme]
+  essentiel:
+    - Ethnologue des Indiens du Brésil, il applique à l'étude des sociétés la méthode de la linguistique structurale.
+    - Il montre la logique rigoureuse de la « pensée sauvage » et des mythes, et combat l'idée de peuples inférieurs ; Tristes Tropiques est un grand livre de voyage.
+  oeuvres:
+    - 1955 Tristes Tropiques
+    - 1962 La Pensée sauvage
+
+- nom: Structuralisme
+  sorte: mouvement
+  debut: 1955
+  fin: 1975
+  approx: true
+  niveau: 2
+  essentiel:
+    - Courant des sciences humaines qui explique les faits (mythes, parenté, langage, inconscient) par les structures, systèmes de relations qui les organisent à l'insu des individus.
+    - Lévi-Strauss, Lacan, Barthes, Althusser et le premier Foucault l'illustrent ; il succède à l'existentialisme dans la vie intellectuelle française.
+
+- nom: Albert Camus
+  court: Camus
+  role: Écrivain et philosophe
+  debut: 1913
+  fin: 1960
+  niveau: 2
+  essentiel:
+    - Il pense l'absurde, le divorce entre l'homme qui cherche un sens et le monde silencieux, et y répond par la révolte, la liberté et la passion de vivre.
+    - "« Il faut imaginer Sisyphe heureux » ; L'Homme révolté critique les révolutions qui justifient le meurtre, ce qui le brouille avec Sartre."
+  oeuvres:
+    - 1942 Le Mythe de Sisyphe
+    - 1951 L'Homme révolté
+
+- nom: Paul Ricœur
+  court: Ricœur
+  role: Philosophe
+  debut: 1913
+  fin: 2005
+  niveau: 2
+  essentiel:
+    - Protestant, prisonnier de guerre, il mène une œuvre de dialogue entre phénoménologie, herméneutique, psychanalyse et exégèse biblique.
+    - Il pense l'interprétation des textes, le récit qui donne forme au temps vécu et l'identité personnelle (Soi-même comme un autre).
+  oeuvres:
+    - 1983 Temps et Récit
+    - 1990 Soi-même comme un autre
+
+- nom: René Girard
+  court: Girard
+  role: Anthropologue et philosophe
+  debut: 1923
+  fin: 2015
+  niveau: 3
+  essentiel:
+    - Professeur aux États-Unis, il montre que nos désirs imitent ceux des autres (le désir mimétique) et que les sociétés résolvent leurs crises par le sacrifice d'un bouc émissaire.
+    - Pour lui, les Évangiles révèlent et dénoncent ce mécanisme.
+  oeuvres:
+    - 1961 Mensonge romantique et vérité romanesque
+    - 1972 La Violence et le Sacré
+
+- nom: Gilles Deleuze
+  court: Deleuze
+  role: Philosophe
+  debut: 1925
+  fin: 1995
+  niveau: 2
+  essentiel:
+    - Professeur à Vincennes, il relit Spinoza, Nietzsche et Bergson pour penser la différence, le devenir et le désir créateur.
+    - Avec le psychanalyste Félix Guattari, il écrit L'Anti-Œdipe ; il définit la philosophie comme création de concepts.
+  oeuvres:
+    - 1968 Différence et Répétition
+    - 1972 L'Anti-Œdipe
+    - 1991 Qu'est-ce que la philosophie ?
+
+- nom: Michel Foucault
+  court: Foucault
+  role: Philosophe et historien
+  debut: 1926
+  fin: 1984
+  niveau: 1
+  essentiel:
+    - Professeur au Collège de France, il fait l'histoire des savoirs et des institutions qui ont défini le fou, le malade, le délinquant ou le sujet sexuel.
+    - Il montre que le pouvoir ne fait pas qu'interdire, mais produit des normes et surveille (Surveiller et punir) ; il meurt du sida en 1984.
+  oeuvres:
+    - 1961 Histoire de la folie à l'âge classique
+    - 1966 Les Mots et les Choses
+    - 1975 Surveiller et punir
+    - 1976 Histoire de la sexualité
+
+- nom: Jacques Derrida
+  court: Derrida
+  role: Philosophe
+  debut: 1930
+  fin: 2004
+  niveau: 2
+  essentiel:
+    - Né à Alger, il fonde la « déconstruction », qui défait les oppositions sur lesquelles repose la pensée occidentale (parole et écriture, présence et absence).
+    - Très lu aux États-Unis, il pense aussi l'hospitalité, le pardon et la justice.
+  oeuvres:
+    - 1967 De la grammatologie
+
+- nom: Pierre Bourdieu
+  court: Bourdieu
+  role: Sociologue
+  debut: 1930
+  fin: 2002
+  niveau: 3
+  essentiel:
+    - Sociologue au Collège de France, il montre comment l'école et la culture reproduisent les inégalités sociales.
+    - Ses concepts d'habitus, de champ et de capital culturel sont devenus classiques ; il s'engage contre le néolibéralisme.
+  oeuvres:
+    - 1964 Les Héritiers
+    - 1979 La Distinction
+
+- nom: Jean-Luc Marion
+  court: Marion
+  role: Philosophe
+  debut: 1946
+  niveau: 3
+  essentiel:
+    - Phénoménologue catholique, spécialiste de Descartes, membre de l'Académie française.
+    - Il pense Dieu comme amour et don au-delà de l'être (Dieu sans l'être) et une phénoménologie de la donation.
+  oeuvres:
+    - 1982 Dieu sans l'être
+    - 1997 Étant donné

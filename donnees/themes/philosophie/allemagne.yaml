@@ -1,0 +1,342 @@
+# Philosophie de langue allemande. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Gottfried Wilhelm Leibniz
+  court: Leibniz
+  role: Philosophe et savant
+  debut: 1646
+  fin: 1716
+  niveau: 1
+  courants: [rationalisme]
+  essentiel:
+    - Esprit universel de Leipzig, diplomate et bibliothécaire des ducs de Hanovre, il invente le calcul infinitésimal en même temps que Newton et le calcul binaire.
+    - Le monde est fait de « monades », substances simples qui reflètent chacune tout l'univers selon une harmonie préétablie par Dieu.
+    - "Dieu a choisi « le meilleur des mondes possibles » : le mal est le prix d'un monde plus riche, idée dont Voltaire se moque dans Candide."
+  oeuvres:
+    - 1710 Essais de théodicée
+    - 1714 La Monadologie
+
+- nom: Emmanuel Kant
+  court: Kant
+  role: Philosophe
+  debut: 1724
+  fin: 1804
+  niveau: 1
+  courants: [lumieres]
+  essentiel:
+    - Professeur à Königsberg, qu'il ne quitte presque jamais, réveillé de son « sommeil dogmatique » par Hume.
+    - Sa « révolution copernicienne » montre que l'esprit construit l'expérience par ses formes (l'espace, le temps, les catégories) ; on ne peut donc rien connaître au-delà, ni Dieu, ni l'âme, qui restent objets de foi.
+    - "La morale repose sur l'impératif catégorique : agir de telle sorte que la maxime de son action puisse valoir pour tous, et traiter l'humanité toujours comme une fin."
+  oeuvres:
+    - titre: Critique de la raison pure
+      annee: 1781
+      niveau: 1
+      resume: "Examen de ce que la raison peut connaître sans l'expérience : la connaissance est limitée aux phénomènes, mis en forme par notre esprit ; les grandes questions métaphysiques (Dieu, la liberté, l'âme) dépassent ce que nous pouvons savoir."
+    - 1784 Qu'est-ce que les Lumières ?
+    - 1785 Fondements de la métaphysique des mœurs
+    - 1788 Critique de la raison pratique
+    - 1790 Critique de la faculté de juger
+    - 1795 Projet de paix perpétuelle
+
+- nom: Idéalisme allemand
+  sorte: mouvement
+  debut: 1790
+  fin: 1840
+  approx: true
+  niveau: 1
+  essentiel:
+    - Mouvement né de Kant, qui fait de l'esprit, du sujet ou de l'Idée le principe de toute réalité (Fichte, Schelling, Hegel).
+    - Il pense la liberté, l'histoire et l'absolu dans de grands systèmes, et influence Marx, Kierkegaard et toute la philosophie continentale.
+
+- nom: Johann Gottlieb Fichte
+  court: Fichte
+  role: Philosophe
+  debut: 1762
+  fin: 1814
+  niveau: 3
+  courants: [idealisme-allemand]
+  essentiel:
+    - Fils de tisserand, disciple de Kant, il fait du Moi qui se pose lui-même le principe de toute philosophie.
+    - Ses Discours à la nation allemande (1807-1808), sous l'occupation française, font de lui un père du nationalisme allemand.
+
+- nom: Friedrich Wilhelm Joseph von Schelling
+  court: Schelling
+  role: Philosophe
+  debut: 1775
+  fin: 1854
+  niveau: 3
+  courants: [idealisme-allemand]
+  essentiel:
+    - Prodige de Tübingen, ami de Hegel et de Hölderlin, proche des romantiques.
+    - Il pense la nature comme un esprit endormi et l'art comme révélation de l'absolu.
+
+- nom: Georg Wilhelm Friedrich Hegel
+  court: Hegel
+  role: Philosophe
+  debut: 1770
+  fin: 1831
+  niveau: 1
+  courants: [idealisme-allemand]
+  essentiel:
+    - Professeur à Iéna, Heidelberg puis Berlin, il construit le dernier grand système de la philosophie.
+    - Le réel est l'Esprit qui se développe dans l'histoire par la dialectique, où chaque étape est dépassée par sa contradiction ; « ce qui est rationnel est réel ».
+    - Ses disciples se divisent en « hégéliens de droite » et « de gauche », dont Marx.
+  oeuvres:
+    - titre: Phénoménologie de l'esprit
+      annee: 1807
+      niveau: 2
+      resume: "Le parcours de la conscience, de la simple perception au savoir absolu, à travers les figures de l'histoire (le maître et l'esclave, la conscience malheureuse, la Révolution française)."
+    - 1812 Science de la logique
+    - 1821 Principes de la philosophie du droit
+    - 1837 Leçons sur la philosophie de l'histoire
+
+- nom: Arthur Schopenhauer
+  court: Schopenhauer
+  role: Philosophe
+  debut: 1788
+  fin: 1860
+  niveau: 2
+  essentiel:
+    - Rentier de Francfort, ennemi juré de Hegel, longtemps ignoré puis célèbre à la fin de sa vie.
+    - Derrière le monde des apparences agit une volonté aveugle de vivre, source de souffrance sans fin ; l'art, la compassion et le renoncement, inspirés du bouddhisme, en délivrent.
+  oeuvres:
+    - 1819 Le Monde comme volonté et comme représentation
+
+- nom: Ludwig Feuerbach
+  court: Feuerbach
+  role: Philosophe
+  debut: 1804
+  fin: 1872
+  niveau: 3
+  essentiel:
+    - "Hégélien de gauche, il explique la religion comme projection : l'homme met en Dieu ses propres qualités idéalisées et s'en dépossède."
+    - L'Essence du christianisme inspire Marx et la critique moderne de la religion.
+  oeuvres:
+    - 1841 L'Essence du christianisme
+
+- nom: Karl Marx
+  court: Marx
+  role: Philosophe, économiste et révolutionnaire
+  debut: 1818
+  fin: 1883
+  niveau: 1
+  courants: [marxisme]
+  essentiel:
+    - Docteur en philosophie, journaliste expulsé d'Allemagne, de France et de Belgique, il vit pauvrement à Londres avec l'aide de son ami Engels.
+    - L'histoire est celle de la lutte des classes ; les conditions économiques déterminent la société et les idées. Le capitalisme exploite le travail des ouvriers et prépare sa propre chute.
+    - Ses idées inspirent le mouvement ouvrier, les partis socialistes et communistes et les révolutions du XXe siècle.
+  oeuvres:
+    - titre: Manifeste du Parti communiste
+      annee: 1848
+      niveau: 2
+      resume: "Court texte écrit avec Engels à la veille des révolutions de 1848, qui résume l'histoire comme lutte des classes et appelle à la révolution : « Prolétaires de tous les pays, unissez-vous ! »"
+    - 1867 Le Capital
+
+- nom: Marxisme
+  sorte: mouvement
+  debut: 1848
+  approx: true
+  niveau: 2
+  essentiel:
+    - Ensemble des doctrines issues de Marx et d'Engels, qui analysent la société par les rapports de production et la lutte des classes, et visent une société sans classes.
+    - Il devient l'idéologie officielle de l'URSS et des États communistes, et une méthode critique pour de nombreux intellectuels (Gramsci, l'école de Francfort, Sartre).
+
+- nom: Friedrich Nietzsche
+  court: Nietzsche
+  role: Philosophe
+  debut: 1844
+  fin: 1900
+  niveau: 1
+  essentiel:
+    - Fils de pasteur, professeur de philologie à Bâle à 24 ans, il quitte sa chaire pour une vie errante en Suisse et en Italie ; il sombre dans la folie à Turin en 1889.
+    - "Il annonce que « Dieu est mort » et critique la morale chrétienne comme morale d'esclaves ; il appelle à créer de nouvelles valeurs, à dire oui à la vie (l'éternel retour) et au surhomme."
+  oeuvres:
+    - 1872 La Naissance de la tragédie
+    - 1882 Le Gai Savoir
+    - titre: Ainsi parlait Zarathoustra
+      annee: 1883
+      fin: 1885
+      niveau: 2
+      resume: "Poème philosophique où le prophète Zarathoustra descend de sa montagne pour annoncer la mort de Dieu, le surhomme et l'éternel retour."
+    - 1886 Par-delà bien et mal
+    - 1887 La Généalogie de la morale
+
+- nom: Sigmund Freud
+  court: Freud
+  role: Médecin, fondateur de la psychanalyse
+  debut: 1856
+  fin: 1939
+  niveau: 1
+  essentiel:
+    - Neurologue viennois qui découvre, en écoutant ses patients, le rôle de l'inconscient, des désirs refoulés et de la sexualité dès l'enfance.
+    - La psychanalyse est à la fois une méthode de soin par la parole et une théorie de l'esprit (le moi, le ça, le surmoi) ; chassé par les nazis, il meurt à Londres.
+  oeuvres:
+    - 1900 L'Interprétation du rêve
+    - 1905 Trois essais sur la théorie sexuelle
+    - 1930 Malaise dans la civilisation
+
+- nom: Phénoménologie
+  sorte: mouvement
+  debut: 1900
+  approx: true
+  niveau: 2
+  wikipedia: Phénoménologie (philosophie)
+  essentiel:
+    - "Méthode fondée par Husserl, qui veut décrire les choses telles qu'elles apparaissent à la conscience, sans présupposés : « retour aux choses mêmes »."
+    - Heidegger, Sartre, Merleau-Ponty, Levinas, Ricœur et Marion la prolongent ; elle domine la philosophie continentale du XXe siècle.
+
+- nom: Edmund Husserl
+  court: Husserl
+  role: Philosophe
+  debut: 1859
+  fin: 1938
+  niveau: 2
+  courants: [phenomenologie]
+  essentiel:
+    - Mathématicien morave devenu philosophe, professeur à Göttingen puis Fribourg-en-Brisgau, d'où il est chassé comme juif par les nazis.
+    - Il fonde la phénoménologie et montre que toute conscience est « conscience de quelque chose » (l'intentionnalité).
+  oeuvres:
+    - 1900 Recherches logiques
+    - 1913 Idées directrices pour une phénoménologie
+    - 1931 Méditations cartésiennes
+
+- nom: Max Weber
+  court: Weber
+  role: Sociologue et économiste
+  debut: 1864
+  fin: 1920
+  niveau: 2
+  essentiel:
+    - L'un des fondateurs de la sociologie, qui étudie le rôle des religions dans l'économie et la « rationalisation » du monde moderne.
+    - Il voit dans l'éthique calviniste une source de l'esprit du capitalisme et définit l'État par le « monopole de la violence légitime ».
+  oeuvres:
+    - 1905 L'Éthique protestante et l'esprit du capitalisme
+    - 1919 Le Savant et le Politique
+
+- nom: Ludwig Wittgenstein
+  court: Wittgenstein
+  role: Philosophe
+  debut: 1889
+  fin: 1951
+  niveau: 1
+  courants: [philosophie-analytique]
+  essentiel:
+    - Fils d'une richissime famille viennoise, élève de Russell à Cambridge, il écrit le Tractatus dans les tranchées, puis se fait instituteur de village avant de revenir à Cambridge.
+    - 'Le Tractatus fixe les limites de ce qui peut se dire (« Ce dont on ne peut parler, il faut le taire ») ; plus tard, il montre que le sens des mots est leur usage dans des « jeux de langage ».'
+  oeuvres:
+    - 1921 Tractatus logico-philosophicus
+    - 1953 Recherches philosophiques
+
+- nom: Martin Heidegger
+  court: Heidegger
+  role: Philosophe
+  debut: 1889
+  fin: 1976
+  niveau: 1
+  courants: [phenomenologie]
+  essentiel:
+    - Élève de Husserl, professeur à Fribourg, il est l'un des philosophes les plus influents et les plus contestés du XXe siècle, car il adhère au parti nazi et devient recteur en 1933.
+    - Il repose la question oubliée du sens de l'être, à partir de l'existence humaine (le Dasein), jetée dans le monde, soucieuse et mortelle ; il critique la technique moderne.
+  oeuvres:
+    - titre: Être et Temps
+      annee: 1927
+      niveau: 2
+      resume: "Analyse de l'existence humaine (le « Dasein ») comme être-au-monde, souci et être-pour-la-mort, pour reposer la question du sens de l'être ; le livre marque Sartre, Levinas et toute la philosophie continentale."
+
+- nom: Karl Jaspers
+  court: Jaspers
+  role: Psychiatre et philosophe
+  debut: 1883
+  fin: 1969
+  niveau: 3
+  essentiel:
+    - Psychiatre devenu philosophe de l'existence à Heidelberg, écarté par les nazis car sa femme est juive.
+    - Il pense les « situations limites » (la mort, la souffrance, la faute) et, après la guerre, la culpabilité allemande.
+
+- nom: École de Francfort
+  sorte: mouvement
+  debut: 1923
+  fin: 1970
+  approx: true
+  niveau: 2
+  essentiel:
+    - Philosophes et sociologues de l'Institut de recherche sociale de Francfort (Horkheimer, Adorno, Marcuse, Benjamin, puis Habermas), qui unissent Marx et Freud dans une « théorie critique » de la société.
+    - Exilés aux États-Unis sous le nazisme, ils critiquent la raison devenue instrument de domination et l'industrie culturelle.
+
+- nom: Walter Benjamin
+  court: Benjamin
+  role: Philosophe et critique
+  debut: 1892
+  fin: 1940
+  niveau: 3
+  courants: [ecole-de-francfort]
+  essentiel:
+    - Critique littéraire berlinois, traducteur de Proust et de Baudelaire, exilé à Paris, dont il étudie les passages couverts.
+    - Il pense la perte de l'« aura » de l'œuvre d'art à l'ère de sa reproduction technique ; fuyant les nazis, il se suicide à Portbou, à la frontière espagnole.
+  oeuvres:
+    - 1935 L'Œuvre d'art à l'époque de sa reproductibilité technique
+
+- nom: Theodor W. Adorno
+  court: Adorno
+  role: Philosophe et musicologue
+  wikipedia: Theodor W. Adorno
+  debut: 1903
+  fin: 1969
+  niveau: 3
+  courants: [ecole-de-francfort]
+  essentiel:
+    - Philosophe, sociologue et musicien, figure centrale de l'école de Francfort.
+    - Avec Horkheimer, il montre dans La Dialectique de la raison comment les Lumières ont pu se retourner en barbarie.
+  oeuvres:
+    - 1944 La Dialectique de la raison
+
+- nom: Hannah Arendt
+  court: Arendt
+  role: Philosophe politique
+  debut: 1906
+  fin: 1975
+  niveau: 1
+  essentiel:
+    - Élève de Heidegger et de Jaspers, juive allemande réfugiée en France puis aux États-Unis.
+    - Elle analyse le totalitarisme nazi et stalinien comme un régime nouveau, et la « banalité du mal » d'un fonctionnaire du génocide, Eichmann ; elle pense l'action politique et le monde commun.
+  oeuvres:
+    - 1951 Les Origines du totalitarisme
+    - 1958 Condition de l'homme moderne
+    - 1963 Eichmann à Jérusalem
+
+- nom: Hans-Georg Gadamer
+  court: Gadamer
+  role: Philosophe
+  debut: 1900
+  fin: 2002
+  niveau: 3
+  essentiel:
+    - Élève de Heidegger, professeur à Heidelberg, mort à 102 ans.
+    - Vérité et Méthode fonde l'herméneutique philosophique, l'art de comprendre les textes et les traditions par un dialogue entre leur horizon et le nôtre.
+  oeuvres:
+    - 1960 Vérité et Méthode
+
+- nom: Hans Jonas
+  court: Jonas
+  role: Philosophe
+  debut: 1903
+  fin: 1993
+  niveau: 3
+  essentiel:
+    - Élève de Heidegger, émigré en Palestine puis en Amérique, sa mère est assassinée à Auschwitz.
+    - Le Principe responsabilité fonde une éthique pour l'âge technologique, envers les générations futures et la nature.
+  oeuvres:
+    - 1979 Le Principe responsabilité
+
+- nom: Jürgen Habermas
+  court: Habermas
+  role: Philosophe et sociologue
+  debut: 1929
+  fin: 2026
+  niveau: 2
+  courants: [ecole-de-francfort]
+  essentiel:
+    - Héritier de l'école de Francfort, grand intellectuel public de l'Allemagne d'après-guerre.
+    - Il fonde la démocratie sur la discussion rationnelle entre citoyens dans l'espace public (l'« agir communicationnel ») et défend la construction européenne.
+  oeuvres:
+    - 1962 L'Espace public
+    - 1981 Théorie de l'agir communicationnel

@@ -1,0 +1,320 @@
+# Littératures de l'Antiquité : Mésopotamie, Grèce, Rome.
+# Format expliqué dans ../LISEZMOI.md.
+
+- nom: L'Épopée de Gilgamesh
+  court: Gilgamesh
+  sorte: oeuvre
+  debut: -1800
+  approx: true
+  niveau: 1
+  wikipedia: Épopée de Gilgamesh
+  lieu:
+    nom: Uruk
+    coords: [45.64, 31.32]
+  essentiel:
+    - Le plus ancien grand récit connu, écrit en akkadien sur des tablettes d'argile à partir de poèmes sumériens ; sa version la plus complète a été retrouvée dans la bibliothèque d'Assurbanipal à Ninive.
+    - Gilgamesh, roi d'Uruk, perd son ami Enkidu et part chercher l'immortalité ; il rencontre Utanapishtim, survivant d'un déluge qui annonce celui de la Bible, et revient en acceptant d'être mortel.
+
+- nom: Homère
+  role: Poète
+  debut: -850
+  fin: -750
+  approx: true
+  niveau: 1
+  lieu:
+    nom: Ionie (Smyrne ?)
+    coords: [27.14, 38.42]
+  essentiel:
+    - Poète grec légendaire, aveugle selon la tradition, à qui l'on attribue l'Iliade et l'Odyssée, composées en Ionie vers le VIIIe siècle av. J.-C. à partir d'une longue tradition orale ; on ignore s'il a existé.
+    - Ses deux épopées sont le fondement de toute l'éducation grecque et de la littérature occidentale.
+  oeuvres:
+    - titre: Iliade
+      annee: -750
+      approx: true
+      niveau: 1
+      resume: "Quelques jours de la dixième année de la guerre de Troie : la colère d'Achille, offensé par Agamemnon, la mort de son ami Patrocle et sa vengeance sur Hector, prince troyen."
+    - titre: Odyssée
+      annee: -725
+      approx: true
+      niveau: 2
+      resume: "Le retour d'Ulysse à Ithaque après la guerre de Troie, dix ans d'errance (le Cyclope, Circé, les Sirènes), et sa vengeance sur les prétendants qui assiègent sa femme Pénélope."
+
+- nom: Hésiode
+  role: Poète
+  debut: -750
+  fin: -680
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Ascra (Béotie)
+    coords: [23.08, 38.33]
+  essentiel:
+    - Paysan-poète de Béotie, premier auteur grec qui parle de lui-même.
+    - La Théogonie raconte la naissance des dieux et des titans ; Les Travaux et les Jours enseignent le travail juste et racontent les mythes de Prométhée, de Pandore et des âges de l'humanité.
+  oeuvres:
+    - ~-700 Théogonie
+    - ~-700 Les Travaux et les Jours
+
+- nom: Sappho
+  role: Poétesse
+  debut: -630
+  fin: -570
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Mytilène (Lesbos)
+    coords: [26.55, 39.11]
+  essentiel:
+    - Poétesse de Lesbos, la plus admirée de l'Antiquité (« la dixième Muse », selon Platon), qui chante le désir et l'amour, notamment pour des jeunes femmes.
+    - De ses neuf livres ne restent qu'un poème complet et des fragments.
+
+- nom: Ésope
+  role: Fabuliste
+  debut: -620
+  fin: -564
+  approx: true
+  niveau: 3
+  essentiel:
+    - Esclave phrygien affranchi, selon la tradition, à qui l'on attribue des centaines de fables en prose où des animaux illustrent une morale.
+    - Transmises par Phèdre en latin, elles sont la source principale de La Fontaine.
+
+- nom: Eschyle
+  role: Poète tragique
+  debut: -525
+  fin: -456
+  niveau: 2
+  essentiel:
+    - Le plus ancien des trois grands tragiques d'Athènes, qui a combattu à Marathon et à Salamine.
+    - Il ajoute un deuxième acteur et donne à la tragédie sa grandeur religieuse ; L'Orestie est la seule trilogie tragique conservée entière.
+  oeuvres:
+    - -472 Les Perses
+    - -467 Les Sept contre Thèbes
+    - -458 L'Orestie
+
+- nom: Sophocle
+  role: Poète tragique
+  debut: -495
+  fin: -406
+  approx: true
+  niveau: 1
+  essentiel:
+    - Athénien du siècle de Périclès, stratège et prêtre, il remporte le concours tragique une vingtaine de fois et écrit plus de cent vingt pièces, dont sept sont conservées.
+    - Ses héros, Antigone ou Œdipe, se heurtent à la loi des hommes et au destin fixé par les dieux ; Aristote fait d'Œdipe roi le modèle de la tragédie.
+  oeuvres:
+    - -441 Antigone
+    - titre: Œdipe roi
+      annee: -429
+      approx: true
+      niveau: 2
+      resume: "Roi de Thèbes, Œdipe mène l'enquête sur la peste qui frappe la ville et découvre qu'il a, sans le savoir, tué son père et épousé sa mère, comme l'avait prédit l'oracle."
+    - -409 Philoctète
+    - -401 Œdipe à Colone
+
+- nom: Euripide
+  role: Poète tragique
+  debut: -480
+  fin: -406
+  approx: true
+  niveau: 2
+  essentiel:
+    - Le plus moderne des tragiques grecs, qui peint des héros plus humains, déchirés par la passion, et des femmes fortes, de Médée à Phèdre.
+    - Moins couronné de son vivant que Sophocle, il est le plus joué après sa mort ; dix-huit de ses pièces sont conservées.
+  oeuvres:
+    - -431 Médée
+    - -428 Hippolyte
+    - -415 Les Troyennes
+    - -405 Les Bacchantes
+
+- nom: Hérodote
+  role: Historien
+  debut: -484
+  fin: -425
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Halicarnasse
+    coords: [27.42, 37.04]
+  essentiel:
+    - Né à Halicarnasse, voyageur en Égypte, en Perse et en Scythie, Cicéron l'appelle « le père de l'histoire ».
+    - Ses Histoires racontent les guerres médiques entre Grecs et Perses et décrivent les peuples du monde connu, pour que les grandes actions des hommes ne tombent pas dans l'oubli.
+  oeuvres:
+    - ~-430 Histoires
+
+- nom: Thucydide
+  role: Historien
+  debut: -460
+  fin: -400
+  approx: true
+  niveau: 3
+  essentiel:
+    - Stratège athénien exilé après un échec militaire, il raconte la guerre du Péloponnèse entre Athènes et Sparte, dont il est témoin.
+    - Par son souci des preuves et son analyse des causes, il fonde l'histoire politique ; il y place l'oraison funèbre de Périclès.
+  oeuvres:
+    - ~-400 Histoire de la guerre du Péloponnèse
+
+- nom: Aristophane
+  role: Poète comique
+  debut: -445
+  fin: -385
+  approx: true
+  niveau: 3
+  essentiel:
+    - Le grand poète de la comédie ancienne d'Athènes, qui se moque sans pitié des hommes politiques, de Socrate (Les Nuées) et d'Euripide.
+    - Ses pièces fantaisistes plaident pour la paix pendant la guerre du Péloponnèse ; onze sont conservées.
+  oeuvres:
+    - -423 Les Nuées
+    - -414 Les Oiseaux
+    - -411 Lysistrata
+
+- nom: Plaute
+  role: Poète comique
+  debut: -254
+  fin: -184
+  approx: true
+  niveau: 3
+  essentiel:
+    - Auteur comique romain qui adapte la comédie grecque pour le public de Rome, avec ses esclaves rusés, ses vieillards avares et ses soldats fanfarons.
+    - Molière lui reprend Amphitryon et L'Avare.
+  oeuvres:
+    - ~-195 La Marmite
+    - ~-190 Amphitryon
+
+- nom: Cicéron
+  role: Orateur, homme politique et philosophe
+  debut: -106
+  fin: -43
+  niveau: 2
+  essentiel:
+    - Avocat et consul (63 av. J.-C.), il déjoue la conjuration de Catilina et défend la République contre César puis Marc Antoine, qui le fait assassiner.
+    - Ses discours, ses traités et ses lettres font de son latin le modèle de la prose pour des siècles ; il transmet à Rome la philosophie grecque.
+  oeuvres:
+    - -63 Catilinaires
+    - -54 De la République
+    - -44 Des devoirs
+
+- nom: Lucrèce
+  role: Poète et philosophe
+  debut: -98
+  fin: -55
+  approx: true
+  niveau: 3
+  essentiel:
+    - Poète latin dont on ne sait presque rien, qui expose en vers la physique d'Épicure pour délivrer les hommes de la peur des dieux et de la mort.
+    - De la nature décrit un monde fait d'atomes et de vide ; redécouvert en 1417, il marque la Renaissance.
+  oeuvres:
+    - ~-55 De la nature
+
+- nom: Virgile
+  role: Poète
+  debut: -70
+  fin: -19
+  niveau: 1
+  lieu:
+    nom: Mantoue
+    coords: [10.79, 45.16]
+  essentiel:
+    - Fils de paysans de Mantoue, protégé de Mécène et d'Auguste, il est le plus grand poète latin.
+    - Après les Bucoliques et les Géorgiques, il consacre dix ans à l'Énéide, épopée nationale de Rome, qu'il voulait brûler car inachevée ; Auguste la fait publier.
+    - Lu tout au long du Moyen Âge, il est le guide de Dante dans la Divine Comédie.
+  oeuvres:
+    - -37 Bucoliques
+    - -29 Géorgiques
+    - titre: Énéide
+      annee: -19
+      niveau: 1
+      resume: "Douze chants en latin : le Troyen Énée fuit Troie en flammes, aime et abandonne Didon à Carthage, descend aux Enfers et fonde en Italie la lignée d'où naîtra Rome."
+
+- nom: Horace
+  role: Poète
+  debut: -65
+  fin: -8
+  niveau: 3
+  essentiel:
+    - Fils d'affranchi, ami de Virgile et protégé de Mécène, il est le poète de la mesure et de la sagesse épicurienne.
+    - "Ses Odes (« Carpe diem ») et son Art poétique sont imités pendant des siècles, jusqu'à Ronsard et Boileau."
+  oeuvres:
+    - -23 Odes
+    - ~-14 Art poétique
+
+- nom: Tite-Live
+  role: Historien
+  debut: -59
+  fin: 17
+  niveau: 3
+  essentiel:
+    - Historien de Padoue qui consacre sa vie à une Histoire romaine en 142 livres, de la fondation de Rome à son temps ; 35 sont conservés.
+    - Il en fait un recueil d'exemples de vertus romaines (Lucrèce, Horatius Coclès, Cincinnatus).
+  oeuvres:
+    - ~-27 Histoire romaine
+
+- nom: Ovide
+  role: Poète
+  debut: -43
+  fin: 17
+  approx: true
+  niveau: 2
+  essentiel:
+    - Poète brillant et mondain de la Rome d'Auguste, auteur de poèmes d'amour (L'Art d'aimer) qui déplaisent à l'empereur.
+    - Les Métamorphoses racontent en 15 livres 250 mythes de transformations ; elles sont la grande source de la mythologie pour les artistes européens.
+    - Exilé en 8 apr. J.-C. à Tomis, sur la mer Noire, il y meurt sans avoir été rappelé.
+  oeuvres:
+    - ~1 L'Art d'aimer
+    - titre: Les Métamorphoses
+      annee: 8
+      niveau: 2
+      wikipedia: Les Métamorphoses (Ovide)
+      resume: "Long poème mythologique de l'origine du monde à la mort de César, où dieux et hommes se changent en arbres, en fleurs ou en étoiles (Apollon et Daphné, Narcisse, Orphée et Eurydice)."
+    - ~10 Tristes
+
+- nom: Sénèque
+  role: Philosophe et dramaturge
+  debut: -4
+  fin: 65
+  approx: true
+  niveau: 3
+  essentiel:
+    - Philosophe stoïcien né à Cordoue, précepteur puis conseiller de Néron, qui finit par lui ordonner de se suicider.
+    - Ses Lettres à Lucilius enseignent à bien vivre et à ne pas craindre la mort ; ses tragédies sanglantes inspirent le théâtre de la Renaissance.
+  oeuvres:
+    - ~49 De la brièveté de la vie
+    - ~64 Lettres à Lucilius
+
+- nom: Plutarque
+  role: Biographe et philosophe
+  debut: 46
+  fin: 125
+  approx: true
+  niveau: 3
+  essentiel:
+    - Grec de Chéronée, prêtre d'Apollon à Delphes, sous l'Empire romain.
+    - Ses Vies parallèles comparent un Grec et un Romain illustres (Alexandre et César) ; traduites par Amyot en 1559, elles nourrissent Montaigne, Shakespeare et Rousseau.
+  oeuvres:
+    - ~100 Vies parallèles des hommes illustres
+
+- nom: Tacite
+  role: Historien
+  debut: 58
+  fin: 120
+  approx: true
+  niveau: 3
+  essentiel:
+    - Sénateur et consul, il raconte l'histoire des empereurs de Tibère à Domitien dans un style dense et sombre.
+    - Ses Annales et ses Histoires dénoncent la tyrannie ; sa Germanie est la principale source sur les peuples germaniques.
+  oeuvres:
+    - 98 La Germanie
+    - ~110 Annales
+
+- nom: Apulée
+  role: Écrivain et philosophe
+  debut: 125
+  fin: 170
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Madaure (Numidie)
+    coords: [7.98, 36.08]
+  essentiel:
+    - Berbère de Numidie, orateur et philosophe platonicien accusé de magie.
+    - Les Métamorphoses, ou L'Âne d'or, sont le seul roman latin conservé en entier ; on y lit le conte d'Amour et Psyché.
+  oeuvres:
+    - ~160 L'Âne d'or

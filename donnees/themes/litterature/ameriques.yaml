@@ -1,0 +1,242 @@
+# Littératures des Amériques. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Sor Juana Inés de la Cruz
+  court: Sor Juana
+  role: Poétesse
+  debut: 1648
+  fin: 1695
+  approx: true
+  niveau: 3
+  essentiel:
+    - Religieuse de la Nouvelle-Espagne, autodidacte prodigieuse, la plus grande poétesse de l'Amérique coloniale.
+    - Dans sa Réponse à sœur Philothée, elle défend le droit des femmes au savoir ; on finit par la contraindre au silence.
+  oeuvres:
+    - 1691 Réponse à sœur Philothée de la Croix
+
+- nom: Edgar Allan Poe
+  court: Poe
+  role: Poète et nouvelliste
+  debut: 1809
+  fin: 1849
+  niveau: 2
+  courants: [romantisme]
+  essentiel:
+    - Écrivain américain à la vie misérable, maître du fantastique et de l'horreur, inventeur de la nouvelle policière avec le détective Dupin.
+    - Traduit par Baudelaire puis par Mallarmé, il est plus admiré en France qu'aux États-Unis de son vivant.
+  oeuvres:
+    - 1841 Double assassinat dans la rue Morgue
+    - 1845 Le Corbeau
+    - 1856 Histoires extraordinaires
+
+- nom: Herman Melville
+  court: Melville
+  role: Romancier
+  debut: 1819
+  fin: 1891
+  niveau: 2
+  essentiel:
+    - Ancien marin baleinier, il tire ses premiers succès de ses aventures dans les mers du Sud, puis tombe dans l'oubli.
+    - Moby Dick, la chasse fanatique d'un cachalot blanc par le capitaine Achab, n'est reconnu comme le grand roman américain qu'au XXe siècle.
+  oeuvres:
+    - 1851 Moby Dick
+    - 1853 Bartleby
+
+- nom: Walt Whitman
+  court: Whitman
+  role: Poète
+  debut: 1819
+  fin: 1892
+  niveau: 3
+  essentiel:
+    - Poète de la démocratie, du corps et de la nature américaine, en vers libres amples et fraternels.
+    - Il réécrit toute sa vie son unique recueil, Feuilles d'herbe.
+  oeuvres:
+    - 1855 Feuilles d'herbe
+
+- nom: Emily Dickinson
+  court: Dickinson
+  role: Poétesse
+  debut: 1830
+  fin: 1886
+  niveau: 3
+  essentiel:
+    - Recluse dans la maison familiale d'Amherst, elle écrit près de 1 800 poèmes brefs et elliptiques sur la mort, l'éternité et la nature.
+    - Une dizaine seulement paraissent de son vivant ; elle est aujourd'hui l'un des grands poètes américains.
+
+- nom: Mark Twain
+  court: Twain
+  role: Romancier et humoriste
+  debut: 1835
+  fin: 1910
+  niveau: 3
+  essentiel:
+    - Ancien pilote de bateau à vapeur sur le Mississippi, journaliste et humoriste.
+    - Les Aventures de Huckleberry Finn, où un garçon fuit avec un esclave en fuite, sont pour Hemingway la source de toute la littérature américaine moderne.
+  oeuvres:
+    - 1876 Les Aventures de Tom Sawyer
+    - 1884 Les Aventures de Huckleberry Finn
+
+- nom: Joaquim Maria Machado de Assis
+  court: Machado de Assis
+  role: Romancier
+  debut: 1839
+  fin: 1908
+  niveau: 3
+  essentiel:
+    - Fils d'un peintre en bâtiment métis de Rio, typographe autodidacte, il devient le plus grand écrivain brésilien et fonde l'Académie brésilienne des lettres.
+    - Ses romans ironiques, racontés par des narrateurs peu fiables, sont d'une modernité étonnante.
+  oeuvres:
+    - 1881 Mémoires posthumes de Brás Cubas
+    - 1899 Dom Casmurro
+
+- nom: Rubén Darío
+  role: Poète
+  debut: 1867
+  fin: 1916
+  niveau: 3
+  essentiel:
+    - Nicaraguayen, père du modernisme hispano-américain, nourri des parnassiens et des symbolistes français.
+    - Il renouvelle la poésie de langue espagnole des deux côtés de l'Atlantique.
+  oeuvres:
+    - 1888 Azul
+
+- nom: Francis Scott Fitzgerald
+  court: Fitzgerald
+  role: Romancier
+  debut: 1896
+  fin: 1940
+  niveau: 3
+  essentiel:
+    - Chroniqueur de l'« âge du jazz », des fêtes et des illusions des années 1920, qu'il vit avec sa femme Zelda entre New York et la Côte d'Azur.
+    - Gatsby le Magnifique raconte la chute d'un homme qui a fait fortune pour reconquérir un amour perdu.
+  oeuvres:
+    - 1925 Gatsby le Magnifique
+    - 1934 Tendre est la nuit
+
+- nom: William Faulkner
+  court: Faulkner
+  role: Romancier
+  debut: 1897
+  fin: 1962
+  niveau: 3
+  essentiel:
+    - Il invente le comté de Yoknapatawpha, dans le Mississippi, pour raconter le Sud américain hanté par l'esclavage et la défaite.
+    - Ses romans aux voix multiples et à la chronologie brisée influencent le Nouveau Roman et García Márquez ; prix Nobel 1949.
+  oeuvres:
+    - 1929 Le Bruit et la Fureur
+    - 1930 Tandis que j'agonise
+    - 1936 Absalon, Absalon !
+
+- nom: Ernest Hemingway
+  court: Hemingway
+  role: Romancier
+  debut: 1899
+  fin: 1961
+  niveau: 2
+  essentiel:
+    - Ambulancier en Italie en 1918, correspondant de guerre en Espagne et en 1944, il écrit d'un style sec et dépouillé le courage face à la mort.
+    - Figure de la « génération perdue » à Paris, prix Nobel 1954.
+  oeuvres:
+    - 1926 Le soleil se lève aussi
+    - 1929 L'Adieu aux armes
+    - 1940 Pour qui sonne le glas
+    - 1952 Le Vieil Homme et la Mer
+
+- nom: Jorge Luis Borges
+  court: Borges
+  role: Écrivain
+  debut: 1899
+  fin: 1986
+  niveau: 1
+  essentiel:
+    - Argentin, directeur de la Bibliothèque nationale devenu aveugle, il invente des nouvelles qui sont des labyrinthes métaphysiques.
+    - Ses Fictions imaginent une bibliothèque infinie, un homme qui n'oublie rien ou un livre sans fin ; il est l'un des écrivains les plus influents du siècle.
+  oeuvres:
+    - titre: Fictions
+      annee: 1944
+      niveau: 2
+      wikipedia: Fictions (nouvelles)
+      resume: "Recueil de nouvelles, dont La Bibliothèque de Babel et Le Jardin aux sentiers qui bifurquent, où des jeux d'érudition et de logique ouvrent sur l'infini et le vertige."
+    - 1949 L'Aleph
+
+- nom: Pablo Neruda
+  court: Neruda
+  role: Poète
+  debut: 1904
+  fin: 1973
+  niveau: 3
+  essentiel:
+    - Poète chilien de l'amour (Vingt poèmes d'amour et une chanson désespérée), puis de l'engagement communiste et de l'histoire de l'Amérique latine (Chant général).
+    - Diplomate, sénateur, prix Nobel 1971, il meurt quelques jours après le coup d'État de Pinochet.
+  oeuvres:
+    - 1924 Vingt poèmes d'amour et une chanson désespérée
+    - 1950 Chant général
+
+- nom: Anne Hébert
+  role: Romancière et poétesse
+  debut: 1916
+  fin: 2000
+  niveau: 3
+  essentiel:
+    - Grande voix de la littérature québécoise, installée à Paris pendant plus de trente ans.
+    - Kamouraska, roman d'une passion criminelle dans le Québec du XIXe siècle, reçoit le prix des Libraires.
+  oeuvres:
+    - 1953 Le Tombeau des rois
+    - 1970 Kamouraska
+
+- nom: Gabriel García Márquez
+  court: García Márquez
+  role: Romancier
+  debut: 1927
+  fin: 2014
+  niveau: 1
+  essentiel:
+    - Journaliste colombien, il est le maître du « réalisme magique », où le merveilleux surgit naturellement dans le quotidien.
+    - Cent ans de solitude, saga de la famille Buendía dans le village imaginaire de Macondo, est le grand roman de l'Amérique latine ; prix Nobel 1982.
+  oeuvres:
+    - titre: Cent ans de solitude
+      annee: 1967
+      niveau: 1
+      resume: "Sept générations de la famille Buendía dans le village de Macondo, de sa fondation à sa disparition, entre guerres civiles, compagnie bananière et prodiges : l'histoire de l'Amérique latine en légende."
+    - 1981 Chronique d'une mort annoncée
+    - 1985 L'Amour aux temps du choléra
+
+- nom: Toni Morrison
+  court: Morrison
+  role: Romancière
+  debut: 1931
+  fin: 2019
+  niveau: 3
+  essentiel:
+    - Éditrice puis romancière, elle raconte l'histoire et la mémoire des Afro-Américains, de l'esclavage au XXe siècle.
+    - Beloved, sur une ancienne esclave hantée par la fille qu'elle a tuée pour lui éviter la servitude, reçoit le prix Pulitzer ; prix Nobel 1993.
+  oeuvres:
+    - 1970 L'Œil le plus bleu
+    - 1987 Beloved
+
+- nom: Maryse Condé
+  court: Condé
+  role: Romancière
+  debut: 1934
+  fin: 2024
+  niveau: 3
+  essentiel:
+    - Guadeloupéenne, elle a vécu en Afrique de l'Ouest et enseigné aux États-Unis ; ses romans explorent les liens entre l'Afrique, les Antilles et l'esclavage.
+    - Ségou, saga d'une famille bambara au XVIIIe siècle, la fait connaître ; elle reçoit en 2018 le « Nobel alternatif » de littérature.
+  oeuvres:
+    - 1984 Ségou
+    - 1986 Moi, Tituba sorcière…
+
+- nom: Mario Vargas Llosa
+  court: Vargas Llosa
+  role: Romancier
+  debut: 1936
+  fin: 2025
+  niveau: 3
+  essentiel:
+    - Péruvien, figure du « boom » latino-américain des années 1960, auteur de romans sur le pouvoir, la violence et la corruption.
+    - Candidat malheureux à la présidence du Pérou en 1990, prix Nobel 2010, il entre en 2023 à l'Académie française sans avoir écrit en français.
+  oeuvres:
+    - 1963 La Ville et les Chiens
+    - 1969 Conversation à La Catedral
+    - 2000 La Fête au Bouc

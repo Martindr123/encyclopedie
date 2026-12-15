@@ -1,0 +1,266 @@
+# Théâtre français. Format expliqué dans ../LISEZMOI.md.
+
+- nom: La Farce de maître Pathelin
+  court: Pathelin
+  sorte: oeuvre
+  debut: 1460
+  approx: true
+  niveau: 3
+  wikipedia: La Farce de maître Pathelin
+  essentiel:
+    - La plus célèbre farce du Moyen Âge, anonyme, où l'avocat véreux Pathelin escroque un drapier avant d'être berné par un simple berger qui répond « Bée ! » à tout.
+    - "Elle a laissé à la langue l'expression « revenons à nos moutons »."
+
+- nom: Pierre Corneille
+  court: Corneille
+  debut: 1606
+  fin: 1684
+  niveau: 1
+  courants: [baroque, classicisme]
+  essentiel:
+    - Avocat rouennais, il écrit d'abord des comédies, dont L'Illusion comique, avant le triomphe du Cid (1637), qui déclenche une querelle sur les règles du théâtre.
+    - "Ses tragédies montrent des héros qui font passer l'honneur, la patrie ou la foi avant l'amour (Horace, Cinna, Polyeucte) : on parle de « dilemme cornélien »."
+    - Éclipsé à la fin de sa vie par Racine, il reste l'un des trois grands dramaturges du Grand Siècle.
+  oeuvres:
+    - 1636 L'Illusion comique
+    - titre: Le Cid
+      annee: 1637
+      niveau: 2
+      wikipedia: Le Cid (Corneille)
+      resume: "Rodrigue doit venger son père en tuant celui de Chimène, qu'il aime. Le triomphe de la pièce et la querelle qui suit sur le respect des règles fondent la tragédie classique."
+    - 1640 Horace
+    - 1641 Cinna
+    - 1643 Polyeucte
+
+- nom: Molière
+  debut: 1622
+  fin: 1673
+  niveau: 1
+  role: Dramaturge et comédien
+  courants: [classicisme]
+  essentiel:
+    - Jean-Baptiste Poquelin, fils d'un tapissier du roi, fonde l'Illustre Théâtre, parcourt treize ans la province puis s'installe à Paris avec la protection de Louis XIV.
+    - Ses comédies corrigent les mœurs par le rire en peignant des caractères (l'avare, l'hypocrite, le misanthrope, le malade imaginaire) ; Tartuffe est interdit cinq ans par le parti dévot.
+    - Il meurt après la quatrième représentation du Malade imaginaire ; sa troupe est à l'origine de la Comédie-Française (1680), « la maison de Molière ».
+  oeuvres:
+    - 1659 Les Précieuses ridicules
+    - 1662 L'École des femmes
+    - titre: Tartuffe
+      annee: 1664
+      niveau: 2
+      wikipedia: Le Tartuffe ou l'Imposteur
+      resume: "Un faux dévot s'impose chez le crédule Orgon, veut épouser sa fille et séduire sa femme. Interdite sous la pression du parti dévot, la pièce n'est autorisée qu'en 1669."
+    - 1665 Dom Juan
+    - 1666 Le Misanthrope
+    - 1668 L'Avare
+    - 1670 Le Bourgeois gentilhomme
+    - 1673 Le Malade imaginaire
+
+- nom: Jean Racine
+  court: Racine
+  debut: 1639
+  fin: 1699
+  niveau: 1
+  courants: [classicisme]
+  essentiel:
+    - Élevé par les jansénistes de Port-Royal, il en garde une vision tragique de l'homme livré à ses passions.
+    - Ses tragédies en alexandrins d'une musique parfaite, d'Andromaque à Phèdre, sont le sommet de la tragédie classique ; il devient historiographe de Louis XIV.
+    - Il revient au théâtre pour les jeunes filles de Saint-Cyr avec deux tragédies bibliques, Esther et Athalie.
+  oeuvres:
+    - 1667 Andromaque
+    - 1669 Britannicus
+    - 1670 Bérénice
+    - titre: Phèdre
+      annee: 1677
+      niveau: 2
+      wikipedia: Phèdre (Racine)
+      resume: "Phèdre, épouse de Thésée, brûle d'un amour coupable pour son beau-fils Hippolyte ; ses aveux et la calomnie mènent Hippolyte à la mort et Phèdre au suicide. Le chef-d'œuvre de Racine."
+    - 1691 Athalie
+
+- nom: Marivaux
+  role: Dramaturge et romancier
+  debut: 1688
+  fin: 1763
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Il écrit surtout pour les Comédiens-Italiens des comédies fines sur la naissance de l'amour, son aveu difficile et les jeux de masques sociaux.
+    - 'On parle de « marivaudage » pour ce langage délicat de la séduction ; il écrit aussi des romans (La Vie de Marianne).'
+  oeuvres:
+    - 1725 L'Île des esclaves
+    - 1730 Le Jeu de l'amour et du hasard
+    - 1731 La Vie de Marianne
+    - 1737 Les Fausses Confidences
+
+- nom: Beaumarchais
+  role: Dramaturge
+  debut: 1732
+  fin: 1799
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Horloger, musicien, homme d'affaires, agent secret et trafiquant d'armes pour les insurgés américains, il mène une vie aussi rocambolesque que ses comédies.
+    - Le Mariage de Figaro, longtemps interdit, met en scène un valet plus spirituel que son maître ; il fonde aussi la Société des auteurs dramatiques (1777).
+  oeuvres:
+    - 1775 Le Barbier de Séville
+    - titre: Le Mariage de Figaro
+      annee: 1784
+      niveau: 3
+      resume: 'Le comte Almaviva veut exercer son « droit du seigneur » sur Suzanne, fiancée de Figaro, qui le déjoue. Son monologue contre les privilèges annonce la Révolution.'
+
+- nom: Alfred de Musset
+  court: Musset
+  role: Poète et dramaturge
+  debut: 1810
+  fin: 1857
+  niveau: 2
+  courants: [romantisme]
+  essentiel:
+    - Enfant prodige du romantisme, il connaît avec George Sand une liaison passionnée et malheureuse, qui inspire Les Nuits.
+    - Après l'échec d'une pièce, il écrit un « spectacle dans un fauteuil », théâtre à lire qui sera joué plus tard (Lorenzaccio, On ne badine pas avec l'amour).
+    - La Confession d'un enfant du siècle décrit le « mal du siècle » de sa génération.
+  oeuvres:
+    - 1833 Les Caprices de Marianne
+    - titre: Lorenzaccio
+      annee: 1834
+      niveau: 3
+      resume: "Dans la Florence des Médicis, Lorenzo s'avilit pour approcher et tuer le tyran Alexandre, son cousin, et découvre que son crime ne changera rien. Le grand drame romantique français."
+    - 1834 On ne badine pas avec l'amour
+    - 1836 La Confession d'un enfant du siècle
+    - 1837 Les Nuits
+
+- nom: Georges Feydeau
+  court: Feydeau
+  debut: 1862
+  fin: 1921
+  niveau: 3
+  essentiel:
+    - Maître du vaudeville de la Belle Époque, il construit des machines comiques implacables d'amants cachés, de portes qui claquent et de quiproquos.
+  oeuvres:
+    - 1892 Monsieur chasse !
+    - 1907 La Dame de chez Maxim
+    - 1907 Le Dindon
+
+- nom: Paul Claudel
+  court: Claudel
+  role: Dramaturge, poète et diplomate
+  debut: 1868
+  fin: 1955
+  niveau: 2
+  essentiel:
+    - Converti au catholicisme à Notre-Dame de Paris le soir de Noël 1886, il fait de son œuvre un chant de la création et du salut ; frère de la sculptrice Camille Claudel.
+    - Diplomate en Chine, au Japon et aux États-Unis, il écrit un théâtre lyrique en versets, où l'amour humain mène à Dieu (Partage de midi, Le Soulier de satin).
+  oeuvres:
+    - 1906 Partage de midi
+    - 1912 L'Annonce faite à Marie
+    - 1929 Le Soulier de satin
+
+- nom: Edmond Rostand
+  court: Rostand
+  debut: 1868
+  fin: 1918
+  niveau: 3
+  essentiel:
+    - Son Cyrano de Bergerac, comédie héroïque en vers, est l'un des plus grands triomphes de l'histoire du théâtre français, dès la première en 1897.
+  oeuvres:
+    - 1897 Cyrano de Bergerac
+    - 1900 L'Aiglon
+
+- nom: Alfred Jarry
+  court: Jarry
+  debut: 1873
+  fin: 1907
+  niveau: 3
+  essentiel:
+    - Ubu roi, farce d'abord écrite au lycée de Rennes contre un professeur, fait scandale en 1896 dès son premier mot, « Merdre ! ».
+    - Le Père Ubu, tyran lâche et cupide, annonce le surréalisme et le théâtre de l'absurde ; Jarry invente aussi la « pataphysique ».
+  oeuvres:
+    - 1896 Ubu roi
+
+- nom: Jean Giraudoux
+  court: Giraudoux
+  role: Dramaturge et diplomate
+  debut: 1882
+  fin: 1944
+  niveau: 3
+  essentiel:
+    - Diplomate, il reprend les mythes grecs et bibliques avec élégance et fantaisie pour parler de son temps.
+    - La guerre de Troie n'aura pas lieu (1935) met en scène l'impuissance des hommes de bonne volonté devant la guerre qui vient.
+  oeuvres:
+    - 1935 La guerre de Troie n'aura pas lieu
+    - 1937 Électre
+    - 1945 La Folle de Chaillot
+
+- nom: Jean Anouilh
+  court: Anouilh
+  debut: 1910
+  fin: 1987
+  niveau: 3
+  essentiel:
+    - Auteur de « pièces roses » et de « pièces noires », il est l'un des dramaturges les plus joués du XXe siècle.
+    - Son Antigone, jouée sous l'Occupation en 1944, fait de l'héroïne grecque le symbole du refus face à Créon.
+  oeuvres:
+    - 1944 Antigone
+    - 1952 La Valse des toréadors
+    - 1959 Becket ou l'Honneur de Dieu
+
+- nom: Samuel Beckett
+  court: Beckett
+  role: Dramaturge et romancier
+  debut: 1906
+  fin: 1989
+  niveau: 2
+  courants: [theatre-de-l-absurde]
+  essentiel:
+    - Irlandais installé à Paris, ancien secrétaire de Joyce, résistant, il écrit ses grandes œuvres en français à partir de 1946.
+    - En attendant Godot fait de l'attente vide de deux vagabonds une image de la condition humaine ; il dépouille ensuite le théâtre jusqu'au silence. Prix Nobel 1969.
+  oeuvres:
+    - 1951 Molloy
+    - titre: En attendant Godot
+      annee: 1953
+      niveau: 2
+      resume: "Deux vagabonds, Vladimir et Estragon, attendent au bord d'une route un certain Godot qui ne vient jamais. Créée à Paris en 1953, la pièce devient le symbole du théâtre de l'absurde."
+    - 1957 Fin de partie
+    - 1963 Oh les beaux jours
+
+- nom: Eugène Ionesco
+  court: Ionesco
+  debut: 1909
+  fin: 1994
+  niveau: 2
+  courants: [theatre-de-l-absurde]
+  essentiel:
+    - Franco-roumain, il crée avec La Cantatrice chauve une « anti-pièce » inspirée des phrases absurdes d'un manuel d'anglais.
+    - Rhinocéros dénonce la contagion des idéologies totalitaires ; il entre à l'Académie française en 1970.
+  oeuvres:
+    - 1950 La Cantatrice chauve
+    - 1951 La Leçon
+    - 1959 Rhinocéros
+    - 1962 Le roi se meurt
+
+- nom: Jean Genet
+  court: Genet
+  role: Dramaturge, romancier et poète
+  debut: 1910
+  fin: 1986
+  niveau: 3
+  essentiel:
+    - Enfant abandonné, voleur, plusieurs fois emprisonné, il écrit en prison ses premiers livres, qui célèbrent les marginaux et les criminels.
+    - Son théâtre (Les Bonnes, Le Balcon) joue sur les rôles et les reflets ; Sartre lui consacre Saint Genet, comédien et martyr.
+  oeuvres:
+    - 1944 Notre-Dame-des-Fleurs
+    - 1947 Les Bonnes
+    - 1956 Le Balcon
+
+- nom: Bernard-Marie Koltès
+  court: Koltès
+  debut: 1948
+  fin: 1989
+  niveau: 3
+  essentiel:
+    - Dramaturge de la solitude, du désir et de l'échange, aux longs monologues poétiques, mis en scène par Patrice Chéreau.
+    - Mort du sida à 41 ans, il est l'auteur français contemporain le plus joué dans le monde.
+  oeuvres:
+    - 1983 Combat de nègre et de chiens
+    - 1986 Dans la solitude des champs de coton
+    - 1988 Roberto Zucco

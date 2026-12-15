@@ -1,0 +1,814 @@
+# Roman et récit français. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Chrétien de Troyes
+  court: Chrétien
+  debut: 1135
+  fin: 1185
+  approx: true
+  niveau: 1
+  courants: [litterature-courtoise]
+  essentiel:
+    - Clerc à la cour de Marie de Champagne, fille d'Aliénor d'Aquitaine, il est le premier grand romancier de langue française.
+    - Ses romans en vers octosyllabes inventent la légende arthurienne telle qu'on la connaît, avec Lancelot, Yvain, Perceval et la quête du Graal.
+    - Il y interroge l'amour courtois et l'idéal chevaleresque à travers les épreuves d'un héros qui se cherche.
+  oeuvres:
+    - ~1170 Érec et Énide
+    - ~1176 Cligès
+    - ~1177 Lancelot ou le Chevalier de la charrette
+    - ~1177 Yvain ou le Chevalier au lion
+    - titre: Perceval ou le Conte du Graal
+      annee: 1181
+      approx: true
+      niveau: 3
+      resume: 'Dernier roman de Chrétien, inachevé, où un jeune Gallois naïf devient chevalier et voit, sans oser poser de question, le mystérieux cortège du Graal. Il lance la quête du Graal dans toute la littérature européenne.'
+
+- nom: Tristan et Iseut
+  sorte: oeuvre
+  debut: 1170
+  approx: true
+  niveau: 3
+  courants: [litterature-courtoise]
+  essentiel:
+    - Légende celtique de l'amour fatal entre Tristan et Iseut, femme du roi Marc, qui ont bu par erreur un philtre d'amour ; elle est connue par les romans en vers de Béroul et de Thomas, vers 1170.
+    - Cet amour plus fort que la loi et la mort est l'un des grands mythes de l'Occident, jusqu'à l'opéra de Wagner.
+
+- nom: Le Roman de Renart
+  court: Renart
+  sorte: oeuvre
+  debut: 1170
+  fin: 1250
+  approx: true
+  niveau: 2
+  essentiel:
+    - Recueil de récits en vers, ou « branches », écrits par différents auteurs, qui racontent les ruses du goupil Renart contre le loup Ysengrin et la cour du roi Noble le lion.
+    - Parodie des chansons de geste et satire de la société féodale et du clergé, il a tant plu que « renard » a remplacé le mot « goupil ».
+
+- nom: François Rabelais
+  court: Rabelais
+  debut: 1494
+  fin: 1553
+  approx: true
+  niveau: 1
+  courants: [humanisme]
+  essentiel:
+    - Moine, médecin à Lyon et humaniste savant, il raconte en cinq livres la vie des géants Gargantua et Pantagruel, publiés sous le pseudonyme d'Alcofribas Nasier.
+    - Sous le rire énorme et la fantaisie verbale, il défend l'idéal humaniste d'éducation et de liberté (l'abbaye de Thélème, « Fais ce que voudras ») et se moque de la Sorbonne.
+    - Ses livres sont condamnés par la Sorbonne, mais protégés par les rois et le cardinal Du Bellay.
+  oeuvres:
+    - 1532 Pantagruel
+    - titre: Gargantua
+      annee: 1534
+      niveau: 2
+      resume: "La naissance, l'éducation et les guerres du géant Gargantua, contre le roi Picrochole ; le livre s'achève sur l'abbaye de Thélème, utopie humaniste. Un sommet du rire et de l'érudition de la Renaissance."
+    - 1546 Le Tiers Livre
+    - 1552 Le Quart Livre
+
+- nom: Marguerite de Navarre
+  wikipedia: Marguerite de Valois-Angoulême
+  role: Écrivaine et reine de Navarre
+  debut: 1492
+  fin: 1549
+  niveau: 3
+  courants: [humanisme]
+  essentiel:
+    - Sœur de François Ier, reine de Navarre, elle protège les humanistes et les partisans d'une réforme de l'Église (Marot, Lefèvre d'Étaples).
+    - Son Heptaméron, inachevé, réunit 72 nouvelles racontées par des voyageurs bloqués par une crue, à la manière du Décaméron de Boccace.
+  oeuvres:
+    - 1531 Le Miroir de l'âme pécheresse
+    - 1559 L'Heptaméron
+
+- nom: Honoré d'Urfé
+  court: D'Urfé
+  debut: 1567
+  fin: 1625
+  niveau: 3
+  courants: [baroque]
+  essentiel:
+    - Gentilhomme du Forez, ancien ligueur, il écrit L'Astrée, immense roman pastoral de plus de 5 000 pages sur les amours du berger Céladon et de la bergère Astrée.
+    - C'est le premier best-seller de la littérature française ; toute la société du XVIIe siècle l'a lu.
+  oeuvres:
+    - 1607 L'Astrée
+
+- nom: Madeleine de Scudéry
+  court: Scudéry
+  role: Romancière
+  debut: 1607
+  fin: 1701
+  niveau: 3
+  courants: [preciosite]
+  essentiel:
+    - Reine des salons précieux, elle publie, sous le nom de son frère, les romans les plus longs de la langue française.
+    - Clélie contient la célèbre Carte de Tendre, qui figure comme une géographie les chemins de l'amitié amoureuse.
+  oeuvres:
+    - 1649 Artamène ou le Grand Cyrus
+    - 1654 Clélie, histoire romaine
+
+- nom: Charles Perrault
+  court: Perrault
+  role: Écrivain et conteur
+  debut: 1628
+  fin: 1703
+  niveau: 2
+  essentiel:
+    - Haut fonctionnaire de Colbert, il lance en 1687 la querelle des Anciens et des Modernes en affirmant que le siècle de Louis XIV égale celui d'Auguste.
+    - Ses Histoires ou contes du temps passé, tirés de la tradition orale, font entrer dans la littérature Cendrillon, le Petit Chaperon rouge, la Belle au bois dormant, le Chat botté et la Barbe bleue.
+  oeuvres:
+    - 1687 Le Siècle de Louis le Grand
+    - titre: Histoires ou contes du temps passé
+      court: Contes de Perrault
+      annee: 1697
+      niveau: 2
+      wikipedia: Contes de ma mère l'Oye
+      resume: "Huit contes en prose, chacun suivi d'une morale en vers, publiés sous le nom de son fils : le Petit Chaperon rouge, la Barbe bleue, le Chat botté, Cendrillon, la Belle au bois dormant, le Petit Poucet…"
+
+- nom: Madame de La Fayette
+  court: La Fayette
+  role: Romancière
+  debut: 1634
+  fin: 1693
+  niveau: 2
+  courants: [classicisme]
+  essentiel:
+    - Amie de La Rochefoucauld et de Madame de Sévigné, elle tient l'un des salons les plus fins de Paris.
+    - La Princesse de Clèves, publiée sans nom d'auteur, est le premier grand roman d'analyse psychologique français.
+  oeuvres:
+    - 1662 La Princesse de Montpensier
+    - titre: La Princesse de Clèves
+      annee: 1678
+      niveau: 2
+      resume: "À la cour d'Henri II, une jeune femme mariée sans amour résiste à sa passion pour le duc de Nemours, l'avoue à son mari et, devenue veuve, refuse encore de l'épouser. Le premier roman psychologique moderne."
+
+- nom: Alain-René Lesage
+  court: Lesage
+  role: Romancier et dramaturge
+  debut: 1668
+  fin: 1747
+  niveau: 3
+  essentiel:
+    - L'un des premiers écrivains à vivre de sa plume, pour les théâtres de la foire et la Comédie-Française.
+    - Gil Blas de Santillane, roman picaresque à l'espagnole, promène son héros dans toutes les classes de la société.
+  oeuvres:
+    - 1707 Le Diable boiteux
+    - 1709 Turcaret
+    - 1715 Histoire de Gil Blas de Santillane
+
+- nom: Abbé Prévost
+  role: Romancier
+  debut: 1697
+  fin: 1763
+  niveau: 3
+  essentiel:
+    - Bénédictin défroqué à la vie aventureuse entre la France, l'Angleterre et la Hollande, il écrit d'immenses romans et traduit Richardson.
+    - Manon Lescaut, histoire de la passion du chevalier Des Grieux pour une jeune femme qui le mène à la ruine, est l'un des grands romans d'amour français.
+  oeuvres:
+    - 1731 Manon Lescaut
+
+- nom: Bernardin de Saint-Pierre
+  debut: 1737
+  fin: 1814
+  niveau: 3
+  essentiel:
+    - Ingénieur voyageur, disciple de Rousseau, il chante la nature et les sentiments purs.
+    - Paul et Virginie, idylle tragique de deux enfants à l'île de France (Maurice), est l'un des plus grands succès de librairie de son temps.
+  oeuvres:
+    - 1784 Études de la nature
+    - 1788 Paul et Virginie
+
+- nom: Choderlos de Laclos
+  court: Laclos
+  debut: 1741
+  fin: 1803
+  niveau: 3
+  courants: [lumieres]
+  essentiel:
+    - Officier d'artillerie, puis général de Bonaparte, il n'écrit qu'un roman.
+    - Les Liaisons dangereuses, roman par lettres, dévoilent les manœuvres de deux libertins, la marquise de Merteuil et Valmont, pour séduire et perdre leurs victimes.
+  oeuvres:
+    - titre: Les Liaisons dangereuses
+      annee: 1782
+      niveau: 3
+      resume: 'Roman épistolaire de 175 lettres où la marquise de Merteuil et le vicomte de Valmont, anciens amants, rivalisent de cynisme pour corrompre Cécile de Volanges et la présidente de Tourvel.'
+
+- nom: Marquis de Sade
+  court: Sade
+  debut: 1740
+  fin: 1814
+  niveau: 3
+  essentiel:
+    - Aristocrate libertin, il passe près de trente ans en prison et à l'asile de Charenton, sous la monarchie, la Révolution et l'Empire.
+    - Ses romans poussent la philosophie matérialiste des Lumières jusqu'à une apologie du crime et de la cruauté ; ils ont donné le mot « sadisme ».
+  oeuvres:
+    - 1785 Les Cent Vingt Journées de Sodome
+    - 1791 Justine ou les Malheurs de la vertu
+    - 1795 La Philosophie dans le boudoir
+
+- nom: Benjamin Constant
+  court: Constant
+  role: Romancier et homme politique
+  debut: 1767
+  fin: 1830
+  niveau: 3
+  courants: [romantisme]
+  essentiel:
+    - Compagnon de Madame de Staël, penseur et député libéral, défenseur des libertés individuelles contre l'État.
+    - Adolphe, court roman d'analyse sur un homme qui n'aime plus et n'ose pas quitter, annonce le roman psychologique moderne.
+  oeuvres:
+    - 1816 Adolphe
+    - 1819 De la liberté des Anciens comparée à celle des Modernes
+
+- nom: Stendhal
+  debut: 1783
+  fin: 1842
+  niveau: 1
+  courants: [romantisme, realisme]
+  essentiel:
+    - Pseudonyme d'Henri Beyle, Grenoblois, officier et administrateur de Napoléon, puis consul en Italie, sa patrie de cœur.
+    - Ses romans suivent des jeunes gens ambitieux et passionnés dans la France de la Restauration ; le roman est pour lui « un miroir qu'on promène le long d'un chemin ».
+    - Peu lu de son vivant, il disait écrire pour les lecteurs de 1880 ou 1935.
+  oeuvres:
+    - 1822 De l'amour
+    - titre: Le Rouge et le Noir
+      annee: 1830
+      niveau: 1
+      resume: "Julien Sorel, fils de charpentier ambitieux, veut s'élever dans la France de la Restauration par l'Église (le noir) faute de pouvoir le faire par l'armée (le rouge), jusqu'au crime et à l'échafaud."
+    - titre: La Chartreuse de Parme
+      annee: 1839
+      niveau: 3
+      resume: "Les aventures de Fabrice del Dongo, jeune noble italien qui part à Waterloo puis vit ses amours dans une petite cour d'Italie. Stendhal l'a dicté en 52 jours."
+
+- nom: Honoré de Balzac
+  court: Balzac
+  debut: 1799
+  fin: 1850
+  niveau: 1
+  courants: [realisme]
+  essentiel:
+    - Travailleur acharné, endetté toute sa vie, il écrit près de quatre-vingt-dix romans et nouvelles en vingt ans.
+    - Il les réunit dans La Comédie humaine, qui veut faire « concurrence à l'état civil » en peignant toute la société française de la Révolution à la monarchie de Juillet, avec des personnages qui reviennent d'un livre à l'autre.
+    - Il est considéré comme le père du roman réaliste moderne.
+  oeuvres:
+    - 1829 Les Chouans
+    - 1831 La Peau de chagrin
+    - 1833 Eugénie Grandet
+    - titre: Le Père Goriot
+      annee: 1835
+      niveau: 3
+      resume: 'Dans une pension de famille parisienne, le vieux Goriot se ruine pour ses filles ingrates, sous les yeux du jeune Rastignac, qui apprend la loi du monde et finit par lancer son défi à Paris.'
+    - 1837 Illusions perdues
+    - titre: La Comédie humaine
+      annee: 1829
+      fin: 1850
+      niveau: 2
+      resume: "Titre général que Balzac donne en 1842 à l'ensemble de ses romans, rangés en « études de mœurs », « études philosophiques » et « études analytiques » : quelque 2 500 personnages y peignent la société de son temps."
+
+- nom: Alexandre Dumas
+  court: Dumas
+  role: Romancier et dramaturge
+  debut: 1802
+  fin: 1870
+  niveau: 2
+  courants: [romantisme]
+  essentiel:
+    - Petit-fils d'une esclave de Saint-Domingue, il triomphe d'abord au théâtre romantique, puis dans le roman-feuilleton historique.
+    - Aidé de collaborateurs comme Auguste Maquet, il écrit des romans de cape et d'épée lus dans le monde entier ; il entre au Panthéon en 2002.
+  oeuvres:
+    - 1829 Henri III et sa cour
+    - titre: Les Trois Mousquetaires
+      annee: 1844
+      niveau: 2
+      resume: "Le jeune Gascon d'Artagnan rejoint Athos, Porthos et Aramis au service de Louis XIII et d'Anne d'Autriche, contre le cardinal de Richelieu et Milady. « Tous pour un, un pour tous »."
+    - 1844 Le Comte de Monte-Cristo
+    - 1845 La Reine Margot
+
+- nom: Prosper Mérimée
+  court: Mérimée
+  role: Écrivain et archéologue
+  debut: 1803
+  fin: 1870
+  niveau: 3
+  courants: [romantisme]
+  essentiel:
+    - Maître de la nouvelle, sobre et ironique, qui raconte des passions violentes dans des pays lointains (Corse, Espagne).
+    - Inspecteur général des monuments historiques à partir de 1834, il sauve Vézelay, le Mont-Saint-Michel et Carcassonne avec Viollet-le-Duc.
+  oeuvres:
+    - 1829 Mateo Falcone
+    - 1840 Colomba
+    - 1845 Carmen
+
+- nom: George Sand
+  court: Sand
+  role: Romancière
+  debut: 1804
+  fin: 1876
+  niveau: 2
+  courants: [romantisme]
+  essentiel:
+    - Pseudonyme d'Aurore Dupin, baronne Dudevant, qui quitte son mari, porte des habits d'homme et vit de sa plume ; elle aime Musset puis Chopin.
+    - Ses romans défendent la liberté des femmes, puis les idées socialistes et républicaines ; ses romans champêtres peignent le Berry de Nohant.
+  oeuvres:
+    - 1832 Indiana
+    - 1833 Lélia
+    - 1846 La Mare au diable
+    - 1849 La Petite Fadette
+
+- nom: Jules Barbey d'Aurevilly
+  court: Barbey d'Aurevilly
+  debut: 1808
+  fin: 1889
+  niveau: 3
+  essentiel:
+    - Dandy normand, catholique et royaliste, critique redouté et conteur du mystère et du mal.
+    - Les Diaboliques, six nouvelles sur des passions criminelles, font scandale à leur parution.
+  oeuvres:
+    - 1852 Une vieille maîtresse
+    - 1874 Les Diaboliques
+
+- nom: Gustave Flaubert
+  court: Flaubert
+  debut: 1821
+  fin: 1880
+  niveau: 1
+  courants: [realisme]
+  essentiel:
+    - Rouennais, il passe sa vie à Croisset à travailler chaque phrase, qu'il teste à voix haute dans son « gueuloir » ; il veut un style impersonnel et parfait.
+    - Madame Bovary lui vaut un procès pour atteinte aux bonnes mœurs, dont il est acquitté, et fait de lui le maître du roman réaliste.
+    - Il ridiculise la bêtise bourgeoise et les idées reçues, de Homais à Bouvard et Pécuchet.
+  oeuvres:
+    - titre: Madame Bovary
+      annee: 1857
+      niveau: 1
+      resume: "Emma, femme d'un médecin de campagne normand, nourrie de romans, s'ennuie, prend des amants, s'endette et s'empoisonne. Le roman, poursuivi en justice, devient le modèle du réalisme."
+    - 1862 Salammbô
+    - 1869 L'Éducation sentimentale
+    - 1877 Trois Contes
+    - 1881 Bouvard et Pécuchet
+
+- nom: Jules Verne
+  court: Verne
+  debut: 1828
+  fin: 1905
+  niveau: 2
+  essentiel:
+    - Avec l'éditeur Hetzel, il écrit les 62 romans des Voyages extraordinaires, qui veulent faire découvrir la Terre et les sciences en racontant des aventures.
+    - Sous-marins, voyages dans la Lune ou au centre de la Terre, il imagine les techniques à venir ; il est l'un des auteurs les plus traduits au monde.
+  oeuvres:
+    - 1863 Cinq semaines en ballon
+    - 1864 Voyage au centre de la Terre
+    - 1865 De la Terre à la Lune
+    - titre: Vingt mille lieues sous les mers
+      annee: 1870
+      niveau: 3
+      resume: 'Le professeur Aronnax, prisonnier du mystérieux capitaine Nemo, fait le tour des océans à bord du sous-marin Nautilus.'
+    - 1872 Le Tour du monde en quatre-vingts jours
+
+- nom: Alphonse Daudet
+  court: Daudet
+  debut: 1840
+  fin: 1897
+  niveau: 3
+  courants: [naturalisme]
+  essentiel:
+    - Nîmois monté à Paris, il peint avec tendresse et humour la Provence des Lettres de mon moulin et le Méridional vantard de Tartarin de Tarascon.
+    - Ami de Zola et des Goncourt, il écrit aussi des romans de mœurs parisiennes.
+  oeuvres:
+    - 1868 Le Petit Chose
+    - 1869 Lettres de mon moulin
+    - 1872 Tartarin de Tarascon
+
+- nom: Émile Zola
+  court: Zola
+  debut: 1840
+  fin: 1902
+  niveau: 1
+  courants: [naturalisme]
+  essentiel:
+    - Chef de file du naturalisme, il écrit les vingt romans des Rougon-Macquart, « histoire naturelle et sociale d'une famille sous le Second Empire », marquée par l'hérédité.
+    - Il enquête sur le terrain (mines, grands magasins, chemins de fer) et peint pour la première fois le monde ouvrier avec L'Assommoir et Germinal.
+    - "Son article « J'accuse…! » (1898) prend la défense du capitaine Dreyfus et lui vaut l'exil ; il entre au Panthéon en 1908."
+  oeuvres:
+    - 1867 Thérèse Raquin
+    - 1871 La Fortune des Rougon
+    - 1877 L'Assommoir
+    - 1883 Au Bonheur des Dames
+    - titre: Germinal
+      annee: 1885
+      niveau: 1
+      resume: "Étienne Lantier, machineur au chômage, arrive dans les mines du Nord et mène une grève brisée par la faim et l'armée. Le grand roman de la condition ouvrière au XIXe siècle."
+    - 1890 La Bête humaine
+    - titre: J'accuse…!
+      annee: 1898
+      niveau: 2
+      resume: "Lettre ouverte au président de la République publiée dans L'Aurore le 13 janvier 1898, qui accuse l'état-major d'avoir condamné un innocent, le capitaine Dreyfus. Elle relance l'affaire et vaut à Zola une condamnation."
+
+- nom: Joris-Karl Huysmans
+  court: Huysmans
+  debut: 1848
+  fin: 1907
+  niveau: 3
+  courants: [naturalisme]
+  essentiel:
+    - Fonctionnaire au ministère de l'Intérieur, disciple de Zola, il rompt avec le naturalisme dans À rebours, bréviaire de l'esthète décadent.
+    - Son itinéraire le mène du satanisme (Là-bas) à la conversion catholique et à la vie d'oblat bénédictin (En route, La Cathédrale).
+  oeuvres:
+    - 1884 À rebours
+    - 1891 Là-bas
+    - 1895 En route
+
+- nom: Guy de Maupassant
+  court: Maupassant
+  debut: 1850
+  fin: 1893
+  niveau: 2
+  courants: [naturalisme]
+  essentiel:
+    - Disciple de Flaubert, révélé par Boule de suif dans Les Soirées de Médan, il écrit en dix ans six romans et plus de trois cents nouvelles.
+    - Paysans normands, petits employés, guerre de 1870, folie et fantastique (Le Horla) ; il meurt à 42 ans de la syphilis, interné à Paris.
+  oeuvres:
+    - 1880 Boule de suif
+    - 1883 Une vie
+    - 1885 Bel-Ami
+    - 1887 Le Horla
+
+- nom: Anatole France
+  debut: 1844
+  fin: 1924
+  niveau: 3
+  essentiel:
+    - Écrivain sceptique et ironique, d'une langue classique, adulé de son temps ; dreyfusard puis proche des socialistes.
+    - Prix Nobel de littérature en 1921 ; Proust en fait en partie le modèle de l'écrivain Bergotte.
+  oeuvres:
+    - 1881 Le Crime de Sylvestre Bonnard
+    - 1912 Les dieux ont soif
+
+- nom: Pierre Loti
+  court: Loti
+  role: Romancier et officier de marine
+  debut: 1850
+  fin: 1923
+  niveau: 3
+  essentiel:
+    - Officier de marine qui tire de ses escales (Turquie, Japon, Tahiti, Bretagne) des romans exotiques et mélancoliques.
+    - Pêcheur d'Islande, sur les pêcheurs de Paimpol, est son plus grand succès.
+  oeuvres:
+    - 1879 Aziyadé
+    - 1886 Pêcheur d'Islande
+
+- nom: Marcel Proust
+  court: Proust
+  debut: 1871
+  fin: 1922
+  niveau: 1
+  essentiel:
+    - Mondain des salons parisiens devenu reclus dans sa chambre tapissée de liège, il consacre ses dernières années à un seul roman en sept volumes.
+    - À la recherche du temps perdu raconte comment un narrateur retrouve son passé par la mémoire involontaire (la madeleine) et découvre sa vocation d'écrivain.
+    - Sa longue phrase, son analyse du temps, de l'amour, de la jalousie et de la société en font l'un des sommets du roman mondial ; prix Goncourt 1919.
+  oeuvres:
+    - 1913 Du côté de chez Swann
+    - titre: À la recherche du temps perdu
+      annee: 1913
+      fin: 1927
+      niveau: 1
+      resume: "Roman en sept volumes (1913-1927, les trois derniers posthumes), de Du côté de chez Swann au Temps retrouvé : la vie du narrateur, de Combray aux salons du faubourg Saint-Germain, et sa victoire sur le temps par l'écriture."
+    - 1919 À l'ombre des jeunes filles en fleurs
+
+- nom: André Gide
+  court: Gide
+  debut: 1869
+  fin: 1951
+  niveau: 2
+  essentiel:
+    - Cofondateur de La Nouvelle Revue française (1909), il est pendant quarante ans le « contemporain capital » des lettres françaises.
+    - Ses livres prônent la liberté et la sincérité contre la morale bourgeoise ; il dénonce le colonialisme (Voyage au Congo) et l'URSS stalinienne. Prix Nobel 1947.
+  oeuvres:
+    - 1897 Les Nourritures terrestres
+    - 1902 L'Immoraliste
+    - 1909 La Porte étroite
+    - 1914 Les Caves du Vatican
+    - 1925 Les Faux-monnayeurs
+
+- nom: Colette
+  role: Romancière
+  debut: 1873
+  fin: 1954
+  niveau: 2
+  essentiel:
+    - Bourguignonne, elle débute sous le nom de son mari Willy avec les Claudine, puis devient mime de music-hall avant de s'imposer seule.
+    - Elle écrit la sensualité, la nature, les animaux et l'enfance (Sido) ; première femme présidente de l'académie Goncourt, elle reçoit des obsèques nationales.
+  oeuvres:
+    - 1900 Claudine à l'école
+    - 1920 Chéri
+    - 1923 Le Blé en herbe
+    - 1930 Sido
+    - 1944 Gigi
+
+- nom: Alain-Fournier
+  debut: 1886
+  fin: 1914
+  niveau: 3
+  essentiel:
+    - Il n'écrit qu'un roman, Le Grand Meaulnes, avant d'être tué dans les premières semaines de la guerre, en septembre 1914.
+    - Le livre raconte la quête par un adolescent du domaine mystérieux où il a vu une jeune fille un soir de fête ; il est devenu le roman de l'adolescence.
+  oeuvres:
+    - 1913 Le Grand Meaulnes
+
+- nom: François Mauriac
+  court: Mauriac
+  debut: 1885
+  fin: 1970
+  niveau: 3
+  essentiel:
+    - Romancier catholique de la bourgeoisie bordelaise, de ses passions étouffées et de ses drames familiaux.
+    - Éditorialiste engagé contre le franquisme et la torture en Algérie, gaulliste ; prix Nobel 1952.
+  oeuvres:
+    - 1922 Le Baiser au lépreux
+    - 1927 Thérèse Desqueyroux
+    - 1932 Le Nœud de vipères
+
+- nom: Georges Bernanos
+  court: Bernanos
+  debut: 1888
+  fin: 1948
+  niveau: 3
+  essentiel:
+    - Romancier catholique du combat entre la grâce et le mal, dans des âmes de prêtres de campagne et de pécheurs.
+    - Témoin de la répression franquiste à Majorque, il la dénonce dans Les Grands Cimetières sous la lune ; il passe la guerre au Brésil, soutenant la France libre.
+  oeuvres:
+    - 1926 Sous le soleil de Satan
+    - 1936 Journal d'un curé de campagne
+    - 1938 Les Grands Cimetières sous la lune
+    - 1949 Dialogues des carmélites
+
+- nom: Louis-Ferdinand Céline
+  court: Céline
+  debut: 1894
+  fin: 1961
+  niveau: 2
+  essentiel:
+    - Médecin des pauvres en banlieue, il bouleverse le roman avec Voyage au bout de la nuit, écrit dans une langue parlée, argotique et rythmée.
+    - Auteur de pamphlets violemment antisémites et compromis avec l'occupant, il fuit en Allemagne puis au Danemark en 1944 ; il reste un grand styliste et un homme infréquentable.
+  oeuvres:
+    - titre: Voyage au bout de la nuit
+      annee: 1932
+      niveau: 2
+      resume: "Ferdinand Bardamu traverse la Grande Guerre, l'Afrique coloniale, l'Amérique de Ford et la banlieue parisienne : une vision noire de l'humanité dans une langue parlée inouïe en littérature."
+    - 1936 Mort à crédit
+
+- nom: Jean Giono
+  court: Giono
+  debut: 1895
+  fin: 1970
+  niveau: 3
+  essentiel:
+    - Pacifiste de Manosque, marqué par Verdun, il chante la Provence paysanne et la nature dans ses premiers romans (la trilogie de Pan).
+    - Après la guerre, il écrit des romans plus secs et romanesques, dont Le Hussard sur le toit.
+  oeuvres:
+    - 1929 Colline
+    - 1930 Regain
+    - 1951 Le Hussard sur le toit
+    - 1953 L'Homme qui plantait des arbres
+
+- nom: Antoine de Saint-Exupéry
+  court: Saint-Exupéry
+  role: Écrivain et aviateur
+  debut: 1900
+  fin: 1944
+  niveau: 2
+  essentiel:
+    - Pilote de l'Aéropostale au Sahara et en Amérique du Sud, il tire de son métier des livres sur le courage, l'amitié et la responsabilité.
+    - Le Petit Prince, écrit à New York pendant l'exil, est le livre français le plus traduit au monde ; il disparaît en mission de reconnaissance au large de Marseille en juillet 1944.
+  oeuvres:
+    - 1931 Vol de nuit
+    - 1939 Terre des hommes
+    - titre: Le Petit Prince
+      annee: 1943
+      niveau: 2
+      resume: "Un aviateur en panne dans le désert rencontre un petit prince venu d'un astéroïde, qui lui raconte son voyage de planète en planète. « On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux. »"
+
+- nom: André Malraux
+  court: Malraux
+  role: Écrivain et homme politique
+  debut: 1901
+  fin: 1976
+  niveau: 2
+  essentiel:
+    - Aventurier en Indochine, compagnon des révolutionnaires, il fait de la condition humaine face à la mort et à l'histoire le sujet de ses romans.
+    - Aviateur des républicains en Espagne, résistant, il devient le premier ministre des Affaires culturelles de De Gaulle (1959-1969) et crée les maisons de la culture.
+  oeuvres:
+    - titre: La Condition humaine
+      annee: 1933
+      niveau: 3
+      resume: 'Révolutionnaires communistes à Shanghai en 1927, écrasés par Tchang Kaï-chek : chacun cherche à donner un sens à sa vie face à la mort. Prix Goncourt 1933.'
+    - 1937 L'Espoir
+    - 1967 Antimémoires
+
+- nom: Marguerite Yourcenar
+  court: Yourcenar
+  role: Romancière
+  debut: 1903
+  fin: 1987
+  niveau: 2
+  essentiel:
+    - Née à Bruxelles, installée aux États-Unis, sur l'île des Monts-Déserts, elle écrit des romans historiques d'une immense culture et d'une langue classique.
+    - Mémoires d'Hadrien, autobiographie imaginaire de l'empereur romain, est son chef-d'œuvre ; elle est en 1980 la première femme élue à l'Académie française.
+  oeuvres:
+    - 1951 Mémoires d'Hadrien
+    - 1968 L'Œuvre au noir
+
+- nom: Raymond Queneau
+  court: Queneau
+  debut: 1903
+  fin: 1976
+  niveau: 3
+  courants: [oulipo]
+  essentiel:
+    - Passé par le surréalisme, mathématicien amateur, directeur de l'Encyclopédie de la Pléiade, il joue avec le langage parlé et les règles.
+    - Exercices de style raconte 99 fois la même anecdote ; Zazie dans le métro est un succès populaire. Il cofonde l'Oulipo en 1960.
+  oeuvres:
+    - 1947 Exercices de style
+    - 1959 Zazie dans le métro
+    - 1961 Cent mille milliards de poèmes
+
+- nom: Nathalie Sarraute
+  court: Sarraute
+  role: Romancière
+  debut: 1900
+  fin: 1999
+  niveau: 3
+  courants: [nouveau-roman]
+  essentiel:
+    - Née en Russie, avocate, elle explore les « tropismes », mouvements infimes et non dits qui se produisent en nous au contact des autres.
+    - L'Ère du soupçon (1956) est l'un des textes théoriques du Nouveau Roman ; Enfance raconte ses souvenirs.
+  oeuvres:
+    - 1939 Tropismes
+    - 1956 L'Ère du soupçon
+    - 1983 Enfance
+
+- nom: Julien Gracq
+  court: Gracq
+  debut: 1910
+  fin: 2007
+  niveau: 3
+  essentiel:
+    - Professeur d'histoire et de géographie, écrivain de l'attente et des lisières, d'une prose somptueuse.
+    - Il refuse le prix Goncourt attribué au Rivage des Syrtes en 1951, après avoir dénoncé le monde des prix littéraires.
+  oeuvres:
+    - 1938 Au château d'Argol
+    - 1951 Le Rivage des Syrtes
+    - 1958 Un balcon en forêt
+
+- nom: Albert Camus
+  court: Camus
+  role: Romancier, dramaturge et essayiste
+  debut: 1913
+  fin: 1960
+  niveau: 1
+  essentiel:
+    - Né en Algérie dans une famille pauvre, journaliste résistant à Combat, il pense l'absurde, c'est-à-dire le divorce entre l'homme qui cherche un sens et un monde qui n'en a pas.
+    - L'Étranger, Le Mythe de Sisyphe et Caligula forment le cycle de l'absurde ; La Peste et L'Homme révolté celui de la révolte, qui le brouille avec Sartre.
+    - Prix Nobel 1957, il meurt à 46 ans dans un accident de voiture.
+  oeuvres:
+    - titre: L'Étranger
+      annee: 1942
+      niveau: 1
+      resume: "Meursault, employé à Alger, indifférent à la mort de sa mère, tue un Arabe sur une plage « à cause du soleil » et est condamné à mort autant pour n'avoir pas pleuré à l'enterrement que pour son crime."
+    - 1942 Le Mythe de Sisyphe
+    - titre: La Peste
+      annee: 1947
+      niveau: 3
+      resume: "Une épidémie de peste à Oran, racontée par le docteur Rieux, qui la combat avec d'autres hommes de bonne volonté ; une allégorie de l'Occupation et de la résistance au mal."
+    - 1951 L'Homme révolté
+    - 1956 La Chute
+
+- nom: Claude Simon
+  court: Simon
+  debut: 1913
+  fin: 2005
+  niveau: 3
+  courants: [nouveau-roman]
+  essentiel:
+    - Cavalier pris dans la débâcle de 1940, il revient sans cesse sur la guerre, l'histoire et la mémoire, dans de longues phrases qui mêlent les temps.
+    - Figure du Nouveau Roman, prix Nobel 1985.
+  oeuvres:
+    - 1960 La Route des Flandres
+    - 1981 Les Géorgiques
+
+- nom: Marguerite Duras
+  court: Duras
+  role: Romancière, dramaturge et cinéaste
+  debut: 1914
+  fin: 1996
+  niveau: 2
+  courants: [nouveau-roman]
+  essentiel:
+    - Née en Indochine, elle tire de son enfance coloniale une partie de son œuvre, d'Un barrage contre le Pacifique à L'Amant.
+    - Proche du Nouveau Roman, elle écrit une langue dépouillée et répétitive sur l'amour, l'attente et la douleur ; scénariste d'Hiroshima mon amour, elle réalise aussi ses propres films.
+  oeuvres:
+    - 1950 Un barrage contre le Pacifique
+    - 1958 Moderato cantabile
+    - 1959 Hiroshima mon amour
+    - 1984 L'Amant
+
+- nom: Romain Gary
+  court: Gary
+  role: Romancier et diplomate
+  debut: 1914
+  fin: 1980
+  niveau: 3
+  essentiel:
+    - Aviateur de la France libre, compagnon de la Libération, diplomate, il raconte son enfance et sa mère dans La Promesse de l'aube.
+    - Seul écrivain à avoir reçu deux fois le prix Goncourt, la seconde sous le pseudonyme d'Émile Ajar pour La Vie devant soi, supercherie révélée après son suicide.
+  oeuvres:
+    - 1956 Les Racines du ciel
+    - 1960 La Promesse de l'aube
+    - 1975 La Vie devant soi
+
+- nom: Alain Robbe-Grillet
+  court: Robbe-Grillet
+  debut: 1922
+  fin: 2008
+  niveau: 3
+  courants: [nouveau-roman]
+  essentiel:
+    - Ingénieur agronome devenu chef de file du Nouveau Roman, il décrit les objets avec une précision géométrique et refuse la psychologie des personnages.
+    - Pour un nouveau roman (1963) en est le manifeste ; il écrit aussi le scénario de L'Année dernière à Marienbad.
+  oeuvres:
+    - 1953 Les Gommes
+    - 1957 La Jalousie
+    - 1963 Pour un nouveau roman
+
+- nom: Michel Tournier
+  court: Tournier
+  debut: 1924
+  fin: 2016
+  niveau: 3
+  essentiel:
+    - Ancien étudiant en philosophie, il réécrit les grands mythes dans des romans à la fois savants et accessibles.
+    - Vendredi ou les Limbes du Pacifique retourne l'histoire de Robinson ; Le Roi des Aulnes reçoit le prix Goncourt 1970.
+  oeuvres:
+    - 1967 Vendredi ou les Limbes du Pacifique
+    - 1970 Le Roi des Aulnes
+
+- nom: Georges Perec
+  court: Perec
+  debut: 1936
+  fin: 1982
+  niveau: 2
+  courants: [oulipo]
+  essentiel:
+    - Orphelin dont la mère est morte à Auschwitz, il fait de l'absence et de la mémoire, souvent cachées sous le jeu, le cœur de son œuvre.
+    - Membre de l'Oulipo, il écrit La Disparition sans la lettre e et La Vie mode d'emploi, puzzle romanesque d'un immeuble parisien.
+  oeuvres:
+    - 1965 Les Choses
+    - 1969 La Disparition
+    - 1975 W ou le Souvenir d'enfance
+    - 1978 La Vie mode d'emploi
+
+- nom: J. M. G. Le Clézio
+  court: Le Clézio
+  debut: 1940
+  niveau: 3
+  wikipedia: Jean-Marie Gustave Le Clézio
+  essentiel:
+    - Écrivain du voyage et des peuples premiers, entre la France, l'île Maurice, le Mexique et l'Afrique, attentif aux civilisations menacées.
+    - Prix Nobel de littérature en 2008.
+  oeuvres:
+    - 1963 Le Procès-verbal
+    - 1980 Désert
+    - 2004 L'Africain
+
+- nom: Annie Ernaux
+  court: Ernaux
+  role: Écrivaine
+  debut: 1940
+  niveau: 3
+  essentiel:
+    - Fille de petits commerçants normands devenue professeure, elle raconte sa vie et celle de ses parents comme une sociologie de l'intime, d'une écriture « plate ».
+    - Les Années mêle souvenirs personnels et histoire collective de 1941 à 2006 ; prix Nobel de littérature en 2022.
+  oeuvres:
+    - 1983 La Place
+    - 1987 Une femme
+    - 2008 Les Années
+
+- nom: Patrick Modiano
+  court: Modiano
+  debut: 1945
+  niveau: 3
+  essentiel:
+    - Romancier de la mémoire et de l'Occupation, qui enquête sur des disparus et des identités floues dans un Paris de brume.
+    - Prix Goncourt 1978 pour Rue des Boutiques obscures, prix Nobel 2014.
+  oeuvres:
+    - 1968 La Place de l'Étoile
+    - 1978 Rue des Boutiques obscures
+    - 1997 Dora Bruder
+
+- nom: Michel Houellebecq
+  court: Houellebecq
+  debut: 1956
+  niveau: 3
+  essentiel:
+    - Romancier de la solitude et de la misère sexuelle dans la société libérale, à la fois très lu et très controversé.
+    - Les Particules élémentaires le rendent célèbre ; La Carte et le Territoire reçoit le prix Goncourt 2010.
+  oeuvres:
+    - 1998 Les Particules élémentaires
+    - 2010 La Carte et le Territoire
+    - 2015 Soumission

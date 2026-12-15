@@ -1,0 +1,250 @@
+# La Réforme et les théologies protestantes. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Jean Wyclif
+  wikipedia: John Wyclif
+  court: Wyclif
+  role: Théologien et réformateur
+  debut: 1330
+  fin: 1384
+  approx: true
+  niveau: 3
+  essentiel:
+    - Maître d'Oxford qui attaque la richesse de l'Église et l'autorité du pape, au nom de la seule Bible.
+    - Ses disciples traduisent la Bible en anglais ; condamné après sa mort, il annonce la Réforme.
+
+- nom: Jan Hus
+  role: Prêtre et réformateur
+  debut: 1370
+  fin: 1415
+  approx: true
+  niveau: 3
+  essentiel:
+    - Prédicateur de Prague, recteur de l'université, disciple de Wyclif, il dénonce les indulgences et les abus du clergé.
+    - Convoqué au concile de Constance malgré un sauf-conduit de l'empereur, il est brûlé vif en 1415 ; sa mort déclenche les guerres hussites en Bohême.
+
+- nom: Réforme protestante
+  court: Réforme
+  sorte: mouvement
+  debut: 1517
+  fin: 1648
+  niveau: 1
+  essentiel:
+    - Mouvement lancé par Luther, qui veut ramener l'Église à l'Évangile et rompt avec Rome sur le salut par la foi seule, l'autorité de la seule Écriture et le sacerdoce de tous les baptisés.
+    - Il se divise en luthériens, réformés (Zwingli, Calvin), anglicans et anabaptistes, et déchire l'Europe en guerres de religion jusqu'aux traités de Westphalie (1648).
+
+- nom: Martin Luther
+  court: Luther
+  role: Moine et réformateur
+  debut: 1483
+  fin: 1546
+  niveau: 1
+  courants: [reforme-protestante]
+  essentiel:
+    - Moine augustin et professeur de Bible à Wittenberg, angoissé par son salut, il découvre que l'homme est sauvé par la grâce de Dieu reçue dans la foi, et non par ses œuvres.
+    - Ses 95 thèses contre les indulgences (1517) lancent la Réforme ; excommunié et mis au ban de l'Empire en 1521, il est protégé par l'électeur de Saxe.
+    - Sa traduction de la Bible en allemand fonde la langue allemande moderne ; il se marie et écrit des cantiques.
+  oeuvres:
+    - titre: 95 thèses
+      id: quatre-vingt-quinze-theses-de-luther
+      annee: 1517
+      niveau: 1
+      wikipedia: 95 thèses
+      resume: "Le 31 octobre 1517, Luther envoie à l'archevêque de Mayence 95 propositions en latin contre la vente des indulgences ; imprimées et diffusées dans toute l'Allemagne en quelques semaines, elles lancent la Réforme."
+    - 1520 De la liberté du chrétien
+    - 1534 Bible de Luther
+
+- nom: Ulrich Zwingli
+  court: Zwingli
+  role: Réformateur
+  debut: 1484
+  fin: 1531
+  niveau: 3
+  courants: [reforme-protestante]
+  essentiel:
+    - Curé de Zurich, humaniste, il y mène la Réforme à partir de 1519, plus radicale que celle de Luther sur l'eucharistie, qu'il voit comme un mémorial.
+    - Il meurt les armes à la main à la bataille de Kappel contre les cantons catholiques.
+
+- nom: Philippe Melanchthon
+  court: Melanchthon
+  role: Humaniste et réformateur
+  debut: 1497
+  fin: 1560
+  niveau: 3
+  courants: [reforme-protestante]
+  essentiel:
+    - Helléniste, collègue de Luther à Wittenberg, il est le théologien systématique et l'éducateur de la Réforme luthérienne.
+    - Il rédige la Confession d'Augsbourg (1530), texte de référence des Églises luthériennes.
+  oeuvres:
+    - 1521 Loci communes
+    - 1530 Confession d'Augsbourg
+
+- nom: Thomas Cranmer
+  court: Cranmer
+  role: Archevêque et réformateur
+  debut: 1489
+  fin: 1556
+  niveau: 3
+  courants: [reforme-protestante]
+  essentiel:
+    - Archevêque de Cantorbéry qui prononce l'annulation du mariage d'Henri VIII et mène la Réforme de l'Église d'Angleterre.
+    - Son Livre de la prière commune façonne l'anglicanisme ; il est brûlé sous la catholique Marie Tudor.
+  oeuvres:
+    - 1549 Livre de la prière commune
+
+- nom: Jean Calvin
+  court: Calvin
+  role: Réformateur
+  debut: 1509
+  fin: 1564
+  niveau: 1
+  courants: [reforme-protestante]
+  lieu:
+    nom: Genève
+    coords: [6.15, 46.2]
+  essentiel:
+    - Juriste picard converti à la Réforme, il fuit la France et organise à Genève une Église et une cité réformées, avec une discipline morale stricte.
+    - L'Institution de la religion chrétienne expose la souveraineté de Dieu et la prédestination ; Genève forme des pasteurs pour la France, l'Écosse, les Pays-Bas et, plus tard, l'Amérique.
+  oeuvres:
+    - titre: Institution de la religion chrétienne
+      annee: 1536
+      niveau: 2
+      resume: "Exposé de la foi réformée, d'abord en latin (1536), traduit et augmenté par Calvin en français (1541), qui devient la grande synthèse de la théologie protestante et un modèle de prose française."
+
+- nom: John Knox
+  court: Knox
+  role: Réformateur
+  debut: 1514
+  fin: 1572
+  approx: true
+  niveau: 3
+  courants: [reforme-protestante]
+  essentiel:
+    - Prêtre écossais devenu disciple de Calvin à Genève, il fonde l'Église presbytérienne d'Écosse (1560).
+    - Il s'oppose violemment à la reine catholique Marie Stuart.
+
+- nom: Piétisme
+  sorte: mouvement
+  debut: 1670
+  fin: 1800
+  approx: true
+  niveau: 3
+  essentiel:
+    - Renouveau luthérien lancé par Philipp Jakob Spener, qui privilégie la piété personnelle, la lecture de la Bible en petits groupes et les œuvres de charité.
+    - Il marque Kant, la musique de Bach et le méthodisme de Wesley.
+
+- nom: John Wesley
+  court: Wesley
+  role: Pasteur et prédicateur
+  debut: 1703
+  fin: 1791
+  niveau: 3
+  courants: [pietisme]
+  essentiel:
+    - Pasteur anglican qui, après une expérience de conversion (1738), prêche en plein air aux ouvriers et aux mineurs.
+    - Le mouvement méthodiste qu'il fonde devient l'une des grandes Églises protestantes, surtout aux États-Unis.
+
+- nom: Jonathan Edwards
+  wikipedia: Jonathan Edwards (théologien)
+  court: Edwards
+  role: Pasteur et théologien
+  debut: 1703
+  fin: 1758
+  niveau: 3
+  essentiel:
+    - Pasteur puritain du Massachusetts, acteur du « Grand Réveil » religieux des colonies américaines.
+    - Le plus grand théologien de l'Amérique coloniale, il unit la tradition calviniste et la philosophie de Locke.
+
+- nom: Friedrich Schleiermacher
+  court: Schleiermacher
+  role: Théologien et philosophe
+  debut: 1768
+  fin: 1834
+  niveau: 2
+  essentiel:
+    - Pasteur et professeur à Berlin, ami des romantiques, traducteur de Platon.
+    - Il fonde la religion sur le « sentiment de dépendance absolue » plutôt que sur les dogmes ; père de la théologie protestante libérale et de l'herméneutique moderne.
+  oeuvres:
+    - 1799 Discours sur la religion
+    - 1821 La Foi chrétienne
+
+- nom: Albert Schweitzer
+  court: Schweitzer
+  role: Théologien, médecin et musicien
+  debut: 1875
+  fin: 1965
+  niveau: 3
+  essentiel:
+    - Alsacien, théologien, organiste spécialiste de Bach, qui devient médecin pour fonder l'hôpital de Lambaréné, au Gabon (1913).
+    - Son Histoire des recherches sur la vie de Jésus fait date ; il prône le « respect de la vie » et reçoit le prix Nobel de la paix en 1952.
+  oeuvres:
+    - 1906 Histoire des recherches sur la vie de Jésus
+
+- nom: Karl Barth
+  court: Barth
+  role: Pasteur et théologien
+  debut: 1886
+  fin: 1968
+  niveau: 1
+  essentiel:
+    - Pasteur suisse que la Grande Guerre détourne de la théologie libérale ; son Épître aux Romains (1919) rappelle que Dieu est « le tout Autre », connu seulement par sa Parole.
+    - Il inspire la déclaration de Barmen (1934) de l'Église confessante contre le nazisme ; sa Dogmatique, inachevée, est la plus grande œuvre théologique protestante du XXe siècle.
+  oeuvres:
+    - 1919 L'Épître aux Romains
+    - 1932 Dogmatique
+
+- nom: Rudolf Bultmann
+  court: Bultmann
+  role: Exégète et théologien
+  debut: 1884
+  fin: 1976
+  niveau: 3
+  essentiel:
+    - Exégète luthérien de Marbourg, collègue de Heidegger.
+    - Il veut « démythologiser » le Nouveau Testament, pour en dégager le message existentiel adressé à l'homme moderne.
+
+- nom: Paul Tillich
+  court: Tillich
+  role: Théologien et philosophe
+  debut: 1886
+  fin: 1965
+  niveau: 3
+  essentiel:
+    - Pasteur allemand chassé par les nazis en 1933, il enseigne aux États-Unis.
+    - Il cherche à relier la foi aux questions de la culture moderne ; Dieu est pour lui « l'ultime préoccupation » de l'homme.
+  oeuvres:
+    - 1952 Le Courage d'être
+
+- nom: Dietrich Bonhoeffer
+  court: Bonhoeffer
+  role: Pasteur et théologien
+  debut: 1906
+  fin: 1945
+  niveau: 2
+  essentiel:
+    - Pasteur luthérien de l'Église confessante, opposant au nazisme dès 1933, il entre dans la conspiration contre Hitler.
+    - Arrêté en 1943, il est pendu au camp de Flossenbürg en avril 1945 ; ses lettres de prison imaginent un christianisme pour un monde « devenu majeur ».
+  oeuvres:
+    - 1937 Le Prix de la grâce
+    - 1951 Résistance et Soumission
+
+- nom: Martin Luther King
+  role: Pasteur et militant des droits civiques
+  debut: 1929
+  fin: 1968
+  niveau: 3
+  essentiel:
+    - Pasteur baptiste d'Atlanta, docteur en théologie, qui fonde son combat contre la ségrégation raciale sur l'Évangile et la non-violence de Gandhi.
+    - 'Prix Nobel de la paix 1964 (« I have a dream », 1963), il est assassiné à Memphis en 1968.'
+
+- nom: Jürgen Moltmann
+  court: Moltmann
+  role: Théologien
+  debut: 1926
+  fin: 2024
+  niveau: 3
+  essentiel:
+    - Soldat allemand prisonnier de guerre en Écosse, où il découvre la foi, puis professeur à Tübingen.
+    - Sa Théologie de l'espérance fait de la promesse de Dieu et de l'avenir le cœur de la foi.
+  oeuvres:
+    - 1964 Théologie de l'espérance
+    - 1972 Le Dieu crucifié

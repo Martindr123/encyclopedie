@@ -1,0 +1,281 @@
+# Les Pères grecs, les conciles de l'Orient et la théologie orthodoxe.
+# Format expliqué dans ../LISEZMOI.md.
+
+- nom: Clément d'Alexandrie
+  court: Clément
+  debut: 150
+  fin: 215
+  approx: true
+  niveau: 3
+  essentiel:
+    - Athénien converti, maître de l'école chrétienne d'Alexandrie, la grande ville savante de l'Empire.
+    - Il veut montrer que la philosophie grecque prépare à l'Évangile et que la foi peut devenir une connaissance (gnose) vraie.
+
+- nom: Origène
+  debut: 185
+  fin: 253
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Alexandrie
+    coords: [29.92, 31.2]
+  essentiel:
+    - Le plus grand savant chrétien des premiers siècles, qui enseigne à Alexandrie puis à Césarée ; torturé pendant la persécution de Dèce, il en meurt peu après.
+    - Il fonde l'étude critique de la Bible (les Hexaples) et sa lecture spirituelle ; certaines de ses idées, comme le salut final de tous, sont condamnées plus tard.
+  oeuvres:
+    - ~230 Traité des principes
+    - ~248 Contre Celse
+
+- nom: Antoine le Grand
+  court: Antoine
+  role: Ermite, père du monachisme
+  debut: 251
+  fin: 356
+  approx: true
+  niveau: 3
+  essentiel:
+    - Paysan égyptien qui donne ses biens aux pauvres et part vivre seul au désert, où il lutte contre les tentations du démon.
+    - La Vie d'Antoine écrite par Athanase répand dans tout l'Empire l'idéal du moine ; il est regardé comme le père du monachisme.
+
+- nom: Arianisme
+  sorte: mouvement
+  debut: 318
+  fin: 589
+  approx: true
+  niveau: 3
+  essentiel:
+    - Doctrine d'Arius, prêtre d'Alexandrie, pour qui le Fils a été créé par le Père et ne lui est donc ni égal ni éternel.
+    - Condamnée à Nicée (325) et à Constantinople (381), elle reste la foi des Goths, des Vandales et des Lombards jusqu'à la conversion des Wisigoths d'Espagne en 589.
+
+- nom: Concile de Nicée
+  sorte: evenement
+  debut: 325
+  niveau: 1
+  wikipedia: Premier concile de Nicée
+  lieu:
+    nom: Nicée
+    coords: [29.72, 40.43]
+  essentiel:
+    - Premier concile œcuménique, réuni par l'empereur Constantin, qui rassemble près de 300 évêques pour régler la crise arienne.
+    - Il proclame le Fils « consubstantiel » (de même substance) au Père dans un symbole de foi, et fixe la date de Pâques.
+
+- nom: Athanase d'Alexandrie
+  court: Athanase
+  role: Évêque et théologien
+  debut: 296
+  fin: 373
+  approx: true
+  niveau: 2
+  essentiel:
+    - Jeune diacre au concile de Nicée, puis évêque d'Alexandrie pendant 45 ans, dont 17 en exil, il est le grand adversaire des ariens.
+    - "« Dieu s'est fait homme pour que l'homme devienne Dieu » : il défend la pleine divinité du Christ, seule capable de sauver l'homme. Sa lettre pascale de 367 donne la première liste des 27 livres du Nouveau Testament."
+  oeuvres:
+    - ~335 Sur l'Incarnation du Verbe
+    - ~360 Vie d'Antoine
+
+- nom: Basile de Césarée
+  court: Basile
+  role: Évêque et théologien
+  debut: 329
+  fin: 379
+  niveau: 2
+  lieu:
+    nom: Césarée de Cappadoce
+    coords: [35.49, 38.72]
+  essentiel:
+    - Évêque de Césarée de Cappadoce, le premier des trois « Pères cappadociens » avec son frère Grégoire de Nysse et son ami Grégoire de Nazianze.
+    - Il précise la doctrine de la Trinité (une seule nature, trois personnes) et écrit la règle des moines de l'Orient ; il fonde un vaste ensemble d'hôpitaux et d'hospices.
+  oeuvres:
+    - ~375 Traité du Saint-Esprit
+
+- nom: Grégoire de Nazianze
+  role: Évêque et théologien
+  debut: 329
+  fin: 390
+  approx: true
+  niveau: 3
+  essentiel:
+    - Ami de Basile, poète et orateur, surnommé « le Théologien » par les Églises d'Orient.
+    - Ses Discours théologiques, prononcés à Constantinople en 380, sont la grande défense de la Trinité ; il préside un temps le concile de 381.
+
+- nom: Grégoire de Nysse
+  role: Évêque et théologien
+  debut: 335
+  fin: 395
+  approx: true
+  niveau: 3
+  essentiel:
+    - Frère de Basile, le plus philosophe des Cappadociens.
+    - Il décrit la vie spirituelle comme une ascension sans fin vers Dieu, qui reste toujours au-delà (La Vie de Moïse).
+
+- nom: Premier concile de Constantinople
+  court: Concile de Constantinople
+  sorte: evenement
+  debut: 381
+  niveau: 2
+  lieu:
+    nom: Constantinople
+    coords: [28.98, 41.01]
+  essentiel:
+    - Deuxième concile œcuménique, réuni par l'empereur Théodose, qui met fin à la crise arienne.
+    - Il complète le symbole de Nicée en affirmant la divinité du Saint-Esprit ; ce « symbole de Nicée-Constantinople » est encore le Credo des Églises.
+
+- nom: Jean Chrysostome
+  court: Chrysostome
+  role: Évêque et prédicateur
+  debut: 349
+  fin: 407
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Antioche
+    coords: [36.16, 36.2]
+  essentiel:
+    - Prédicateur d'Antioche surnommé « Bouche d'or », devenu archevêque de Constantinople, il dénonce le luxe des riches et de la cour.
+    - Exilé par l'impératrice Eudoxie, il meurt en chemin ; la liturgie orthodoxe la plus célébrée porte son nom.
+
+- nom: Cyrille d'Alexandrie
+  court: Cyrille
+  role: Patriarche et théologien
+  debut: 376
+  fin: 444
+  approx: true
+  niveau: 3
+  essentiel:
+    - Patriarche d'Alexandrie, autoritaire et redoutable, qui fait condamner Nestorius au concile d'Éphèse.
+    - Il défend l'unité du Christ, vrai Dieu et vrai homme, et le titre de Marie « Mère de Dieu ».
+
+- nom: Concile d'Éphèse
+  sorte: evenement
+  debut: 431
+  niveau: 3
+  lieu:
+    nom: Éphèse
+    coords: [27.34, 37.94]
+  essentiel:
+    - Troisième concile œcuménique, qui condamne Nestorius, patriarche de Constantinople, et proclame Marie Theotokos, « Mère de Dieu ».
+    - Les Églises nestoriennes de Perse, qui le refusent, iront jusqu'en Chine.
+
+- nom: Concile de Chalcédoine
+  sorte: evenement
+  debut: 451
+  niveau: 2
+  lieu:
+    nom: Chalcédoine
+    coords: [29.03, 40.99]
+  essentiel:
+    - Quatrième concile œcuménique, qui définit le Christ comme une seule personne en deux natures, divine et humaine, « sans confusion ni séparation ».
+    - Les Églises d'Égypte, d'Éthiopie, d'Arménie et de Syrie, qui le rejettent, forment les Églises dites orientales (coptes, arméniens…).
+
+- nom: Pseudo-Denys l'Aréopagite
+  court: Pseudo-Denys
+  role: Théologien mystique
+  debut: 475
+  fin: 525
+  approx: true
+  niveau: 3
+  essentiel:
+    - Auteur inconnu, sans doute un moine syrien vers 500, qui se présente comme le disciple athénien de saint Paul.
+    - Ses traités sur les noms divins, les hiérarchies des anges et la théologie « négative » (Dieu est au-delà de tout ce qu'on peut dire) marquent toute la mystique du Moyen Âge.
+
+- nom: Maxime le Confesseur
+  court: Maxime
+  role: Moine et théologien
+  debut: 580
+  fin: 662
+  approx: true
+  niveau: 3
+  essentiel:
+    - Haut fonctionnaire byzantin devenu moine, le plus grand théologien byzantin du VIIe siècle.
+    - Il défend que le Christ a une volonté humaine en plus de la volonté divine ; on lui coupe la langue et la main droite pour sa résistance à l'empereur.
+
+- nom: Jean Damascène
+  role: Moine et théologien
+  debut: 675
+  fin: 749
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Damas
+    coords: [36.29, 33.51]
+  essentiel:
+    - Haut fonctionnaire de la cour du calife omeyyade à Damas devenu moine près de Jérusalem.
+    - Sa Source de la connaissance résume la théologie des Pères grecs ; il défend le culte des icônes contre l'empereur iconoclaste.
+  oeuvres:
+    - ~743 La Source de la connaissance
+
+- nom: Iconoclasme
+  sorte: mouvement
+  debut: 726
+  fin: 843
+  niveau: 3
+  wikipedia: Querelle des images
+  essentiel:
+    - Querelle qui déchire l'Empire byzantin quand des empereurs font détruire les icônes, accusées d'idolâtrie.
+    - Le deuxième concile de Nicée (787) puis le « triomphe de l'orthodoxie » (843) rétablissent leur vénération, car Dieu s'est rendu visible en Christ.
+
+- nom: Photius
+  wikipedia: Photios Ier de Constantinople
+  role: Patriarche et savant
+  debut: 810
+  fin: 893
+  approx: true
+  niveau: 3
+  essentiel:
+    - Patriarche de Constantinople, immense lettré, dont la Bibliothèque résume 280 livres, beaucoup aujourd'hui perdus.
+    - Il conteste au pape l'ajout du Filioque au Credo ; ce conflit prépare la rupture entre Rome et Constantinople.
+
+- nom: Syméon le Nouveau Théologien
+  court: Syméon
+  role: Moine et mystique
+  debut: 949
+  fin: 1022
+  niveau: 3
+  essentiel:
+    - Higoumène d'un monastère de Constantinople, poète mystique.
+    - Il affirme que chaque chrétien peut faire l'expérience consciente de la lumière divine ; il prépare l'hésychasme.
+
+- nom: Schisme de 1054
+  court: Schisme
+  sorte: evenement
+  debut: 1054
+  niveau: 1
+  lieu:
+    nom: Constantinople
+    coords: [28.98, 41.01]
+  essentiel:
+    - Les légats du pape et le patriarche de Constantinople Michel Cérulaire s'excommunient mutuellement, sur fond de différends doctrinaux (le Filioque) et d'autorité du pape.
+    - La séparation entre l'Église catholique et l'Église orthodoxe s'installe peu à peu et devient définitive après le sac de Constantinople par les croisés (1204) ; les excommunications sont levées en 1965.
+
+- nom: Grégoire Palamas
+  court: Palamas
+  role: Archevêque et théologien
+  debut: 1296
+  fin: 1359
+  niveau: 3
+  lieu:
+    nom: Mont Athos
+    coords: [24.33, 40.16]
+  essentiel:
+    - Moine du mont Athos, puis archevêque de Thessalonique, défenseur de l'hésychasme, la prière silencieuse du cœur.
+    - Il distingue l'essence de Dieu, inaccessible, de ses énergies, auxquelles l'homme peut participer ; sa doctrine devient celle de l'Église orthodoxe.
+
+- nom: Serge Boulgakov
+  court: Boulgakov
+  role: Prêtre et théologien
+  debut: 1871
+  fin: 1944
+  niveau: 3
+  essentiel:
+    - Économiste marxiste revenu à l'orthodoxie, prêtre, expulsé par les bolcheviks en 1922.
+    - Doyen de l'Institut de théologie orthodoxe Saint-Serge à Paris, il développe une théologie de la Sagesse divine (sophiologie).
+
+- nom: Vladimir Lossky
+  court: Lossky
+  debut: 1903
+  fin: 1958
+  niveau: 3
+  essentiel:
+    - Théologien russe expulsé en 1922, installé à Paris, qui fait connaître à l'Occident la théologie mystique des Pères grecs et de Palamas.
+  oeuvres:
+    - 1944 Essai sur la théologie mystique de l'Église d'Orient

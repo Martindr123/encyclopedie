@@ -1,0 +1,658 @@
+# Théologie latine : Pères latins, Moyen Âge, Église catholique.
+# Format expliqué dans ../LISEZMOI.md.
+
+- nom: Tertullien
+  debut: 155
+  fin: 220
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Carthage
+    coords: [10.32, 36.85]
+  essentiel:
+    - Avocat de Carthage converti, premier grand théologien de langue latine, polémiste redoutable.
+    - Il forge une grande partie du vocabulaire théologique latin, dont le mot « Trinité », avant de rejoindre le mouvement rigoriste montaniste.
+
+- nom: Cyprien de Carthage
+  court: Cyprien
+  role: Évêque et martyr
+  debut: 200
+  fin: 258
+  approx: true
+  niveau: 3
+  essentiel:
+    - Évêque de Carthage pendant les persécutions de Dèce et de Valérien, il défend l'unité de l'Église autour des évêques.
+    - "« Hors de l'Église, point de salut » ; il est décapité en 258."
+
+- nom: Ambroise de Milan
+  court: Ambroise
+  role: Évêque et Père de l'Église
+  debut: 339
+  fin: 397
+  approx: true
+  niveau: 2
+  essentiel:
+    - Gouverneur romain acclamé évêque de Milan alors qu'il n'est pas encore baptisé (374), il tient tête aux empereurs et impose une pénitence publique à Théodose.
+    - Grand prédicateur, il compose des hymnes chantés encore aujourd'hui ; c'est lui qui baptise Augustin en 387.
+
+- nom: Jérôme de Stridon
+  court: Jérôme
+  role: Traducteur de la Bible
+  debut: 347
+  fin: 420
+  approx: true
+  niveau: 2
+  essentiel:
+    - Lettré dalmate formé à Rome, ermite puis moine à Bethléem, il connaît le latin, le grec et l'hébreu.
+    - Sa traduction latine de la Bible, faite en partie sur l'hébreu, la Vulgate, devient la Bible officielle de l'Église latine pendant plus de mille ans.
+  oeuvres:
+    - ~405 Vulgate
+
+- nom: Augustin d'Hippone
+  court: Augustin
+  role: Évêque et Père de l'Église
+  debut: 354
+  fin: 430
+  niveau: 1
+  lieu:
+    nom: Thagaste (Souk Ahras)
+    coords: [7.95, 36.29]
+  essentiel:
+    - Berbère de Numidie, professeur de rhétorique à Carthage, Rome et Milan, il cherche longtemps la vérité (manichéisme, néoplatonisme) avant de se convertir en 386 et de devenir évêque d'Hippone.
+    - Il pense la grâce de Dieu, sans laquelle l'homme ne peut faire le bien, contre Pélage ; le péché originel ; la Trinité ; et l'histoire comme combat de deux cités.
+    - Il est le théologien le plus influent de l'Occident, pour les catholiques comme pour Luther et Calvin.
+  oeuvres:
+    - titre: Les Confessions
+      id: confessions-d-augustin
+      annee: 397
+      approx: true
+      niveau: 2
+      wikipedia: Les Confessions (Augustin)
+      resume: 'Récit de sa vie adressé à Dieu, de son enfance à sa conversion dans un jardin de Milan (« Prends et lis »), puis méditation sur la mémoire, le temps et la création. La première grande autobiographie.'
+    - ~419 De la Trinité
+    - 426 La Cité de Dieu
+
+- nom: Pélage
+  wikipedia: Pélage (moine)
+  role: Moine
+  debut: 350
+  fin: 420
+  approx: true
+  niveau: 3
+  essentiel:
+    - Moine breton venu à Rome, prédicateur d'une morale exigeante.
+    - Il affirme que l'homme peut, par sa volonté, faire le bien et mériter le salut ; Augustin le combat et sa doctrine (le pélagianisme) est condamnée en 418.
+
+- nom: Léon le Grand
+  court: Léon Ier
+  role: Pape
+  wikipedia: Léon Ier (pape)
+  debut: 400
+  fin: 461
+  approx: true
+  niveau: 3
+  essentiel:
+    - Pape de 440 à 461, qui affirme l'autorité de l'évêque de Rome comme successeur de Pierre.
+    - Sa lettre (le Tome à Flavien) inspire la définition du Christ au concile de Chalcédoine ; il négocie avec Attila en 452.
+
+- nom: Benoît de Nursie
+  court: Benoît
+  role: Moine, père du monachisme occidental
+  debut: 480
+  fin: 547
+  approx: true
+  niveau: 2
+  essentiel:
+    - Jeune Romain devenu ermite, il fonde vers 529 le monastère du Mont-Cassin, entre Rome et Naples.
+    - "Sa Règle, mesurée et pratique (« Prie et travaille »), organise la vie des moines d'Occident pendant tout le Moyen Âge ; il est patron de l'Europe."
+  oeuvres:
+    - ~530 Règle de saint Benoît
+
+- nom: Grégoire le Grand
+  court: Grégoire Ier
+  role: Pape
+  wikipedia: Grégoire Ier
+  debut: 540
+  fin: 604
+  approx: true
+  niveau: 2
+  essentiel:
+    - Préfet de Rome devenu moine puis pape (590-604), il administre Rome et l'Italie pendant les invasions lombardes.
+    - Il envoie des missionnaires convertir les Anglo-Saxons, réforme la liturgie (le chant grégorien porte son nom) et écrit des traités pastoraux très lus au Moyen Âge.
+
+- nom: Isidore de Séville
+  court: Isidore
+  role: Évêque et savant
+  debut: 560
+  fin: 636
+  approx: true
+  niveau: 3
+  essentiel:
+    - Évêque de Séville dans l'Espagne wisigothique.
+    - Ses Étymologies, encyclopédie de tout le savoir antique, sont le manuel de référence du Moyen Âge.
+  oeuvres:
+    - ~630 Étymologies
+
+- nom: Bède le Vénérable
+  court: Bède
+  role: Moine et historien
+  debut: 673
+  fin: 735
+  approx: true
+  niveau: 3
+  essentiel:
+    - Moine de Northumbrie, le plus savant homme de son temps en Occident.
+    - Son Histoire ecclésiastique du peuple anglais fonde l'histoire de l'Angleterre ; il répand l'usage de dater les années depuis la naissance du Christ.
+  oeuvres:
+    - 731 Histoire ecclésiastique du peuple anglais
+
+- nom: Jean Scot Érigène
+  court: Érigène
+  role: Philosophe et théologien
+  debut: 800
+  fin: 876
+  approx: true
+  niveau: 3
+  essentiel:
+    - Irlandais à la cour de Charles le Chauve, l'un des rares Occidentaux de son temps à savoir le grec.
+    - Il traduit le Pseudo-Denys et construit une vaste vision néoplatonicienne de la nature qui sort de Dieu et y retourne.
+
+- nom: Anselme de Cantorbéry
+  court: Anselme
+  role: Archevêque et théologien
+  debut: 1033
+  fin: 1109
+  niveau: 2
+  courants: [scolastique]
+  essentiel:
+    - Moine italien, abbé du Bec en Normandie, puis archevêque de Cantorbéry, en conflit avec les rois d'Angleterre.
+    - "« La foi qui cherche à comprendre » : il propose une preuve de l'existence de Dieu par la seule raison (« ce dont on ne peut rien concevoir de plus grand ») et explique pourquoi Dieu s'est fait homme."
+  oeuvres:
+    - 1078 Proslogion
+    - 1098 Pourquoi Dieu s'est fait homme
+
+- nom: Scolastique
+  sorte: mouvement
+  debut: 1100
+  fin: 1500
+  approx: true
+  niveau: 1
+  essentiel:
+    - La pensée des écoles puis des universités médiévales (Paris, Oxford), qui veut accorder la foi et la raison par la méthode de la « question » discutée selon la logique d'Aristote.
+    - Elle culmine au XIIIe siècle avec Albert le Grand, Thomas d'Aquin et Bonaventure, puis se divise (Duns Scot, Ockham) ; les humanistes la rejettent.
+
+- nom: Pierre Abélard
+  court: Abélard
+  role: Philosophe et théologien
+  debut: 1079
+  fin: 1142
+  niveau: 2
+  courants: [scolastique]
+  essentiel:
+    - Maître brillant des écoles de Paris, célèbre pour son amour avec son élève Héloïse, qui lui vaut d'être castré.
+    - Il applique la logique aux textes de la foi (Sic et Non) ; Bernard de Clairvaux le fait condamner en 1140.
+  oeuvres:
+    - ~1121 Sic et Non
+
+- nom: Bernard de Clairvaux
+  court: Bernard
+  role: Abbé et prédicateur
+  debut: 1090
+  fin: 1153
+  niveau: 2
+  essentiel:
+    - Moine de Cîteaux, fondateur de l'abbaye de Clairvaux (1115), il fait de l'ordre cistercien l'un des plus puissants d'Europe.
+    - Conseiller des papes et des rois, mystique de l'amour de Dieu et de la Vierge, il prêche la deuxième croisade à Vézelay (1146).
+
+- nom: Hildegarde de Bingen
+  court: Hildegarde
+  role: Abbesse et mystique
+  debut: 1098
+  fin: 1179
+  niveau: 3
+  essentiel:
+    - Abbesse bénédictine de Rhénanie, visionnaire, compositrice, savante en médecine et en botanique.
+    - Elle correspond avec les papes et l'empereur ; elle est proclamée docteur de l'Église en 2012.
+
+- nom: Pierre Lombard
+  role: Théologien et évêque
+  debut: 1100
+  fin: 1160
+  approx: true
+  niveau: 3
+  courants: [scolastique]
+  essentiel:
+    - Maître de l'école de Notre-Dame puis évêque de Paris.
+    - Ses Sentences, recueil ordonné des opinions des Pères, sont le manuel de théologie des universités jusqu'au XVIe siècle.
+  oeuvres:
+    - ~1150 Sentences
+
+- nom: Dominique de Guzmán
+  court: Dominique
+  role: Fondateur des Dominicains
+  debut: 1170
+  fin: 1221
+  approx: true
+  niveau: 3
+  essentiel:
+    - Chanoine castillan venu prêcher contre les cathares en Languedoc.
+    - Il fonde à Toulouse l'ordre des Prêcheurs (1216), frères pauvres et savants voués à la prédication, qui s'implantent dans les universités.
+
+- nom: François d'Assise
+  court: François
+  role: Fondateur des Franciscains
+  debut: 1182
+  fin: 1226
+  niveau: 2
+  essentiel:
+    - Fils d'un riche marchand d'Assise, il renonce à tout pour vivre dans la pauvreté de l'Évangile et fonde les Frères mineurs (1209).
+    - Il chante la création (Cantique de frère Soleil) ; il est le premier connu à avoir reçu les stigmates.
+
+- nom: Albert le Grand
+  court: Albert
+  role: Théologien et savant
+  debut: 1200
+  fin: 1280
+  approx: true
+  niveau: 3
+  courants: [scolastique]
+  essentiel:
+    - Dominicain allemand, maître à Paris et à Cologne, curieux de toutes les sciences (botanique, zoologie, minéraux).
+    - Il introduit l'ensemble d'Aristote dans l'enseignement chrétien ; il est le maître de Thomas d'Aquin.
+
+- nom: Bonaventure
+  role: Théologien franciscain
+  wikipedia: Bonaventure de Bagnoregio
+  debut: 1217
+  fin: 1274
+  approx: true
+  niveau: 3
+  courants: [scolastique]
+  essentiel:
+    - Ministre général des Franciscains, maître à Paris en même temps que Thomas d'Aquin.
+    - Plus augustinien qu'aristotélicien, il voit en toute la création un chemin vers Dieu (L'Itinéraire de l'esprit vers Dieu).
+  oeuvres:
+    - 1259 L'Itinéraire de l'esprit vers Dieu
+
+- nom: Thomas d'Aquin
+  role: Théologien et philosophe
+  debut: 1225
+  fin: 1274
+  niveau: 1
+  courants: [scolastique]
+  essentiel:
+    - Dominicain italien, élève d'Albert le Grand, maître à l'université de Paris, il réalise la grande synthèse de la foi chrétienne et de la philosophie d'Aristote.
+    - La raison et la foi ne peuvent se contredire ; il propose cinq voies pour montrer l'existence de Dieu et une morale fondée sur la loi naturelle.
+    - Canonisé en 1323, il devient au XIXe siècle la référence officielle de la philosophie catholique.
+  oeuvres:
+    - 1264 Somme contre les Gentils
+    - titre: Somme théologique
+      annee: 1266
+      fin: 1273
+      niveau: 1
+      resume: "Exposé complet de la théologie pour les débutants, en plus de 500 questions discutées : Dieu, la création, l'homme et sa fin, les vertus, le Christ et les sacrements. Thomas la laisse inachevée."
+
+- nom: Jean Duns Scot
+  court: Duns Scot
+  role: Théologien franciscain
+  debut: 1266
+  fin: 1308
+  approx: true
+  niveau: 3
+  courants: [scolastique]
+  essentiel:
+    - Franciscain écossais, maître à Oxford et à Paris, surnommé le « Docteur subtil ».
+    - Il insiste sur la liberté de Dieu, l'individualité de chaque être et défend l'Immaculée Conception de Marie.
+
+- nom: Maître Eckhart
+  court: Eckhart
+  role: Théologien et mystique
+  debut: 1260
+  fin: 1328
+  approx: true
+  niveau: 3
+  courants: [mystique-rhenane]
+  essentiel:
+    - Dominicain allemand, maître à Paris, prédicateur en langue allemande.
+    - Il invite au détachement pour que Dieu naisse dans le « fond de l'âme » ; certaines de ses phrases sont condamnées après sa mort.
+
+- nom: Mystique rhénane
+  sorte: mouvement
+  debut: 1260
+  fin: 1400
+  approx: true
+  niveau: 3
+  essentiel:
+    - Courant spirituel des dominicains de Rhénanie (Eckhart, Tauler, Suso) et des béguines, qui cherche l'union de l'âme avec Dieu au-delà des images.
+    - Il prépare la « dévotion moderne » et influence Luther.
+
+- nom: Guillaume d'Ockham
+  court: Ockham
+  role: Philosophe et théologien
+  debut: 1285
+  fin: 1347
+  approx: true
+  niveau: 2
+  courants: [scolastique]
+  essentiel:
+    - Franciscain anglais qui soutient contre le pape la pauvreté absolue de son ordre et se réfugie chez l'empereur.
+    - "Il pense que seuls les individus existent, les idées générales n'étant que des noms (nominalisme) ; son « rasoir » invite à ne pas multiplier les explications sans nécessité."
+
+- nom: Catherine de Sienne
+  court: Catherine
+  role: Mystique
+  debut: 1347
+  fin: 1380
+  niveau: 3
+  essentiel:
+    - Laïque dominicaine illettrée de Sienne, qui dicte des lettres aux papes et aux princes.
+    - Elle pousse le pape à quitter Avignon pour Rome (1377) ; elle est docteur de l'Église et patronne de l'Europe.
+
+- nom: L'Imitation de Jésus-Christ
+  court: Imitation
+  sorte: oeuvre
+  debut: 1420
+  approx: true
+  niveau: 3
+  wikipedia: L'Imitation de Jésus-Christ
+  lieu:
+    nom: Pays-Bas
+    coords: [6.1, 52.5]
+  essentiel:
+    - Livre de spiritualité attribué à Thomas a Kempis, chanoine des Pays-Bas, issu de la « dévotion moderne ».
+    - Il invite à une vie intérieure humble, à la suite du Christ ; c'est le livre chrétien le plus lu après la Bible.
+
+- nom: Nicolas de Cues
+  role: Cardinal et philosophe
+  debut: 1401
+  fin: 1464
+  niveau: 3
+  essentiel:
+    - Cardinal allemand, mathématicien et diplomate de l'Église.
+    - La Docte Ignorance montre que Dieu, infini, dépasse toute connaissance ; il imagine un univers sans centre, annonçant la science moderne.
+  oeuvres:
+    - 1440 La Docte Ignorance
+
+- nom: Ignace de Loyola
+  court: Ignace
+  role: Fondateur des Jésuites
+  debut: 1491
+  fin: 1556
+  niveau: 2
+  courants: [reforme-catholique]
+  essentiel:
+    - Gentilhomme basque blessé à Pampelune (1521), converti pendant sa convalescence, il étudie à Paris et y réunit ses premiers compagnons.
+    - Il fonde la Compagnie de Jésus (1540), fer de lance de la Réforme catholique, de l'enseignement et des missions ; ses Exercices spirituels forment à discerner la volonté de Dieu.
+  oeuvres:
+    - 1548 Exercices spirituels
+
+- nom: Concile de Trente
+  sorte: evenement
+  debut: 1545
+  fin: 1563
+  niveau: 1
+  lieu:
+    nom: Trente
+    coords: [11.12, 46.07]
+  essentiel:
+    - Concile réuni en trois périodes par les papes pour répondre à la Réforme protestante.
+    - Il réaffirme la doctrine catholique (les sept sacrements, le salut par la foi et les œuvres, l'Écriture et la Tradition), crée les séminaires et réforme le clergé ; il façonne le catholicisme jusqu'à Vatican II.
+
+- nom: Réforme catholique
+  sorte: mouvement
+  debut: 1545
+  fin: 1648
+  niveau: 2
+  essentiel:
+    - Renouveau de l'Église catholique, en réponse à la Réforme protestante (on dit aussi Contre-Réforme), autour du concile de Trente.
+    - Nouveaux ordres (jésuites, capucins, carmélites réformées), saints mystiques, art baroque et missions lointaines en sont les marques.
+
+- nom: Thérèse d'Avila
+  role: Mystique et réformatrice
+  debut: 1515
+  fin: 1582
+  niveau: 2
+  courants: [reforme-catholique]
+  essentiel:
+    - Carmélite espagnole qui réforme son ordre (les carmélites déchaussées) et fonde dix-sept couvents.
+    - Ses écrits décrivent l'oraison comme un chemin vers le centre de l'âme où Dieu habite (Le Château intérieur) ; première femme docteur de l'Église (1970).
+  oeuvres:
+    - 1565 Livre de la vie
+    - 1577 Le Château intérieur
+
+- nom: Jean de la Croix
+  role: Mystique et poète
+  debut: 1542
+  fin: 1591
+  niveau: 3
+  courants: [reforme-catholique]
+  essentiel:
+    - Carme espagnol, compagnon de Thérèse d'Avila dans la réforme du Carmel, emprisonné par ses frères.
+    - Grand poète de la langue espagnole, il décrit la « nuit obscure » que traverse l'âme vers l'union à Dieu.
+  oeuvres:
+    - ~1584 La Nuit obscure
+
+- nom: Robert Bellarmin
+  court: Bellarmin
+  role: Cardinal et théologien
+  debut: 1542
+  fin: 1621
+  niveau: 3
+  courants: [reforme-catholique]
+  essentiel:
+    - Jésuite italien, le grand controversiste catholique face aux protestants.
+    - Il participe au procès de Giordano Bruno et à la première mise en garde adressée à Galilée (1616).
+
+- nom: François de Sales
+  role: Évêque et écrivain
+  debut: 1567
+  fin: 1622
+  niveau: 3
+  courants: [reforme-catholique]
+  essentiel:
+    - Évêque de Genève en exil à Annecy, il propose une sainteté douce, accessible aux laïcs dans leur vie ordinaire.
+    - L'Introduction à la vie dévote est un immense succès ; il fonde avec Jeanne de Chantal l'ordre de la Visitation.
+  oeuvres:
+    - 1609 Introduction à la vie dévote
+
+- nom: Jansénisme
+  sorte: mouvement
+  debut: 1640
+  fin: 1730
+  approx: true
+  niveau: 2
+  essentiel:
+    - Courant catholique né du livre de Jansénius sur Augustin (1640), qui insiste sur la grâce de Dieu, sans laquelle l'homme pécheur ne peut être sauvé, et sur une morale austère.
+    - Son centre est l'abbaye de Port-Royal, avec Arnauld, Pascal et Racine ; combattu par les jésuites, le pape et Louis XIV, qui fait raser Port-Royal en 1711.
+
+- nom: Cornelius Jansen
+  court: Jansénius
+  role: Évêque et théologien
+  debut: 1585
+  fin: 1638
+  niveau: 3
+  courants: [jansenisme]
+  essentiel:
+    - Évêque d'Ypres, dans les Pays-Bas espagnols, qui consacre vingt ans à étudier saint Augustin.
+    - Son Augustinus, publié après sa mort, est à l'origine du jansénisme ; cinq propositions qu'on en tire sont condamnées par Rome en 1653.
+  oeuvres:
+    - 1640 Augustinus
+
+- nom: Jacques-Bénigne Bossuet
+  court: Bossuet
+  role: Évêque et orateur
+  debut: 1627
+  fin: 1704
+  niveau: 3
+  essentiel:
+    - Évêque de Meaux, grand orateur sacré, il défend les libertés de l'Église de France (gallicanisme) et la monarchie de droit divin.
+    - Il combat les protestants (Histoire des variations des Églises protestantes) et le quiétisme de Fénelon.
+  oeuvres:
+    - 1681 Discours sur l'histoire universelle
+    - 1688 Histoire des variations des Églises protestantes
+
+- nom: John Henry Newman
+  court: Newman
+  role: Cardinal et théologien
+  debut: 1801
+  fin: 1890
+  niveau: 2
+  essentiel:
+    - Prêtre anglican d'Oxford, chef du mouvement d'Oxford, il passe au catholicisme en 1845 et devient cardinal.
+    - Il pense le développement de la doctrine au fil de l'histoire et la place de la conscience ; il inspire Vatican II.
+  oeuvres:
+    - 1845 Essai sur le développement de la doctrine chrétienne
+    - 1864 Apologia pro vita sua
+
+- nom: Premier concile du Vatican
+  court: Vatican I
+  sorte: evenement
+  debut: 1869
+  fin: 1870
+  niveau: 2
+  wikipedia: Concile Vatican I
+  lieu:
+    nom: Rome
+    coords: [12.45, 41.9]
+  essentiel:
+    - Concile réuni par Pie IX face au libéralisme et au rationalisme modernes.
+    - Il proclame l'infaillibilité du pape quand il définit solennellement la foi ; il est interrompu par la prise de Rome par l'Italie (1870).
+
+- nom: Thérèse de Lisieux
+  role: Carmélite
+  debut: 1873
+  fin: 1897
+  niveau: 3
+  essentiel:
+    - Carmélite normande morte de la tuberculose à 24 ans.
+    - Son autobiographie, Histoire d'une âme, propose une « petite voie » de confiance et d'amour ; elle est docteur de l'Église (1997).
+  oeuvres:
+    - 1898 Histoire d'une âme
+
+- nom: Pierre Teilhard de Chardin
+  court: Teilhard
+  role: Jésuite et paléontologue
+  debut: 1881
+  fin: 1955
+  niveau: 3
+  essentiel:
+    - Jésuite paléontologue, qui participe en Chine à la découverte de l'homme de Pékin.
+    - Il veut réconcilier la foi et l'évolution, vue comme une montée de la conscience vers le Christ (« point Oméga ») ; ses livres, interdits de son vivant, paraissent après sa mort.
+  oeuvres:
+    - 1955 Le Phénomène humain
+
+- nom: Jacques Maritain
+  court: Maritain
+  role: Philosophe
+  debut: 1882
+  fin: 1973
+  niveau: 3
+  essentiel:
+    - Converti avec sa femme Raïssa, il renouvelle la philosophie de Thomas d'Aquin (néothomisme).
+    - Humanisme intégral défend une démocratie inspirée du christianisme ; il contribue à la Déclaration universelle des droits de l'homme (1948).
+  oeuvres:
+    - 1936 Humanisme intégral
+
+- nom: Henri de Lubac
+  court: De Lubac
+  role: Jésuite et théologien
+  debut: 1896
+  fin: 1991
+  niveau: 3
+  essentiel:
+    - Jésuite français, figure de la « nouvelle théologie » qui revient aux Pères de l'Église, et résistant spirituel au nazisme.
+    - Suspendu dans les années 1950, il est réhabilité à Vatican II et fait cardinal.
+  oeuvres:
+    - 1938 Catholicisme
+    - 1944 Le Drame de l'humanisme athée
+
+- nom: Karl Rahner
+  court: Rahner
+  role: Jésuite et théologien
+  debut: 1904
+  fin: 1984
+  niveau: 3
+  essentiel:
+    - Jésuite allemand, l'un des grands experts du concile Vatican II.
+    - Il part de l'expérience humaine, ouverte à un mystère qui la dépasse ; tout homme serait déjà touché par la grâce, même sans le savoir (le « chrétien anonyme »).
+
+- nom: Yves Congar
+  court: Congar
+  role: Dominicain et théologien
+  debut: 1904
+  fin: 1995
+  niveau: 3
+  essentiel:
+    - Dominicain français, pionnier de l'œcuménisme et de la théologie des laïcs, sanctionné par Rome dans les années 1950.
+    - Ses idées sur l'Église inspirent largement Vatican II ; il est fait cardinal en 1994.
+
+- nom: Hans Urs von Balthasar
+  court: Balthasar
+  role: Théologien
+  debut: 1905
+  fin: 1988
+  niveau: 2
+  essentiel:
+    - Prêtre suisse, d'une culture immense, qui bâtit une théologie à partir de la beauté, du drame et de la vérité de la révélation.
+    - La Gloire et la Croix est l'une des grandes œuvres théologiques du XXe siècle.
+  oeuvres:
+    - 1961 La Gloire et la Croix
+
+- nom: Jean-Paul II
+  role: Pape
+  debut: 1920
+  fin: 2005
+  niveau: 3
+  essentiel:
+    - Karol Wojtyła, philosophe polonais, archevêque de Cracovie, élu pape en 1978, le premier non-Italien depuis 1523.
+    - Son pontificat de 27 ans soutient la chute du communisme en Europe de l'Est et multiplie les voyages ; il développe une théologie du corps et de la dignité humaine.
+
+- nom: Concile Vatican II
+  court: Vatican II
+  sorte: evenement
+  debut: 1962
+  fin: 1965
+  niveau: 1
+  wikipedia: Concile Vatican II
+  lieu:
+    nom: Rome
+    coords: [12.45, 41.9]
+  essentiel:
+    - Concile ouvert par Jean XXIII pour l'« aggiornamento », la mise à jour de l'Église dans le monde moderne, et achevé par Paul VI.
+    - Il introduit la messe en langue des fidèles, reconnaît la liberté religieuse, ouvre au dialogue avec les autres chrétiens, les juifs et les autres religions.
+
+- nom: Joseph Ratzinger
+  court: Benoît XVI
+  role: Théologien et pape
+  wikipedia: Benoît XVI
+  debut: 1927
+  fin: 2022
+  niveau: 2
+  essentiel:
+    - Théologien allemand, expert à Vatican II, préfet de la Congrégation pour la doctrine de la foi pendant 24 ans, élu pape sous le nom de Benoît XVI (2005).
+    - Il défend l'accord de la foi et de la raison ; il renonce à sa charge en 2013, ce qu'aucun pape n'avait fait depuis le Moyen Âge.
+  oeuvres:
+    - 1968 La Foi chrétienne hier et aujourd'hui
+    - 2007 Jésus de Nazareth
+
+- nom: Théologie de la libération
+  sorte: mouvement
+  debut: 1968
+  approx: true
+  niveau: 3
+  essentiel:
+    - Courant né en Amérique latine après la conférence des évêques de Medellín (1968), qui lit l'Évangile du point de vue des pauvres et appelle à leur libération.
+    - Rome en critique les emprunts au marxisme dans les années 1980.
+
+- nom: Gustavo Gutiérrez
+  court: Gutiérrez
+  role: Prêtre et théologien
+  debut: 1928
+  fin: 2024
+  niveau: 3
+  courants: [theologie-de-la-liberation]
+  essentiel:
+    - Prêtre péruvien, dominicain, qui donne son nom et son livre fondateur à la théologie de la libération (1971).
+    - Il insiste sur « l'option préférentielle pour les pauvres ».
+  oeuvres:
+    - 1971 Théologie de la libération

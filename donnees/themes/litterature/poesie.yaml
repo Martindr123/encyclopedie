@@ -1,0 +1,719 @@
+# Poésie française. Format expliqué dans ../LISEZMOI.md.
+
+- nom: La Chanson de Roland
+  court: Roland
+  sorte: oeuvre
+  debut: 1100
+  approx: true
+  niveau: 1
+  courants: [chanson-de-geste]
+  essentiel:
+    - Chanson de geste d'environ 4 000 vers, la plus ancienne et la plus célèbre, conservée dans un manuscrit d'Oxford ; l'auteur n'est pas connu (le dernier vers nomme un certain Turold).
+    - Elle transforme une défaite réelle de l'arrière-garde de Charlemagne contre des Basques à Roncevaux (778) en combat héroïque contre les Sarrasins.
+    - Roland, trop fier pour sonner du cor à temps, y meurt en martyr de la foi et de la fidélité à son seigneur.
+
+- nom: Marie de France
+  wikipedia: Marie de France (poétesse)
+  role: Poétesse
+  debut: 1160
+  fin: 1210
+  approx: true
+  niveau: 3
+  courants: [litterature-courtoise]
+  essentiel:
+    - Première poétesse connue de langue française, qui vit probablement à la cour d'Henri II Plantagenêt et d'Aliénor d'Aquitaine, en Angleterre.
+    - Ses douze Lais, courts récits en vers inspirés de légendes bretonnes, mêlent amour et merveilleux, comme le Lai du chèvrefeuille sur Tristan et Iseut.
+  oeuvres:
+    - ~1170 Lais
+    - ~1180 Fables
+
+- nom: Le Roman de la Rose
+  wikipedia: Le Roman de la Rose (Guillaume de Lorris et Jean de Meung)
+  court: Roman de la Rose
+  sorte: oeuvre
+  debut: 1230
+  fin: 1275
+  approx: true
+  niveau: 2
+  courants: [litterature-courtoise]
+  essentiel:
+    - Long poème allégorique en deux parties, qui fut l'un des livres les plus lus du Moyen Âge.
+    - Guillaume de Lorris (vers 1230) y raconte en songe la quête d'une rose, image de la jeune fille aimée, selon l'idéal courtois ; Jean de Meun le prolonge (vers 1275) en vaste encyclopédie savante et satirique.
+
+- nom: Rutebeuf
+  debut: 1230
+  fin: 1285
+  approx: true
+  niveau: 3
+  essentiel:
+    - Jongleur parisien qui parle de sa pauvreté, du froid et de ses amis perdus avec une sincérité nouvelle (la Complainte Rutebeuf, dont Léo Ferré a fait une chanson).
+    - Il prend parti dans les querelles de l'université de Paris et prêche la croisade ; il écrit aussi l'un des premiers drames religieux en français, Le Miracle de Théophile.
+  oeuvres:
+    - ~1261 Le Miracle de Théophile
+    - ~1262 La Complainte Rutebeuf
+
+- nom: Guillaume de Machaut
+  role: Poète et compositeur
+  debut: 1300
+  fin: 1377
+  approx: true
+  niveau: 3
+  essentiel:
+    - Chanoine de Reims, à la fois le plus grand poète et le plus grand musicien du XIVe siècle français.
+    - Il fixe les formes de la poésie lyrique (ballade, rondeau, virelai) et compose la Messe de Notre-Dame, première messe polyphonique complète due à un seul auteur.
+  oeuvres:
+    - ~1365 Messe de Notre-Dame
+    - ~1364 Le Livre du Voir Dit
+
+- nom: Charles d'Orléans
+  wikipedia: Charles Ier d'Orléans
+  role: Poète et prince
+  debut: 1394
+  fin: 1465
+  niveau: 3
+  essentiel:
+    - Neveu du roi Charles VI, fait prisonnier à Azincourt (1415), il passe vingt-cinq ans captif en Angleterre et y écrit une grande partie de ses poèmes.
+    - Libéré, il tient à Blois une cour de poètes où passe Villon ; ses ballades et rondeaux disent avec grâce la mélancolie et le temps qui passe (« Le temps a laissé son manteau »).
+  oeuvres:
+    - ~1440 Ballades et rondeaux
+
+- nom: François Villon
+  court: Villon
+  debut: 1431
+  fin: 1463
+  approx: true
+  niveau: 2
+  essentiel:
+    - Étudiant parisien devenu voleur et meurtrier, plusieurs fois emprisonné et condamné à mort, il disparaît après le bannissement de 1463.
+    - Le Testament mêle rire et angoisse de la mort ; la Ballade des pendus, écrite en attendant la potence, et la Ballade des dames du temps jadis (« Mais où sont les neiges d'antan ? ») sont parmi les poèmes les plus célèbres de la langue.
+  oeuvres:
+    - 1456 Le Lais
+    - 1461 Le Testament
+    - ~1462 Ballade des pendus
+
+- nom: Clément Marot
+  court: Marot
+  debut: 1496
+  fin: 1544
+  niveau: 3
+  courants: [humanisme]
+  essentiel:
+    - Poète de cour de François Ier, il allie l'héritage des grands rhétoriqueurs à l'esprit nouveau de la Renaissance, avec élégance et ironie.
+    - Proche de la Réforme, il traduit les Psaumes en vers français, chantés depuis dans les temples protestants ; il doit s'exiler et meurt à Turin.
+  oeuvres:
+    - 1532 L'Adolescence clémentine
+    - 1543 Cinquante Psaumes de David
+
+- nom: Maurice Scève
+  court: Scève
+  debut: 1501
+  fin: 1564
+  approx: true
+  niveau: 3
+  courants: [humanisme]
+  essentiel:
+    - Poète lyonnais, figure de l'« école lyonnaise » quand Lyon, ville d'imprimeurs et de banquiers, rivalise avec Paris.
+    - Délie, cycle de 449 dizains sur un amour inaccessible, est le premier grand canzoniere français, savant et obscur, inspiré de Pétrarque.
+  oeuvres:
+    - 1544 Délie, objet de plus haute vertu
+
+- nom: Louise Labé
+  court: Labé
+  role: Poétesse
+  debut: 1524
+  fin: 1566
+  approx: true
+  niveau: 3
+  courants: [humanisme]
+  essentiel:
+    - Lyonnaise, fille et femme de cordiers (« la Belle Cordière »), elle publie à 31 ans un mince recueil qui la place parmi les grands poètes de la Renaissance.
+    - "Ses vingt-quatre sonnets disent le désir et la souffrance amoureuse d'une voix de femme d'une liberté rare (« Je vis, je meurs : je me brûle et me noie »)."
+  oeuvres:
+    - 1555 Œuvres
+
+- nom: Joachim du Bellay
+  court: Du Bellay
+  debut: 1522
+  fin: 1560
+  niveau: 2
+  courants: [pleiade]
+  essentiel:
+    - Cofondateur de la Pléiade, il en signe le manifeste, la Défense et illustration de la langue française (1549).
+    - "Secrétaire de son oncle cardinal à Rome (1553-1557), il y écrit Les Regrets, sonnets de l'exil et de la désillusion (« Heureux qui, comme Ulysse, a fait un beau voyage »)."
+  oeuvres:
+    - 1549 Défense et illustration de la langue française
+    - 1549 L'Olive
+    - 1558 Les Antiquités de Rome
+    - 1558 Les Regrets
+
+- nom: Pierre de Ronsard
+  court: Ronsard
+  debut: 1524
+  fin: 1585
+  niveau: 1
+  courants: [pleiade]
+  essentiel:
+    - Chef de la Pléiade et « prince des poètes », il renouvelle la poésie française en imitant Pindare, Horace et Pétrarque.
+    - "Ses odes et ses sonnets chantent l'amour et la fuite du temps (« Mignonne, allons voir si la rose », « Quand vous serez bien vieille ») pour Cassandre, Marie et Hélène."
+    - Poète officiel de Charles IX, il défend aussi le parti catholique pendant les guerres de Religion dans ses Discours.
+  oeuvres:
+    - 1550 Odes
+    - titre: Les Amours
+      annee: 1552
+      niveau: 3
+      wikipedia: Les Amours de Cassandre
+      resume: 'Recueil de sonnets à la manière de Pétrarque pour Cassandre Salviati, augmenté au fil des éditions des Amours de Marie ; Ronsard y fixe pour longtemps la langue de la poésie amoureuse française.'
+    - 1562 Discours des misères de ce temps
+    - 1578 Sonnets pour Hélène
+
+- nom: Agrippa d'Aubigné
+  court: D'Aubigné
+  debut: 1552
+  fin: 1630
+  niveau: 3
+  courants: [baroque]
+  essentiel:
+    - Soldat protestant, compagnon d'armes d'Henri de Navarre (le futur Henri IV), il vit dans sa chair les guerres de Religion.
+    - Les Tragiques, immense épopée en sept livres, dénoncent avec violence les massacres et la persécution des protestants ; c'est un sommet de la poésie baroque.
+  oeuvres:
+    - 1616 Les Tragiques
+
+- nom: François de Malherbe
+  court: Malherbe
+  debut: 1555
+  fin: 1628
+  niveau: 3
+  essentiel:
+    - Poète officiel d'Henri IV puis de Louis XIII, il réforme la langue et la versification avec une exigence de clarté, de pureté et de rigueur.
+    - 'Boileau en fait le fondateur du classicisme : « Enfin Malherbe vint… ».'
+  oeuvres:
+    - 1599 Consolation à Monsieur du Périer
+    - 1600 Ode à la reine Marie de Médicis
+
+- nom: Jean de La Fontaine
+  court: La Fontaine
+  role: Poète et fabuliste
+  debut: 1621
+  fin: 1695
+  niveau: 1
+  courants: [classicisme]
+  essentiel:
+    - Protégé du surintendant Fouquet, dont il reste fidèle après la disgrâce, il ne devient pas un poète de la cour de Louis XIV.
+    - Ses 243 Fables, reprises d'Ésope et de Phèdre, peignent avec malice la société de son temps à travers les animaux ; leur variété de rythmes en fait un sommet de la langue française.
+    - Il entre à l'Académie française en 1684 et prend le parti des Anciens dans leur querelle avec les Modernes.
+  oeuvres:
+    - 1665 Contes et nouvelles en vers
+    - titre: Fables
+      annee: 1668
+      fin: 1694
+      niveau: 1
+      wikipedia: Fables de La Fontaine
+      resume: "Douze livres de fables en vers parus de 1668 à 1694, de La Cigale et la Fourmi au Loup et l'Agneau, dont la morale est souvent laissée au lecteur. Ils restent le livre de poésie le plus appris par cœur en France."
+    - 1669 Les Amours de Psyché et de Cupidon
+
+- nom: Nicolas Boileau
+  court: Boileau
+  role: Poète et critique
+  debut: 1636
+  fin: 1711
+  niveau: 2
+  courants: [classicisme]
+  essentiel:
+    - Ami de Racine et de Molière, historiographe du roi, il défend le goût classique contre les mauvais auteurs dans ses Satires.
+    - "L'Art poétique (1674) codifie la doctrine classique en vers devenus proverbes : « Ce que l'on conçoit bien s'énonce clairement »."
+    - Il mène le parti des Anciens dans la querelle qui l'oppose à Charles Perrault.
+  oeuvres:
+    - 1666 Satires
+    - 1674 L'Art poétique
+    - 1674 Le Lutrin
+
+- nom: André Chénier
+  court: Chénier
+  debut: 1762
+  fin: 1794
+  niveau: 3
+  essentiel:
+    - Poète nourri de grec, qui veut « sur des pensers nouveaux » faire « des vers antiques ».
+    - D'abord favorable à la Révolution, il attaque la Terreur dans ses articles ; il est guillotiné le 25 juillet 1794, deux jours avant la chute de Robespierre. Son œuvre, publiée en 1819, enthousiasme les romantiques.
+  oeuvres:
+    - 1794 La Jeune Captive
+    - 1819 Poésies (posthumes)
+
+- nom: Alphonse de Lamartine
+  court: Lamartine
+  role: Poète et homme politique
+  debut: 1790
+  fin: 1869
+  niveau: 2
+  courants: [romantisme]
+  essentiel:
+    - Ses Méditations poétiques (1820), écrites après la mort d'une femme aimée (« Le Lac »), ouvrent le romantisme français et connaissent un succès immense.
+    - Député, il proclame la Deuxième République en février 1848 et devient ministre des Affaires étrangères ; battu par Louis-Napoléon Bonaparte à la présidentielle, il finit sa vie criblé de dettes.
+  oeuvres:
+    - titre: Méditations poétiques
+      annee: 1820
+      niveau: 2
+      resume: "Vingt-quatre poèmes, dont « Le Lac » et « L'Isolement », où la nature, l'amour perdu et Dieu sont chantés d'une voix intime et musicale. Le recueil est le premier grand succès du romantisme français."
+    - 1836 Jocelyn
+    - 1847 Histoire des Girondins
+
+- nom: Alfred de Vigny
+  court: Vigny
+  role: Poète, romancier et dramaturge
+  debut: 1797
+  fin: 1863
+  niveau: 3
+  courants: [romantisme]
+  essentiel:
+    - Officier déçu par la vie de garnison, il est l'un des premiers romantiques, auteur du premier roman historique français, Cinq-Mars.
+    - Poète du stoïcisme et de la solitude du génie (Chatterton, Moïse), il prône un silence hautain devant un ciel muet (« La Mort du loup »).
+  oeuvres:
+    - 1826 Poèmes antiques et modernes
+    - 1826 Cinq-Mars
+    - 1835 Chatterton
+    - 1864 Les Destinées
+
+- nom: Victor Hugo
+  court: Hugo
+  role: Poète, romancier et dramaturge
+  debut: 1802
+  fin: 1885
+  niveau: 1
+  courants: [romantisme]
+  essentiel:
+    - Chef de file du romantisme, il en écrit le manifeste (préface de Cromwell, 1827) et le fait triompher au théâtre avec la bataille d'Hernani (1830).
+    - Pair de France puis député, il s'oppose au coup d'État de Napoléon III et passe dix-neuf ans en exil à Jersey et à Guernesey, où il écrit Les Châtiments, Les Contemplations et Les Misérables.
+    - Revenu en 1870, il devient le grand homme de la République ; deux millions de personnes suivent ses funérailles jusqu'au Panthéon en 1885.
+  oeuvres:
+    - 1827 Cromwell
+    - titre: Hernani
+      annee: 1830
+      niveau: 3
+      resume: 'Drame en vers dont la première, le 25 février 1830, tourne à la bataille entre jeunes romantiques et partisans des règles classiques. Sa victoire marque le triomphe du drame romantique.'
+    - titre: Notre-Dame de Paris
+      annee: 1831
+      niveau: 2
+      wikipedia: Notre-Dame de Paris (roman)
+      resume: "Roman historique situé à Paris en 1482, autour d'Esmeralda, de Quasimodo et de l'archidiacre Frollo. Son succès lance la défense de la cathédrale et du patrimoine médiéval."
+    - 1853 Les Châtiments
+    - titre: Les Contemplations
+      annee: 1856
+      niveau: 2
+      resume: "Recueil en deux parties, Autrefois et Aujourd'hui, séparées par la mort de sa fille Léopoldine en 1843 (« Demain, dès l'aube… »). C'est le sommet de sa poésie lyrique."
+    - 1859 La Légende des siècles
+    - titre: Les Misérables
+      annee: 1862
+      niveau: 1
+      resume: "Immense roman de la misère et de la rédemption, autour de Jean Valjean, ancien forçat, de Fantine, de Cosette, de Gavroche et de l'inspecteur Javert, jusqu'aux barricades de 1832. L'un des romans les plus lus au monde."
+    - 1866 Les Travailleurs de la mer
+    - 1874 Quatrevingt-treize
+
+- nom: Gérard de Nerval
+  court: Nerval
+  debut: 1808
+  fin: 1855
+  niveau: 3
+  courants: [romantisme]
+  essentiel:
+    - Traducteur du Faust de Goethe, voyageur en Orient, il est le plus rêveur des romantiques, poursuivi par des crises de folie.
+    - Sylvie et Aurélia, où le rêve se mêle à la vie, et les sonnets des Chimères (« El Desdichado ») annoncent le symbolisme et le surréalisme. Il se pend rue de la Vieille-Lanterne en 1855.
+  oeuvres:
+    - 1851 Voyage en Orient
+    - 1854 Les Filles du feu
+    - 1854 Les Chimères
+    - 1855 Aurélia
+
+- nom: Théophile Gautier
+  court: Gautier
+  role: Poète et romancier
+  debut: 1811
+  fin: 1872
+  niveau: 3
+  courants: [romantisme, parnasse]
+  essentiel:
+    - Jeune romantique au gilet rouge de la bataille d'Hernani, il défend ensuite « l'art pour l'art » dans la préface de Mademoiselle de Maupin.
+    - Émaux et Camées, poèmes ciselés comme des bijoux, font de lui le maître du Parnasse ; Baudelaire lui dédie Les Fleurs du mal.
+  oeuvres:
+    - 1835 Mademoiselle de Maupin
+    - 1852 Émaux et Camées
+    - 1863 Le Capitaine Fracasse
+
+- nom: Leconte de Lisle
+  debut: 1818
+  fin: 1894
+  niveau: 3
+  courants: [parnasse]
+  essentiel:
+    - Né à La Réunion, chef de file du Parnasse, il fuit l'émotion personnelle pour une poésie impassible tournée vers l'Antiquité, l'Inde et les mondes disparus.
+    - Il succède à Victor Hugo à l'Académie française en 1886.
+  oeuvres:
+    - 1852 Poèmes antiques
+    - 1862 Poèmes barbares
+
+- nom: Charles Baudelaire
+  court: Baudelaire
+  debut: 1821
+  fin: 1867
+  niveau: 1
+  courants: [symbolisme]
+  essentiel:
+    - Poète de la modernité et de la ville, du spleen et de l'idéal, il tire « de la boue » de Paris l'or de la poésie.
+    - Les Fleurs du mal (1857) valent à leur auteur un procès pour outrage à la morale publique et la censure de six poèmes ; elles deviennent le recueil fondateur de la poésie moderne et du symbolisme.
+    - Critique d'art (Delacroix, Manet) et traducteur d'Edgar Poe, il invente aussi le poème en prose (Le Spleen de Paris).
+  oeuvres:
+    - titre: Les Fleurs du mal
+      annee: 1857
+      niveau: 1
+      resume: "Cent poèmes organisés en un parcours, de « Spleen et Idéal » à « La Mort », dont « L'Albatros », « Correspondances » et « Invitation au voyage ». Condamné à sa parution, le recueil fonde la poésie moderne."
+    - 1863 Le Peintre de la vie moderne
+    - 1869 Le Spleen de Paris
+
+- nom: José-Maria de Heredia
+  court: Heredia
+  debut: 1842
+  fin: 1905
+  niveau: 3
+  courants: [parnasse]
+  essentiel:
+    - Né à Cuba, disciple de Leconte de Lisle, il consacre sa vie au sonnet parfait.
+    - Ses 118 sonnets des Trophées parcourent l'histoire de la Grèce à la Renaissance (« Comme un vol de gerfauts hors du charnier natal… »).
+  oeuvres:
+    - 1893 Les Trophées
+
+- nom: Stéphane Mallarmé
+  court: Mallarmé
+  debut: 1842
+  fin: 1898
+  niveau: 2
+  courants: [symbolisme]
+  essentiel:
+    - Professeur d'anglais, maître du symbolisme, il réunit chaque mardi les jeunes poètes dans son appartement de la rue de Rome.
+    - Il cherche une poésie pure, qui suggère au lieu de nommer, au risque de l'obscurité ; Un coup de dés jamais n'abolira le hasard (1897) fait de la page entière un espace poétique.
+  oeuvres:
+    - 1876 L'Après-midi d'un faune
+    - 1887 Poésies
+    - 1897 Un coup de dés jamais n'abolira le hasard
+
+- nom: Paul Verlaine
+  court: Verlaine
+  debut: 1844
+  fin: 1896
+  niveau: 2
+  courants: [symbolisme]
+  essentiel:
+    - Poète de la musique et des nuances (« De la musique avant toute chose »), il fait chanter le vers impair et les sentiments indécis.
+    - Sa liaison orageuse avec Rimbaud se termine à Bruxelles en 1873, quand il le blesse d'un coup de revolver ; en prison, il revient à la foi catholique.
+    - Son essai Les Poètes maudits (1884) fait connaître Rimbaud et Mallarmé.
+  oeuvres:
+    - 1866 Poèmes saturniens
+    - 1869 Fêtes galantes
+    - 1874 Romances sans paroles
+    - 1881 Sagesse
+    - 1884 Les Poètes maudits
+
+- nom: Lautréamont
+  debut: 1846
+  fin: 1870
+  niveau: 3
+  essentiel:
+    - Pseudonyme d'Isidore Ducasse, né à Montevideo et mort à Paris à 24 ans, dont on ne sait presque rien.
+    - Les Chants de Maldoror, épopée en prose d'une violence et d'une imagination hallucinées, sont redécouverts et vénérés par les surréalistes.
+  oeuvres:
+    - 1869 Les Chants de Maldoror
+
+- nom: Arthur Rimbaud
+  court: Rimbaud
+  debut: 1854
+  fin: 1891
+  niveau: 1
+  courants: [symbolisme]
+  essentiel:
+    - Adolescent prodige de Charleville, il écrit toute son œuvre entre 15 et 20 ans et veut se faire « voyant » par « un long, immense et raisonné dérèglement de tous les sens ».
+    - Le Bateau ivre, Une saison en enfer et les Illuminations, en prose et en vers libres, bouleversent la poésie.
+    - Il abandonne la littérature vers 1875 pour voyager, puis devient commerçant à Aden et à Harar ; il meurt à Marseille à 37 ans.
+  oeuvres:
+    - 1870 Le Dormeur du val
+    - 1871 Le Bateau ivre
+    - titre: Une saison en enfer
+      annee: 1873
+      niveau: 3
+      resume: 'Seul livre que Rimbaud a lui-même fait publier : neuf récits en prose où il fait le bilan de sa révolte et de sa liaison avec Verlaine, et dit adieu à la poésie (« Adieu »).'
+    - 1886 Illuminations
+
+- nom: Paul Valéry
+  court: Valéry
+  role: Poète et essayiste
+  debut: 1871
+  fin: 1945
+  niveau: 2
+  courants: [symbolisme]
+  essentiel:
+    - Disciple de Mallarmé, il renonce vingt ans à la poésie pour réfléchir à l'esprit et à la création (Monsieur Teste), avant de revenir avec La Jeune Parque (1917).
+    - Le Cimetière marin, méditation à Sète sur la mort et la vie, fait de lui le poète officiel de la IIIe République ; il reçoit des funérailles nationales en 1945.
+  oeuvres:
+    - 1896 La Soirée avec monsieur Teste
+    - 1917 La Jeune Parque
+    - 1920 Le Cimetière marin
+    - 1922 Charmes
+
+- nom: Charles Péguy
+  court: Péguy
+  role: Poète et essayiste
+  debut: 1873
+  fin: 1914
+  niveau: 3
+  essentiel:
+    - Normalien, socialiste et dreyfusard, il fonde les Cahiers de la Quinzaine (1900) puis revient à la foi catholique, sans quitter son exigence de justice.
+    - Ses longs poèmes aux reprises incantatoires chantent Jeanne d'Arc, la Vierge et la Beauce ; lieutenant, il est tué au début de la bataille de la Marne, le 5 septembre 1914.
+  oeuvres:
+    - 1910 Le Mystère de la charité de Jeanne d'Arc
+    - 1910 Notre jeunesse
+    - 1913 La Tapisserie de Notre-Dame
+    - 1913 Ève
+
+- nom: Guillaume Apollinaire
+  court: Apollinaire
+  debut: 1880
+  fin: 1918
+  niveau: 2
+  essentiel:
+    - Ami des peintres cubistes (Picasso, Braque), il fait entrer la poésie dans le XXe siècle en supprimant la ponctuation et en dessinant avec les mots (calligrammes).
+    - Alcools mêle chansons d'amour malheureux (« Le Pont Mirabeau ») et modernité (« Zone ») ; blessé à la tête au front en 1916, il meurt de la grippe espagnole deux jours avant l'armistice.
+    - Il invente le mot « surréaliste » (1917).
+  oeuvres:
+    - titre: Alcools
+      annee: 1913
+      niveau: 3
+      wikipedia: Alcools (Apollinaire)
+      resume: 'Recueil de poèmes écrits de 1898 à 1912, sans ponctuation, de « Zone » au « Pont Mirabeau » : la mélancolie des amours perdues y rencontre le monde moderne.'
+    - 1917 Les Mamelles de Tirésias
+    - 1918 Calligrammes
+
+- nom: Saint-John Perse
+  debut: 1887
+  fin: 1975
+  niveau: 3
+  role: Poète et diplomate
+  essentiel:
+    - Pseudonyme d'Alexis Leger, né en Guadeloupe, haut diplomate du Quai d'Orsay jusqu'en 1940, puis exilé aux États-Unis.
+    - Sa poésie ample et solennelle, en longs versets, célèbre les éléments et l'aventure humaine ; prix Nobel de littérature en 1960.
+  oeuvres:
+    - 1924 Anabase
+    - 1957 Amers
+
+- nom: Blaise Cendrars
+  court: Cendrars
+  role: Poète et romancier
+  debut: 1887
+  fin: 1961
+  niveau: 3
+  essentiel:
+    - Suisse devenu français, grand voyageur, il perd la main droite au front en 1915 dans la Légion étrangère.
+    - La Prose du Transsibérien, poème-tableau de deux mètres avec Sonia Delaunay, fait de lui un pionnier de la poésie moderne du voyage et de la vitesse.
+  oeuvres:
+    - 1913 La Prose du Transsibérien
+    - 1925 L'Or
+    - 1945 L'Homme foudroyé
+
+- nom: Jean Cocteau
+  court: Cocteau
+  role: Poète, dramaturge et cinéaste
+  debut: 1889
+  fin: 1963
+  niveau: 3
+  essentiel:
+    - Touche-à-tout de génie, ami de Picasso, de Stravinsky et de Radiguet, il se dit avant tout poète, mais écrit aussi romans, pièces et films.
+    - Les Enfants terribles, La Machine infernale et son film La Belle et la Bête (1946) sont ses œuvres les plus connues.
+  oeuvres:
+    - 1929 Les Enfants terribles
+    - 1934 La Machine infernale
+    - 1946 La Belle et la Bête
+
+- nom: Paul Éluard
+  court: Éluard
+  debut: 1895
+  fin: 1952
+  niveau: 2
+  courants: [surrealisme]
+  essentiel:
+    - Figure majeure du surréalisme, poète de l'amour et de la femme (Gala, puis Nusch), d'une langue limpide et lumineuse.
+    - Communiste et résistant, il écrit « Liberté », parachuté par les avions alliés au-dessus de la France occupée en 1942.
+  oeuvres:
+    - 1926 Capitale de la douleur
+    - 1942 Poésie et vérité 1942
+
+- nom: André Breton
+  court: Breton
+  role: Poète et écrivain
+  debut: 1896
+  fin: 1966
+  niveau: 2
+  courants: [dada, surrealisme]
+  essentiel:
+    - Fondateur et « pape » du surréalisme, qu'il définit en 1924 comme un « automatisme psychique pur », nourri de sa lecture de Freud.
+    - Avec Philippe Soupault, il écrit Les Champs magnétiques (1920), premier texte d'écriture automatique ; Nadja raconte sa rencontre avec une jeune femme étrange dans les rues de Paris.
+  oeuvres:
+    - 1920 Les Champs magnétiques
+    - titre: Manifeste du surréalisme
+      annee: 1924
+      niveau: 2
+      resume: "Texte fondateur du mouvement, qui définit le surréalisme comme une écriture dictée par la pensée « en l'absence de tout contrôle exercé par la raison »."
+    - 1928 Nadja
+    - 1937 L'Amour fou
+
+- nom: Tristan Tzara
+  court: Tzara
+  debut: 1896
+  fin: 1963
+  niveau: 3
+  courants: [dada]
+  essentiel:
+    - Poète d'origine roumaine, cofondateur de Dada à Zurich en 1916 et auteur de ses manifestes provocateurs.
+    - "Installé à Paris en 1920, il se brouille avec Breton puis rejoint un temps le surréalisme ; L'Homme approximatif est son grand poème."
+  oeuvres:
+    - 1918 Manifeste Dada 1918
+    - 1931 L'Homme approximatif
+
+- nom: Louis Aragon
+  court: Aragon
+  role: Poète et romancier
+  debut: 1897
+  fin: 1982
+  niveau: 2
+  courants: [surrealisme]
+  essentiel:
+    - Cofondateur du surréalisme (Le Paysan de Paris), il le quitte pour le Parti communiste, dont il reste fidèle toute sa vie.
+    - Poète de la Résistance et de l'amour pour Elsa Triolet (Les Yeux d'Elsa), souvent mis en chanson, il est aussi l'auteur d'un grand cycle romanesque réaliste, Le Monde réel.
+  oeuvres:
+    - 1926 Le Paysan de Paris
+    - 1934 Les Cloches de Bâle
+    - 1942 Les Yeux d'Elsa
+    - 1958 La Semaine sainte
+    - 1963 Le Fou d'Elsa
+
+- nom: Francis Ponge
+  court: Ponge
+  debut: 1899
+  fin: 1988
+  niveau: 3
+  essentiel:
+    - Il veut « prendre le parti des choses » et les décrire au plus près, dans des poèmes en prose sur le cageot, l'huître, la bougie ou le savon.
+    - Il renouvelle la poésie en partant des objets plutôt que des sentiments.
+  oeuvres:
+    - 1942 Le Parti pris des choses
+    - 1967 Le Savon
+
+- nom: Henri Michaux
+  court: Michaux
+  role: Poète et peintre
+  debut: 1899
+  fin: 1984
+  niveau: 3
+  essentiel:
+    - Belge naturalisé français, voyageur des pays réels (Équateur, Asie) et imaginaires, il explore l'espace intérieur, jusqu'aux expériences de la mescaline.
+    - Son personnage de Plume, homme à qui il arrive malheur avec une passivité comique, est sa création la plus connue.
+  oeuvres:
+    - 1933 Un barbare en Asie
+    - 1930 Un certain Plume
+    - 1956 Misérable miracle
+
+- nom: Jacques Prévert
+  court: Prévert
+  role: Poète et scénariste
+  debut: 1900
+  fin: 1977
+  niveau: 2
+  courants: [surrealisme]
+  essentiel:
+    - Passé par le surréalisme, il écrit une poésie simple et populaire, tendre et frondeuse, qui joue avec la langue de tous les jours.
+    - Paroles (1946) est l'un des recueils les plus vendus du siècle ; scénariste de Marcel Carné, il écrit Quai des brumes et Les Enfants du paradis, et des chansons comme « Les Feuilles mortes ».
+  oeuvres:
+    - 1938 Quai des brumes
+    - 1945 Les Enfants du paradis
+    - 1946 Paroles
+
+- nom: Robert Desnos
+  court: Desnos
+  debut: 1900
+  fin: 1945
+  niveau: 3
+  courants: [surrealisme]
+  essentiel:
+    - Le plus doué des surréalistes pour l'écriture automatique et les sommeils hypnotiques, il joue avec les mots et les sons.
+    - Résistant, arrêté en 1944, il meurt du typhus au camp de Theresienstadt juste après la libération du camp, en juin 1945 ; ses Chantefables sont restées chères aux enfants.
+  oeuvres:
+    - 1930 Corps et Biens
+    - 1952 Chantefables et Chantefleurs
+
+- nom: Léopold Sédar Senghor
+  court: Senghor
+  role: Poète et homme d'État
+  debut: 1906
+  fin: 2001
+  niveau: 3
+  courants: [negritude]
+  essentiel:
+    - Premier agrégé africain (1935), il fonde la Négritude avec Césaire à Paris et chante l'Afrique dans des poèmes amples et rythmés.
+    - Premier président du Sénégal indépendant (1960-1980), il est le premier Africain élu à l'Académie française (1983).
+  oeuvres:
+    - 1945 Chants d'ombre
+    - 1948 Anthologie de la nouvelle poésie nègre et malgache
+    - 1956 Éthiopiques
+
+- nom: René Char
+  court: Char
+  role: Poète et résistant
+  debut: 1907
+  fin: 1988
+  niveau: 3
+  courants: [surrealisme]
+  essentiel:
+    - Passé par le surréalisme, il devient chef de maquis dans les Basses-Alpes sous le nom de capitaine Alexandre.
+    - Les Feuillets d'Hypnos, notes brèves écrites dans la Résistance, et Fureur et Mystère disent en aphorismes denses la révolte et l'espérance.
+  oeuvres:
+    - 1946 Feuillets d'Hypnos
+    - 1948 Fureur et Mystère
+
+- nom: Aimé Césaire
+  court: Césaire
+  role: Poète et homme politique
+  debut: 1913
+  fin: 2008
+  niveau: 2
+  courants: [negritude]
+  essentiel:
+    - Martiniquais, cofondateur de la Négritude, dont il invente le mot ; André Breton salue en lui un grand poète surréaliste.
+    - Le Cahier d'un retour au pays natal (1939) crie la révolte et la fierté noires ; son Discours sur le colonialisme (1950) fait date.
+    - Maire de Fort-de-France pendant plus de cinquante ans et député, il fait de la Martinique un département en 1946.
+  oeuvres:
+    - titre: Cahier d'un retour au pays natal
+      annee: 1939
+      niveau: 3
+      resume: "Long poème en prose et en versets où Césaire, revenant en Martinique, passe de la honte de la misère coloniale à l'affirmation de la Négritude."
+    - 1950 Discours sur le colonialisme
+    - 1963 La Tragédie du roi Christophe
+
+- nom: Yves Bonnefoy
+  court: Bonnefoy
+  debut: 1923
+  fin: 2016
+  niveau: 3
+  essentiel:
+    - Poète de la « présence », qui cherche dans les mots la réalité concrète des choses et du lieu, contre les abstractions du langage.
+    - Grand traducteur de Shakespeare et essayiste de l'art, il enseigne au Collège de France.
+  oeuvres:
+    - 1953 Du mouvement et de l'immobilité de Douve
+    - 1965 Pierre écrite
+
+- nom: Philippe Jaccottet
+  court: Jaccottet
+  debut: 1925
+  fin: 2021
+  niveau: 3
+  essentiel:
+    - Poète suisse installé à Grignan, dans la Drôme, attentif aux paysages, à la lumière et à la fragilité des choses, d'une langue simple et retenue.
+    - Grand traducteur (Homère, Musil, Rilke), il est l'un des rares auteurs publiés de leur vivant dans la Pléiade.
+  oeuvres:
+    - 1953 L'Effraie
+    - 1957 L'Ignorant
+    - 1970 Paysages avec figures absentes

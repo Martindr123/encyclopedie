@@ -1,0 +1,576 @@
+# Les autres littératures d'Europe. Format expliqué dans ../LISEZMOI.md.
+
+- nom: La Chanson des Nibelungen
+  court: Nibelungen
+  sorte: oeuvre
+  debut: 1200
+  approx: true
+  niveau: 3
+  wikipedia: Chanson des Nibelungen
+  lieu:
+    nom: Passau
+    coords: [13.46, 48.57]
+  essentiel:
+    - Épopée en moyen haut-allemand, anonyme, qui raconte le meurtre du héros Siegfried et la vengeance de sa veuve Kriemhild, jusqu'au massacre des Burgondes à la cour d'Attila.
+    - Redécouverte au XVIIIe siècle, elle devient l'épopée nationale allemande et inspire L'Anneau du Nibelung de Wagner.
+
+- nom: Dante Alighieri
+  court: Dante
+  role: Poète
+  debut: 1265
+  fin: 1321
+  niveau: 1
+  essentiel:
+    - Florentin engagé dans les luttes de sa ville, il est banni en 1302 et ne reverra jamais Florence ; il meurt en exil à Ravenne.
+    - Son amour pour Béatrice, morte jeune, inspire la Vita nova, puis la Divine Comédie, voyage à travers l'Enfer, le Purgatoire et le Paradis.
+    - En écrivant en toscan et non en latin, il fonde la langue et la littérature italiennes.
+  oeuvres:
+    - ~1294 Vita nova
+    - titre: La Divine Comédie
+      id: divine-comedie
+      annee: 1308
+      fin: 1321
+      approx: true
+      niveau: 1
+      resume: "Poème de cent chants en tercets où Dante, guidé par Virgile puis par Béatrice, traverse l'Enfer, le Purgatoire et le Paradis jusqu'à la vision de Dieu. Le chef-d'œuvre de la littérature italienne."
+
+- nom: Pétrarque
+  role: Poète et humaniste
+  debut: 1304
+  fin: 1374
+  niveau: 2
+  essentiel:
+    - Toscan élevé en Avignon, où siègent les papes, il chante dans le Canzoniere son amour pour Laure, aperçue en 1327.
+    - Ses sonnets fixent pour trois siècles la langue de l'amour en Europe (le pétrarquisme) ; chercheur de manuscrits antiques, il est le premier des humanistes.
+  oeuvres:
+    - 1336 L'Ascension du mont Ventoux
+    - 1374 Canzoniere
+
+- nom: Boccace
+  role: Écrivain
+  debut: 1313
+  fin: 1375
+  niveau: 2
+  essentiel:
+    - Florentin, admirateur de Dante et ami de Pétrarque, il crée la prose narrative italienne.
+    - Le Décaméron réunit cent nouvelles racontées en dix jours par dix jeunes gens réfugiés à la campagne pendant la peste noire de 1348.
+  oeuvres:
+    - 1353 Décaméron
+
+- nom: Geoffrey Chaucer
+  court: Chaucer
+  role: Poète
+  debut: 1343
+  fin: 1400
+  approx: true
+  niveau: 3
+  essentiel:
+    - Fonctionnaire et diplomate de la cour d'Angleterre, il est le premier grand poète de langue anglaise.
+    - Les Contes de Canterbury font raconter des histoires à des pèlerins de toutes conditions en route vers le tombeau de Thomas Becket.
+  oeuvres:
+    - ~1387 Les Contes de Canterbury
+
+- nom: L'Arioste
+  role: Poète
+  debut: 1474
+  fin: 1533
+  niveau: 3
+  essentiel:
+    - Poète de la cour des Este à Ferrare.
+    - Roland furieux prolonge avec ironie et fantaisie les aventures des paladins de Charlemagne ; c'est l'un des poèmes les plus lus de la Renaissance.
+  oeuvres:
+    - 1516 Roland furieux
+
+- nom: Luís de Camões
+  court: Camões
+  role: Poète
+  debut: 1524
+  fin: 1580
+  approx: true
+  niveau: 3
+  essentiel:
+    - Soldat et aventurier qui perd un œil au Maroc et passe dix-sept ans en Asie.
+    - Les Lusiades, épopée du voyage de Vasco de Gama vers l'Inde, sont l'épopée nationale du Portugal.
+  oeuvres:
+    - 1572 Les Lusiades
+
+- nom: Le Tasse
+  role: Poète
+  debut: 1544
+  fin: 1595
+  niveau: 3
+  essentiel:
+    - Poète de la cour de Ferrare, tourmenté et longtemps enfermé pour folie.
+    - La Jérusalem délivrée, épopée de la première croisade, nourrit l'opéra et la peinture baroques (Renaud et Armide, Tancrède et Clorinde).
+  oeuvres:
+    - 1581 La Jérusalem délivrée
+
+- nom: Miguel de Cervantès
+  court: Cervantès
+  role: Romancier
+  debut: 1547
+  fin: 1616
+  niveau: 1
+  essentiel:
+    - Soldat blessé à Lépante (1571), où il perd l'usage de la main gauche, captif cinq ans à Alger, collecteur d'impôts emprisonné, il connaît la gloire tard.
+    - Don Quichotte, parodie des romans de chevalerie, est souvent considéré comme le premier roman moderne ; il meurt la même année que Shakespeare.
+  oeuvres:
+    - titre: Don Quichotte
+      annee: 1605
+      fin: 1615
+      niveau: 1
+      resume: 'Un hidalgo de la Manche, la tête tournée par les romans de chevalerie, part redresser les torts avec son écuyer Sancho Panza et prend des moulins pour des géants. Deux parties, 1605 et 1615.'
+    - 1613 Nouvelles exemplaires
+
+- nom: Lope de Vega
+  role: Dramaturge
+  debut: 1562
+  fin: 1635
+  niveau: 3
+  essentiel:
+    - Le « phénix des esprits » du Siècle d'or espagnol, auteur de plusieurs centaines de comédies, qui fonde le théâtre national espagnol en rompant avec les règles antiques.
+  oeuvres:
+    - ~1619 Fuenteovejuna
+
+- nom: William Shakespeare
+  court: Shakespeare
+  role: Dramaturge et poète
+  debut: 1564
+  fin: 1616
+  niveau: 1
+  essentiel:
+    - Acteur et auteur de la troupe du Globe à Londres sous Élisabeth Ire et Jacques Ier, il écrit 37 pièces environ et 154 sonnets.
+    - Tragédies, comédies et drames historiques mêlent le sublime et le grotesque, les rois et les fous ; il crée Hamlet, Roméo et Juliette, Macbeth, le roi Lear.
+    - Il est le plus joué et le plus traduit des dramaturges du monde.
+  oeuvres:
+    - ~1595 Roméo et Juliette
+    - ~1596 Le Songe d'une nuit d'été
+    - titre: Hamlet
+      annee: 1600
+      approx: true
+      niveau: 1
+      resume: "Le prince de Danemark apprend du spectre de son père qu'il a été assassiné par son oncle, devenu roi et époux de sa mère. Son hésitation à se venger (« Être ou ne pas être ») mène au massacre final."
+    - ~1604 Othello
+    - ~1606 Le Roi Lear
+    - ~1606 Macbeth
+    - 1609 Sonnets
+    - ~1611 La Tempête
+
+- nom: Pedro Calderón de la Barca
+  court: Calderón
+  role: Dramaturge
+  debut: 1600
+  fin: 1681
+  niveau: 3
+  essentiel:
+    - Dernier grand dramaturge du Siècle d'or espagnol, prêtre, auteur de drames philosophiques et d'autos sacramentales.
+    - La vie est un songe interroge la liberté et l'illusion du monde.
+  oeuvres:
+    - 1635 La vie est un songe
+
+- nom: John Milton
+  court: Milton
+  role: Poète
+  debut: 1608
+  fin: 1674
+  niveau: 3
+  essentiel:
+    - Puritain, défenseur de la liberté de la presse et secrétaire de Cromwell, il dicte, devenu aveugle, la grande épopée anglaise.
+    - Le Paradis perdu raconte la révolte de Satan et la chute d'Adam et Ève.
+  oeuvres:
+    - 1644 Areopagitica
+    - 1667 Le Paradis perdu
+
+- nom: Daniel Defoe
+  court: Defoe
+  role: Romancier
+  debut: 1660
+  fin: 1731
+  approx: true
+  niveau: 3
+  essentiel:
+    - Marchand, pamphlétaire et agent politique, il écrit à près de 60 ans Robinson Crusoé, l'un des premiers romans anglais.
+    - Le naufragé qui reconstruit seul une civilisation sur son île devient un mythe moderne.
+  oeuvres:
+    - 1719 Robinson Crusoé
+
+- nom: Jonathan Swift
+  court: Swift
+  role: Écrivain satirique
+  debut: 1667
+  fin: 1745
+  niveau: 3
+  essentiel:
+    - Doyen de la cathédrale Saint-Patrick de Dublin, maître de la satire en langue anglaise.
+    - Les Voyages de Gulliver, chez les minuscules Lilliputiens et les géants de Brobdingnag, font la critique de la politique et de l'orgueil humain.
+  oeuvres:
+    - 1726 Les Voyages de Gulliver
+    - 1729 Modeste Proposition
+
+- nom: Johann Wolfgang von Goethe
+  court: Goethe
+  role: Poète, romancier et dramaturge
+  debut: 1749
+  fin: 1832
+  niveau: 1
+  essentiel:
+    - Figure du Sturm und Drang puis du classicisme de Weimar avec Schiller, ministre du duc de Weimar, savant, il est le plus grand écrivain de langue allemande.
+    - Werther, roman du jeune homme qui se tue par amour, enflamme l'Europe ; il consacre soixante ans à Faust, l'homme qui vend son âme au diable pour tout connaître.
+  oeuvres:
+    - titre: Les Souffrances du jeune Werther
+      annee: 1774
+      niveau: 3
+      resume: "Roman par lettres d'un jeune homme passionné qui aime Charlotte, fiancée à un autre, et se suicide. Son succès, avec une vague d'imitations, annonce le romantisme européen."
+    - 1796 Les Années d'apprentissage de Wilhelm Meister
+    - titre: Faust
+      annee: 1808
+      fin: 1832
+      niveau: 1
+      wikipedia: Faust (Goethe)
+      resume: "Drame en deux parties (1808 et 1832) : le savant Faust, désespéré de ne rien savoir, fait un pacte avec Méphistophélès, séduit puis perd Marguerite, et traverse l'histoire jusqu'à son salut."
+
+- nom: Friedrich von Schiller
+  court: Schiller
+  role: Dramaturge et poète
+  debut: 1759
+  fin: 1805
+  niveau: 3
+  essentiel:
+    - Auteur des Brigands, drame de la révolte, puis ami de Goethe à Weimar et penseur de l'éducation esthétique.
+    - Son Ode à la joie, mise en musique par Beethoven, est devenue l'hymne de l'Europe.
+  oeuvres:
+    - 1781 Les Brigands
+    - 1785 Ode à la joie
+    - 1804 Guillaume Tell
+
+- nom: Jane Austen
+  court: Austen
+  role: Romancière
+  debut: 1775
+  fin: 1817
+  niveau: 2
+  essentiel:
+    - Fille de pasteur du Hampshire, elle publie anonymement six romans sur la petite noblesse de campagne anglaise.
+    - Avec ironie et finesse, elle peint des jeunes femmes face au mariage, à l'argent et aux conventions.
+  oeuvres:
+    - 1811 Raison et Sentiments
+    - 1813 Orgueil et Préjugés
+    - 1815 Emma
+
+- nom: Lord Byron
+  court: Byron
+  role: Poète
+  debut: 1788
+  fin: 1824
+  niveau: 3
+  courants: [romantisme]
+  essentiel:
+    - Aristocrate scandaleux, beau et révolté, il devient l'incarnation du héros romantique dans toute l'Europe.
+    - Parti soutenir l'indépendance grecque, il meurt de fièvre à Missolonghi.
+  oeuvres:
+    - 1812 Le Pèlerinage de Childe Harold
+    - 1819 Don Juan
+
+- nom: Alexandre Pouchkine
+  court: Pouchkine
+  role: Poète et romancier
+  debut: 1799
+  fin: 1837
+  niveau: 2
+  courants: [romantisme]
+  essentiel:
+    - Arrière-petit-fils d'un Africain devenu général de Pierre le Grand, il crée la langue littéraire russe moderne.
+    - Eugène Onéguine, roman en vers, est son chef-d'œuvre ; il meurt à 37 ans en duel pour défendre l'honneur de sa femme.
+  oeuvres:
+    - 1825 Boris Godounov
+    - 1833 Eugène Onéguine
+    - 1836 La Fille du capitaine
+
+- nom: Hans Christian Andersen
+  court: Andersen
+  role: Conteur
+  debut: 1805
+  fin: 1875
+  niveau: 3
+  essentiel:
+    - Fils d'un cordonnier danois, il écrit 156 contes, dont La Petite Sirène, Le Vilain Petit Canard, La Petite Fille aux allumettes et La Reine des neiges.
+    - Ses contes, souvent mélancoliques, sont parmi les livres les plus traduits au monde.
+  oeuvres:
+    - 1835 Contes
+
+- nom: Charles Dickens
+  court: Dickens
+  role: Romancier
+  debut: 1812
+  fin: 1870
+  niveau: 2
+  courants: [realisme]
+  essentiel:
+    - Envoyé à douze ans dans une fabrique de cirage, il devient le romancier le plus populaire de l'Angleterre victorienne, publié en feuilletons.
+    - Il dénonce la misère des enfants, les workhouses et l'injustice sociale (Oliver Twist, David Copperfield) avec humour et émotion.
+  oeuvres:
+    - 1838 Oliver Twist
+    - 1843 Un chant de Noël
+    - 1850 David Copperfield
+    - 1861 Les Grandes Espérances
+
+- nom: Emily Brontë
+  role: Romancière et poétesse
+  debut: 1818
+  fin: 1848
+  niveau: 3
+  essentiel:
+    - L'une des trois sœurs Brontë, filles d'un pasteur des landes du Yorkshire, morte de la tuberculose à 30 ans.
+    - Les Hauts de Hurlevent, son seul roman, raconte la passion sauvage et destructrice de Heathcliff et Catherine.
+  oeuvres:
+    - 1847 Les Hauts de Hurlevent
+
+- nom: Fiodor Dostoïevski
+  court: Dostoïevski
+  role: Romancier
+  debut: 1821
+  fin: 1881
+  niveau: 1
+  essentiel:
+    - Condamné à mort pour activités révolutionnaires, gracié devant le peloton, il passe quatre ans au bagne en Sibérie, expérience qui le ramène à la foi orthodoxe.
+    - Ses romans plongent dans les profondeurs de l'âme, la liberté, le crime, la culpabilité et l'existence de Dieu ; ils annoncent l'existentialisme et la psychanalyse.
+  oeuvres:
+    - 1864 Les Carnets du sous-sol
+    - titre: Crime et Châtiment
+      annee: 1866
+      niveau: 1
+      resume: "À Saint-Pétersbourg, l'étudiant pauvre Raskolnikov tue une vieille usurière pour prouver qu'il est un homme supérieur, puis se débat avec sa conscience jusqu'à l'aveu, aidé par Sonia."
+    - 1869 L'Idiot
+    - 1872 Les Démons
+    - 1880 Les Frères Karamazov
+
+- nom: Léon Tolstoï
+  court: Tolstoï
+  role: Romancier
+  debut: 1828
+  fin: 1910
+  niveau: 1
+  essentiel:
+    - Aristocrate, officier à Sébastopol, il écrit dans son domaine d'Iasnaïa Poliana deux des plus grands romans du monde.
+    - Après une crise spirituelle, il prône un christianisme sans Église, la non-violence et la vie simple ; il est excommunié et inspire Gandhi.
+  oeuvres:
+    - titre: Guerre et Paix
+      annee: 1869
+      niveau: 1
+      resume: "Fresque de la société russe pendant les guerres napoléoniennes, de 1805 à 1812, autour de Pierre Bézoukhov, d'André Bolkonski et de Natacha Rostova, jusqu'à l'incendie de Moscou."
+    - 1877 Anna Karénine
+    - 1886 La Mort d'Ivan Ilitch
+
+- nom: Henrik Ibsen
+  court: Ibsen
+  role: Dramaturge
+  debut: 1828
+  fin: 1906
+  niveau: 3
+  essentiel:
+    - Norvégien, père du théâtre moderne, qui met en scène les mensonges de la famille et de la société bourgeoises.
+    - Une maison de poupée, où Nora quitte son mari et ses enfants pour devenir elle-même, fait scandale dans toute l'Europe.
+  oeuvres:
+    - 1867 Peer Gynt
+    - 1879 Une maison de poupée
+
+- nom: Oscar Wilde
+  court: Wilde
+  role: Écrivain et dramaturge
+  debut: 1854
+  fin: 1900
+  niveau: 3
+  essentiel:
+    - Dandy irlandais, roi des salons londoniens, aux mots d'esprit célèbres, il défend l'art pour l'art.
+    - Condamné à deux ans de travaux forcés pour son homosexualité, il meurt ruiné à Paris.
+  oeuvres:
+    - 1890 Le Portrait de Dorian Gray
+    - 1895 L'Importance d'être Constant
+
+- nom: Anton Tchekhov
+  court: Tchekhov
+  role: Dramaturge et nouvelliste
+  debut: 1860
+  fin: 1904
+  niveau: 2
+  essentiel:
+    - Médecin, il écrit des centaines de nouvelles sur la vie ordinaire et l'ennui de la province russe.
+    - Son théâtre, où l'action compte moins que les silences et les attentes déçues, change la scène moderne.
+  oeuvres:
+    - 1896 La Mouette
+    - 1901 Les Trois Sœurs
+    - 1904 La Cerisaie
+
+- nom: Rainer Maria Rilke
+  court: Rilke
+  role: Poète
+  debut: 1875
+  fin: 1926
+  niveau: 3
+  essentiel:
+    - Poète de langue allemande né à Prague, secrétaire de Rodin à Paris, qui écrit aussi en français à la fin de sa vie.
+    - Ses Élégies de Duino méditent sur l'ange, la mort et la condition humaine ; ses Lettres à un jeune poète sont restées célèbres.
+  oeuvres:
+    - 1910 Les Cahiers de Malte Laurids Brigge
+    - 1923 Élégies de Duino
+    - 1929 Lettres à un jeune poète
+
+- nom: Thomas Mann
+  court: Mann
+  role: Romancier
+  debut: 1875
+  fin: 1955
+  niveau: 2
+  essentiel:
+    - Fils de négociants de Lübeck, il raconte le déclin d'une famille bourgeoise dans Les Buddenbrook, puis, dans La Montagne magique, l'Europe d'avant 1914.
+    - Prix Nobel 1929, il s'exile en 1933 et devient la voix de l'Allemagne antinazie depuis les États-Unis.
+  oeuvres:
+    - 1901 Les Buddenbrook
+    - 1912 La Mort à Venise
+    - 1924 La Montagne magique
+    - 1947 Le Docteur Faustus
+
+- nom: Franz Kafka
+  court: Kafka
+  role: Écrivain
+  debut: 1883
+  fin: 1924
+  niveau: 1
+  essentiel:
+    - Juif de Prague écrivant en allemand, employé d'une compagnie d'assurances, il publie peu et demande à son ami Max Brod de brûler ses manuscrits.
+    - Brod les publie ; Le Procès et Le Château montrent des hommes broyés par des pouvoirs absurdes et anonymes, au point que « kafkaïen » est entré dans la langue.
+  oeuvres:
+    - 1915 La Métamorphose
+    - titre: Le Procès
+      annee: 1925
+      niveau: 2
+      resume: "Joseph K. est arrêté un matin sans savoir pourquoi et se débat contre une justice invisible, jusqu'à son exécution « comme un chien ». Roman posthume, publié par Max Brod."
+    - 1926 Le Château
+
+- nom: James Joyce
+  court: Joyce
+  role: Romancier
+  debut: 1882
+  fin: 1941
+  niveau: 2
+  essentiel:
+    - Irlandais exilé à Trieste, Zurich et Paris, il bouleverse le roman par le monologue intérieur et les jeux sur la langue.
+    - Ulysse raconte une seule journée de Dublin, le 16 juin 1904, en écho à l'Odyssée.
+  oeuvres:
+    - 1914 Gens de Dublin
+    - titre: Ulysse
+      annee: 1922
+      niveau: 2
+      wikipedia: Ulysse (roman)
+      resume: "La journée du 16 juin 1904 à Dublin de Leopold Bloom, de sa femme Molly et du jeune Stephen Dedalus, chaque chapitre dans un style différent, jusqu'au long monologue final de Molly."
+    - 1939 Finnegans Wake
+
+- nom: Virginia Woolf
+  court: Woolf
+  role: Romancière et essayiste
+  debut: 1882
+  fin: 1941
+  niveau: 2
+  essentiel:
+    - Figure du groupe de Bloomsbury, elle saisit le flux de conscience de ses personnages dans des romans qui renouvellent la forme.
+    - Une chambre à soi défend l'indépendance des femmes qui écrivent ; dépressive, elle se noie en 1941.
+  oeuvres:
+    - 1925 Mrs Dalloway
+    - 1927 La Promenade au phare
+    - 1929 Une chambre à soi
+
+- nom: Fernando Pessoa
+  court: Pessoa
+  role: Poète
+  debut: 1888
+  fin: 1935
+  niveau: 3
+  essentiel:
+    - Employé de bureau à Lisbonne, il écrit sous de nombreux « hétéronymes », poètes imaginaires dotés chacun d'une biographie et d'un style (Alberto Caeiro, Ricardo Reis, Álvaro de Campos).
+    - Presque inconnu à sa mort, il laisse une malle de 25 000 manuscrits, dont Le Livre de l'intranquillité.
+  oeuvres:
+    - 1934 Message
+    - 1982 Le Livre de l'intranquillité
+
+- nom: George Orwell
+  court: Orwell
+  role: Écrivain
+  debut: 1903
+  fin: 1950
+  niveau: 2
+  essentiel:
+    - Ancien policier en Birmanie, volontaire dans les milices républicaines en Espagne, il combat tous les totalitarismes.
+    - La Ferme des animaux et 1984, avec Big Brother et la novlangue, sont devenus les grandes fables politiques du XXe siècle.
+  oeuvres:
+    - 1945 La Ferme des animaux
+    - titre: 1984
+      annee: 1949
+      niveau: 2
+      wikipedia: 1984 (roman)
+      resume: "Dans un État totalitaire où « Big Brother vous regarde », Winston Smith, qui réécrit l'histoire au ministère de la Vérité, tente de penser librement et d'aimer, avant d'être brisé."
+
+- nom: Alexandre Soljenitsyne
+  court: Soljenitsyne
+  role: Écrivain
+  debut: 1918
+  fin: 2008
+  niveau: 3
+  essentiel:
+    - Officier soviétique envoyé huit ans au Goulag pour avoir critiqué Staline dans une lettre.
+    - Une journée d'Ivan Denissovitch puis L'Archipel du Goulag révèlent au monde le système concentrationnaire soviétique ; prix Nobel 1970, il est expulsé d'URSS en 1974.
+  oeuvres:
+    - 1962 Une journée d'Ivan Denissovitch
+    - 1973 L'Archipel du Goulag
+
+- nom: Primo Levi
+  role: Écrivain et chimiste
+  debut: 1919
+  fin: 1987
+  niveau: 3
+  essentiel:
+    - Chimiste juif de Turin, résistant, déporté à Auschwitz en 1944, il survit grâce à son métier.
+    - Si c'est un homme est l'un des grands témoignages sur l'extermination et sur ce qui reste de l'humain dans le camp.
+  oeuvres:
+    - 1947 Si c'est un homme
+    - 1986 Les Naufragés et les Rescapés
+
+- nom: Italo Calvino
+  court: Calvino
+  role: Écrivain
+  debut: 1923
+  fin: 1985
+  niveau: 3
+  courants: [oulipo]
+  essentiel:
+    - Résistant italien, puis conteur de fables philosophiques pleines de légèreté et d'invention.
+    - Installé à Paris, il rejoint l'Oulipo ; Les Villes invisibles imaginent les récits de Marco Polo à Kubilai Khan.
+  oeuvres:
+    - 1957 Le Baron perché
+    - 1972 Les Villes invisibles
+    - 1979 Si par une nuit d'hiver un voyageur
+
+- nom: Milan Kundera
+  court: Kundera
+  role: Romancier
+  debut: 1929
+  fin: 2023
+  niveau: 3
+  essentiel:
+    - Écrivain tchèque, exclu du Parti après le printemps de Prague, installé en France en 1975, où il écrit en français à partir de 1993.
+    - L'Insoutenable Légèreté de l'être mêle amour, politique et réflexion sur l'existence.
+  oeuvres:
+    - 1967 La Plaisanterie
+    - 1984 L'Insoutenable Légèreté de l'être
+
+- nom: Umberto Eco
+  court: Eco
+  role: Romancier et sémiologue
+  debut: 1932
+  fin: 2016
+  niveau: 3
+  essentiel:
+    - Universitaire de Bologne, spécialiste des signes et du Moyen Âge.
+    - Le Nom de la rose, enquête policière dans une abbaye bénédictine en 1327 autour d'un livre perdu d'Aristote, est un immense succès mondial.
+  oeuvres:
+    - 1980 Le Nom de la rose
+    - 1988 Le Pendule de Foucault

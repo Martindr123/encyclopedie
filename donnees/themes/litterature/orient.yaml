@@ -1,0 +1,316 @@
+# Littératures d'Asie, du monde musulman et d'Afrique.
+# Format expliqué dans ../LISEZMOI.md.
+
+- nom: Le Mahabharata
+  court: Mahabharata
+  sorte: oeuvre
+  debut: -400
+  fin: 400
+  approx: true
+  niveau: 2
+  wikipedia: Mahabharata
+  lieu:
+    nom: Kurukshetra
+    coords: [76.85, 29.97]
+  essentiel:
+    - Immense épopée sanskrite, la plus longue du monde (près de 100 000 strophes), composée et enrichie pendant huit siècles.
+    - Elle raconte la guerre entre deux branches d'une famille royale, les Pandava et les Kaurava ; elle contient la Bhagavad-Gita, dialogue de Krishna avec le guerrier Arjuna sur le devoir et l'action.
+
+- nom: Le Ramayana
+  court: Ramayana
+  sorte: oeuvre
+  debut: -300
+  fin: 200
+  approx: true
+  niveau: 3
+  wikipedia: Ramayana
+  lieu:
+    nom: Ayodhya
+    coords: [82.2, 26.8]
+  essentiel:
+    - Épopée sanskrite attribuée au sage Valmiki, qui raconte l'exil du prince Rama et sa conquête de Lanka pour délivrer son épouse Sita, enlevée par le démon Ravana.
+    - Récitée, jouée et sculptée de l'Inde à l'Indonésie, elle reste l'un des grands récits vivants de l'Asie.
+
+- nom: Li Bai
+  role: Poète
+  debut: 701
+  fin: 762
+  niveau: 2
+  lieu:
+    nom: Chang'an
+    coords: [108.94, 34.26]
+  essentiel:
+    - Le plus célèbre poète chinois, sous la dynastie Tang, voyageur, buveur et taoïste, appelé l'« immortel banni ».
+    - Ses poèmes sur la lune, le vin, l'amitié et les montagnes sont appris par cœur par tous les enfants chinois.
+
+- nom: Du Fu
+  role: Poète
+  debut: 712
+  fin: 770
+  niveau: 3
+  lieu:
+    nom: Chang'an
+    coords: [108.94, 34.26]
+  essentiel:
+    - Ami de Li Bai, il est le « poète-historien » des Tang, témoin des malheurs de la révolte d'An Lushan (755).
+    - Sa poésie, d'une forme parfaite, dit la souffrance du peuple et la compassion ; on le tient en Chine pour le plus grand des poètes.
+
+- nom: Les Mille et Une Nuits
+  court: Mille et Une Nuits
+  sorte: oeuvre
+  debut: 800
+  fin: 1450
+  approx: true
+  niveau: 2
+  wikipedia: Les Mille et Une Nuits
+  lieu:
+    nom: Bagdad
+    coords: [44.36, 33.31]
+  essentiel:
+    - Recueil de contes en arabe, venus de Perse, d'Inde et du monde arabe, réunis au fil des siècles, notamment à Bagdad et au Caire.
+    - Chaque nuit, Shéhérazade raconte une histoire au roi Shahriar pour retarder sa mort ; traduits par Antoine Galland à partir de 1704, ils enchantent l'Europe, qui y ajoute Aladin et Ali Baba.
+
+- nom: Ferdowsi
+  role: Poète
+  debut: 940
+  fin: 1020
+  approx: true
+  niveau: 2
+  wikipedia: Ferdowsi
+  essentiel:
+    - Poète persan de Tous, dans le Khorassan, qui consacre plus de trente ans au Shâhnâmeh, Le Livre des rois.
+    - Cette épopée de 50 000 distiques raconte l'histoire de l'Iran depuis la création jusqu'à la conquête arabe, avec le héros Rostam ; elle a sauvé la langue persane.
+  oeuvres:
+    - 1010 Le Livre des rois
+
+- nom: Murasaki Shikibu
+  role: Romancière
+  debut: 973
+  fin: 1014
+  approx: true
+  niveau: 2
+  lieu:
+    nom: Heian-kyō (Kyōto)
+    coords: [135.77, 35.01]
+  essentiel:
+    - Dame d'honneur de l'impératrice Shōshi à la cour de Heian, au Japon, connue par son surnom.
+    - Le Dit du Genji, histoire des amours du prince Genji, est souvent considéré comme le premier roman psychologique du monde.
+  oeuvres:
+    - titre: Le Dit du Genji
+      annee: 1008
+      approx: true
+      niveau: 2
+      resume: "Long récit en 54 livres de la vie et des amours du « Prince radieux » Genji, puis de ses descendants, dans la cour raffinée de Heian, empreint du sentiment de l'impermanence des choses."
+
+- nom: Sei Shōnagon
+  role: Écrivaine
+  debut: 966
+  fin: 1025
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Heian-kyō (Kyōto)
+    coords: [135.77, 35.01]
+  essentiel:
+    - Dame de la cour de l'impératrice Teishi, rivale de Murasaki Shikibu.
+    - Ses Notes de chevet, listes, impressions et anecdotes pleines d'esprit, fondent le genre japonais de l'essai au fil du pinceau.
+  oeuvres:
+    - ~1002 Notes de chevet
+
+- nom: Omar Khayyam
+  role: Poète et savant
+  debut: 1048
+  fin: 1131
+  niveau: 3
+  essentiel:
+    - Mathématicien et astronome persan, qui réforme le calendrier et résout des équations du troisième degré.
+    - On lui attribue des quatrains (Rubaiyat) sceptiques et hédonistes, qui célèbrent le vin et l'instant face à la mort.
+  oeuvres:
+    - ~1120 Rubaiyat
+
+- nom: Djalâl ad-Dîn Rûmî
+  court: Rûmî
+  role: Poète et mystique
+  debut: 1207
+  fin: 1273
+  niveau: 3
+  essentiel:
+    - Poète persan et maître soufi installé à Konya, en Anatolie, dont les disciples fondent l'ordre des derviches tourneurs.
+    - Le Masnavi, immense poème mystique, chante l'amour comme chemin vers Dieu.
+  oeuvres:
+    - ~1260 Masnavi
+
+- nom: Saadi
+  role: Poète
+  debut: 1210
+  fin: 1292
+  approx: true
+  niveau: 3
+  essentiel:
+    - Poète de Chiraz, grand voyageur, maître de la prose et du vers persans.
+    - Le Golestan (Le Jardin des roses), anecdotes morales en prose mêlée de vers, a été lu dans tout le monde persan, et traduit en Europe dès le XVIIe siècle.
+  oeuvres:
+    - 1257 Le Boustan
+    - 1258 Le Golestan
+
+- nom: Hafez
+  wikipedia: Hafez (poète)
+  role: Poète
+  debut: 1325
+  fin: 1390
+  approx: true
+  niveau: 3
+  essentiel:
+    - Poète de Chiraz, maître du ghazal, poème d'amour où le vin et l'aimé peuvent se lire comme des images mystiques.
+    - Son Divân se trouve dans presque chaque foyer iranien ; Goethe lui répond dans le Divan occidental-oriental.
+  oeuvres:
+    - ~1380 Divân
+
+- nom: La Pérégrination vers l'Ouest
+  sorte: oeuvre
+  debut: 1592
+  niveau: 3
+  wikipedia: La Pérégrination vers l'Ouest
+  lieu:
+    nom: Chine
+    coords: [116.4, 39.9]
+  essentiel:
+    - L'un des quatre grands romans classiques chinois, attribué à Wu Cheng'en, qui raconte le voyage du moine Xuanzang vers l'Inde pour rapporter les textes bouddhiques.
+    - Il est escorté par le Roi des singes Sun Wukong, héros espiègle et invincible, toujours populaire en Asie.
+
+- nom: Matsuo Bashō
+  court: Bashō
+  role: Poète
+  debut: 1644
+  fin: 1694
+  niveau: 3
+  essentiel:
+    - Maître du haïku, poème de 17 syllabes qui saisit un instant de la nature (« Le vieil étang / une grenouille plonge / bruit de l'eau »).
+    - Il voyage à pied à travers le Japon et en tire des journaux de voyage mêlant prose et haïkus.
+  oeuvres:
+    - 1694 La Sente étroite du Bout-du-Monde
+
+- nom: Cao Xueqin
+  role: Romancier
+  debut: 1715
+  fin: 1763
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Pékin
+    coords: [116.4, 39.9]
+  essentiel:
+    - Issu d'une grande famille ruinée sous les Qing, il écrit dans la pauvreté, près de Pékin, le plus grand roman chinois.
+    - Le Rêve dans le pavillon rouge raconte la décadence d'une grande famille et les amours de Jia Baoyu ; il reste inachevé à sa mort.
+  oeuvres:
+    - 1791 Le Rêve dans le pavillon rouge
+
+- nom: Rabindranath Tagore
+  court: Tagore
+  role: Poète
+  debut: 1861
+  fin: 1941
+  niveau: 2
+  essentiel:
+    - Poète, musicien, peintre et éducateur bengali, il renouvelle la littérature de l'Inde et fonde une université à Santiniketan.
+    - Premier non-Européen prix Nobel de littérature (1913) pour Gitanjali, il écrit les hymnes nationaux de l'Inde et du Bangladesh.
+  oeuvres:
+    - 1910 Gitanjali
+
+- nom: Lu Xun
+  wikipedia: Lu Xun (écrivain)
+  role: Écrivain
+  debut: 1881
+  fin: 1936
+  niveau: 3
+  essentiel:
+    - Ancien étudiant en médecine au Japon, il fonde la littérature chinoise moderne en langue parlée.
+    - La Véritable Histoire d'Ah Q fait la satire d'une Chine résignée et humiliée.
+  oeuvres:
+    - 1918 Le Journal d'un fou
+    - 1921 La Véritable Histoire d'Ah Q
+
+- nom: Yasunari Kawabata
+  court: Kawabata
+  role: Romancier
+  debut: 1899
+  fin: 1972
+  niveau: 3
+  essentiel:
+    - Romancier de la beauté, de la mélancolie et de la tradition japonaise, d'une écriture délicate et suggestive.
+    - Premier Japonais prix Nobel de littérature (1968).
+  oeuvres:
+    - 1948 Pays de neige
+    - 1949 Nuée d'oiseaux blancs
+
+- nom: Naguib Mahfouz
+  court: Mahfouz
+  role: Romancier
+  debut: 1911
+  fin: 2006
+  niveau: 3
+  essentiel:
+    - Romancier égyptien qui raconte la vie des quartiers populaires du Caire et l'histoire de l'Égypte moderne.
+    - Sa Trilogie du Caire suit trois générations d'une famille de 1917 à 1944 ; seul écrivain arabe prix Nobel (1988), il survit en 1994 à un attentat islamiste.
+  oeuvres:
+    - 1956 Impasse des deux palais
+    - 1959 Les Fils de la médina
+
+- nom: Ahmadou Kourouma
+  court: Kourouma
+  role: Romancier
+  debut: 1927
+  fin: 2003
+  niveau: 3
+  essentiel:
+    - Ivoirien, il plie le français aux rythmes et aux images du malinké.
+    - Les Soleils des indépendances raconte la déchéance d'un prince malinké dans l'Afrique d'après la décolonisation ; Allah n'est pas obligé donne la parole à un enfant soldat.
+  oeuvres:
+    - 1968 Les Soleils des indépendances
+    - 2000 Allah n'est pas obligé
+
+- nom: Kateb Yacine
+  role: Écrivain
+  debut: 1929
+  fin: 1989
+  niveau: 3
+  essentiel:
+    - Algérien de langue française, emprisonné à 16 ans après les massacres de Sétif (1945).
+    - Nedjma, roman éclaté autour d'une femme qui figure l'Algérie, est un texte fondateur de la littérature algérienne.
+  oeuvres:
+    - 1956 Nedjma
+
+- nom: Mariama Bâ
+  role: Romancière
+  debut: 1929
+  fin: 1981
+  niveau: 3
+  essentiel:
+    - Institutrice et militante sénégalaise des droits des femmes.
+    - Une si longue lettre, écrite par une veuve à son amie, dénonce la polygamie et le sort fait aux femmes ; c'est un classique de la littérature africaine.
+  oeuvres:
+    - 1979 Une si longue lettre
+
+- nom: Chinua Achebe
+  court: Achebe
+  role: Romancier
+  debut: 1930
+  fin: 2013
+  niveau: 3
+  essentiel:
+    - Nigérian, père du roman africain moderne en langue anglaise.
+    - Tout s'effondre raconte la destruction d'une société igbo par l'arrivée des missionnaires et des colons britanniques.
+  oeuvres:
+    - 1958 Tout s'effondre
+
+- nom: Haruki Murakami
+  court: Murakami
+  role: Romancier
+  debut: 1949
+  niveau: 3
+  essentiel:
+    - Romancier japonais nourri de culture américaine et de jazz, qui mêle quotidien banal et étrangeté onirique.
+    - Il est l'un des écrivains vivants les plus lus au monde.
+  oeuvres:
+    - 1987 La Ballade de l'impossible
+    - 2002 Kafka sur le rivage

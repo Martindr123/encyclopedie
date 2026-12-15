@@ -1,0 +1,245 @@
+# Courants littéraires, surtout français. Format expliqué dans ../LISEZMOI.md.
+# Les écrivains s'y rattachent par leur champ `courants`.
+
+- id: chanson-de-geste
+  nom: Chanson de geste
+  sorte: mouvement
+  debut: 1050
+  fin: 1250
+  approx: true
+  niveau: 2
+  essentiel:
+    - Longs poèmes épiques en ancien français, chantés par des jongleurs, qui célèbrent les exploits guerriers (la « geste ») de Charlemagne et de ses barons.
+    - Écrits en laisses de décasyllabes assonancés, ils exaltent la foi, la fidélité au seigneur et la lutte contre les Sarrasins, dans le climat des croisades.
+    - La Chanson de Roland, vers 1100, en est le chef-d'œuvre et l'un des premiers grands textes de la littérature française.
+
+- id: litterature-courtoise
+  nom: Littérature courtoise
+  court: Courtoisie
+  sorte: mouvement
+  debut: 1150
+  fin: 1300
+  approx: true
+  niveau: 2
+  wikipedia: Amour courtois
+  essentiel:
+    - Née dans les cours du Midi avec les troubadours (en langue d'oc), puis reprise au nord par les trouvères, elle invente la fin'amor, un amour raffiné où le chevalier sert sa dame comme un vassal son seigneur.
+    - Elle donne naissance au roman en langue vulgaire (le « roman ») avec les récits de la Table ronde de Chrétien de Troyes, les lais de Marie de France et Tristan et Iseut.
+
+- id: grands-rhetoriqueurs
+  nom: Grands rhétoriqueurs
+  court: Rhétoriqueurs
+  sorte: mouvement
+  debut: 1460
+  fin: 1530
+  approx: true
+  niveau: 3
+  essentiel:
+    - Poètes des cours de Bourgogne, de Bretagne et de France (Jean Molinet, Jean Lemaire de Belges, Jean Marot) qui font de la poésie un art savant de jeux de rimes et de sons.
+    - Clément Marot, fils de l'un d'eux, fait le lien avec la Renaissance.
+
+- id: humanisme
+  nom: Humanisme
+  sorte: mouvement
+  debut: 1500
+  fin: 1580
+  approx: true
+  niveau: 1
+  essentiel:
+    - Mouvement européen venu d'Italie, qui veut retrouver les textes antiques dans leur langue (latin, grec, hébreu) pour former un homme plus libre et plus savant.
+    - L'imprimerie le diffuse ; en France, Rabelais, Marguerite de Navarre et Montaigne en sont les grandes voix, et Guillaume Budé obtient de François Ier la création du futur Collège de France (1530).
+    - Les guerres de Religion (à partir de 1562) assombrissent cet optimisme, ce que montrent les Essais de Montaigne.
+
+- id: pleiade
+  nom: La Pléiade
+  court: Pléiade
+  sorte: mouvement
+  debut: 1549
+  fin: 1585
+  niveau: 2
+  wikipedia: Pléiade (XVIe siècle)
+  essentiel:
+    - Groupe de sept poètes réunis autour de Ronsard et Du Bellay, qui veulent donner au français une poésie égale à celle des Anciens et des Italiens.
+    - "Son manifeste, la Défense et illustration de la langue française de Du Bellay (1549), prône l'imitation des genres antiques : l'ode, le sonnet, l'élégie, l'épopée."
+
+- id: baroque
+  nom: Baroque
+  sorte: mouvement
+  debut: 1580
+  fin: 1660
+  approx: true
+  niveau: 2
+  wikipedia: Littérature baroque
+  essentiel:
+    - Esthétique du mouvement, de l'illusion et de l'inconstance, née dans une Europe déchirée par les guerres de Religion.
+    - Elle aime les métamorphoses, les masques et le théâtre dans le théâtre (L'Illusion comique de Corneille) ; Agrippa d'Aubigné, Théophile de Viau et Saint-Amant en sont des voix françaises.
+
+- id: preciosite
+  nom: Préciosité
+  sorte: mouvement
+  debut: 1640
+  fin: 1665
+  approx: true
+  niveau: 3
+  essentiel:
+    - Mode des salons parisiens (l'hôtel de Rambouillet, Madeleine de Scudéry) qui cultive un langage raffiné, la galanterie et l'analyse des sentiments.
+    - Molière s'en moque dans Les Précieuses ridicules (1659), mais elle affine la langue et prépare le roman psychologique.
+
+- id: classicisme
+  nom: Classicisme
+  sorte: mouvement
+  debut: 1660
+  fin: 1715
+  niveau: 1
+  essentiel:
+    - Idéal d'ordre, de clarté et de mesure qui domine les lettres sous Louis XIV, fondé sur l'imitation des Anciens et les règles, comme celle des trois unités au théâtre.
+    - "Il vise à « plaire et instruire » et peint l'homme universel : tragédies de Racine, comédies de Molière, fables de La Fontaine, maximes de La Rochefoucauld."
+    - Boileau en fixe la doctrine dans L'Art poétique (1674) ; la querelle des Anciens et des Modernes (1687) en annonce la fin.
+
+- id: lumieres
+  nom: Lumières
+  sorte: mouvement
+  debut: 1715
+  fin: 1789
+  niveau: 1
+  wikipedia: Lumières (philosophie)
+  essentiel:
+    - Mouvement intellectuel européen qui veut éclairer les hommes par la raison, la science et l'esprit critique, contre les préjugés, l'intolérance et l'arbitraire.
+    - En France, les « philosophes » (Montesquieu, Voltaire, Diderot, Rousseau) écrivent contes, lettres, dialogues et articles pour le grand public ; l'Encyclopédie (1751-1772) en est l'œuvre collective.
+    - Leurs idées sur la tolérance, la séparation des pouvoirs et les droits de l'homme préparent la Révolution française.
+
+- id: romantisme
+  nom: Romantisme
+  sorte: mouvement
+  debut: 1820
+  fin: 1850
+  approx: true
+  niveau: 1
+  essentiel:
+    - Venu d'Allemagne et d'Angleterre, il libère la littérature des règles classiques pour exprimer le moi, la sensibilité, la nature, l'histoire et le rêve.
+    - En France, les Méditations poétiques de Lamartine (1820) l'ouvrent ; la bataille d'Hernani (1830) consacre Victor Hugo comme son chef.
+    - Le « mal du siècle » d'une jeunesse née après Napoléon s'y exprime chez Musset, Vigny et Nerval.
+
+- id: realisme
+  nom: Réalisme
+  sorte: mouvement
+  debut: 1850
+  fin: 1890
+  approx: true
+  niveau: 2
+  wikipedia: Réalisme (littérature)
+  essentiel:
+    - Le roman veut représenter fidèlement la société de son temps, tous ses milieux et ses mœurs, sans idéaliser.
+    - Balzac et Stendhal l'annoncent ; Flaubert, avec Madame Bovary (1857), en devient le modèle par son style impersonnel et travaillé.
+
+- id: parnasse
+  nom: Parnasse
+  sorte: mouvement
+  debut: 1866
+  fin: 1895
+  approx: true
+  niveau: 3
+  wikipedia: Parnasse (poésie)
+  essentiel:
+    - Réaction contre les épanchements romantiques, le Parnasse prône « l'art pour l'art » (Théophile Gautier) et une poésie impersonnelle, à la forme parfaite.
+    - Leconte de Lisle et José-Maria de Heredia en sont les maîtres ; son nom vient du recueil collectif Le Parnasse contemporain (1866).
+
+- id: naturalisme
+  nom: Naturalisme
+  sorte: mouvement
+  debut: 1870
+  fin: 1895
+  approx: true
+  niveau: 2
+  wikipedia: Naturalisme (littérature)
+  essentiel:
+    - Prolongement scientifique du réalisme, autour d'Émile Zola, qui veut étudier l'homme déterminé par son hérédité et son milieu, comme un médecin.
+    - Il ose peindre le monde ouvrier, la misère et l'alcoolisme ; Les Soirées de Médan (1880) réunissent Zola, Maupassant et Huysmans.
+
+- id: symbolisme
+  nom: Symbolisme
+  sorte: mouvement
+  debut: 1886
+  fin: 1900
+  approx: true
+  niveau: 2
+  wikipedia: Symbolisme (art)
+  essentiel:
+    - Contre le réalisme, il cherche derrière les apparences un monde d'idées que la poésie suggère par des symboles et par la musique du vers.
+    - Baudelaire, Verlaine, Rimbaud et Mallarmé en sont les maîtres ; le manifeste de Jean Moréas (1886) lui donne son nom, et le vers libre y naît.
+
+- id: dada
+  nom: Dada
+  sorte: mouvement
+  debut: 1916
+  fin: 1924
+  niveau: 3
+  essentiel:
+    - Révolte née à Zurich en pleine Grande Guerre (Tristan Tzara, Hugo Ball) contre la logique, l'art et la société qui ont mené au massacre.
+    - Provocations, poèmes faits de mots tirés au hasard ; à Paris, il prépare le surréalisme.
+
+- id: surrealisme
+  nom: Surréalisme
+  sorte: mouvement
+  debut: 1924
+  fin: 1966
+  niveau: 1
+  essentiel:
+    - Fondé par André Breton avec le Manifeste du surréalisme (1924), il veut libérer l'esprit de la raison et de la morale en explorant le rêve, le hasard et l'inconscient.
+    - L'écriture automatique, le merveilleux, l'amour fou ; Éluard, Aragon, Desnos, Soupault en sont, avec des peintres comme Dalí, Magritte ou Ernst.
+    - Le mouvement se veut aussi révolutionnaire et se divise sur son lien avec le communisme ; il s'éteint à la mort de Breton, en 1966.
+
+- id: negritude
+  nom: Négritude
+  sorte: mouvement
+  debut: 1935
+  fin: 1960
+  approx: true
+  niveau: 3
+  essentiel:
+    - Mouvement d'étudiants noirs à Paris (Aimé Césaire, Léopold Sédar Senghor, Léon-Gontran Damas) qui revendique la dignité des cultures africaines contre le racisme colonial.
+    - Le Cahier d'un retour au pays natal de Césaire (1939) en est le texte fondateur.
+
+- id: existentialisme
+  nom: Existentialisme
+  sorte: mouvement
+  debut: 1943
+  fin: 1960
+  approx: true
+  niveau: 2
+  essentiel:
+    - "Philosophie de la liberté et de la responsabilité, résumée par Sartre : « l'existence précède l'essence » ; l'homme n'est rien d'autre que ce qu'il fait."
+    - Elle se dit aussi par le roman et le théâtre (Sartre, Simone de Beauvoir) et fait de Saint-Germain-des-Prés le cœur intellectuel de l'après-guerre ; Camus, proche, s'en distingue par sa pensée de l'absurde.
+
+- id: theatre-de-l-absurde
+  nom: Théâtre de l'absurde
+  court: Absurde
+  sorte: mouvement
+  debut: 1950
+  fin: 1970
+  approx: true
+  niveau: 3
+  essentiel:
+    - Théâtre d'après-guerre qui montre l'homme perdu dans un monde privé de sens, avec des dialogues qui tournent à vide et des intrigues qui n'avancent pas.
+    - La Cantatrice chauve d'Ionesco (1950) et En attendant Godot de Beckett (1953) en sont les pièces les plus célèbres.
+
+- id: nouveau-roman
+  nom: Nouveau Roman
+  sorte: mouvement
+  debut: 1953
+  fin: 1975
+  approx: true
+  niveau: 2
+  wikipedia: Nouveau roman
+  essentiel:
+    - Des romanciers publiés par les éditions de Minuit (Robbe-Grillet, Nathalie Sarraute, Michel Butor, Claude Simon) rejettent le personnage, l'intrigue et le narrateur omniscient du roman traditionnel.
+    - Le roman devient « l'aventure d'une écriture » plutôt que « l'écriture d'une aventure » (Jean Ricardou).
+
+- id: oulipo
+  nom: Oulipo
+  sorte: mouvement
+  debut: 1960
+  niveau: 3
+  essentiel:
+    - Ouvroir de littérature potentielle, fondé par Raymond Queneau et le mathématicien François Le Lionnais, qui invente des contraintes pour stimuler l'écriture.
+    - Georges Perec écrit ainsi La Disparition (1969) sans la lettre e ; le groupe existe toujours.

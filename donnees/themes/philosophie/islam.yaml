@@ -1,0 +1,202 @@
+# Pensée islamique et juive. Format expliqué dans ../LISEZMOI.md.
+
+- nom: Philon d'Alexandrie
+  court: Philon
+  role: Philosophe juif
+  debut: -20
+  fin: 45
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Alexandrie
+    coords: [29.92, 31.2]
+  essentiel:
+    - Juif d'Alexandrie de langue grecque, contemporain de Jésus, qui lit la Bible à la lumière de Platon et des stoïciens.
+    - Son interprétation allégorique de l'Écriture et sa notion de Logos influencent les Pères de l'Église.
+
+- nom: Talmud
+  sorte: oeuvre
+  debut: 200
+  fin: 500
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Babylonie
+    coords: [44.42, 32.54]
+  essentiel:
+    - Recueil de l'enseignement des rabbins, qui commente la Mishna (la loi orale mise par écrit vers 200) dans des débats rapportés sans fin.
+    - Le Talmud de Babylone, achevé vers 500, est avec la Bible le texte fondateur du judaïsme rabbinique.
+
+- nom: Falsafa
+  sorte: mouvement
+  debut: 800
+  fin: 1200
+  approx: true
+  niveau: 2
+  essentiel:
+    - La philosophie de langue arabe, née de la traduction à Bagdad des œuvres grecques (la « Maison de la sagesse »), qui veut accorder la révélation et la raison d'Aristote.
+    - D'al-Kindi à Averroès, elle transmet et enrichit la philosophie grecque, que l'Occident latin redécouvre par elle.
+
+- nom: Al-Kindi
+  debut: 801
+  fin: 873
+  approx: true
+  niveau: 3
+  courants: [falsafa]
+  essentiel:
+    - Savant arabe de Bagdad, le « philosophe des Arabes », qui fait traduire et commente les Grecs.
+    - Il montre que la philosophie peut servir la foi ; il écrit aussi sur les mathématiques, l'optique et la cryptographie.
+
+- nom: Al-Farabi
+  debut: 872
+  fin: 950
+  approx: true
+  niveau: 3
+  courants: [falsafa]
+  essentiel:
+    - Philosophe d'Asie centrale établi à Bagdad et à Damas, surnommé le « second maître » après Aristote.
+    - Il pense la cité vertueuse, gouvernée par un philosophe-prophète, et donne au néoplatonisme une forme islamique.
+
+- nom: Saadia Gaon
+  role: Rabbin et philosophe
+  debut: 882
+  fin: 942
+  niveau: 3
+  essentiel:
+    - Né en Égypte, chef de l'académie talmudique de Sura, en Babylonie.
+    - Premier grand philosophe juif du Moyen Âge, il traduit la Bible en arabe et défend l'accord de la foi et de la raison.
+
+- nom: Avicenne
+  role: Philosophe et médecin
+  debut: 980
+  fin: 1037
+  niveau: 1
+  courants: [falsafa]
+  essentiel:
+    - Persan de Boukhara, médecin prodige à 18 ans, ministre de plusieurs princes, il écrit sur tous les savoirs.
+    - Son Canon de la médecine est enseigné en Orient et en Europe jusqu'au XVIIe siècle ; sa philosophie distingue l'essence et l'existence et marque toute la scolastique.
+  oeuvres:
+    - 1025 Canon de la médecine
+    - 1027 Le Livre de la guérison
+
+- nom: Ibn Gabirol
+  role: Poète et philosophe juif
+  debut: 1021
+  fin: 1058
+  approx: true
+  niveau: 3
+  essentiel:
+    - Poète juif de Malaga, dans l'Espagne musulmane, dont la Source de vie, écrite en arabe, est traduite en latin.
+    - Les scolastiques le lisent sous le nom d'Avicebron sans savoir qu'il était juif.
+
+- nom: Al-Ghazali
+  role: Théologien et mystique
+  debut: 1058
+  fin: 1111
+  niveau: 2
+  essentiel:
+    - Professeur célèbre à Bagdad, qui traverse une crise de doute, quitte sa chaire et devient soufi.
+    - L'Incohérence des philosophes attaque Avicenne au nom de la foi ; La Revivification des sciences religieuses unit la loi islamique et la vie spirituelle.
+  oeuvres:
+    - 1095 L'Incohérence des philosophes
+    - ~1105 La Revivification des sciences religieuses
+
+- nom: Averroès
+  role: Philosophe et juge
+  debut: 1126
+  fin: 1198
+  niveau: 1
+  courants: [falsafa]
+  lieu:
+    nom: Cordoue
+    coords: [-4.78, 37.89]
+  essentiel:
+    - Juge de Cordoue et médecin du calife almohade, il commente toute l'œuvre d'Aristote, ce qui lui vaut d'être appelé « le Commentateur ».
+    - Il répond à al-Ghazali en défendant la philosophie et soutient que la vérité de la raison et celle de la révélation ne se contredisent pas ; il influence profondément l'Occident latin.
+  oeuvres:
+    - 1180 L'Incohérence de l'incohérence
+
+- nom: Maïmonide
+  role: Rabbin, philosophe et médecin
+  debut: 1138
+  fin: 1204
+  niveau: 1
+  lieu:
+    nom: Cordoue
+    coords: [-4.78, 37.89]
+  essentiel:
+    - Né à Cordoue, sa famille fuit les persécutions almohades ; il devient au Caire médecin du vizir de Saladin et chef de la communauté juive.
+    - Le Guide des égarés concilie la Bible et Aristote ; sa Mishné Torah codifie toute la loi juive. Il est le plus grand penseur du judaïsme médiéval.
+  oeuvres:
+    - 1180 Mishné Torah
+    - 1190 Le Guide des égarés
+
+- nom: Ibn Arabi
+  role: Mystique soufi
+  debut: 1165
+  fin: 1240
+  niveau: 3
+  essentiel:
+    - Andalou de Murcie, il voyage jusqu'à La Mecque et meurt à Damas, surnommé « le plus grand maître » du soufisme.
+    - Il pense l'« unicité de l'être » ; ses Révélations mecquoises sont un monument de la mystique musulmane.
+
+- nom: Ibn Khaldun
+  role: Historien et penseur
+  debut: 1332
+  fin: 1406
+  niveau: 2
+  lieu:
+    nom: Tunis
+    coords: [10.18, 36.8]
+  essentiel:
+    - Homme politique et juge entre Tunis, Fès, Grenade et Le Caire, qui rencontre Tamerlan devant Damas.
+    - Sa Muqaddima explique l'essor et le déclin des dynasties par la solidarité des groupes (asabiyya) ; on y voit une première sociologie et une philosophie de l'histoire.
+  oeuvres:
+    - 1377 Muqaddima
+
+- nom: Mulla Sadra
+  wikipedia: Molla Sadra Chirazi
+  debut: 1571
+  fin: 1640
+  approx: true
+  niveau: 3
+  lieu:
+    nom: Chiraz
+    coords: [52.53, 29.61]
+  essentiel:
+    - Philosophe persan de l'époque safavide, qui unit philosophie, théologie et mystique.
+    - Pour lui, l'existence est première et en mouvement constant ; il reste la grande référence de la philosophie en Iran.
+
+- nom: Moses Mendelssohn
+  court: Mendelssohn
+  role: Philosophe
+  debut: 1729
+  fin: 1786
+  niveau: 3
+  essentiel:
+    - Philosophe juif des Lumières à Berlin, ami de Lessing, grand-père du compositeur Felix Mendelssohn.
+    - Il plaide pour la tolérance et l'émancipation des Juifs, et ouvre le judaïsme à la culture allemande (la Haskala).
+
+- nom: Martin Buber
+  court: Buber
+  role: Philosophe
+  debut: 1878
+  fin: 1965
+  niveau: 3
+  essentiel:
+    - Penseur juif viennois, traducteur de la Bible en allemand, installé à Jérusalem en 1938.
+    - Je et Tu oppose la relation vraie à autrui (Je-Tu) au rapport à une chose (Je-Cela) ; il fait connaître la spiritualité hassidique.
+  oeuvres:
+    - 1923 Je et Tu
+
+- nom: Muhammad Iqbal
+  court: Iqbal
+  role: Poète et philosophe
+  debut: 1877
+  fin: 1938
+  niveau: 3
+  essentiel:
+    - Poète et penseur indien musulman, formé à Cambridge et à Munich, qui veut reconstruire la pensée religieuse de l'islam en dialogue avec la philosophie moderne.
+    - Il est le père spirituel du Pakistan.
+  oeuvres:
+    - 1930 Reconstruire la pensée religieuse de l'islam

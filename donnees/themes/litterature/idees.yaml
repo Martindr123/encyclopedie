@@ -1,0 +1,369 @@
+# Essais, moralistes, mémoires, chroniques et lettres (France).
+# Format expliqué dans ../LISEZMOI.md.
+
+- nom: Geoffroi de Villehardouin
+  court: Villehardouin
+  role: Chroniqueur
+  debut: 1150
+  fin: 1213
+  approx: true
+  niveau: 3
+  essentiel:
+    - Maréchal de Champagne et l'un des chefs de la quatrième croisade, détournée sur Constantinople, qu'il raconte en témoin direct.
+    - La Conquête de Constantinople est l'une des premières œuvres historiques en prose française.
+  oeuvres:
+    - ~1207 La Conquête de Constantinople
+
+- nom: Jean de Joinville
+  court: Joinville
+  role: Chroniqueur
+  debut: 1224
+  fin: 1317
+  niveau: 3
+  essentiel:
+    - Sénéchal de Champagne, compagnon de Saint Louis à la septième croisade en Égypte (1248-1254).
+    - À plus de 80 ans, il dicte une vie du roi pleine de souvenirs personnels, qui fait de Louis IX un modèle de roi chrétien vivant et familier.
+  oeuvres:
+    - 1309 Vie de Saint Louis
+
+- nom: Jean Froissart
+  court: Froissart
+  role: Chroniqueur et poète
+  debut: 1337
+  fin: 1410
+  approx: true
+  niveau: 3
+  essentiel:
+    - Clerc né à Valenciennes, il voyage dans toutes les cours d'Europe pour recueillir les récits des chevaliers.
+    - Ses Chroniques racontent la guerre de Cent Ans, de 1327 à 1400, comme une grande aventure chevaleresque ; elles sont la source principale sur cette période.
+  oeuvres:
+    - ~1370 Chroniques
+
+- nom: Christine de Pizan
+  role: Écrivaine
+  debut: 1364
+  fin: 1430
+  approx: true
+  niveau: 2
+  essentiel:
+    - Née à Venise, élevée à la cour de Charles V, veuve à 25 ans avec trois enfants, elle devient la première femme de lettres à vivre de sa plume en France.
+    - La Cité des dames défend les femmes contre la misogynie des clercs ; elle prend part à la querelle du Roman de la Rose et salue Jeanne d'Arc dans son dernier poème.
+  oeuvres:
+    - 1405 La Cité des dames
+    - 1429 Ditié de Jehanne d'Arc
+
+- nom: Philippe de Commynes
+  court: Commynes
+  role: Mémorialiste
+  debut: 1447
+  fin: 1511
+  approx: true
+  niveau: 3
+  essentiel:
+    - Conseiller de Charles le Téméraire passé en 1472 au service de Louis XI, son rival.
+    - Ses Mémoires analysent la politique et les ruses des princes avec un réalisme qui annonce Machiavel ; on l'a appelé le premier historien moderne.
+  oeuvres:
+    - ~1495 Mémoires
+
+- nom: Michel de Montaigne
+  court: Montaigne
+  role: Écrivain et philosophe
+  debut: 1533
+  fin: 1592
+  niveau: 1
+  courants: [humanisme]
+  essentiel:
+    - Magistrat à Bordeaux, maire de la ville, il se retire en 1571 dans sa « librairie » pour écrire les Essais, qu'il enrichit jusqu'à sa mort.
+    - "« Je suis moi-même la matière de mon livre » : il s'observe pour comprendre l'homme, son inconstance et ses limites, avec un scepticisme souriant (« Que sais-je ? »)."
+    - Il invente le genre de l'essai ; ses pages sur l'amitié avec La Boétie, l'éducation ou les cannibales du Brésil sont parmi les plus lues de la langue.
+  oeuvres:
+    - titre: Essais
+      annee: 1580
+      fin: 1595
+      niveau: 1
+      resume: "Trois livres de 107 chapitres sur les sujets les plus divers, publiés en 1580 et 1588, puis augmentés jusqu'à l'édition posthume de 1595. Montaigne y fait de l'examen de soi une façon de penser l'homme."
+
+- nom: François de La Rochefoucauld
+  court: La Rochefoucauld
+  role: Moraliste
+  debut: 1613
+  fin: 1680
+  niveau: 2
+  courants: [classicisme]
+  essentiel:
+    - Grand seigneur, ancien frondeur déçu par la politique, il fréquente les salons de Madame de Sablé et de Madame de La Fayette.
+    - "Ses Maximes, courtes et cinglantes, démasquent l'amour-propre derrière toutes les vertus : « Nos vertus ne sont, le plus souvent, que des vices déguisés »."
+  oeuvres:
+    - 1662 Mémoires
+    - 1665 Maximes
+
+- nom: Blaise Pascal
+  court: Pascal
+  role: Écrivain, savant et philosophe
+  debut: 1623
+  fin: 1662
+  niveau: 1
+  courants: [classicisme]
+  essentiel:
+    - Génie scientifique précoce (machine à calculer, vide, probabilités), il vit en 1654 une nuit de conversion et se lie aux jansénistes de Port-Royal.
+    - Les Provinciales défendent Port-Royal contre les jésuites avec une ironie qui fixe la prose française classique.
+    - "Les Pensées, fragments d'une apologie du christianisme inachevée, montrent l'homme entre misère et grandeur, « roseau pensant », et proposent le pari sur Dieu."
+  oeuvres:
+    - 1656 Les Provinciales
+    - titre: Pensées
+      annee: 1670
+      niveau: 2
+      wikipedia: Pensées (Pascal)
+      resume: "Près d'un millier de fragments retrouvés après sa mort et publiés par Port-Royal en 1670 : le divertissement, les deux infinis, le pari, « Le cœur a ses raisons que la raison ne connaît point »."
+
+- nom: Madame de Sévigné
+  court: Sévigné
+  role: Épistolière
+  debut: 1626
+  fin: 1696
+  niveau: 3
+  essentiel:
+    - Veuve à 25 ans, elle écrit pendant vingt-cinq ans à sa fille, partie vivre en Provence, plus de mille lettres.
+    - Pleines de vie et d'esprit, elles racontent la cour de Louis XIV, le procès de Fouquet ou la mort de Vatel ; publiées après sa mort, elles font d'elle une classique.
+  oeuvres:
+    - 1671 Lettres
+
+- nom: Jacques-Bénigne Bossuet
+  court: Bossuet
+  role: Évêque et orateur
+  debut: 1627
+  fin: 1704
+  niveau: 2
+  courants: [classicisme]
+  essentiel:
+    - Évêque de Meaux, précepteur du Grand Dauphin, il est le plus grand orateur sacré du siècle de Louis XIV.
+    - "Ses oraisons funèbres (« Madame se meurt, Madame est morte ! ») sont des modèles d'éloquence ; il défend l'Église gallicane et la monarchie de droit divin, et combat les protestants et Fénelon."
+  oeuvres:
+    - 1670 Oraison funèbre d'Henriette d'Angleterre
+    - 1681 Discours sur l'histoire universelle
+    - 1709 Politique tirée des propres paroles de l'Écriture sainte
+
+- nom: Jean de La Bruyère
+  court: La Bruyère
+  role: Moraliste
+  debut: 1645
+  fin: 1696
+  niveau: 2
+  courants: [classicisme]
+  essentiel:
+    - Précepteur dans la maison des Condé, il observe la cour et la ville.
+    - Les Caractères, enrichis d'édition en édition, peignent par des portraits mordants les types humains de son temps (Giton le riche, Phédon le pauvre, Ménalque le distrait).
+  oeuvres:
+    - 1688 Les Caractères
+
+- nom: Fénelon
+  role: Archevêque et écrivain
+  debut: 1651
+  fin: 1715
+  niveau: 3
+  essentiel:
+    - Précepteur du duc de Bourgogne, petit-fils de Louis XIV, il écrit pour lui Les Aventures de Télémaque, qui critiquent à mots couverts la guerre et le luxe du règne.
+    - Défenseur du quiétisme de Madame Guyon contre Bossuet, condamné par Rome, il finit sa vie en disgrâce dans son archevêché de Cambrai.
+  oeuvres:
+    - 1687 Traité de l'éducation des filles
+    - 1699 Les Aventures de Télémaque
+
+- nom: Saint-Simon
+  role: Mémorialiste
+  wikipedia: Louis de Rouvroy de Saint-Simon
+  debut: 1675
+  fin: 1755
+  niveau: 3
+  essentiel:
+    - Duc et pair, courtisan de Versailles attaché à la dignité de la haute noblesse, il observe la cour de Louis XIV et la Régence.
+    - Ses Mémoires, écrits en secret et publiés au XIXe siècle, en font un portrait d'une férocité et d'un style uniques.
+  oeuvres:
+    - 1739 Mémoires
+
+- nom: Montesquieu
+  role: Écrivain et philosophe
+  debut: 1689
+  fin: 1755
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Président à mortier au parlement de Bordeaux, il fait la satire de la société française à travers le regard de deux Persans dans les Lettres persanes.
+    - De l'esprit des lois compare les régimes politiques et pose la séparation des pouvoirs législatif, exécutif et judiciaire, qui inspire les constitutions modernes.
+  oeuvres:
+    - 1721 Lettres persanes
+    - 1734 Considérations sur les causes de la grandeur des Romains et de leur décadence
+    - titre: De l'esprit des lois
+      annee: 1748
+      niveau: 2
+      resume: "Vaste étude des lois selon les régimes (républiques, monarchies, despotismes), le climat et les mœurs ; elle pose qu'il faut que « le pouvoir arrête le pouvoir »."
+
+- nom: Voltaire
+  role: Écrivain et philosophe
+  debut: 1694
+  fin: 1778
+  niveau: 1
+  courants: [lumieres]
+  essentiel:
+    - François-Marie Arouet, embastillé deux fois, exilé en Angleterre, dont il admire la liberté, il est l'écrivain le plus célèbre d'Europe au XVIIIe siècle.
+    - Poète tragique de son temps, il reste pour ses contes philosophiques (Candide, Zadig) et ses combats contre l'intolérance et le fanatisme religieux (« Écrasons l'infâme »).
+    - Seigneur de Ferney, près de Genève, il fait réhabiliter Jean Calas, protestant injustement exécuté ; il triomphe à Paris l'année de sa mort.
+  oeuvres:
+    - 1734 Lettres philosophiques
+    - 1747 Zadig
+    - titre: Candide
+      annee: 1759
+      niveau: 1
+      wikipedia: Candide ou l'Optimisme
+      resume: "Le jeune Candide, élevé dans l'idée que « tout est au mieux », traverse guerres, tremblement de terre de Lisbonne et Inquisition, et conclut qu'« il faut cultiver notre jardin ». Un conte contre l'optimisme de Leibniz."
+    - 1763 Traité sur la tolérance
+    - 1764 Dictionnaire philosophique
+
+- nom: Jean-Jacques Rousseau
+  court: Rousseau
+  role: Écrivain et philosophe
+  debut: 1712
+  fin: 1778
+  niveau: 1
+  courants: [lumieres]
+  essentiel:
+    - Genevois autodidacte, d'abord collaborateur de l'Encyclopédie, il rompt avec les philosophes en affirmant que la civilisation a corrompu l'homme, bon par nature.
+    - Du contrat social fonde la souveraineté sur la volonté générale du peuple ; Émile réinvente l'éducation ; La Nouvelle Héloïse est le plus grand succès romanesque du siècle.
+    - Avec les Confessions, il invente l'autobiographie moderne ; sa sensibilité à la nature annonce le romantisme.
+  oeuvres:
+    - 1755 Discours sur l'origine et les fondements de l'inégalité parmi les hommes
+    - 1761 Julie ou la Nouvelle Héloïse
+    - titre: Du contrat social
+      annee: 1762
+      niveau: 2
+      resume: "« L'homme est né libre, et partout il est dans les fers. » Rousseau y fonde la légitimité politique sur un pacte par lequel chacun se soumet à la volonté générale."
+    - 1762 Émile ou De l'éducation
+    - titre: Les Confessions
+      annee: 1782
+      niveau: 3
+      wikipedia: Les Confessions (Rousseau)
+      resume: "Récit de sa vie jusqu'en 1765, publié après sa mort, où Rousseau veut se montrer « dans toute la vérité de la nature », fautes comprises. Le modèle de l'autobiographie moderne."
+    - 1782 Les Rêveries du promeneur solitaire
+
+- nom: Denis Diderot
+  court: Diderot
+  role: Écrivain et philosophe
+  debut: 1713
+  fin: 1784
+  niveau: 2
+  courants: [lumieres]
+  essentiel:
+    - Fils d'un coutelier de Langres, il dirige pendant vingt ans l'Encyclopédie, malgré les interdictions et la prison de Vincennes.
+    - Matérialiste, critique d'art (les Salons), dramaturge et romancier, il écrit ses œuvres les plus audacieuses pour le tiroir (Le Neveu de Rameau, Jacques le Fataliste) ; Catherine II l'invite à Saint-Pétersbourg.
+  oeuvres:
+    - titre: Encyclopédie
+      annee: 1751
+      fin: 1772
+      niveau: 1
+      wikipedia: Encyclopédie ou Dictionnaire raisonné des sciences, des arts et des métiers
+      resume: "Dirigée par Diderot et d'Alembert, elle réunit en 28 volumes, dont 11 de planches, le savoir de son temps, y compris les métiers, avec plus de 150 collaborateurs. Une œuvre majeure et combattue des Lumières."
+    - 1762 Le Neveu de Rameau
+    - 1773 Paradoxe sur le comédien
+    - 1796 Jacques le Fataliste et son maître
+
+- nom: Germaine de Staël
+  court: Madame de Staël
+  role: Écrivaine
+  debut: 1766
+  fin: 1817
+  niveau: 3
+  courants: [romantisme]
+  essentiel:
+    - Fille de Necker, ministre de Louis XVI, elle tient un salon libéral et s'oppose à Napoléon, qui l'exile ; son château de Coppet, en Suisse, devient un foyer intellectuel européen.
+    - De l'Allemagne, saisi par la police impériale, fait découvrir aux Français le romantisme allemand.
+  oeuvres:
+    - 1800 De la littérature
+    - 1807 Corinne ou l'Italie
+    - 1813 De l'Allemagne
+
+- nom: François-René de Chateaubriand
+  court: Chateaubriand
+  role: Écrivain et homme politique
+  debut: 1768
+  fin: 1848
+  niveau: 1
+  courants: [romantisme]
+  essentiel:
+    - Gentilhomme breton, émigré pendant la Révolution, voyageur en Amérique, il devient l'« enchanteur » qui ouvre le romantisme français.
+    - Le Génie du christianisme (1802) rend sa place à la religion après la Révolution ; René peint le « vague des passions » de toute une jeunesse.
+    - Ambassadeur et ministre de la Restauration, il consacre sa vieillesse aux Mémoires d'outre-tombe, publiés après sa mort.
+  oeuvres:
+    - 1801 Atala
+    - 1802 Génie du christianisme
+    - 1802 René
+    - titre: Mémoires d'outre-tombe
+      annee: 1849
+      niveau: 2
+      resume: "Autobiographie écrite de 1809 à 1841 et publiée après sa mort, de l'enfance à Combourg à l'exil et à la Restauration : l'histoire d'une vie et d'un monde emporté par la Révolution."
+
+- nom: Jules Michelet
+  court: Michelet
+  role: Historien
+  debut: 1798
+  fin: 1874
+  niveau: 3
+  essentiel:
+    - Historien romantique et républicain, il veut faire de l'histoire une « résurrection de la vie intégrale du passé » où le peuple est le héros.
+    - Son Histoire de France et son Histoire de la Révolution française ont façonné l'idée que les Français se font de leur passé.
+  oeuvres:
+    - 1833 Histoire de France
+    - 1847 Histoire de la Révolution française
+    - 1862 La Sorcière
+
+- nom: Jean-Paul Sartre
+  court: Sartre
+  role: Écrivain et philosophe
+  debut: 1905
+  fin: 1980
+  niveau: 1
+  courants: [existentialisme]
+  essentiel:
+    - Philosophe de la liberté, il est aussi romancier (La Nausée), dramaturge (Huis clos) et essayiste, et domine la vie intellectuelle française de l'après-guerre.
+    - "Il défend l'engagement de l'écrivain dans son époque, avec Les Temps modernes, et prend parti pour le communisme, contre la guerre d'Algérie et pour Mai 68."
+    - Il refuse le prix Nobel en 1964 ; 50 000 personnes suivent son enterrement.
+  oeuvres:
+    - titre: La Nausée
+      annee: 1938
+      niveau: 2
+      resume: "Le journal d'Antoine Roquentin, à Bouville, qui découvre avec une nausée que l'existence est sans raison, « de trop ». Le roman philosophique de l'existentialisme."
+    - 1943 L'Être et le Néant
+    - 1944 Huis clos
+    - 1946 L'existentialisme est un humanisme
+    - 1964 Les Mots
+
+- nom: Simone de Beauvoir
+  court: Beauvoir
+  role: Écrivaine et philosophe
+  debut: 1908
+  fin: 1986
+  niveau: 2
+  courants: [existentialisme]
+  essentiel:
+    - Agrégée de philosophie, compagne de Sartre, romancière et mémorialiste de sa génération (Mémoires d'une jeune fille rangée).
+    - 'Le Deuxième Sexe analyse la condition des femmes (« On ne naît pas femme : on le devient ») et devient un texte fondateur du féminisme ; Les Mandarins reçoit le Goncourt.'
+  oeuvres:
+    - titre: Le Deuxième Sexe
+      annee: 1949
+      niveau: 2
+      resume: "Essai en deux tomes qui montre comment la société fait de la femme « l'Autre » de l'homme, et non une nature. Un livre fondateur du féminisme mondial."
+    - 1954 Les Mandarins
+    - 1958 Mémoires d'une jeune fille rangée
+
+- nom: Roland Barthes
+  court: Barthes
+  role: Critique et essayiste
+  debut: 1915
+  fin: 1980
+  niveau: 3
+  essentiel:
+    - Sémiologue, il décrypte les signes et les mythes de la société de consommation (Mythologies) et renouvelle la critique littéraire.
+    - Professeur au Collège de France, il écrit aussi des essais intimes, sur le discours amoureux ou la photographie.
+  oeuvres:
+    - 1953 Le Degré zéro de l'écriture
+    - 1957 Mythologies
+    - 1977 Fragments d'un discours amoureux
+    - 1980 La Chambre claire
