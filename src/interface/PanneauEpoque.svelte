@@ -18,6 +18,9 @@
   import { FIN } from '../temps/echelle'
   import { lieuDeLEntite, type Entite } from '../territoires/territoires'
   import ContexteEpoque from './ContexteEpoque.svelte'
+  import type { DepotFiches } from '../fiches/depot'
+  import type { FicheIndex as FicheNotes } from '../fiches/modele'
+  import MesNotes from './MesNotes.svelte'
   import Panneau from './Panneau.svelte'
   import Rattachements from './Rattachements.svelte'
 
@@ -37,6 +40,11 @@
     onvoircarte: (lieu: VueCarte) => void
     onvoirfrise: (id: string) => void
     onfermer: () => void
+    /** Opens the editor on this notion. */
+    oncompleter?: () => void
+    /** My fiche of the same id, shown as "Mes notes". */
+    notes?: FicheNotes
+    depot?: DepotFiches
   }
 
   let {
@@ -53,6 +61,9 @@
     onvoircarte,
     onvoirfrise,
     onfermer,
+    oncompleter,
+    notes,
+    depot,
   }: Props = $props()
 
   const region = $derived(frise?.regions.find((r) => r.id === (periode ?? evenement)?.region))
@@ -118,6 +129,7 @@
 </script>
 
 <Panneau
+  action={oncompleter && { libelle: notes ? 'Modifier' : 'Compléter', onclick: oncompleter }}
   {etiquette}
   couleur={region?.couleur ?? COULEURS_TYPES[notion.type]}
   titre={periode?.nom ?? evenement?.nom ?? notion.titre}
@@ -146,6 +158,8 @@
       {/if}
     </div>
   {/if}
+
+  {#if notes && depot}<MesNotes fiche={notes} {depot} {graphe} {onouvrir} />{/if}
 
   {#if evenement?.resume}
     <p class="resume-evenement">{evenement.resume}</p>

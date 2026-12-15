@@ -40,6 +40,8 @@
      */
     onselection: (territoire: Territoire | null, position?: [number, number]) => void
     onfiche: (id: string) => void
+    /** While a place is being chosen (editor): a tap gives its point, nothing else. */
+    onpointage?: (position: [number, number]) => void
   }
 
   let {
@@ -53,6 +55,7 @@
     quiz,
     onselection,
     onfiche,
+    onpointage,
   }: Props = $props()
 
   maplibregl.setWorkerUrl(urlWorker)
@@ -152,6 +155,7 @@
       // A tap on a fiche marker is handled by the marker itself.
       if ((e.originalEvent.target as Element).closest('.repere-fiche, .maplibregl-popup')) return
       menu?.remove()
+      if (onpointage) return onpointage([e.lngLat.lng, e.lngLat.lat])
       if (quiz) return toucherQuiz(e.point)
       const f = m.queryRenderedFeatures(e.point, { layers: ['territoires'] })[0]
       selectionner(f ? territoireDe(f) : null, [e.lngLat.lng, e.lngLat.lat])
@@ -167,6 +171,11 @@
       m.remove()
     }
   }
+
+  // A cross-shaped pointer while a place is being chosen.
+  $effect(() => {
+    if (carte) carte.getCanvas().style.cursor = onpointage ? 'crosshair' : ''
+  })
 
   /** Highlights a territory (all its shapes), frames it and reports it. */
   function selectionner(territoire: Territoire | null, position?: [number, number]) {

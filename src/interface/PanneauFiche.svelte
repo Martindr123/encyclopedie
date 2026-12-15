@@ -25,9 +25,12 @@
     annee: number
     onouvrir: (id: string) => void
     onfermer: () => void
+    /** Opens the editor on this notion. */
+    onmodifier?: () => void
   }
 
-  let { fiche, depot, graphe, frise, savoir, annee, onouvrir, onfermer }: Props = $props()
+  let { fiche, depot, graphe, frise, savoir, annee, onouvrir, onfermer, onmodifier }: Props =
+    $props()
 
   const periodeFrise = $derived(frise?.periodes.find((p) => p.id === fiche.id))
   const evenementFrise = $derived(frise?.evenements.find((e) => e.id === fiche.id))
@@ -80,6 +83,7 @@
 {/snippet}
 
 <Panneau
+  action={onmodifier && { libelle: 'Modifier', onclick: onmodifier }}
   etiquette={LIBELLES_TYPES[fiche.type]}
   couleur={COULEURS_TYPES[fiche.type]}
   titre={fiche.titre}

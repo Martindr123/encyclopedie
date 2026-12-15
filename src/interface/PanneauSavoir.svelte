@@ -21,6 +21,9 @@
     type ItemTheme,
     type LieuHistorique,
   } from '../themes/modele'
+  import type { DepotFiches } from '../fiches/depot'
+  import type { FicheIndex as FicheNotes } from '../fiches/modele'
+  import MesNotes from './MesNotes.svelte'
   import Panneau from './Panneau.svelte'
   import Rattachements from './Rattachements.svelte'
 
@@ -40,6 +43,11 @@
     onvoircarte: (lieu: VueCarte) => void
     onvoirfrise: (id: string) => void
     onfermer: () => void
+    /** Opens the editor on this notion. */
+    oncompleter?: () => void
+    /** My fiche of the same id, shown as "Mes notes". */
+    notes?: FicheNotes
+    depot?: DepotFiches
   }
 
   let {
@@ -53,6 +61,9 @@
     onvoircarte,
     onvoirfrise,
     onfermer,
+    oncompleter,
+    notes,
+    depot,
   }: Props = $props()
 
   const parId = $derived(new Map(theme.items.map((i) => [i.id, i])))
@@ -84,6 +95,7 @@
 </script>
 
 <Panneau
+  action={oncompleter && { libelle: notes ? 'Modifier' : 'Compléter', onclick: oncompleter }}
   {etiquette}
   couleur={couloir?.couleur ?? COULEURS_TYPES.personne}
   titre={item.nom}
@@ -108,6 +120,8 @@
       </button>
     {/if}
   </div>
+
+  {#if notes && depot}<MesNotes fiche={notes} {depot} {graphe} {onouvrir} />{/if}
 
   {#if auteur}
     <p class="auteur">

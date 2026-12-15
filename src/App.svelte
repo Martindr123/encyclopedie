@@ -13,7 +13,10 @@
   import Carte from './carte/Carte.svelte'
   import { chargerGeoJSON } from './carte/geojson'
   import type { Cible, PointCapitale, RepereFiche } from './carte/reperes'
-  import { depotContenu } from './fiches/depot'
+  import { Bibliotheque } from './notes/bibliotheque.svelte'
+  import type { Edition, LieuConnu } from './notes/edition'
+  import Editeur from './interface/Editeur.svelte'
+  import MesNotions from './interface/MesNotions.svelte'
   import { presence } from './fiches/temporalite'
   import { frontieresHistoire } from './frontieres/histoire'
   import { instantanePour, type Instantane } from './frontieres/instantanes'
@@ -114,25 +117,49 @@
     .then((d: DonneesTerritoires) => (territoires = d))
     .catch(() => console.warn('Fiches des territoires indisponibles'))
 
+  // My notions: the public fiches of contenu/ and those written on this device
+  // (notes/bibliotheque.svelte.ts). A fiche with "masque: true" hides the app's
+  // notion of the same id from the timelines, the map and the search.
+  const depot = new Bibliotheque()
+  $effect(() => {
+    if (depot.pret && depot.erreurs.length) {
+      console.warn('Fiches à corriger :\n' + depot.erreurs.join('\n'))
+    }
+  })
+  const visible = <T extends { id: string }>(liste: T[]) =>
+    depot.masques.size ? liste.filter((x) => !depot.masques.has(x.id)) : liste
+
   // The world timeline: periods, events, what to remember (donnees/frise/).
-  let frise: DonneesFrise | undefined = $state()
+  let friseChargee: DonneesFrise | undefined = $state()
   fetch(`${import.meta.env.BASE_URL}donnees/frise/frise.json`)
     .then((r) => r.json())
-    .then((d: DonneesFrise) => (frise = d))
+    .then((d: DonneesFrise) => (friseChargee = d))
     .catch(() => console.warn('Frise indisponible'))
+  const frise: DonneesFrise | undefined = $derived(
+    friseChargee && {
+      ...friseChargee,
+      periodes: visible(friseChargee.periodes),
+      evenements: visible(friseChargee.evenements),
+    },
+  )
   const periodeParId = $derived(new Map(frise?.periodes.map((p) => [p.id, p])))
   const evenementParId = $derived(new Map(frise?.evenements.map((e) => [e.id, e])))
 
   // The theme tabs (Littérature, Philosophie et théologie): their people, works
   // and movements (donnees/themes/). All load at startup, so links between tabs
   // work; the Wikipedia summaries load when one is opened.
-  let themes: Partial<Record<IdOnglet, DonneesTheme>> = $state({})
+  let themesCharges: Partial<Record<IdOnglet, DonneesTheme>> = $state({})
   for (const id of ONGLETS_THEMES) {
     fetch(`${import.meta.env.BASE_URL}donnees/themes/${id}/${id}.json`)
       .then((r) => r.json())
-      .then((d: DonneesTheme) => (themes = { ...themes, [id]: d }))
+      .then((d: DonneesTheme) => (themesCharges = { ...themesCharges, [id]: d }))
       .catch(() => console.warn(`Onglet ${id} indisponible`))
   }
+  const themes: Partial<Record<IdOnglet, DonneesTheme>> = $derived(
+    Object.fromEntries(
+      Object.entries(themesCharges).map(([id, t]) => [id, { ...t, items: visible(t.items) }]),
+    ),
+  )
   const listeThemes = $derived(ONGLETS_THEMES.flatMap((id) => themes[id] ?? []))
   const themeCourant = $derived(themes[onglet])
   const friseTheme = $derived(themeCourant && friseDuTheme(themeCourant))
@@ -233,16 +260,13 @@
 
   // --- Fiches ---------------------------------------------------------------
 
-  const depot = depotContenu()
-  if (depot.erreurs.length) console.warn('Fiches à corriger :\n' + depot.erreurs.join('\n'))
-
   // Every fiche active at the chosen year, at each of its places.
   const reperesFiches: RepereFiche[] = $derived(
     onglet === 'geographie'
       ? []
       : depot.fiches.flatMap((f) => {
           const p = presence(f, annee)
-          if (p === undefined) return []
+          if (p === undefined || f.masque) return []
           return f.lieux.flatMap((lieu, i) =>
             lieu.coords
               ? [
@@ -290,14 +314,32 @@
 
   // The open fiche, from the address.
   let idOuvert = $state(depart.fiche ?? '')
-  const ficheOuverte = $derived(depot.parId.get(idOuvert))
+  const ficheChoisie = $derived(depot.parId.get(idOuvert))
 
   // Every notion the app knows: the reference layer (states, countries) and my
   // fiches, in one network of typed links.
-  const fichesNotions = depot.fiches.map(notionDeFiche)
-  const graphe = $derived(
-    creerGraphe(notionsDeReference(territoires, monde, frise, listeThemes), fichesNotions),
+  const fichesNotions = $derived(depot.fiches.filter((f) => !f.masque).map(notionDeFiche))
+  const notionsReference = $derived(notionsDeReference(territoires, monde, frise, listeThemes))
+  /** Ids of the app's own notions (states, periods, writers…), masked ones included. */
+  const idsReference = $derived(
+    new Set([
+      ...notionsDeReference(territoires, monde, friseChargee, Object.values(themesCharges)).map(
+        (n) => n.id,
+      ),
+    ]),
   )
+  const graphe = $derived(creerGraphe(visible(notionsReference), fichesNotions))
+  /**
+   * My fiche that completes an app notion (same id): shown as "Mes notes" in
+   * the app's own panel, so the app's knowledge stays in view.
+   */
+  const notesOuvertes = $derived(
+    ficheChoisie && !ficheChoisie.masque && idsReference.has(ficheChoisie.id)
+      ? ficheChoisie
+      : undefined,
+  )
+  /** One of my fiches, alone (not completing an app notion). */
+  const ficheOuverte = $derived(notesOuvertes ? undefined : ficheChoisie)
   /** An open notion that is not one of my fiches (a state from Wikidata…). */
   const notionOuverte = $derived(ficheOuverte ? undefined : graphe.parId.get(idOuvert))
   /**
@@ -481,6 +523,7 @@
   function ouvrirFiche(id: string, depuisLaCarte = false) {
     if (!depot.parId.has(id) && !graphe.parId.has(id)) return
     territoire = null
+    mesNotions = false
     // On the timeline, the change of address brings it into view.
     if (vue === 'frise') ouvertSurLaFrise = depuisLaCarte ? id : ''
     else if (!depuisLaCarte) montrer(id, true)
@@ -631,8 +674,10 @@
    * opens, and the map or the timeline moves to it.
    */
   function allerA({ destination: d }: Entree) {
+    if (d.sorte === 'creer') return nouvelleNotion(d.titre)
     territoire = null
     isoOuvert = null
+    mesNotions = false
     if (d.sorte === 'annee') {
       annee = Math.min(FIN, Math.max(DEBUT, d.annee))
       if (onglet === 'geographie') location.hash = ecrireAdresse({ onglet: 'histoire' })
@@ -694,6 +739,95 @@
     }
   }
 
+  // --- Editing my notions (notes/, interface/Editeur.svelte) ----------------
+
+  /** The notion being edited (null: none). */
+  let edition: Edition | null = $state(null)
+  /** The "Mes notions" panel. */
+  let mesNotions = $state(false)
+  /** While a place is chosen on the map: what to do with the point tapped. */
+  let choixLieu: ((coords: [number, number]) => void) | null = $state(null)
+
+  function nouvelleNotion(titre = '') {
+    edition = {
+      depart: {
+        titre,
+        debut: annee === FIN ? undefined : annee,
+        themes: themeCourant ? [themeCourant.id] : [],
+      },
+    }
+  }
+
+  /** Changes one of my fiches. */
+  function modifier(id: string) {
+    mesNotions = false
+    edition = { id }
+  }
+
+  /** Completes an app notion: a fiche of mine with its id, filled with what the app knows. */
+  function completer(id: string) {
+    if (depot.parId.has(id)) return modifier(id)
+    const n = graphe.parId.get(id)
+    if (!n) return
+    const savoir = trouverSavoir(id)
+    const item = savoir?.item
+    const coords = item ? coordsDe(item) : evenementParId.get(id)?.coords
+    const lieu = item?.lieu?.nom ?? item?.naissance?.lieu
+    edition = {
+      depart: {
+        id,
+        titre: n.titre,
+        type: n.type,
+        debut: n.debut,
+        fin: n.fin,
+        approx: !!n.approx,
+        lieux: coords ? [{ nom: lieu ?? '', coords }] : [],
+        themes: savoir ? [savoir.theme.id] : [],
+        importance: item ? IMPORTANCE_NIVEAUX[item.niveau] : 3,
+      },
+    }
+  }
+
+  function apresEnregistrement(id: string, masque: boolean) {
+    edition = null
+    if (masque) {
+      if (idOuvert === id) fermerFiche()
+      mesNotions = true
+      return
+    }
+    if (idOuvert === id) montrer(id, true)
+    else ouvrirFiche(id)
+  }
+
+  function apresSuppression() {
+    edition = null
+    if (idOuvert && !depot.parId.has(idOuvert) && !graphe.parId.has(idOuvert)) fermerFiche()
+    mesNotions = true
+  }
+
+  /** Places the editor can suggest: capitals of today and of history, birthplaces. */
+  function lieuxConnus(): LieuConnu[] {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity -- a local list, not state
+    const lieux = new Map<string, LieuConnu>()
+    const ajouter = (nom: string | undefined, coords: [number, number] | undefined) => {
+      if (nom && coords && !lieux.has(nom)) lieux.set(nom, { nom, coords })
+    }
+    for (const p of monde?.pays ?? []) ajouter(p.capitale.nom, p.capitale.coords)
+    for (const e of Object.values(territoires?.entites ?? {})) {
+      for (const c of e.capitales) ajouter(c.nom, c.coords)
+    }
+    for (const p of friseChargee?.periodes ?? []) {
+      for (const c of p.capitales ?? []) ajouter(c.nom, c.coords)
+    }
+    for (const t of listeThemes) {
+      for (const i of t.items) {
+        ajouter(i.lieu?.nom, i.lieu?.coords)
+        ajouter(i.naissance?.lieu, i.naissance?.coords)
+      }
+    }
+    return [...lieux.values()].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  }
+
   /** Moves the map onto today's country: its whole shape, or its capital. */
   function montrerPays(iso: string) {
     const pays = paysParIso.get(iso)
@@ -731,7 +865,9 @@
 
 <div
   class="app"
-  class:avec-panneau={!!ficheOuverte ||
+  class:avec-panneau={(!!edition && !choixLieu) ||
+    mesNotions ||
+    !!ficheOuverte ||
     !!savoirOuvert ||
     !!notionOuverte ||
     !!paysAffiche ||
@@ -747,17 +883,44 @@
     }}
     {credits}
     {reperes}
-    ficheOuverte={ficheOuverte?.id}
+    ficheOuverte={ficheChoisie?.id}
     {cible}
     quiz={onglet === 'geographie' ? jeu.carte : undefined}
     onselection={choisirTerritoire}
+    onpointage={choixLieu
+      ? (position) => {
+          choixLieu?.(position)
+          choixLieu = null
+        }
+      : undefined}
     onfiche={(id) => ouvrirFiche(id, true)}
   />
 
   <h1 class="visuellement-cache">Encyclopédie</h1>
-  <Menu {onglet} enLigne={connexion.enLigne} {horsLigne} {miseAJour} onchoisir={choisirOnglet}>
+  <Menu
+    {onglet}
+    enLigne={connexion.enLigne}
+    {horsLigne}
+    {miseAJour}
+    onchoisir={choisirOnglet}
+    actions={[
+      {
+        nom: 'Mes notions',
+        description: 'Celles que j’ai écrites ou complétées, et leur sauvegarde',
+        onclick: () => {
+          edition = null
+          mesNotions = true
+        },
+      },
+      {
+        nom: 'Nouvelle notion',
+        description: 'Un événement, une personne, une œuvre, un voyage…',
+        onclick: () => nouvelleNotion(),
+      },
+    ]}
+  >
     {#if vues.length > 1}<BasculeVue {vue} onchoisir={choisirVue} />{/if}
-    <Recherche index={indexDeRecherche} onchoisir={allerA} />
+    <Recherche index={indexDeRecherche} onchoisir={allerA} creer />
   </Menu>
 
   {#if vue === 'frise' && ongletDe(onglet).theme}
@@ -804,13 +967,49 @@
     <CurseurDate bind:annee {instantanes} {actuel} {nombreDeFiches} />
   {/if}
 
-  {#if ficheOuverte}
+  {#if edition}
+    <div class="edition" class:cachee={!!choixLieu}>
+      {#key edition}
+        <Editeur
+          edition={$state.snapshot(edition)}
+          bibliotheque={depot}
+          {graphe}
+          reference={idsReference}
+          index={indexDeRecherche}
+          {lieuxConnus}
+          carteVisible={onglet === 'geographie' || vue === 'carte'}
+          onplacer={(rappel) => (choixLieu = rappel)}
+          onenregistre={apresEnregistrement}
+          onsupprime={apresSuppression}
+          onfermer={() => (edition = null)}
+        />
+      {/key}
+    </div>
+    {#if choixLieu}
+      <div class="bandeau-lieu" role="status">
+        Touchez la carte pour placer le lieu
+        <button type="button" onclick={() => (choixLieu = null)}>Annuler</button>
+      </div>
+    {/if}
+  {:else if mesNotions}
+    <MesNotions
+      bibliotheque={depot}
+      onouvrir={(id) => ouvrirFiche(id)}
+      onmodifier={modifier}
+      oncreer={() => {
+        mesNotions = false
+        nouvelleNotion()
+      }}
+      onfermer={() => (mesNotions = false)}
+    />
+  {:else if ficheOuverte}
     <PanneauFiche
       fiche={ficheOuverte}
       {depot}
       {graphe}
       {frise}
       savoir={trouverSavoir(ficheOuverte.id)}
+      onmodifier={() => modifier(ficheOuverte.id)}
       annee={anneeAffichee}
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}
@@ -823,6 +1022,9 @@
       {vue}
       histoire={histoireSavoir}
       resume={resumes[savoirOuvert.theme.id]?.[savoirOuvert.item.id]}
+      oncompleter={() => completer(savoirOuvert.item.id)}
+      notes={notesOuvertes}
+      {depot}
       onouvrir={(id) => ouvrirFiche(id)}
       onvoircarte={voirSurLaCarte}
       onvoirfrise={voirSurLaFrise}
@@ -847,6 +1049,9 @@
       periode={periodeParId.get(notionOuverte.id)}
       evenement={evenementParId.get(notionOuverte.id)}
       entite={notionOuverte.wikidata ? territoires?.entites[notionOuverte.wikidata] : undefined}
+      oncompleter={() => completer(notionOuverte.id)}
+      notes={notesOuvertes}
+      {depot}
       {frise}
       {graphe}
       fiches={depot.fiches}
@@ -871,6 +1076,35 @@
 </div>
 
 <style>
+  .edition.cachee {
+    display: none;
+  }
+  .bandeau-lieu {
+    position: absolute;
+    z-index: 6;
+    top: calc(max(0.75rem, env(safe-area-inset-top)) + 3.2rem);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0.6rem 0.5rem 1rem;
+    background: var(--surface-forte);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    box-shadow: var(--ombre);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .bandeau-lieu button {
+    padding: 0.3rem 0.7rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    font: inherit;
+    cursor: pointer;
+  }
   .app {
     --largeur-panneau: 25rem;
     position: absolute;

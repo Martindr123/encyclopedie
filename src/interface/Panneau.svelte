@@ -16,10 +16,12 @@
     /** Changes when other content opens: scrolls back to the top. */
     cle: string
     onfermer: () => void
+    /** A button beside the close button: "Modifier", "Compléter"… */
+    action?: { libelle: string; onclick: () => void }
     children: Snippet
   }
 
-  let { etiquette, couleur, titre, periode, cle, onfermer, children }: Props = $props()
+  let { etiquette, couleur, titre, periode, cle, onfermer, action, children }: Props = $props()
 
   let defilement: HTMLElement | undefined = $state()
   $effect(() => {
@@ -137,6 +139,14 @@
           <span class="pastille" style:background={couleur}></span>
           {etiquette}
         </span>
+        {#if action}
+          <button class="action" type="button" onclick={action.onclick}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
+            </svg>
+            {action.libelle}
+          </button>
+        {/if}
         <button class="fermer" type="button" onclick={onfermer} aria-label="Fermer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
@@ -213,6 +223,37 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
+  }
+
+  .action {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.7rem 0.3rem 0.6rem;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texte-doux);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .action:hover {
+    color: var(--texte);
+    border-color: var(--bordure-forte);
+    background: var(--accent-doux);
+  }
+  .action svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+  .action + .fermer {
+    margin-left: 0.25rem;
   }
 
   .fermer {

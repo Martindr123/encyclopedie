@@ -36,9 +36,11 @@ export type Destination =
   /** Today's country (ISO code), possibly at a year of its timeline (a colony). */
   | { sorte: 'pays'; iso: string; annee?: number }
   | { sorte: 'annee'; annee: number }
+  /** A new notion of mine, with this title. */
+  | { sorte: 'creer'; titre: string }
 
 /** Results are grouped by what they are, in this order when they score alike. */
-export type Groupe = 'annee' | 'fiches' | 'pays' | 'histoire' | IdOnglet
+export type Groupe = 'annee' | 'fiches' | 'pays' | 'histoire' | 'creer' | IdOnglet
 export const NOMS_GROUPES: Record<string, string> = {
   annee: 'Année',
   fiches: 'Mes fiches',
@@ -46,6 +48,7 @@ export const NOMS_GROUPES: Record<string, string> = {
   histoire: 'Histoire',
   litterature: 'Littérature',
   philosophie: 'Philosophie et théologie',
+  creer: 'Nouvelle notion',
 }
 
 interface Nom {
@@ -66,6 +69,8 @@ export interface Entree {
   couleur: string
   groupe: Groupe
   destination: Destination
+  /** The notion's id in the graph, to link to it (absent for a year, a colony). */
+  notion?: string
   noms: Nom[]
   /** Importance bonus (0 to 12): a major writer before a minor one. */
   poids: number
@@ -229,6 +234,7 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
     if (n.origine === 'fiche') {
       entrees.push({
         cle: `fiche:${n.id}`,
+        notion: n.id,
         titre: n.titre,
         detail: detail(`Ma fiche · ${LIBELLES_TYPES[n.type]}`),
         couleur,
@@ -244,6 +250,7 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
       const auteur = item.auteur ? parItem.get(item.auteur)?.item : undefined
       entrees.push({
         cle: `savoir:${n.id}`,
+        notion: n.id,
         titre: item.nom,
         detail: detail(
           auteur ? `${roleDe(item, theme)} de ${auteur.court ?? auteur.nom}` : roleDe(item, theme),
@@ -273,6 +280,7 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
       const e = evenements.get(n.id)
       entrees.push({
         cle: `monde:${n.id}`,
+        notion: n.id,
         titre: n.titre,
         detail: detail(p ? (p.type === 'etat' ? 'État' : 'Période') : 'Événement'),
         couleur,
@@ -284,6 +292,7 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
     } else if (n.type === 'etat' && !(n.wikidata && colonies.has(n.wikidata))) {
       entrees.push({
         cle: `etat:${n.id}`,
+        notion: n.id,
         titre: n.titre,
         detail: detail('État'),
         couleur,
@@ -301,6 +310,7 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
     if (!n) continue
     entrees.push({
       cle: `pays:${pays.iso}`,
+      notion: n.id,
       titre: pays.nom,
       detail: `Pays · capitale : ${pays.capitale.nom} · ${pays.continent}`,
       couleur: 'var(--accent)',

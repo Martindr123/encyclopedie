@@ -12,11 +12,13 @@
     horsLigne: { etat: EtatHorsLigne; prets: number; total: number }
     miseAJour: { etat: EtatMiseAJour; verifier: () => Promise<void>; installer: () => void }
     onchoisir: (onglet: IdOnglet) => void
+    /** Entries under the tabs: "Mes notions", "Nouvelle notion". */
+    actions?: { nom: string; description: string; onclick: () => void }[]
     /** Shown beside the menu button (the map / timeline switch). */
     children?: Snippet
   }
 
-  let { onglet, enLigne, horsLigne, miseAJour, onchoisir, children }: Props = $props()
+  let { onglet, enLigne, horsLigne, miseAJour, onchoisir, actions = [], children }: Props = $props()
 
   // "Version du 14 décembre 2026 à 20 h 15"
   const version = new Date(__VERSION__).toLocaleString('fr-FR', {
@@ -106,6 +108,20 @@
           </button>
         </li>
       {/each}
+      {#each actions as a, i (a.nom)}
+        <li class:separation={i === 0}>
+          <button
+            type="button"
+            onclick={() => {
+              ouvert = false
+              a.onclick()
+            }}
+          >
+            <span class="titre-onglet">{a.nom}</span>
+            <span class="description">{a.description}</span>
+          </button>
+        </li>
+      {/each}
       {#if horsLigne.etat !== 'indisponible'}
         <li class="etat-hors-ligne" class:pret={horsLigne.etat === 'pret'} role="status">
           {#if horsLigne.etat === 'pret'}
@@ -146,6 +162,12 @@
 </nav>
 
 <style>
+  .separation {
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
+    border-top: 1px solid var(--bordure);
+  }
+
   .menu {
     position: absolute;
     top: max(0.75rem, env(safe-area-inset-top));

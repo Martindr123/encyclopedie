@@ -15,9 +15,11 @@
     /** Built when the search opens (it depends on the current tab). */
     index: () => Entree[]
     onchoisir: (entree: Entree) => void
+    /** Offers to create a notion of mine with the words typed. */
+    creer?: boolean
   }
 
-  let { index, onchoisir }: Props = $props()
+  let { index, onchoisir, creer = false }: Props = $props()
 
   const CLE_RECENTS = 'encyclopedie-recherches-recentes'
   const lireRecents = (): string[] => {
@@ -43,13 +45,26 @@
       .filter((e): e is Entree => !!e)
       .map((entree) => ({ entree, score: 0 }))
   })
-  const groupes = $derived(
-    requete.trim()
-      ? grouper(resultats)
-      : resultats.length
-        ? [{ groupe: 'recents', nom: 'Récemment', liste: resultats }]
-        : [],
-  )
+  const groupes = $derived.by(() => {
+    const q = requete.trim()
+    if (!q)
+      return resultats.length ? [{ groupe: 'recents', nom: 'Récemment', liste: resultats }] : []
+    const liste: { groupe: string; nom: string; liste: Resultat[] }[] = grouper(resultats)
+    if (creer && !/^-?\d+( av.*)?$/i.test(q)) {
+      const entree: Entree = {
+        cle: 'creer',
+        titre: `Créer la notion « ${q} »`,
+        detail: 'Une notion à moi, gardée sur cet appareil',
+        couleur: 'var(--accent)',
+        groupe: 'creer',
+        destination: { sorte: 'creer', titre: q },
+        noms: [],
+        poids: 0,
+      }
+      liste.push({ groupe: 'creer', nom: 'Nouvelle notion', liste: [{ entree, score: 0 }] })
+    }
+    return liste
+  })
   /** The results in the order shown, for the arrows. */
   const affiches = $derived(groupes.flatMap((g) => g.liste))
 
@@ -66,7 +81,7 @@
 
   function choisir(r: Resultat | undefined) {
     if (!r) return
-    if (r.entree.destination.sorte !== 'annee') {
+    if (r.entree.destination.sorte !== 'annee' && r.entree.destination.sorte !== 'creer') {
       const recents = [r.entree.cle, ...lireRecents().filter((c) => c !== r.entree.cle)]
       localStorage.setItem(CLE_RECENTS, JSON.stringify(recents.slice(0, 8)))
     }
