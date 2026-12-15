@@ -11,8 +11,10 @@ import { erreurs as erreursContenu, index } from 'virtual:fiches'
 import type { DepotFiches } from '../fiches/depot'
 import { calculerRetroliens } from '../fiches/liens'
 import type { FicheIndex } from '../fiches/modele'
+import { empreinte, octetsDe } from './empreinte'
 import { cheminFiche, fusionner, idDuChemin, mediasOrphelins, type Origine } from './fusion'
 import { demanderPersistance, ecrire, toutLire, type FichierLocal } from './stockage'
+import { appliquer, type MiseAJour } from './synchro'
 
 const ENTETE = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/
 const chargeurs = import.meta.glob<string>('/contenu/*.md', { query: '?raw', import: 'default' })
@@ -40,12 +42,19 @@ export class Bibliotheque implements DepotFiches {
   /** Ids of the app's notions I have hidden. */
   masques = $derived(new Set(this.#fusion.fiches.filter((f) => f.masque).map((f) => f.id)))
 
+  /** Notions waiting for my choice: changed here and on another device. */
+  conflits = $derived(this.locaux.filter((f) => f.conflit))
+  /** Called after each change written here (the sync uses it). */
+  apresEcriture: (() => void) | undefined
+  /** Resolved once this device's notions are read. */
+  charge: Promise<void>
+
   #urls = new Map<string, { modifie: number; url: string }>()
 
   constructor() {
-    toutLire()
-      .then((f) => (this.locaux = f))
-      .catch(() => (this.indisponible = true))
+    this.charge = toutLire()
+      .then((f) => void (this.locaux = f))
+      .catch(() => void (this.indisponible = true))
       .finally(() => (this.pret = true))
   }
 
@@ -85,17 +94,77 @@ export class Bibliotheque implements DepotFiches {
     return (await this.chargerTexte(id)).replace(ENTETE, '').trim()
   }
 
-  /** Writes files on this device, then forgets the images no fiche shows any more. */
-  async #ecrire(fichiers: FichierLocal[]) {
+  /**
+   * Writes files on this device, then forgets the images no fiche shows any
+   * more. Each file keeps its sync base, and gets its new fingerprint.
+   */
+  async #ecrire(nouveaux: FichierLocal[]) {
+    const avant = new Map(this.locaux.map((f) => [f.chemin, f]))
+    const suivi = async (f: FichierLocal): Promise<FichierLocal> => {
+      const ancien = avant.get(f.chemin)
+      return {
+        ...f,
+        ...(!f.supprime && { sha: await empreinte(await octetsDe(f)) }),
+        ...(ancien?.base && { base: ancien.base }),
+        ...(ancien?.conflit && { conflit: ancien.conflit }),
+      }
+    }
+    const fichiers = await Promise.all(nouveaux.map(suivi))
     const chemins = new Set(fichiers.map((f) => f.chemin))
     let locaux = [...this.locaux.filter((f) => !chemins.has(f.chemin)), ...fichiers]
     const orphelins = mediasOrphelins(fusionner(index, locaux).fiches, locaux)
-    const supprimes = orphelins.map((chemin) => ({ chemin, supprime: true, modifie: Date.now() }))
+    const supprimes = await Promise.all(
+      orphelins.map((chemin) => suivi({ chemin, supprime: true, modifie: Date.now() })),
+    )
     await ecrire([...fichiers, ...supprimes])
     const enlever = new Set(orphelins)
     locaux = locaux.filter((f) => !enlever.has(f.chemin)).concat(supprimes)
     this.locaux = locaux
     void demanderPersistance()
+    this.apresEcriture?.()
+  }
+
+  /** Applies a sync's result (synchro.ts), without touching what changed meanwhile. */
+  async appliquerSynchro(misesAJour: MiseAJour[]) {
+    const { ecrire: fichiers, oublier } = appliquer(this.locaux, misesAJour)
+    if (!fichiers.length && !oublier.length) return
+    await ecrire(fichiers, oublier)
+    const chemins = new Set([...fichiers.map((f) => f.chemin), ...oublier])
+    this.locaux = [...this.locaux.filter((f) => !chemins.has(f.chemin)), ...fichiers]
+  }
+
+  /** A conflict: keep this device's version, or the other one. */
+  async resoudre(chemin: string, garder: 'appareil' | 'depot') {
+    const f = this.locaux.find((x) => x.chemin === chemin)
+    if (!f?.conflit) return
+    const { conflit, ...reste } = f
+    const resolu: FichierLocal =
+      garder === 'appareil'
+        ? { ...reste, base: conflit.sha }
+        : {
+            chemin,
+            texte: conflit.texte,
+            donnees: conflit.donnees,
+            sha: conflit.sha,
+            base: conflit.sha,
+            modifie: Date.now(),
+          }
+    await ecrire([resolu])
+    this.locaux = [...this.locaux.filter((x) => x.chemin !== chemin), resolu]
+    this.apresEcriture?.()
+  }
+
+  /**
+   * Forgets what was synced with a repository (another repository is chosen):
+   * every notion of the device will be sent as new, nothing deleted.
+   */
+  async oublierSynchro() {
+    const gardes = this.locaux
+      .filter((f) => !f.supprime)
+      .map((f) => ({ ...f, base: undefined, conflit: undefined }))
+    const traces = this.locaux.filter((f) => f.supprime).map((f) => f.chemin)
+    await ecrire(gardes, traces)
+    this.locaux = gardes
   }
 
   /** Saves a notion (and its new images) on this device. */

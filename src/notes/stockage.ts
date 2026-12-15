@@ -17,6 +17,12 @@ export interface FichierLocal {
   modifie: number
   /** Deleted: kept until every device knows. */
   supprime?: boolean
+  /** Git fingerprint of the content (empreinte.ts): tells whether it changed. */
+  sha?: string
+  /** Fingerprint of the repository's version this one is based on (last sync). */
+  base?: string
+  /** Changed here and in the repository since the last sync: the repository's version, to choose. */
+  conflit?: { texte?: string; donnees?: Blob; sha: string }
 }
 
 const BASE = 'encyclopedie-notes'
@@ -30,7 +36,15 @@ function ouvrir(): Promise<IDBDatabase> {
     demande.onupgradeneeded = () => {
       demande.result.createObjectStore(MAGASIN, { keyPath: 'chemin' })
     }
-    demande.onsuccess = () => resoudre(demande.result)
+    demande.onsuccess = () => {
+      const base = demande.result
+      // Another page (a newer version of the app) needs the database: let it go.
+      base.onversionchange = () => {
+        base.close()
+        ouverture = undefined
+      }
+      resoudre(base)
+    }
     demande.onerror = () => rejeter(demande.error)
   })
   return ouverture
@@ -49,12 +63,13 @@ export async function toutLire(): Promise<FichierLocal[]> {
   return attendre(base.transaction(MAGASIN).objectStore(MAGASIN).getAll())
 }
 
-/** Writes files (all or none). */
-export async function ecrire(fichiers: FichierLocal[]): Promise<void> {
+/** Writes files and forgets others (all or none). */
+export async function ecrire(fichiers: FichierLocal[], oublier: string[] = []): Promise<void> {
   const base = await ouvrir()
   const transaction = base.transaction(MAGASIN, 'readwrite')
   const magasin = transaction.objectStore(MAGASIN)
   for (const f of fichiers) magasin.put(f)
+  for (const chemin of oublier) magasin.delete(chemin)
   await new Promise<void>((resoudre, rejeter) => {
     transaction.oncomplete = () => resoudre()
     transaction.onerror = () => rejeter(transaction.error)
