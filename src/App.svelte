@@ -760,7 +760,8 @@
 
   /* Wide screens: the open fiche takes the right side; the rest moves aside. */
   @media (min-width: 900px) {
-    .avec-panneau :global(.frise) {
+    /* section.frise: the world timeline, not the country timeline (ol.frise) in its panel. */
+    .avec-panneau :global(section.frise) {
       right: calc(var(--largeur-panneau) + 1.5rem);
     }
     .avec-panneau :global(.curseur) {
