@@ -1,0 +1,1260 @@
+# Périodes écrites à la main dans la frise des pays.
+#
+# Les cartes de historical-basemaps dessinent souvent une colonie aux couleurs
+# de sa métropole : la Tunisie de 1945 y est « France ». La frise du pays
+# montrait alors la France et son résumé. Ici, chaque pays (code des pays de
+# Natural Earth, comme dans lignees.json) reçoit les périodes où son territoire
+# dépendait d'un autre État, sous leur vrai nom et à leurs vraies dates : le
+# protectorat, la colonie, le mandat, la province, la république soviétique…
+# Pendant ces années, elles remplacent ce que disent les cartes.
+#
+#   nom        titre affiché
+#   debut, fin années (fin = année de l'indépendance ou du changement)
+#   statut     ce qu'était le territoire, en quelques mots
+#   puissance  l'État dont il dépendait (absent s'il n'en dépendait pas)
+#   wikipedia  titre de l'article de Wikipédia en français, s'il diffère du nom ;
+#              false quand aucun article ne traite de cette période
+#
+# Puis `npm run periodes` récupère le résumé Wikipédia de chaque article et la
+# capitale (Wikidata), et écrit periodes.json. Les dates sont celles de
+# l'histoire, pas celles des cartes ; l'écart est signalé dans A-VERIFIER.md
+# quand Wikidata donne d'autres années.
+
+# --- Afrique du Nord ----------------------------------------------------------
+
+DZA:
+  - nom: Régence d'Alger
+    debut: 1516
+    fin: 1830
+    statut: Province autonome de l'Empire ottoman
+    puissance: Empire ottoman
+  - nom: Algérie française
+    debut: 1830
+    fin: 1962
+    statut: Colonie française, puis départements français
+    puissance: France
+
+TUN:
+  - nom: Régence de Tunis
+    debut: 1574
+    fin: 1705
+    statut: Province autonome de l'Empire ottoman
+    puissance: Empire ottoman
+  - nom: Beylicat de Tunis
+    debut: 1705
+    fin: 1881
+    statut: Monarchie des beys husseinites, sous la suzeraineté de l'Empire ottoman
+    puissance: Empire ottoman
+  - nom: Protectorat français de Tunisie
+    debut: 1881
+    fin: 1956
+    statut: Protectorat français
+    puissance: France
+
+LBY:
+  - nom: Régence de Tripoli
+    debut: 1551
+    fin: 1912
+    statut: Province de l'Empire ottoman
+    puissance: Empire ottoman
+  - nom: Libye italienne
+    debut: 1912
+    fin: 1943
+    statut: Colonie italienne
+    puissance: Italie
+  - nom: Libye sous administration alliée
+    debut: 1943
+    fin: 1951
+    statut: Tripolitaine et Cyrénaïque administrées par le Royaume-Uni, Fezzan par la France, jusqu'à l'indépendance voulue par l'ONU
+    puissance: Royaume-Uni et France
+    wikipedia: false
+
+MAR:
+  - nom: Protectorat français au Maroc
+    debut: 1912
+    fin: 1956
+    statut: Protectorat français
+    puissance: France
+
+EGY:
+  - nom: Égypte ottomane
+    debut: 1517
+    fin: 1867
+    statut: Province de l'Empire ottoman
+    puissance: Empire ottoman
+  - nom: Khédivat d'Égypte
+    debut: 1867
+    fin: 1914
+    statut: Vassal de l'Empire ottoman, occupé par le Royaume-Uni à partir de 1882
+    puissance: Empire ottoman
+  - nom: Sultanat d'Égypte
+    debut: 1914
+    fin: 1922
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+  - nom: Royaume d'Égypte
+    debut: 1922
+    fin: 1953
+    statut: Royaume indépendant, sous influence britannique
+
+SDN:
+  - nom: Soudan ottoman
+    debut: 1821
+    fin: 1885
+    statut: Conquis par l'Égypte, province de l'Empire ottoman
+    puissance: Égypte
+  - nom: Soudan mahdiste
+    debut: 1885
+    fin: 1899
+    statut: État indépendant, né d'une révolte contre l'Égypte
+  - nom: Soudan anglo-égyptien
+    debut: 1899
+    fin: 1956
+    statut: Condominium britannique et égyptien
+    puissance: Royaume-Uni et Égypte
+
+SDS:
+  - nom: Soudan anglo-égyptien
+    debut: 1899
+    fin: 1956
+    statut: Condominium britannique et égyptien
+    puissance: Royaume-Uni et Égypte
+  - nom: Soudan
+    debut: 1956
+    fin: 2011
+    statut: Région du Soudan indépendant, en guerre contre Khartoum de 1955 à 1972 puis de 1983 à 2005
+    puissance: Soudan
+    wikipedia: Histoire du Soudan du Sud
+
+# --- Afrique de l'Ouest et du Centre : empire français -------------------------
+
+SEN:
+  - nom: Colonie du Sénégal
+    debut: 1854
+    fin: 1960
+    statut: Colonie française, dans l'Afrique-Occidentale française à partir de 1895
+    puissance: France
+
+MRT:
+  - nom: Colonie de la Mauritanie
+    debut: 1903
+    fin: 1960
+    statut: Protectorat puis colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+
+MLI:
+  - nom: Soudan français
+    debut: 1880
+    fin: 1960
+    statut: Colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+
+GIN:
+  - nom: Guinée française
+    debut: 1891
+    fin: 1958
+    statut: Colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+
+CIV:
+  - nom: Côte d'Ivoire française
+    debut: 1893
+    fin: 1960
+    statut: Colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+    wikipedia: Côte d'Ivoire (colonie)
+
+BFA:
+  - nom: Haute-Volta
+    debut: 1919
+    fin: 1960
+    statut: Colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+    wikipedia: Haute-Volta (colonie)
+
+NER:
+  - nom: Colonie du Niger
+    debut: 1900
+    fin: 1960
+    statut: Territoire militaire puis colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+
+BEN:
+  - nom: Colonie du Dahomey
+    debut: 1894
+    fin: 1960
+    statut: Colonie française, dans l'Afrique-Occidentale française
+    puissance: France
+
+TGO:
+  - nom: Togoland
+    debut: 1884
+    fin: 1916
+    statut: Protectorat allemand
+    puissance: Allemagne
+  - nom: Togo français
+    debut: 1916
+    fin: 1960
+    statut: Mandat puis tutelle confiés à la France
+    puissance: France
+
+CMR:
+  - nom: Kamerun
+    debut: 1884
+    fin: 1916
+    statut: Protectorat allemand
+    puissance: Allemagne
+  - nom: Cameroun français
+    debut: 1916
+    fin: 1960
+    statut: Mandat puis tutelle confiés à la France
+    puissance: France
+
+GAB:
+  - nom: Colonie du Gabon
+    debut: 1886
+    fin: 1960
+    statut: Colonie française, dans l'Afrique-Équatoriale française à partir de 1910
+    puissance: France
+
+COG:
+  - nom: Congo français
+    debut: 1882
+    fin: 1958
+    statut: Colonie française, appelée Moyen-Congo dans l'Afrique-Équatoriale française (1910)
+    puissance: France
+
+CAF:
+  - nom: Oubangui-Chari
+    debut: 1903
+    fin: 1958
+    statut: Colonie française, dans l'Afrique-Équatoriale française
+    puissance: France
+
+TCD:
+  - nom: Territoire du Tchad
+    debut: 1900
+    fin: 1960
+    statut: Territoire militaire puis colonie française, dans l'Afrique-Équatoriale française
+    puissance: France
+
+DJI:
+  - nom: Côte française des Somalis
+    debut: 1896
+    fin: 1967
+    statut: Colonie française
+    puissance: France
+  - nom: Territoire français des Afars et des Issas
+    debut: 1967
+    fin: 1977
+    statut: Territoire d'outre-mer français
+    puissance: France
+
+MDG:
+  - nom: Protectorat français de Madagascar
+    debut: 1885
+    fin: 1897
+    statut: Protectorat français
+    puissance: France
+  - nom: Colonie de Madagascar et dépendances
+    debut: 1897
+    fin: 1960
+    statut: Colonie française
+    puissance: France
+
+MUS:
+  - nom: Île de France
+    debut: 1715
+    fin: 1810
+    statut: Colonie française
+    puissance: France
+    wikipedia: Île de France (Maurice)
+  - nom: Maurice britannique
+    debut: 1810
+    fin: 1968
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+# --- Afrique : empires britannique, belge, portugais, espagnol, italien -------
+
+GHA:
+  - nom: Côte-de-l'Or britannique
+    debut: 1821
+    fin: 1957
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+NGA:
+  - nom: Colonie et protectorat du Nigeria
+    debut: 1914
+    fin: 1960
+    statut: Colonie et protectorat britannique
+    puissance: Royaume-Uni
+
+SLE:
+  - nom: Sierra Leone britannique
+    debut: 1808
+    fin: 1961
+    statut: Colonie et protectorat britannique
+    puissance: Royaume-Uni
+    wikipedia: Colonie et protectorat de la Sierra Leone
+
+GMB:
+  - nom: Gambie britannique
+    debut: 1821
+    fin: 1965
+    statut: Colonie et protectorat britannique
+    puissance: Royaume-Uni
+    wikipedia: Colonie et protectorat de Gambie
+
+KEN:
+  - nom: Afrique orientale britannique
+    debut: 1895
+    fin: 1920
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+  - nom: Colonie et protectorat du Kenya
+    debut: 1920
+    fin: 1963
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+UGA:
+  - nom: Protectorat de l'Ouganda
+    debut: 1894
+    fin: 1962
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+
+TZA:
+  - nom: Afrique orientale allemande
+    debut: 1885
+    fin: 1919
+    statut: Colonie allemande
+    puissance: Allemagne
+  - nom: Territoire du Tanganyika
+    debut: 1919
+    fin: 1961
+    statut: Mandat puis tutelle confiés au Royaume-Uni
+    puissance: Royaume-Uni
+    wikipedia: Tanganyika (territoire)
+
+RWA:
+  - nom: Afrique orientale allemande
+    debut: 1897
+    fin: 1916
+    statut: Colonie allemande
+    puissance: Allemagne
+  - nom: Ruanda-Urundi
+    debut: 1916
+    fin: 1962
+    statut: Mandat puis tutelle confiés à la Belgique
+    puissance: Belgique
+
+BDI:
+  - nom: Afrique orientale allemande
+    debut: 1890
+    fin: 1916
+    statut: Colonie allemande
+    puissance: Allemagne
+  - nom: Ruanda-Urundi
+    debut: 1916
+    fin: 1962
+    statut: Mandat puis tutelle confiés à la Belgique
+    puissance: Belgique
+
+COD:
+  - nom: État indépendant du Congo
+    debut: 1885
+    fin: 1908
+    statut: Possession personnelle du roi des Belges Léopold II
+    puissance: Léopold II
+  - nom: Congo belge
+    debut: 1908
+    fin: 1960
+    statut: Colonie belge
+    puissance: Belgique
+
+ZMB:
+  - nom: Rhodésie du Nord
+    debut: 1911
+    fin: 1964
+    statut: Territoire de la British South Africa Company, puis protectorat britannique (1924)
+    puissance: Royaume-Uni
+
+ZWE:
+  - nom: Rhodésie du Sud
+    debut: 1890
+    fin: 1980
+    statut: Territoire de la British South Africa Company, colonie britannique (1923), puis État de la minorité blanche non reconnu (1965)
+    puissance: Royaume-Uni
+
+MWI:
+  - nom: Nyassaland
+    debut: 1891
+    fin: 1964
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+
+BWA:
+  - nom: Protectorat du Bechuanaland
+    debut: 1885
+    fin: 1966
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+
+LSO:
+  - nom: Basutoland
+    debut: 1868
+    fin: 1966
+    statut: Protectorat puis colonie britannique
+    puissance: Royaume-Uni
+
+ZAF:
+  - nom: Colonie du Transvaal
+    debut: 1902
+    fin: 1910
+    statut: Colonie britannique, après la guerre des Boers
+    puissance: Royaume-Uni
+    wikipedia: Transvaal (colonie)
+  - nom: Union d'Afrique du Sud
+    debut: 1910
+    fin: 1961
+    statut: Dominion de l'Empire britannique, gouverné par la minorité blanche
+    puissance: Royaume-Uni
+
+NAM:
+  - nom: Sud-Ouest africain allemand
+    debut: 1884
+    fin: 1915
+    statut: Colonie allemande
+    puissance: Allemagne
+  - nom: Sud-Ouest africain
+    debut: 1915
+    fin: 1990
+    statut: Mandat confié à l'Afrique du Sud, puis occupé par elle
+    puissance: Afrique du Sud
+
+AGO:
+  - nom: Angola portugais
+    debut: 1575
+    fin: 1975
+    statut: Colonie portugaise
+    puissance: Portugal
+
+MOZ:
+  - nom: Mozambique portugais
+    debut: 1505
+    fin: 1975
+    statut: Colonie portugaise
+    puissance: Portugal
+
+GNB:
+  - nom: Guinée portugaise
+    debut: 1588
+    fin: 1974
+    statut: Colonie portugaise
+    puissance: Portugal
+
+CPV:
+  - nom: Cap-Vert portugais
+    debut: 1462
+    fin: 1975
+    statut: Colonie portugaise
+    puissance: Portugal
+
+STP:
+  - nom: Sao Tomé-et-Principe portugais
+    debut: 1470
+    fin: 1975
+    statut: Colonie portugaise
+    puissance: Portugal
+
+GNQ:
+  - nom: Guinée espagnole
+    debut: 1778
+    fin: 1968
+    statut: Colonie espagnole
+    puissance: Espagne
+
+SOM:
+  - nom: Somalie italienne
+    debut: 1889
+    fin: 1960
+    statut: Colonie italienne, puis territoire sous tutelle confié à l'Italie (1950)
+    puissance: Italie
+
+ERI:
+  - nom: Érythrée italienne
+    debut: 1890
+    fin: 1941
+    statut: Colonie italienne
+    puissance: Italie
+  - nom: Érythrée sous administration britannique
+    debut: 1941
+    fin: 1952
+    statut: Administration militaire britannique, jusqu'à la décision de l'ONU de 1950
+    puissance: Royaume-Uni
+    wikipedia: false
+  - nom: Fédération de l'Éthiopie et de l'Érythrée
+    debut: 1952
+    fin: 1991
+    statut: Fédérée à l'Éthiopie (1952), puis annexée par elle (1962) ; indépendante en 1993 après trente ans de guerre
+    puissance: Éthiopie
+
+ETH:
+  - nom: Afrique orientale italienne
+    debut: 1936
+    fin: 1941
+    statut: Occupation italienne
+    puissance: Italie
+
+# --- Proche et Moyen-Orient ---------------------------------------------------
+
+SYR:
+  - nom: Mandat français en Syrie et au Liban
+    debut: 1920
+    fin: 1946
+    statut: Mandat de la Société des Nations confié à la France
+    puissance: France
+
+LBN:
+  - nom: Grand Liban
+    debut: 1920
+    fin: 1943
+    statut: Mandat de la Société des Nations confié à la France
+    puissance: France
+
+IRQ:
+  - nom: Mandat britannique de Mésopotamie
+    debut: 1920
+    fin: 1932
+    statut: Mandat de la Société des Nations confié au Royaume-Uni
+    puissance: Royaume-Uni
+  - nom: Royaume d'Irak
+    debut: 1932
+    fin: 1958
+    statut: Royaume indépendant, sous influence britannique
+
+JOR:
+  - nom: Émirat de Transjordanie
+    debut: 1921
+    fin: 1946
+    statut: Émirat sous mandat britannique
+    puissance: Royaume-Uni
+
+ISR:
+  - nom: Palestine mandataire
+    debut: 1920
+    fin: 1948
+    statut: Mandat de la Société des Nations confié au Royaume-Uni
+    puissance: Royaume-Uni
+
+PSX:
+  - nom: Palestine mandataire
+    debut: 1920
+    fin: 1948
+    statut: Mandat de la Société des Nations confié au Royaume-Uni
+    puissance: Royaume-Uni
+
+KWT:
+  - nom: Cheikhat du Koweït
+    debut: 1899
+    fin: 1961
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+
+ARE:
+  - nom: États de la Trêve
+    debut: 1820
+    fin: 1971
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+
+CYP:
+  - nom: Chypre britannique
+    debut: 1878
+    fin: 1960
+    statut: Administrée puis colonie britannique (1925)
+    puissance: Royaume-Uni
+    wikipedia: Colonie britannique de Chypre
+
+MLT:
+  - nom: Malte britannique
+    debut: 1813
+    fin: 1964
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+    wikipedia: Colonie de Malte et dépendances
+
+# --- Asie du Sud et du Sud-Est -----------------------------------------------
+
+IND:
+  - nom: L'Inde de la Compagnie britannique des Indes orientales
+    debut: 1757
+    fin: 1858
+    statut: Gouvernée par une compagnie de commerce britannique
+    puissance: Royaume-Uni
+    wikipedia: Compagnie britannique des Indes orientales en Inde
+  - nom: Raj britannique
+    debut: 1858
+    fin: 1947
+    statut: Empire des Indes, gouverné par la Couronne britannique
+    puissance: Royaume-Uni
+
+PAK:
+  - nom: L'Inde de la Compagnie britannique des Indes orientales
+    debut: 1849
+    fin: 1858
+    statut: Gouvernée par une compagnie de commerce britannique
+    puissance: Royaume-Uni
+    wikipedia: Compagnie britannique des Indes orientales en Inde
+  - nom: Raj britannique
+    debut: 1858
+    fin: 1947
+    statut: Empire des Indes, gouverné par la Couronne britannique
+    puissance: Royaume-Uni
+
+BGD:
+  - nom: L'Inde de la Compagnie britannique des Indes orientales
+    debut: 1757
+    fin: 1858
+    statut: Gouvernée par une compagnie de commerce britannique
+    puissance: Royaume-Uni
+    wikipedia: Compagnie britannique des Indes orientales en Inde
+  - nom: Raj britannique
+    debut: 1858
+    fin: 1947
+    statut: Empire des Indes, gouverné par la Couronne britannique
+    puissance: Royaume-Uni
+  - nom: Pakistan oriental
+    debut: 1947
+    fin: 1971
+    statut: Partie du Pakistan
+    puissance: Pakistan
+
+MMR:
+  - nom: Birmanie britannique
+    debut: 1824
+    fin: 1948
+    statut: Conquise par étapes (1824-1885), province de l'Inde puis colonie britannique
+    puissance: Royaume-Uni
+
+LKA:
+  - nom: Ceylan portugais
+    debut: 1505
+    fin: 1658
+    statut: Comptoirs et côtes sous domination portugaise
+    puissance: Portugal
+  - nom: Ceylan néerlandais
+    debut: 1658
+    fin: 1796
+    statut: Côtes sous domination néerlandaise
+    puissance: Provinces-Unies
+  - nom: Ceylan britannique
+    debut: 1796
+    fin: 1948
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+MYS:
+  - nom: Malaisie britannique
+    debut: 1874
+    fin: 1957
+    statut: Protectorats et colonies britanniques
+    puissance: Royaume-Uni
+
+SGP:
+  - nom: Établissements des détroits
+    debut: 1826
+    fin: 1946
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+IDN:
+  - nom: Compagnie néerlandaise des Indes orientales
+    debut: 1619
+    fin: 1799
+    statut: Comptoirs puis territoires gouvernés par une compagnie de commerce néerlandaise
+    puissance: Provinces-Unies
+  - nom: Indes orientales néerlandaises
+    debut: 1800
+    fin: 1949
+    statut: Colonie néerlandaise
+    puissance: Pays-Bas
+
+PHL:
+  - nom: Capitainerie générale des Philippines
+    debut: 1565
+    fin: 1898
+    statut: Colonie espagnole
+    puissance: Espagne
+  - nom: Gouvernement insulaire des Îles Philippines
+    debut: 1901
+    fin: 1935
+    statut: Colonie des États-Unis
+    puissance: États-Unis
+  - nom: Commonwealth des Philippines
+    debut: 1935
+    fin: 1946
+    statut: Territoire autonome des États-Unis
+    puissance: États-Unis
+
+VNM:
+  - nom: Protectorat français du Tonkin
+    debut: 1883
+    fin: 1887
+    statut: Protectorat français
+    puissance: France
+  - nom: Indochine française
+    debut: 1887
+    fin: 1954
+    statut: Colonie et protectorats français
+    puissance: France
+
+LAO:
+  - nom: Protectorat français du Laos
+    debut: 1893
+    fin: 1953
+    statut: Protectorat français, dans l'Indochine française
+    puissance: France
+
+KHM:
+  - nom: Protectorat français du Cambodge
+    debut: 1863
+    fin: 1953
+    statut: Protectorat français, dans l'Indochine française à partir de 1887
+    puissance: France
+
+TLS:
+  - nom: Timor portugais
+    debut: 1702
+    fin: 1975
+    statut: Colonie portugaise
+    puissance: Portugal
+  - nom: Occupation indonésienne du Timor oriental
+    debut: 1975
+    fin: 1999
+    statut: Annexé par l'Indonésie
+    puissance: Indonésie
+
+# --- Asie de l'Est ------------------------------------------------------------
+
+KOR:
+  - nom: Corée pendant la colonisation japonaise
+    debut: 1910
+    fin: 1945
+    statut: Colonie japonaise
+    puissance: Japon
+  - nom: Gouvernement militaire de l'armée des États-Unis en Corée
+    debut: 1945
+    fin: 1948
+    statut: Occupation américaine du sud de la Corée
+    puissance: États-Unis
+
+PRK:
+  - nom: Corée pendant la colonisation japonaise
+    debut: 1910
+    fin: 1945
+    statut: Colonie japonaise
+    puissance: Japon
+  - nom: Administration soviétique de la Corée
+    debut: 1945
+    fin: 1948
+    statut: Occupation soviétique du nord de la Corée
+    puissance: URSS
+
+TWN:
+  - nom: Taïwan sous la tutelle des Qing
+    debut: 1683
+    fin: 1895
+    statut: Préfecture puis province de l'empire Qing
+    puissance: Empire Qing
+  - nom: Taïwan sous domination japonaise
+    debut: 1895
+    fin: 1945
+    statut: Colonie japonaise
+    puissance: Japon
+
+JPN:
+  - nom: Occupation du Japon
+    debut: 1945
+    fin: 1952
+    statut: Occupation par les Alliés, dirigée par les États-Unis
+    puissance: États-Unis
+
+# --- Empire russe et Union soviétique ----------------------------------------
+
+FIN:
+  - nom: Grand-duché de Finlande
+    debut: 1809
+    fin: 1917
+    statut: Grand-duché autonome de l'Empire russe
+    puissance: Empire russe
+
+POL:
+  - nom: Royaume du Congrès
+    debut: 1815
+    fin: 1915
+    statut: Royaume uni à l'Empire russe, puis province russe
+    puissance: Empire russe
+
+UKR:
+  - nom: République socialiste soviétique d'Ukraine
+    debut: 1919
+    fin: 1991
+    statut: République de l'Union soviétique (à partir de 1922)
+    puissance: URSS
+
+BLR:
+  - nom: République socialiste soviétique de Biélorussie
+    debut: 1919
+    fin: 1991
+    statut: République de l'Union soviétique (à partir de 1922)
+    puissance: URSS
+
+EST:
+  - nom: République socialiste soviétique d'Estonie
+    debut: 1940
+    fin: 1991
+    statut: Annexée par l'Union soviétique
+    puissance: URSS
+
+LVA:
+  - nom: République socialiste soviétique de Lettonie
+    debut: 1940
+    fin: 1991
+    statut: Annexée par l'Union soviétique
+    puissance: URSS
+
+LTU:
+  - nom: République socialiste soviétique de Lituanie
+    debut: 1940
+    fin: 1990
+    statut: Annexée par l'Union soviétique
+    puissance: URSS
+
+MDA:
+  - nom: République socialiste soviétique moldave
+    debut: 1940
+    fin: 1991
+    statut: Annexée par l'Union soviétique
+    puissance: URSS
+    wikipedia: République socialiste soviétique de Moldavie
+
+GEO:
+  - nom: République socialiste soviétique de Géorgie
+    debut: 1921
+    fin: 1991
+    statut: Conquise par l'Armée rouge, république de l'Union soviétique
+    puissance: URSS
+
+ARM:
+  - nom: République socialiste soviétique d'Arménie
+    debut: 1920
+    fin: 1991
+    statut: République de l'Union soviétique
+    puissance: URSS
+
+AZE:
+  - nom: République socialiste soviétique d'Azerbaïdjan
+    debut: 1920
+    fin: 1991
+    statut: Conquise par l'Armée rouge, république de l'Union soviétique
+    puissance: URSS
+
+KAZ:
+  - nom: République socialiste soviétique kazakhe
+    debut: 1936
+    fin: 1991
+    statut: République de l'Union soviétique (république autonome de Russie de 1920 à 1936)
+    puissance: URSS
+    wikipedia: République socialiste soviétique du Kazakhstan
+
+UZB:
+  - nom: Turkestan russe
+    debut: 1867
+    fin: 1917
+    statut: Gouvernement général de l'Empire russe
+    puissance: Empire russe
+  - nom: République socialiste soviétique d'Ouzbékistan
+    debut: 1924
+    fin: 1991
+    statut: République de l'Union soviétique
+    puissance: URSS
+
+KGZ:
+  - nom: Turkestan russe
+    debut: 1867
+    fin: 1917
+    statut: Gouvernement général de l'Empire russe
+    puissance: Empire russe
+  - nom: République socialiste soviétique kirghize
+    debut: 1936
+    fin: 1991
+    statut: République de l'Union soviétique (région autonome de Russie de 1924 à 1936)
+    puissance: URSS
+    wikipedia: République socialiste soviétique du Kirghizistan
+
+TKM:
+  - nom: Turkestan russe
+    debut: 1881
+    fin: 1917
+    statut: Province transcaspienne de l'Empire russe
+    puissance: Empire russe
+  - nom: République socialiste soviétique du Turkménistan
+    debut: 1924
+    fin: 1991
+    statut: République de l'Union soviétique
+    puissance: URSS
+
+TJK:
+  - nom: République socialiste soviétique du Tadjikistan
+    debut: 1929
+    fin: 1991
+    statut: République de l'Union soviétique
+    puissance: URSS
+
+# --- Amériques ----------------------------------------------------------------
+
+USA:
+  - nom: Treize colonies
+    debut: 1607
+    fin: 1776
+    statut: Colonies britanniques
+    puissance: Royaume-Uni
+
+CAN:
+  - nom: Nouvelle-France
+    debut: 1608
+    fin: 1763
+    statut: Colonie française
+    puissance: France
+  - nom: Province de Québec
+    debut: 1763
+    fin: 1791
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+    wikipedia: Province de Québec (1763-1791)
+  - nom: Haut-Canada
+    debut: 1791
+    fin: 1841
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+  - nom: Province du Canada
+    debut: 1841
+    fin: 1867
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+MEX:
+  - nom: Nouvelle-Espagne
+    debut: 1535
+    fin: 1821
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+GTM:
+  - nom: Capitainerie générale du Guatemala
+    debut: 1609
+    fin: 1821
+    statut: Capitainerie générale de l'Empire espagnol, dans la Nouvelle-Espagne
+    puissance: Espagne
+
+SLV:
+  - nom: Capitainerie générale du Guatemala
+    debut: 1609
+    fin: 1821
+    statut: Capitainerie générale de l'Empire espagnol, dans la Nouvelle-Espagne
+    puissance: Espagne
+
+HND:
+  - nom: Capitainerie générale du Guatemala
+    debut: 1609
+    fin: 1821
+    statut: Capitainerie générale de l'Empire espagnol, dans la Nouvelle-Espagne
+    puissance: Espagne
+
+NIC:
+  - nom: Capitainerie générale du Guatemala
+    debut: 1609
+    fin: 1821
+    statut: Capitainerie générale de l'Empire espagnol, dans la Nouvelle-Espagne
+    puissance: Espagne
+
+CRI:
+  - nom: Capitainerie générale du Guatemala
+    debut: 1609
+    fin: 1821
+    statut: Capitainerie générale de l'Empire espagnol, dans la Nouvelle-Espagne
+    puissance: Espagne
+
+PAN:
+  - nom: Vice-royauté du Pérou
+    debut: 1542
+    fin: 1739
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+  - nom: Vice-royauté de Nouvelle-Grenade
+    debut: 1739
+    fin: 1821
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+COL:
+  - nom: Nouvelle-Grenade
+    debut: 1538
+    fin: 1717
+    statut: Royaume de l'Empire espagnol, dans la vice-royauté du Pérou
+    puissance: Espagne
+    wikipedia: Royaume de Nouvelle-Grenade
+  - nom: Vice-royauté de Nouvelle-Grenade
+    debut: 1717
+    fin: 1819
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+VEN:
+  - nom: Province de Caracas
+    debut: 1527
+    fin: 1777
+    statut: Province de l'Empire espagnol
+    puissance: Espagne
+  - nom: Capitainerie générale du Venezuela
+    debut: 1777
+    fin: 1821
+    statut: Capitainerie générale de l'Empire espagnol
+    puissance: Espagne
+
+ECU:
+  - nom: Audience royale de Quito
+    debut: 1563
+    fin: 1822
+    statut: Audience de l'Empire espagnol
+    puissance: Espagne
+
+PER:
+  - nom: Vice-royauté du Pérou
+    debut: 1542
+    fin: 1824
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+BOL:
+  - nom: Vice-royauté du Pérou
+    debut: 1542
+    fin: 1776
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+  - nom: Vice-royauté du Río de la Plata
+    debut: 1776
+    fin: 1825
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+CHL:
+  - nom: Capitainerie générale du Chili
+    debut: 1541
+    fin: 1818
+    statut: Capitainerie générale de l'Empire espagnol
+    puissance: Espagne
+
+ARG:
+  - nom: Vice-royauté du Pérou
+    debut: 1580
+    fin: 1776
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+  - nom: Vice-royauté du Río de la Plata
+    debut: 1776
+    fin: 1816
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+PRY:
+  - nom: Vice-royauté du Pérou
+    debut: 1542
+    fin: 1776
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+  - nom: Vice-royauté du Río de la Plata
+    debut: 1776
+    fin: 1811
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+
+URY:
+  - nom: Vice-royauté du Río de la Plata
+    debut: 1776
+    fin: 1814
+    statut: Vice-royauté de l'Empire espagnol
+    puissance: Espagne
+  - nom: Province cisplatine
+    debut: 1817
+    fin: 1828
+    statut: Province du Portugal, puis du Brésil
+    puissance: Portugal, puis Brésil
+
+BRA:
+  - nom: Brésil colonial
+    debut: 1500
+    fin: 1815
+    statut: Colonie portugaise
+    puissance: Portugal
+  - nom: Royaume-Uni de Portugal, du Brésil et des Algarves
+    debut: 1815
+    fin: 1822
+    statut: Royaume uni au Portugal
+    puissance: Portugal
+
+CUB:
+  - nom: Capitainerie générale de Cuba
+    debut: 1607
+    fin: 1898
+    statut: Capitainerie générale de l'Empire espagnol
+    puissance: Espagne
+  - nom: Occupation américaine de Cuba
+    debut: 1898
+    fin: 1902
+    statut: Occupation militaire des États-Unis
+    puissance: États-Unis
+  - nom: République de Cuba (1902-1959)
+    debut: 1902
+    fin: 1959
+    statut: République indépendante, sous tutelle des États-Unis jusqu'en 1934
+
+DOM:
+  - nom: Capitainerie générale de Saint-Domingue
+    debut: 1535
+    fin: 1821
+    statut: Colonie espagnole (française de 1795 à 1809)
+    puissance: Espagne
+
+HTI:
+  - nom: Saint-Domingue
+    debut: 1697
+    fin: 1804
+    statut: Colonie française
+    puissance: France
+    wikipedia: Saint-Domingue (colonie française)
+
+BLZ:
+  - nom: Honduras britannique
+    debut: 1862
+    fin: 1981
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+GUY:
+  - nom: Guyane britannique
+    debut: 1831
+    fin: 1966
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+SUR:
+  - nom: Guyane néerlandaise
+    debut: 1667
+    fin: 1975
+    statut: Colonie néerlandaise
+    puissance: Pays-Bas
+
+# --- Océanie ------------------------------------------------------------------
+
+AUS:
+  - nom: Colonie de Nouvelle-Galles du Sud
+    debut: 1788
+    fin: 1901
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+NZL:
+  - nom: Colonie de Nouvelle-Zélande
+    debut: 1841
+    fin: 1907
+    statut: Colonie britannique
+    puissance: Royaume-Uni
+
+PNG:
+  - nom: Territoire de Papouasie
+    debut: 1884
+    fin: 1949
+    statut: Protectorat britannique, puis territoire australien (1906)
+    puissance: Royaume-Uni, puis Australie
+  - nom: Territoire de Papouasie et Nouvelle-Guinée
+    debut: 1949
+    fin: 1975
+    statut: Territoire administré par l'Australie
+    puissance: Australie
+
+SLB:
+  - nom: Îles Salomon britanniques
+    debut: 1893
+    fin: 1978
+    statut: Protectorat britannique
+    puissance: Royaume-Uni
+
+VUT:
+  - nom: Nouvelles-Hébrides
+    debut: 1906
+    fin: 1980
+    statut: Condominium franco-britannique
+    puissance: France et Royaume-Uni
+    wikipedia: Nouvelles-Hébrides (condominium)
+
+WSM:
+  - nom: Samoa allemandes
+    debut: 1900
+    fin: 1914
+    statut: Colonie allemande
+    puissance: Allemagne
+
+KIR:
+  - nom: Îles Gilbert et Ellice
+    debut: 1892
+    fin: 1979
+    statut: Protectorat puis colonie britannique
+    puissance: Royaume-Uni
+
+TUV:
+  - nom: Îles Gilbert et Ellice
+    debut: 1892
+    fin: 1975
+    statut: Protectorat puis colonie britannique
+    puissance: Royaume-Uni
+
+MHL:
+  - nom: Mandat des îles du Pacifique
+    debut: 1919
+    fin: 1947
+    statut: Mandat de la Société des Nations confié au Japon
+    puissance: Japon
+  - nom: Territoire sous tutelle des îles du Pacifique
+    debut: 1947
+    fin: 1986
+    statut: Tutelle des Nations unies confiée aux États-Unis
+    puissance: États-Unis
+
+FSM:
+  - nom: Mandat des îles du Pacifique
+    debut: 1919
+    fin: 1947
+    statut: Mandat de la Société des Nations confié au Japon
+    puissance: Japon
+  - nom: Territoire sous tutelle des îles du Pacifique
+    debut: 1947
+    fin: 1986
+    statut: Tutelle des Nations unies confiée aux États-Unis
+    puissance: États-Unis
+
+PLW:
+  - nom: Mandat des îles du Pacifique
+    debut: 1919
+    fin: 1947
+    statut: Mandat de la Société des Nations confié au Japon
+    puissance: Japon
+  - nom: Territoire sous tutelle des îles du Pacifique
+    debut: 1947
+    fin: 1994
+    statut: Tutelle des Nations unies confiée aux États-Unis
+    puissance: États-Unis

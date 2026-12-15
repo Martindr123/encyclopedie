@@ -17,7 +17,8 @@
     "territoires": "node scripts/preparer-territoires.mjs",
     "monde": "node scripts/preparer-monde.mjs",
     "frise": "node scripts/preparer-frise.mjs",
-    "themes": "node scripts/preparer-themes.mjs"
+    "themes": "node scripts/preparer-themes.mjs",
+    "periodes": "node scripts/preparer-periodes.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

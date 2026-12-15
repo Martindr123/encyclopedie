@@ -1,0 +1,79 @@
+# Périodes des pays : à vérifier
+
+Écrit par `npm run periodes`. Les dates de `periodes.yaml` sont celles de l'histoire ; Wikidata en retient parfois d'autres (fondation officielle, traité, autre convention). Un écart n'est donc pas forcément une erreur.
+
+- **LBY, Régence de Tripoli** : début 1551, Wikidata 1864
+- **LBY, Libye italienne** : début 1912, Wikidata 1934
+- **SEN, Colonie du Sénégal** : début 1854, Wikidata 1817
+- **SEN, Colonie du Sénégal** : fin 1960, Wikidata 1946
+- **GIN, Guinée française** : début 1891, Wikidata 1894
+- **NER, Colonie du Niger** : début 1900, Wikidata 1922
+- **BEN, Colonie du Dahomey** : début 1894, Wikidata 1904
+- **CMR, Kamerun** : fin 1916, Wikidata 1919
+- **CMR, Cameroun français** : début 1916, Wikidata 1919
+- **GAB, Colonie du Gabon** : début 1886, Wikidata 1906
+- **COG, Congo français** : fin 1958, Wikidata 1906
+- **CAF, Oubangui-Chari** : début 1903, Wikidata 1889
+- **MDG, Protectorat français de Madagascar** : début 1885, Wikidata 1882
+- **TZA, Territoire du Tanganyika** : début 1919, Wikidata 1922
+- **RWA, Afrique orientale allemande** : début 1897, Wikidata 1885
+- **RWA, Afrique orientale allemande** : fin 1916, Wikidata 1919
+- **RWA, Ruanda-Urundi** : début 1916, Wikidata 1922
+- **BDI, Afrique orientale allemande** : début 1890, Wikidata 1885
+- **BDI, Afrique orientale allemande** : fin 1916, Wikidata 1919
+- **BDI, Ruanda-Urundi** : début 1916, Wikidata 1922
+- **ZMB, Rhodésie du Nord** : début 1911, Wikidata 1924
+- **ZWE, Rhodésie du Sud** : début 1890, Wikidata 1923
+- **MWI, Nyassaland** : début 1891, Wikidata 1907
+- **LSO, Basutoland** : début 1868, Wikidata 1884
+- **AGO, Angola portugais** : début 1575, Wikidata 1655
+- **MOZ, Mozambique portugais** : début 1505, Wikidata 1498
+- **GNB, Guinée portugaise** : début 1588, Wikidata 1474
+- **GNQ, Guinée espagnole** : début 1778, Wikidata 1926
+- **SOM, Somalie italienne** : début 1889, Wikidata 1880
+- **SOM, Somalie italienne** : fin 1960, Wikidata 1936
+- **ERI, Érythrée italienne** : fin 1941, Wikidata 1936
+- **ERI, Fédération de l'Éthiopie et de l'Érythrée** : fin 1991, Wikidata 1962
+- **SYR, Mandat français en Syrie et au Liban** : début 1920, Wikidata 1923
+- **IRQ, Royaume d'Irak** : début 1932, Wikidata 1921
+- **KWT, Cheikhat du Koweït** : début 1899, Wikidata 1752
+- **CYP, Chypre britannique** : fin 1960, Wikidata 1947
+- **PAK, L'Inde de la Compagnie britannique des Indes orientales** : début 1849, Wikidata 1757
+- **BGD, Pakistan oriental** : début 1947, Wikidata 1955
+- **LKA, Ceylan néerlandais** : début 1658, Wikidata 1640
+- **LKA, Ceylan britannique** : début 1796, Wikidata 1815
+- **MYS, Malaisie britannique** : début 1874, Wikidata 1826
+- **IDN, Compagnie néerlandaise des Indes orientales** : début 1619, Wikidata 1602
+- **IDN, Indes orientales néerlandaises** : fin 1949, Wikidata 1945
+- **TKM, Turkestan russe** : début 1881, Wikidata 1867
+- **USA, Treize colonies** : début 1607, Wikidata 1732
+- **CAN, Nouvelle-France** : début 1608, Wikidata 1534
+- **MEX, Nouvelle-Espagne** : début 1535, Wikidata 1521
+- **GTM, Capitainerie générale du Guatemala** : début 1609, Wikidata 1542
+- **SLV, Capitainerie générale du Guatemala** : début 1609, Wikidata 1542
+- **HND, Capitainerie générale du Guatemala** : début 1609, Wikidata 1542
+- **NIC, Capitainerie générale du Guatemala** : début 1609, Wikidata 1542
+- **CRI, Capitainerie générale du Guatemala** : début 1609, Wikidata 1542
+- **PAN, Vice-royauté du Pérou** : fin 1739, Wikidata 1824
+- **PAN, Vice-royauté de Nouvelle-Grenade** : début 1739, Wikidata 1717
+- **COL, Nouvelle-Grenade** : début 1538, Wikidata 1550
+- **COL, Nouvelle-Grenade** : fin 1717, Wikidata 1739
+- **VEN, Province de Caracas** : fin 1777, Wikidata 1864
+- **BOL, Vice-royauté du Pérou** : fin 1776, Wikidata 1824
+- **BOL, Vice-royauté du Río de la Plata** : fin 1825, Wikidata 1810
+- **ARG, Vice-royauté du Pérou** : début 1580, Wikidata 1542
+- **ARG, Vice-royauté du Pérou** : fin 1776, Wikidata 1824
+- **ARG, Vice-royauté du Río de la Plata** : fin 1816, Wikidata 1810
+- **PRY, Vice-royauté du Pérou** : fin 1776, Wikidata 1824
+- **URY, Vice-royauté du Río de la Plata** : fin 1814, Wikidata 1810
+- **DOM, Capitainerie générale de Saint-Domingue** : début 1535, Wikidata 1493
+- **HTI, Saint-Domingue** : début 1697, Wikidata 1626
+- **GUY, Guyane britannique** : début 1831, Wikidata 1814
+- **SUR, Guyane néerlandaise** : début 1667, Wikidata 1621
+- **PNG, Territoire de Papouasie** : début 1884, Wikidata 1902
+- **WSM, Samoa allemandes** : fin 1914, Wikidata 1920
+- **KIR, Îles Gilbert et Ellice** : début 1892, Wikidata 1916
+- **KIR, Îles Gilbert et Ellice** : fin 1979, Wikidata 1976
+- **TUV, Îles Gilbert et Ellice** : début 1892, Wikidata 1916
+- **MHL, Territoire sous tutelle des îles du Pacifique** : fin 1986, Wikidata 1994
+- **FSM, Territoire sous tutelle des îles du Pacifique** : fin 1986, Wikidata 1994
