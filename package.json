@@ -16,7 +16,8 @@
     "verifier-fiches": "vitest run src/fiches/contenu.test.ts",
     "territoires": "node scripts/preparer-territoires.mjs",
     "monde": "node scripts/preparer-monde.mjs",
-    "frise": "node scripts/preparer-frise.mjs"
+    "frise": "node scripts/preparer-frise.mjs",
+    "themes": "node scripts/preparer-themes.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

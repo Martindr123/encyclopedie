@@ -42,7 +42,7 @@ npm run territoires
 
 **Noms en français** : les cartes nomment les territoires en anglais. Un territoire relié à Wikidata prend le nom français de son entité ; pour les autres, la table `donnees/territoires/noms.yaml` (faite à la main) donne le nom français, recopié par le script dans `territoires.json`. Les noms que les peuples se donnent eux-mêmes restent tels quels.
 
-Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir. Les fonctions qui interrogent Wikidata et Wikipédia sont partagées avec le script de la frise, dans `wikimedia.mjs`.
+Wikimedia limite le nombre de requêtes : le script va lentement et attend quand on le lui demande. Ses réponses sont gardées dans `scripts/.cache/wikimedia/`, donc une relance ne redemande que ce qui manque. Supprimer ce dossier pour tout rafraîchir. Les fonctions qui interrogent Wikidata et Wikipédia sont partagées avec les scripts de la frise et des onglets, dans `wikimedia.mjs`.
 
 ## `preparer-frise.mjs` : la frise du monde
 
@@ -68,6 +68,24 @@ Il écrit `donnees/frise/frise.json`, lu par l'app, et `donnees/frise/A-VERIFIER
 
 **Ajouter une période** : une entrée dans le fichier de sa région, puis `npm run frise`. Une de mes fiches qui porte le même `id` qu'une période la complète : son texte s'affiche en premier, et la frise et le contexte restent.
 
+## `preparer-themes.mjs` : les onglets Littérature et Philosophie et théologie
+
+```bash
+npm run themes                  # tous les onglets
+npm run themes -- litterature   # un seul
+```
+
+Chaque onglet de savoir a son dossier dans `donnees/themes/` : un `theme.yaml` (couloirs, ères, étendue de la frise) et un fichier YAML par couloir, écrits à la main. Le format est expliqué dans `donnees/themes/LISEZMOI.md`. Le script :
+
+1. lit et vérifie ces fichiers (identifiants uniques, couloirs et courants connus, dates, aucun champ inconnu) ; une erreur arrête le script avec la liste de ce qu'il faut corriger ;
+2. trouve l'entité Wikidata de chaque article de Wikipédia en français, et signale les pages d'homonymie et les articles qui ne parlent pas d'une personne ;
+3. récupère dans Wikidata l'année et le lieu (en français, avec ses coordonnées) de la naissance et de la mort de chaque personne, la date des œuvres, et les compare aux miennes ;
+4. récupère l'introduction de chaque article, pour la lecture hors ligne.
+
+Il écrit `<onglet>.json` (lu par l'app au démarrage), `resumes.json` (chargé à l'ouverture d'une fiche) et `A-VERIFIER.md` : les articles introuvables et les dates qui diffèrent de Wikidata (au-delà de 15 ans pour une date approximative). Les écarts qui restent sont des conventions (date d'écriture ou de publication d'une œuvre, dates traditionnelles des Anciens).
+
+**Ajouter un écrivain ou un penseur** : une entrée dans le fichier de son couloir, puis `npm run themes`. Si l'article Wikipédia porte un autre nom, l'indiquer dans `wikipedia:`.
+
 ## `preparer-monde.mjs` : pays et capitales d'aujourd'hui
 
 ```bash
@@ -80,7 +98,7 @@ Il écrit aussi `donnees/monde/lignees.json`, la base de la frise de chaque pays
 
 **Corriger un nom, une capitale ou un continent** : les tables en tête du script (`NOMS`, `CAPITALES_CHOISIES`, `NOMS_DE_CAPITALES`, `CONTINENTS_CHOISIS`…), puis relancer.
 
-**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`, puis `npm run frise`.
+**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`, puis `npm run frise`. `npm run themes` ne dépend d'aucun autre.
 
 ## `generer-icones.sh` : icônes de l'app
 
