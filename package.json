@@ -16,6 +16,7 @@
     "verifier-fiches": "vitest run src/fiches/contenu.test.ts",
     "territoires": "node scripts/preparer-territoires.mjs",
     "monde": "node scripts/preparer-monde.mjs",
+    "villes": "node scripts/preparer-villes.mjs",
     "frise": "node scripts/preparer-frise.mjs",
     "themes": "node scripts/preparer-themes.mjs",
     "periodes": "node scripts/preparer-periodes.mjs"

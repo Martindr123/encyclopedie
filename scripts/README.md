@@ -115,7 +115,17 @@ Il écrit aussi `donnees/monde/lignees.json`, la base de la frise de chaque pays
 
 **Corriger un nom, une capitale ou un continent** : les tables en tête du script (`NOMS`, `CAPITALES_CHOISIES`, `NOMS_DE_CAPITALES`, `CONTINENTS_CHOISIS`…), puis relancer.
 
-**Ordre complet** : `npm run donnees`, puis `npm run monde`, puis `npm run territoires`, puis `npm run frise`. `npm run themes` et `npm run periodes` ne dépendent d'aucun autre.
+## `preparer-villes.mjs` : les grandes villes de chaque pays
+
+```bash
+npm run villes
+```
+
+À lancer après `npm run monde`. Écrit `donnees/monde/villes.json` (environ 70 Ko) : pour chaque pays, ses plus grandes villes hors capitale, d'après les lieux habités de Natural Earth (population de l'agglomération). Sont gardées les villes d'au moins 150 000 habitants, 15 au plus par pays ; un petit pays garde quand même ses 3 plus grandes. L'app les montre sur la carte quand un pays est ouvert, sur le monde d'aujourd'hui seulement, et les liste dans la fiche du pays.
+
+**Changer le nombre de villes** : les constantes `MINIMUM`, `MAXIMUM` et `PLANCHER` en tête du script, puis relancer.
+
+**Ordre complet** : `npm run donnees`, puis `npm run monde` (et `npm run villes`), puis `npm run territoires`, puis `npm run frise`. `npm run themes` et `npm run periodes` ne dépendent d'aucun autre.
 
 ## `generer-icones.sh` : icônes de l'app
 
