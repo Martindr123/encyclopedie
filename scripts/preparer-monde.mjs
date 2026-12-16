@@ -5,8 +5,8 @@
 // Source: Natural Earth (public domain), the same project as the base map.
 // Writes into donnees/monde/:
 // - pays.geojson: today's borders, shown on the map from 2013 on;
-// - pays.json: the 197 states of the capitals quiz, with their capital and
-//   continent, names in French;
+// - pays.json: the 197 states of the capitals quiz, with their capital,
+//   continent and the point where their name is written, names in French;
 // - lignees.json: for each state, which territory of the historical maps held
 //   its capital at each snapshot (the backbone of the country's timeline).
 //   Run `npm run donnees` first.
@@ -252,6 +252,8 @@ async function principal() {
       continent: continent(p),
       capitale: capitaleDe(p),
       wikidata: p.WIKIDATAID ?? null,
+      // Where Natural Earth writes the country's name (inside its main land).
+      etiquette: [arrondi(p.LABEL_X), arrondi(p.LABEL_Y)],
     }))
     .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
 

@@ -20,6 +20,8 @@ export interface Pays {
   continent: Continent
   capitale: { nom: string; coords: [number, number]; wikidata: string | null }
   wikidata: string | null
+  /** Where its name is written on the map. */
+  etiquette?: [number, number]
 }
 
 export interface DonneesMonde {

@@ -109,7 +109,7 @@ Dans l'app (`src/pays/frise.ts`), ces périodes remplacent ce que dessinent les 
 npm run monde
 ```
 
-Prépare, depuis Natural Earth, les frontières actuelles (`donnees/monde/pays.geojson`, montrées sur la carte à partir de 2013) et la liste des 197 pays du quiz avec leur capitale et leur continent (`donnees/monde/pays.json`).
+Prépare, depuis Natural Earth, les frontières actuelles (`donnees/monde/pays.geojson`, montrées sur la carte à partir de 2013) et la liste des 197 pays des jeux avec leur capitale, leur continent et le point où écrire leur nom (`etiquette`, celui de Natural Earth) (`donnees/monde/pays.json`).
 
 Il écrit aussi `donnees/monde/lignees.json`, la base de la frise de chaque pays : pour chaque instantané des frontières historiques, le territoire qui contient la capitale actuelle du pays (test « point dans un polygone », avec une petite tolérance pour les villes côtières). Les instantanés successifs du même territoire sont regroupés en périodes. Il faut donc avoir lancé `npm run donnees` avant.
 
@@ -125,7 +125,19 @@ npm run villes
 
 **Changer le nombre de villes** : les constantes `MINIMUM`, `MAXIMUM` et `PLANCHER` en tête du script, puis relancer.
 
-**Ordre complet** : `npm run donnees`, puis `npm run monde` (et `npm run villes`), puis `npm run territoires`, puis `npm run frise`. `npm run themes` et `npm run periodes` ne dépendent d'aucun autre.
+## `preparer-fleuves.mjs` : les fleuves de l'onglet Géographie
+
+```bash
+npm run fleuves
+```
+
+Écrit `donnees/monde/fleuves.geojson` (environ 240 Ko) : tous les principaux fleuves et rivières de France, et les grands fleuves d'Europe et du monde (92 en tout), d'après les rivières de Natural Earth au 1:10 000 000 (monde, et le complément plus détaillé pour l'Europe). Dans Natural Earth, un fleuve est souvent découpé en morceaux nommés différemment le long de son cours (Rhein, Rhin, Rhine) : la table `FLEUVES`, en tête du script, dit quels morceaux forment chaque fleuve, avec son nom français, ses listes (`france`, `europe`, `monde`), son rang (1 : les plus grands, dessinés plus épais), sa longueur approximative et l'endroit où il se jette. Les morceaux sont fusionnés puis simplifiés (25 % des points, avec mapshaper).
+
+Quelques rivières manquent dans Natural Earth, ou n'y ont qu'un petit morceau : l'Isère, l'Oise, l'Aisne, l'Orne, l'Hérault et le Saint-Laurent. Leur cours est tracé à la main dans `TRACES`, par les villes qu'elles traversent : une ligne simplifiée, suffisante pour apprendre où elles coulent.
+
+**Ajouter un fleuve** : une entrée dans `FLEUVES` (avec les noms de ses morceaux dans Natural Earth, et un `cadre` si un autre cours d'eau porte le même nom ailleurs), ou un tracé dans `TRACES`, puis relancer.
+
+**Ordre complet** : `npm run donnees`, puis `npm run monde` (et `npm run villes`, `npm run fleuves`), puis `npm run territoires`, puis `npm run frise`. `npm run themes` et `npm run periodes` ne dépendent d'aucun autre.
 
 ## `generer-icones.sh` : icônes de l'app
 

@@ -13,7 +13,11 @@
     ],
     "wikidata": "Q5838"
    },
-   "wikidata": "Q889"
+   "wikidata": "Q889",
+   "etiquette": [
+    66.497,
+    34.164
+   ]
   },
   {
    "iso": "ZAF",
@@ -27,7 +31,11 @@
     ],
     "wikidata": "Q3926"
    },
-   "wikidata": "Q258"
+   "wikidata": "Q258",
+   "etiquette": [
+    23.666,
+    -29.709
+   ]
   },
   {
    "iso": "ALB",
@@ -41,7 +49,11 @@
     ],
     "wikidata": "Q19689"
    },
-   "wikidata": "Q222"
+   "wikidata": "Q222",
+   "etiquette": [
+    20.114,
+    40.655
+   ]
   },
   {
    "iso": "DZA",
@@ -55,7 +67,11 @@
     ],
     "wikidata": "Q3561"
    },
-   "wikidata": "Q262"
+   "wikidata": "Q262",
+   "etiquette": [
+    2.808,
+    27.397
+   ]
   },
   {
    "iso": "DEU",
@@ -69,7 +85,11 @@
     ],
     "wikidata": "Q64"
    },
-   "wikidata": "Q183"
+   "wikidata": "Q183",
+   "etiquette": [
+    9.678,
+    50.962
+   ]
   },
   {
    "iso": "AND",
@@ -83,7 +103,11 @@
     ],
     "wikidata": "Q1863"
    },
-   "wikidata": "Q228"
+   "wikidata": "Q228",
+   "etiquette": [
+    1.539,
+    42.548
+   ]
   },
   {
    "iso": "AGO",
@@ -97,7 +121,11 @@
     ],
     "wikidata": "Q3897"
    },
-   "wikidata": "Q916"
+   "wikidata": "Q916",
+   "etiquette": [
+    17.984,
+    -12.183
+   ]
   },
   {
    "iso": "ATG",
@@ -111,7 +139,11 @@
     ],
     "wikidata": "Q36262"
    },
-   "wikidata": "Q781"
+   "wikidata": "Q781",
+   "etiquette": [
+    -61.791,
+    17.352
+   ]
   },
   {
    "iso": "SAU",
@@ -125,7 +157,11 @@
     ],
     "wikidata": "Q3692"
    },
-   "wikidata": "Q851"
+   "wikidata": "Q851",
+   "etiquette": [
+    44.7,
+    23.807
+   ]
   },
   {
    "iso": "ARG",
@@ -139,7 +175,11 @@
     ],
     "wikidata": "Q1486"
    },
-   "wikidata": "Q414"
+   "wikidata": "Q414",
+   "etiquette": [
+    -64.173,
+    -33.501
+   ]
   },
   {
    "iso": "ARM",
@@ -153,7 +193,11 @@
     ],
     "wikidata": "Q1953"
    },
-   "wikidata": "Q399"
+   "wikidata": "Q399",
+   "etiquette": [
+    44.801,
+    40.459
+   ]
   },
   {
    "iso": "AUS",
@@ -167,7 +211,11 @@
     ],
     "wikidata": "Q3114"
    },
-   "wikidata": "Q408"
+   "wikidata": "Q408",
+   "etiquette": [
+    134.05,
+    -24.13
+   ]
   },
   {
    "iso": "AUT",
@@ -181,7 +229,11 @@
     ],
     "wikidata": "Q1741"
    },
-   "wikidata": "Q40"
+   "wikidata": "Q40",
+   "etiquette": [
+    14.131,
+    47.519
+   ]
   },
   {
    "iso": "AZE",
@@ -195,7 +247,11 @@
     ],
     "wikidata": "Q9248"
    },
-   "wikidata": "Q227"
+   "wikidata": "Q227",
+   "etiquette": [
+    47.211,
+    40.402
+   ]
   },
   {
    "iso": "BHS",
@@ -209,7 +265,11 @@
     ],
     "wikidata": "Q2467"
    },
-   "wikidata": "Q778"
+   "wikidata": "Q778",
+   "etiquette": [
+    -77.147,
+    26.402
+   ]
   },
   {
    "iso": "BHR",
@@ -223,7 +283,11 @@
     ],
     "wikidata": "Q3882"
    },
-   "wikidata": "Q398"
+   "wikidata": "Q398",
+   "etiquette": [
+    50.555,
+    26.056
+   ]
   },
   {
    "iso": "BGD",
@@ -237,7 +301,11 @@
     ],
     "wikidata": "Q1354"
    },
-   "wikidata": "Q902"
+   "wikidata": "Q902",
+   "etiquette": [
+    89.685,
+    24.215
+   ]
   },
   {
    "iso": "BRB",
@@ -251,7 +319,11 @@
     ],
     "wikidata": "Q36168"
    },
-   "wikidata": "Q244"
+   "wikidata": "Q244",
+   "etiquette": [
+    -59.569,
+    13.164
+   ]
   },
   {
    "iso": "BEL",
@@ -265,7 +337,11 @@
     ],
     "wikidata": "Q239"
    },
-   "wikidata": "Q31"
+   "wikidata": "Q31",
+   "etiquette": [
+    4.8,
+    50.785
+   ]
   },
   {
    "iso": "BLZ",
@@ -279,7 +355,11 @@
     ],
     "wikidata": "Q3043"
    },
-   "wikidata": "Q242"
+   "wikidata": "Q242",
+   "etiquette": [
+    -88.713,
+    17.202
+   ]
   },
   {
    "iso": "BEN",
@@ -293,7 +373,11 @@
     ],
     "wikidata": "Q3799"
    },
-   "wikidata": "Q962"
+   "wikidata": "Q962",
+   "etiquette": [
+    2.352,
+    10.325
+   ]
   },
   {
    "iso": "BTN",
@@ -307,7 +391,11 @@
     ],
     "wikidata": "Q9270"
    },
-   "wikidata": "Q917"
+   "wikidata": "Q917",
+   "etiquette": [
+    90.04,
+    27.537
+   ]
   },
   {
    "iso": "BLR",
@@ -321,7 +409,11 @@
     ],
     "wikidata": "Q2280"
    },
-   "wikidata": "Q184"
+   "wikidata": "Q184",
+   "etiquette": [
+    28.418,
+    53.822
+   ]
   },
   {
    "iso": "MMR",
@@ -335,7 +427,11 @@
     ],
     "wikidata": "Q37400"
    },
-   "wikidata": "Q836"
+   "wikidata": "Q836",
+   "etiquette": [
+    95.804,
+    21.574
+   ]
   },
   {
    "iso": "BOL",
@@ -349,7 +445,11 @@
     ],
     "wikidata": "Q2907"
    },
-   "wikidata": "Q750"
+   "wikidata": "Q750",
+   "etiquette": [
+    -64.593,
+    -16.666
+   ]
   },
   {
    "iso": "BIH",
@@ -363,7 +463,11 @@
     ],
     "wikidata": "Q11194"
    },
-   "wikidata": "Q225"
+   "wikidata": "Q225",
+   "etiquette": [
+    18.068,
+    44.091
+   ]
   },
   {
    "iso": "BWA",
@@ -377,7 +481,11 @@
     ],
     "wikidata": "Q3919"
    },
-   "wikidata": "Q963"
+   "wikidata": "Q963",
+   "etiquette": [
+    24.179,
+    -22.103
+   ]
   },
   {
    "iso": "BRA",
@@ -391,7 +499,11 @@
     ],
     "wikidata": "Q2844"
    },
-   "wikidata": "Q155"
+   "wikidata": "Q155",
+   "etiquette": [
+    -49.559,
+    -12.099
+   ]
   },
   {
    "iso": "BRN",
@@ -405,7 +517,11 @@
     ],
     "wikidata": "Q9279"
    },
-   "wikidata": "Q921"
+   "wikidata": "Q921",
+   "etiquette": [
+    114.552,
+    4.448
+   ]
   },
   {
    "iso": "BGR",
@@ -419,7 +535,11 @@
     ],
     "wikidata": "Q472"
    },
-   "wikidata": "Q219"
+   "wikidata": "Q219",
+   "etiquette": [
+    25.157,
+    42.509
+   ]
   },
   {
    "iso": "BFA",
@@ -433,7 +553,11 @@
     ],
     "wikidata": "Q3777"
    },
-   "wikidata": "Q965"
+   "wikidata": "Q965",
+   "etiquette": [
+    -1.364,
+    12.673
+   ]
   },
   {
    "iso": "BDI",
@@ -447,7 +571,11 @@
     ],
     "wikidata": "Q3854"
    },
-   "wikidata": "Q967"
+   "wikidata": "Q967",
+   "etiquette": [
+    29.917,
+    -3.333
+   ]
   },
   {
    "iso": "KHM",
@@ -461,7 +589,11 @@
     ],
     "wikidata": "Q1850"
    },
-   "wikidata": "Q424"
+   "wikidata": "Q424",
+   "etiquette": [
+    104.505,
+    12.648
+   ]
   },
   {
    "iso": "CMR",
@@ -475,7 +607,11 @@
     ],
     "wikidata": "Q3808"
    },
-   "wikidata": "Q1009"
+   "wikidata": "Q1009",
+   "etiquette": [
+    12.473,
+    4.585
+   ]
   },
   {
    "iso": "CAN",
@@ -489,7 +625,11 @@
     ],
     "wikidata": "Q1930"
    },
-   "wikidata": "Q16"
+   "wikidata": "Q16",
+   "etiquette": [
+    -101.911,
+    60.324
+   ]
   },
   {
    "iso": "CPV",
@@ -503,7 +643,11 @@
     ],
     "wikidata": "Q3751"
    },
-   "wikidata": "Q1011"
+   "wikidata": "Q1011",
+   "etiquette": [
+    -23.639,
+    15.075
+   ]
   },
   {
    "iso": "CHL",
@@ -517,7 +661,11 @@
     ],
     "wikidata": "Q2887"
    },
-   "wikidata": "Q298"
+   "wikidata": "Q298",
+   "etiquette": [
+    -72.319,
+    -38.152
+   ]
   },
   {
    "iso": "CHN",
@@ -531,7 +679,11 @@
     ],
     "wikidata": "Q956"
    },
-   "wikidata": "Q148"
+   "wikidata": "Q148",
+   "etiquette": [
+    106.337,
+    32.498
+   ]
   },
   {
    "iso": "CYP",
@@ -545,7 +697,11 @@
     ],
     "wikidata": "Q3856"
    },
-   "wikidata": "Q229"
+   "wikidata": "Q229",
+   "etiquette": [
+    33.084,
+    34.913
+   ]
   },
   {
    "iso": "VAT",
@@ -559,7 +715,11 @@
     ],
     "wikidata": "Q237"
    },
-   "wikidata": "Q237"
+   "wikidata": "Q237",
+   "etiquette": [
+    12.453,
+    41.903
+   ]
   },
   {
    "iso": "COL",
@@ -573,7 +733,11 @@
     ],
     "wikidata": "Q2841"
    },
-   "wikidata": "Q739"
+   "wikidata": "Q739",
+   "etiquette": [
+    -73.174,
+    3.373
+   ]
   },
   {
    "iso": "COM",
@@ -587,7 +751,11 @@
     ],
     "wikidata": "Q3901"
    },
-   "wikidata": "Q970"
+   "wikidata": "Q970",
+   "etiquette": [
+    43.318,
+    -11.728
+   ]
   },
   {
    "iso": "PRK",
@@ -601,7 +769,11 @@
     ],
     "wikidata": "Q18808"
    },
-   "wikidata": "Q423"
+   "wikidata": "Q423",
+   "etiquette": [
+    126.445,
+    39.885
+   ]
   },
   {
    "iso": "KOR",
@@ -615,7 +787,11 @@
     ],
     "wikidata": "Q8684"
    },
-   "wikidata": "Q884"
+   "wikidata": "Q884",
+   "etiquette": [
+    128.13,
+    36.385
+   ]
   },
   {
    "iso": "CRI",
@@ -629,7 +805,11 @@
     ],
     "wikidata": "Q3070"
    },
-   "wikidata": "Q800"
+   "wikidata": "Q800",
+   "etiquette": [
+    -84.078,
+    10.065
+   ]
   },
   {
    "iso": "CIV",
@@ -643,7 +823,11 @@
     ],
     "wikidata": "Q3768"
    },
-   "wikidata": "Q1008"
+   "wikidata": "Q1008",
+   "etiquette": [
+    -5.569,
+    7.491
+   ]
   },
   {
    "iso": "HRV",
@@ -657,7 +841,11 @@
     ],
     "wikidata": "Q1435"
    },
-   "wikidata": "Q224"
+   "wikidata": "Q224",
+   "etiquette": [
+    16.372,
+    45.806
+   ]
   },
   {
    "iso": "CUB",
@@ -671,7 +859,11 @@
     ],
     "wikidata": "Q1563"
    },
-   "wikidata": "Q241"
+   "wikidata": "Q241",
+   "etiquette": [
+    -77.976,
+    21.334
+   ]
   },
   {
    "iso": "DNK",
@@ -685,7 +877,11 @@
     ],
     "wikidata": "Q1748"
    },
-   "wikidata": "Q35"
+   "wikidata": "Q35",
+   "etiquette": [
+    9.018,
+    55.967
+   ]
   },
   {
    "iso": "DJI",
@@ -699,7 +895,11 @@
     ],
     "wikidata": "Q3604"
    },
-   "wikidata": "Q977"
+   "wikidata": "Q977",
+   "etiquette": [
+    42.499,
+    11.976
+   ]
   },
   {
    "iso": "DMA",
@@ -713,7 +913,11 @@
     ],
     "wikidata": "Q36281"
    },
-   "wikidata": "Q784"
+   "wikidata": "Q784",
+   "etiquette": [
+    -61.345,
+    15.459
+   ]
   },
   {
    "iso": "EGY",
@@ -727,7 +931,11 @@
     ],
     "wikidata": "Q85"
    },
-   "wikidata": "Q79"
+   "wikidata": "Q79",
+   "etiquette": [
+    29.446,
+    26.186
+   ]
   },
   {
    "iso": "ARE",
@@ -741,7 +949,11 @@
     ],
     "wikidata": "Q1519"
    },
-   "wikidata": "Q878"
+   "wikidata": "Q878",
+   "etiquette": [
+    54.547,
+    23.466
+   ]
   },
   {
    "iso": "ECU",
@@ -755,7 +967,11 @@
     ],
     "wikidata": "Q2900"
    },
-   "wikidata": "Q736"
+   "wikidata": "Q736",
+   "etiquette": [
+    -78.188,
+    -1.259
+   ]
   },
   {
    "iso": "ERI",
@@ -769,7 +985,11 @@
     ],
     "wikidata": "Q3642"
    },
-   "wikidata": "Q986"
+   "wikidata": "Q986",
+   "etiquette": [
+    38.286,
+    15.787
+   ]
   },
   {
    "iso": "ESP",
@@ -783,7 +1003,11 @@
     ],
     "wikidata": "Q2807"
    },
-   "wikidata": "Q29"
+   "wikidata": "Q29",
+   "etiquette": [
+    -3.465,
+    40.091
+   ]
   },
   {
    "iso": "EST",
@@ -797,7 +1021,11 @@
     ],
     "wikidata": "Q1770"
    },
-   "wikidata": "Q191"
+   "wikidata": "Q191",
+   "etiquette": [
+    25.867,
+    58.725
+   ]
   },
   {
    "iso": "SWZ",
@@ -811,7 +1039,11 @@
     ],
     "wikidata": "Q3904"
    },
-   "wikidata": "Q1050"
+   "wikidata": "Q1050",
+   "etiquette": [
+    31.467,
+    -26.534
+   ]
   },
   {
    "iso": "USA",
@@ -825,7 +1057,11 @@
     ],
     "wikidata": "Q61"
    },
-   "wikidata": "Q30"
+   "wikidata": "Q30",
+   "etiquette": [
+    -97.483,
+    39.538
+   ]
   },
   {
    "iso": "ETH",
@@ -839,7 +1075,11 @@
     ],
     "wikidata": "Q3624"
    },
-   "wikidata": "Q115"
+   "wikidata": "Q115",
+   "etiquette": [
+    39.089,
+    8.033
+   ]
   },
   {
    "iso": "FJI",
@@ -853,7 +1093,11 @@
     ],
     "wikidata": "Q38807"
    },
-   "wikidata": "Q712"
+   "wikidata": "Q712",
+   "etiquette": [
+    177.975,
+    -17.826
+   ]
   },
   {
    "iso": "FIN",
@@ -867,7 +1111,11 @@
     ],
     "wikidata": "Q1757"
    },
-   "wikidata": "Q33"
+   "wikidata": "Q33",
+   "etiquette": [
+    27.276,
+    63.252
+   ]
   },
   {
    "iso": "FRA",
@@ -881,7 +1129,11 @@
     ],
     "wikidata": "Q90"
    },
-   "wikidata": "Q142"
+   "wikidata": "Q142",
+   "etiquette": [
+    2.552,
+    46.696
+   ]
   },
   {
    "iso": "GAB",
@@ -895,7 +1147,11 @@
     ],
     "wikidata": "Q3825"
    },
-   "wikidata": "Q1000"
+   "wikidata": "Q1000",
+   "etiquette": [
+    11.836,
+    -0.438
+   ]
   },
   {
    "iso": "GMB",
@@ -909,7 +1165,11 @@
     ],
     "wikidata": "Q3726"
    },
-   "wikidata": "Q1005"
+   "wikidata": "Q1005",
+   "etiquette": [
+    -14.998,
+    13.642
+   ]
   },
   {
    "iso": "GEO",
@@ -923,7 +1183,11 @@
     ],
     "wikidata": "Q994"
    },
-   "wikidata": "Q230"
+   "wikidata": "Q230",
+   "etiquette": [
+    43.736,
+    41.87
+   ]
   },
   {
    "iso": "GHA",
@@ -937,7 +1201,11 @@
     ],
     "wikidata": "Q3761"
    },
-   "wikidata": "Q117"
+   "wikidata": "Q117",
+   "etiquette": [
+    -1.037,
+    7.718
+   ]
   },
   {
    "iso": "GRC",
@@ -951,7 +1219,11 @@
     ],
     "wikidata": "Q1524"
    },
-   "wikidata": "Q41"
+   "wikidata": "Q41",
+   "etiquette": [
+    21.726,
+    39.493
+   ]
   },
   {
    "iso": "GRD",
@@ -965,7 +1237,11 @@
     ],
     "wikidata": "Q41547"
    },
-   "wikidata": "Q769"
+   "wikidata": "Q769",
+   "etiquette": [
+    -61.68,
+    12.113
+   ]
   },
   {
    "iso": "GTM",
@@ -979,7 +1255,11 @@
     ],
     "wikidata": "Q1555"
    },
-   "wikidata": "Q774"
+   "wikidata": "Q774",
+   "etiquette": [
+    -90.497,
+    14.982
+   ]
   },
   {
    "iso": "GIN",
@@ -993,7 +1273,11 @@
     ],
     "wikidata": "Q3733"
    },
-   "wikidata": "Q1006"
+   "wikidata": "Q1006",
+   "etiquette": [
+    -10.016,
+    10.619
+   ]
   },
   {
    "iso": "GNQ",
@@ -1007,7 +1291,11 @@
     ],
     "wikidata": "Q3818"
    },
-   "wikidata": "Q983"
+   "wikidata": "Q983",
+   "etiquette": [
+    8.99,
+    2.333
+   ]
   },
   {
    "iso": "GNB",
@@ -1021,7 +1309,11 @@
     ],
     "wikidata": "Q3739"
    },
-   "wikidata": "Q1007"
+   "wikidata": "Q1007",
+   "etiquette": [
+    -14.524,
+    12.164
+   ]
   },
   {
    "iso": "GUY",
@@ -1035,7 +1327,11 @@
     ],
     "wikidata": "Q10717"
    },
-   "wikidata": "Q734"
+   "wikidata": "Q734",
+   "etiquette": [
+    -58.943,
+    5.124
+   ]
   },
   {
    "iso": "HTI",
@@ -1049,7 +1345,11 @@
     ],
     "wikidata": "Q34261"
    },
-   "wikidata": "Q790"
+   "wikidata": "Q790",
+   "etiquette": [
+    -72.224,
+    19.264
+   ]
   },
   {
    "iso": "HND",
@@ -1063,7 +1363,11 @@
     ],
     "wikidata": "Q3238"
    },
-   "wikidata": "Q783"
+   "wikidata": "Q783",
+   "etiquette": [
+    -86.888,
+    14.795
+   ]
   },
   {
    "iso": "HUN",
@@ -1077,7 +1381,11 @@
     ],
     "wikidata": "Q1781"
    },
-   "wikidata": "Q28"
+   "wikidata": "Q28",
+   "etiquette": [
+    19.448,
+    47.087
+   ]
   },
   {
    "iso": "MHL",
@@ -1091,7 +1399,11 @@
     ],
     "wikidata": "Q12919"
    },
-   "wikidata": "Q709"
+   "wikidata": "Q709",
+   "etiquette": [
+    171.194,
+    7.083
+   ]
   },
   {
    "iso": "SLB",
@@ -1105,7 +1417,11 @@
     ],
     "wikidata": "Q40921"
    },
-   "wikidata": "Q685"
+   "wikidata": "Q685",
+   "etiquette": [
+    159.17,
+    -8.03
+   ]
   },
   {
    "iso": "IND",
@@ -1119,7 +1435,11 @@
     ],
     "wikidata": "Q987"
    },
-   "wikidata": "Q668"
+   "wikidata": "Q668",
+   "etiquette": [
+    79.358,
+    22.687
+   ]
   },
   {
    "iso": "IDN",
@@ -1133,7 +1453,11 @@
     ],
     "wikidata": "Q3630"
    },
-   "wikidata": "Q252"
+   "wikidata": "Q252",
+   "etiquette": [
+    101.893,
+    -0.954
+   ]
   },
   {
    "iso": "IRQ",
@@ -1147,7 +1471,11 @@
     ],
     "wikidata": "Q1530"
    },
-   "wikidata": "Q796"
+   "wikidata": "Q796",
+   "etiquette": [
+    43.262,
+    33.094
+   ]
   },
   {
    "iso": "IRN",
@@ -1161,7 +1489,11 @@
     ],
     "wikidata": "Q3616"
    },
-   "wikidata": "Q794"
+   "wikidata": "Q794",
+   "etiquette": [
+    54.931,
+    32.166
+   ]
   },
   {
    "iso": "IRL",
@@ -1175,7 +1507,11 @@
     ],
     "wikidata": "Q1761"
    },
-   "wikidata": "Q27"
+   "wikidata": "Q27",
+   "etiquette": [
+    -7.799,
+    53.079
+   ]
   },
   {
    "iso": "ISL",
@@ -1189,7 +1525,11 @@
     ],
     "wikidata": "Q1764"
    },
-   "wikidata": "Q189"
+   "wikidata": "Q189",
+   "etiquette": [
+    -18.674,
+    64.779
+   ]
   },
   {
    "iso": "ISR",
@@ -1203,7 +1543,11 @@
     ],
     "wikidata": "Q1218"
    },
-   "wikidata": "Q801"
+   "wikidata": "Q801",
+   "etiquette": [
+    34.848,
+    30.911
+   ]
   },
   {
    "iso": "ITA",
@@ -1217,7 +1561,11 @@
     ],
     "wikidata": "Q220"
    },
-   "wikidata": "Q38"
+   "wikidata": "Q38",
+   "etiquette": [
+    11.077,
+    44.732
+   ]
   },
   {
    "iso": "JAM",
@@ -1231,7 +1579,11 @@
     ],
     "wikidata": "Q34692"
    },
-   "wikidata": "Q766"
+   "wikidata": "Q766",
+   "etiquette": [
+    -77.319,
+    18.137
+   ]
   },
   {
    "iso": "JPN",
@@ -1245,7 +1597,11 @@
     ],
     "wikidata": "Q1490"
    },
-   "wikidata": "Q17"
+   "wikidata": "Q17",
+   "etiquette": [
+    138.442,
+    36.143
+   ]
   },
   {
    "iso": "JOR",
@@ -1259,7 +1615,11 @@
     ],
     "wikidata": "Q3805"
    },
-   "wikidata": "Q810"
+   "wikidata": "Q810",
+   "etiquette": [
+    36.376,
+    30.805
+   ]
   },
   {
    "iso": "KAZ",
@@ -1273,7 +1633,11 @@
     ],
     "wikidata": "Q1520"
    },
-   "wikidata": "Q232"
+   "wikidata": "Q232",
+   "etiquette": [
+    68.686,
+    49.054
+   ]
   },
   {
    "iso": "KEN",
@@ -1287,7 +1651,11 @@
     ],
     "wikidata": "Q3870"
    },
-   "wikidata": "Q114"
+   "wikidata": "Q114",
+   "etiquette": [
+    37.908,
+    0.549
+   ]
   },
   {
    "iso": "KGZ",
@@ -1301,7 +1669,11 @@
     ],
     "wikidata": "Q9361"
    },
-   "wikidata": "Q813"
+   "wikidata": "Q813",
+   "etiquette": [
+    74.533,
+    41.669
+   ]
   },
   {
    "iso": "KIR",
@@ -1315,7 +1687,11 @@
     ],
     "wikidata": "Q131233"
    },
-   "wikidata": "Q710"
+   "wikidata": "Q710",
+   "etiquette": [
+    -157.385,
+    1.82
+   ]
   },
   {
    "iso": "KOS",
@@ -1329,7 +1705,11 @@
     ],
     "wikidata": "Q25270"
    },
-   "wikidata": "Q1246"
+   "wikidata": "Q1246",
+   "etiquette": [
+    20.861,
+    42.594
+   ]
   },
   {
    "iso": "KWT",
@@ -1343,7 +1723,11 @@
     ],
     "wikidata": "Q35178"
    },
-   "wikidata": "Q817"
+   "wikidata": "Q817",
+   "etiquette": [
+    47.314,
+    29.414
+   ]
   },
   {
    "iso": "LAO",
@@ -1357,7 +1741,11 @@
     ],
     "wikidata": "Q9326"
    },
-   "wikidata": "Q819"
+   "wikidata": "Q819",
+   "etiquette": [
+    102.534,
+    19.432
+   ]
   },
   {
    "iso": "LSO",
@@ -1371,7 +1759,11 @@
     ],
     "wikidata": "Q3909"
    },
-   "wikidata": "Q1013"
+   "wikidata": "Q1013",
+   "etiquette": [
+    28.247,
+    -29.48
+   ]
   },
   {
    "iso": "LVA",
@@ -1385,7 +1777,11 @@
     ],
     "wikidata": "Q1773"
    },
-   "wikidata": "Q211"
+   "wikidata": "Q211",
+   "etiquette": [
+    25.459,
+    57.067
+   ]
   },
   {
    "iso": "LBN",
@@ -1399,7 +1795,11 @@
     ],
     "wikidata": "Q3820"
    },
-   "wikidata": "Q822"
+   "wikidata": "Q822",
+   "etiquette": [
+    35.993,
+    34.133
+   ]
   },
   {
    "iso": "LBR",
@@ -1413,7 +1813,11 @@
     ],
     "wikidata": "Q3748"
    },
-   "wikidata": "Q1014"
+   "wikidata": "Q1014",
+   "etiquette": [
+    -9.46,
+    6.447
+   ]
   },
   {
    "iso": "LBY",
@@ -1427,7 +1831,11 @@
     ],
     "wikidata": "Q3579"
    },
-   "wikidata": "Q1016"
+   "wikidata": "Q1016",
+   "etiquette": [
+    18.011,
+    26.639
+   ]
   },
   {
    "iso": "LIE",
@@ -1441,7 +1849,11 @@
     ],
     "wikidata": "Q1844"
    },
-   "wikidata": "Q347"
+   "wikidata": "Q347",
+   "etiquette": [
+    9.559,
+    47.111
+   ]
   },
   {
    "iso": "LTU",
@@ -1455,7 +1867,11 @@
     ],
     "wikidata": "Q216"
    },
-   "wikidata": "Q37"
+   "wikidata": "Q37",
+   "etiquette": [
+    24.09,
+    55.104
+   ]
   },
   {
    "iso": "LUX",
@@ -1469,7 +1885,11 @@
     ],
     "wikidata": "Q1842"
    },
-   "wikidata": "Q32"
+   "wikidata": "Q32",
+   "etiquette": [
+    6.078,
+    49.734
+   ]
   },
   {
    "iso": "MKD",
@@ -1483,7 +1903,11 @@
     ],
     "wikidata": "Q384"
    },
-   "wikidata": "Q221"
+   "wikidata": "Q221",
+   "etiquette": [
+    21.556,
+    41.558
+   ]
   },
   {
    "iso": "MDG",
@@ -1497,7 +1921,11 @@
     ],
     "wikidata": "Q3915"
    },
-   "wikidata": "Q1019"
+   "wikidata": "Q1019",
+   "etiquette": [
+    46.704,
+    -18.628
+   ]
   },
   {
    "iso": "MYS",
@@ -1511,7 +1939,11 @@
     ],
     "wikidata": "Q1865"
    },
-   "wikidata": "Q833"
+   "wikidata": "Q833",
+   "etiquette": [
+    113.837,
+    2.529
+   ]
   },
   {
    "iso": "MWI",
@@ -1525,7 +1957,11 @@
     ],
     "wikidata": "Q3876"
    },
-   "wikidata": "Q1020"
+   "wikidata": "Q1020",
+   "etiquette": [
+    33.608,
+    -13.387
+   ]
   },
   {
    "iso": "MDV",
@@ -1539,7 +1975,11 @@
     ],
     "wikidata": "Q9347"
    },
-   "wikidata": "Q826"
+   "wikidata": "Q826",
+   "etiquette": [
+    73.508,
+    4.174
+   ]
   },
   {
    "iso": "MLI",
@@ -1553,7 +1993,11 @@
     ],
     "wikidata": "Q3703"
    },
-   "wikidata": "Q912"
+   "wikidata": "Q912",
+   "etiquette": [
+    -2.038,
+    18.693
+   ]
   },
   {
    "iso": "MLT",
@@ -1567,7 +2011,11 @@
     ],
     "wikidata": "Q23800"
    },
-   "wikidata": "Q233"
+   "wikidata": "Q233",
+   "etiquette": [
+    14.433,
+    35.893
+   ]
   },
   {
    "iso": "MAR",
@@ -1581,7 +2029,11 @@
     ],
     "wikidata": "Q3551"
    },
-   "wikidata": "Q1028"
+   "wikidata": "Q1028",
+   "etiquette": [
+    -7.187,
+    31.651
+   ]
   },
   {
    "iso": "MUS",
@@ -1595,7 +2047,11 @@
     ],
     "wikidata": "Q3929"
    },
-   "wikidata": "Q1027"
+   "wikidata": "Q1027",
+   "etiquette": [
+    57.566,
+    -20.3
+   ]
   },
   {
    "iso": "MRT",
@@ -1609,7 +2065,11 @@
     ],
     "wikidata": "Q3688"
    },
-   "wikidata": "Q1025"
+   "wikidata": "Q1025",
+   "etiquette": [
+    -9.74,
+    19.587
+   ]
   },
   {
    "iso": "MEX",
@@ -1623,7 +2083,11 @@
     ],
     "wikidata": "Q1489"
    },
-   "wikidata": "Q96"
+   "wikidata": "Q96",
+   "etiquette": [
+    -102.289,
+    23.92
+   ]
   },
   {
    "iso": "FSM",
@@ -1637,7 +2101,11 @@
     ],
     "wikidata": "Q42751"
    },
-   "wikidata": "Q702"
+   "wikidata": "Q702",
+   "etiquette": [
+    158.234,
+    6.888
+   ]
   },
   {
    "iso": "MDA",
@@ -1651,7 +2119,11 @@
     ],
     "wikidata": "Q21197"
    },
-   "wikidata": "Q217"
+   "wikidata": "Q217",
+   "etiquette": [
+    28.488,
+    47.435
+   ]
   },
   {
    "iso": "MCO",
@@ -1665,7 +2137,11 @@
     ],
     "wikidata": "Q235"
    },
-   "wikidata": "Q235"
+   "wikidata": "Q235",
+   "etiquette": [
+    7.398,
+    43.74
+   ]
   },
   {
    "iso": "MNG",
@@ -1679,7 +2155,11 @@
     ],
     "wikidata": "Q23430"
    },
-   "wikidata": "Q711"
+   "wikidata": "Q711",
+   "etiquette": [
+    104.15,
+    45.997
+   ]
   },
   {
    "iso": "MNE",
@@ -1693,7 +2173,11 @@
     ],
     "wikidata": "Q23564"
    },
-   "wikidata": "Q236"
+   "wikidata": "Q236",
+   "etiquette": [
+    19.144,
+    42.803
+   ]
   },
   {
    "iso": "MOZ",
@@ -1707,7 +2191,11 @@
     ],
     "wikidata": "Q3889"
    },
-   "wikidata": "Q1029"
+   "wikidata": "Q1029",
+   "etiquette": [
+    37.838,
+    -13.943
+   ]
   },
   {
    "iso": "NAM",
@@ -1721,7 +2209,11 @@
     ],
     "wikidata": "Q3935"
    },
-   "wikidata": "Q1030"
+   "wikidata": "Q1030",
+   "etiquette": [
+    17.108,
+    -20.575
+   ]
   },
   {
    "iso": "NRU",
@@ -1735,7 +2227,11 @@
     ],
     "wikidata": "Q31026"
    },
-   "wikidata": "Q697"
+   "wikidata": "Q697",
+   "etiquette": [
+    166.933,
+    -0.52
+   ]
   },
   {
    "iso": "NPL",
@@ -1749,7 +2245,11 @@
     ],
     "wikidata": "Q3037"
    },
-   "wikidata": "Q837"
+   "wikidata": "Q837",
+   "etiquette": [
+    83.64,
+    28.298
+   ]
   },
   {
    "iso": "NIC",
@@ -1763,7 +2263,11 @@
     ],
     "wikidata": "Q3274"
    },
-   "wikidata": "Q811"
+   "wikidata": "Q811",
+   "etiquette": [
+    -85.069,
+    12.671
+   ]
   },
   {
    "iso": "NER",
@@ -1777,7 +2281,11 @@
     ],
     "wikidata": "Q3674"
    },
-   "wikidata": "Q1032"
+   "wikidata": "Q1032",
+   "etiquette": [
+    9.504,
+    17.446
+   ]
   },
   {
    "iso": "NGA",
@@ -1791,7 +2299,11 @@
     ],
     "wikidata": "Q3787"
    },
-   "wikidata": "Q1033"
+   "wikidata": "Q1033",
+   "etiquette": [
+    7.503,
+    9.44
+   ]
   },
   {
    "iso": "NOR",
@@ -1805,7 +2317,11 @@
     ],
     "wikidata": "Q585"
    },
-   "wikidata": "Q20"
+   "wikidata": "Q20",
+   "etiquette": [
+    9.68,
+    61.357
+   ]
   },
   {
    "iso": "NZL",
@@ -1819,7 +2335,11 @@
     ],
     "wikidata": "Q23661"
    },
-   "wikidata": "Q664"
+   "wikidata": "Q664",
+   "etiquette": [
+    172.787,
+    -39.759
+   ]
   },
   {
    "iso": "OMN",
@@ -1833,7 +2353,11 @@
     ],
     "wikidata": "Q3826"
    },
-   "wikidata": "Q842"
+   "wikidata": "Q842",
+   "etiquette": [
+    57.337,
+    22.12
+   ]
   },
   {
    "iso": "UGA",
@@ -1847,7 +2371,11 @@
     ],
     "wikidata": "Q3894"
    },
-   "wikidata": "Q1036"
+   "wikidata": "Q1036",
+   "etiquette": [
+    32.949,
+    1.973
+   ]
   },
   {
    "iso": "UZB",
@@ -1861,7 +2389,11 @@
     ],
     "wikidata": "Q269"
    },
-   "wikidata": "Q265"
+   "wikidata": "Q265",
+   "etiquette": [
+    64.005,
+    41.694
+   ]
   },
   {
    "iso": "PAK",
@@ -1875,7 +2407,11 @@
     ],
     "wikidata": "Q1362"
    },
-   "wikidata": "Q843"
+   "wikidata": "Q843",
+   "etiquette": [
+    68.546,
+    29.328
+   ]
   },
   {
    "iso": "PLW",
@@ -1889,7 +2425,11 @@
     ],
     "wikidata": "Q33799"
    },
-   "wikidata": "Q695"
+   "wikidata": "Q695",
+   "etiquette": [
+    134.58,
+    7.518
+   ]
   },
   {
    "iso": "PSX",
@@ -1903,7 +2443,11 @@
     ],
     "wikidata": "Q158119"
    },
-   "wikidata": "Q23792"
+   "wikidata": "Q23792",
+   "etiquette": [
+    35.291,
+    32.047
+   ]
   },
   {
    "iso": "PAN",
@@ -1917,7 +2461,11 @@
     ],
     "wikidata": "Q3306"
    },
-   "wikidata": "Q804"
+   "wikidata": "Q804",
+   "etiquette": [
+    -80.352,
+    8.722
+   ]
   },
   {
    "iso": "PNG",
@@ -1931,7 +2479,11 @@
     ],
     "wikidata": "Q36526"
    },
-   "wikidata": "Q691"
+   "wikidata": "Q691",
+   "etiquette": [
+    143.91,
+    -5.695
+   ]
   },
   {
    "iso": "PRY",
@@ -1945,7 +2497,11 @@
     ],
     "wikidata": "Q2933"
    },
-   "wikidata": "Q733"
+   "wikidata": "Q733",
+   "etiquette": [
+    -60.146,
+    -21.675
+   ]
   },
   {
    "iso": "NLD",
@@ -1959,7 +2515,11 @@
     ],
     "wikidata": "Q727"
    },
-   "wikidata": "Q55"
+   "wikidata": "Q55",
+   "etiquette": [
+    5.611,
+    52.422
+   ]
   },
   {
    "iso": "PER",
@@ -1973,7 +2533,11 @@
     ],
     "wikidata": "Q2868"
    },
-   "wikidata": "Q419"
+   "wikidata": "Q419",
+   "etiquette": [
+    -72.9,
+    -12.977
+   ]
   },
   {
    "iso": "PHL",
@@ -1987,7 +2551,11 @@
     ],
     "wikidata": "Q1461"
    },
-   "wikidata": "Q928"
+   "wikidata": "Q928",
+   "etiquette": [
+    122.465,
+    11.198
+   ]
   },
   {
    "iso": "POL",
@@ -2001,7 +2569,11 @@
     ],
     "wikidata": "Q270"
    },
-   "wikidata": "Q36"
+   "wikidata": "Q36",
+   "etiquette": [
+    19.49,
+    51.99
+   ]
   },
   {
    "iso": "PRT",
@@ -2015,7 +2587,11 @@
     ],
     "wikidata": "Q597"
    },
-   "wikidata": "Q45"
+   "wikidata": "Q45",
+   "etiquette": [
+    -8.272,
+    39.607
+   ]
   },
   {
    "iso": "QAT",
@@ -2029,7 +2605,11 @@
     ],
     "wikidata": "Q3861"
    },
-   "wikidata": "Q846"
+   "wikidata": "Q846",
+   "etiquette": [
+    51.144,
+    25.237
+   ]
   },
   {
    "iso": "CAF",
@@ -2043,7 +2623,11 @@
     ],
     "wikidata": "Q3832"
    },
-   "wikidata": "Q929"
+   "wikidata": "Q929",
+   "etiquette": [
+    20.907,
+    6.99
+   ]
   },
   {
    "iso": "COD",
@@ -2057,7 +2641,11 @@
     ],
     "wikidata": "Q3838"
    },
-   "wikidata": "Q974"
+   "wikidata": "Q974",
+   "etiquette": [
+    23.459,
+    -1.858
+   ]
   },
   {
    "iso": "DOM",
@@ -2071,7 +2659,11 @@
     ],
     "wikidata": "Q34820"
    },
-   "wikidata": "Q786"
+   "wikidata": "Q786",
+   "etiquette": [
+    -70.654,
+    19.104
+   ]
   },
   {
    "iso": "COG",
@@ -2085,7 +2677,11 @@
     ],
     "wikidata": "Q3844"
    },
-   "wikidata": "Q971"
+   "wikidata": "Q971",
+   "etiquette": [
+    15.901,
+    0.142
+   ]
   },
   {
    "iso": "ROU",
@@ -2099,7 +2695,11 @@
     ],
     "wikidata": "Q19660"
    },
-   "wikidata": "Q218"
+   "wikidata": "Q218",
+   "etiquette": [
+    24.973,
+    45.733
+   ]
   },
   {
    "iso": "GBR",
@@ -2113,7 +2713,11 @@
     ],
     "wikidata": "Q84"
    },
-   "wikidata": "Q145"
+   "wikidata": "Q145",
+   "etiquette": [
+    -2.116,
+    54.403
+   ]
   },
   {
    "iso": "RUS",
@@ -2127,7 +2731,11 @@
     ],
     "wikidata": "Q649"
    },
-   "wikidata": "Q159"
+   "wikidata": "Q159",
+   "etiquette": [
+    44.686,
+    58.249
+   ]
   },
   {
    "iso": "RWA",
@@ -2141,7 +2749,11 @@
     ],
     "wikidata": "Q3859"
    },
-   "wikidata": "Q1037"
+   "wikidata": "Q1037",
+   "etiquette": [
+    30.104,
+    -1.897
+   ]
   },
   {
    "iso": "KNA",
@@ -2155,7 +2767,11 @@
     ],
     "wikidata": "Q41295"
    },
-   "wikidata": "Q763"
+   "wikidata": "Q763",
+   "etiquette": [
+    -62.758,
+    17.337
+   ]
   },
   {
    "iso": "SMR",
@@ -2169,7 +2785,11 @@
     ],
     "wikidata": "Q1848"
    },
-   "wikidata": "Q238"
+   "wikidata": "Q238",
+   "etiquette": [
+    12.441,
+    43.934
+   ]
   },
   {
    "iso": "VCT",
@@ -2183,7 +2803,11 @@
     ],
     "wikidata": "Q41474"
    },
-   "wikidata": "Q757"
+   "wikidata": "Q757",
+   "etiquette": [
+    -61.336,
+    13.088
+   ]
   },
   {
    "iso": "LCA",
@@ -2197,7 +2821,11 @@
     ],
     "wikidata": "Q41699"
    },
-   "wikidata": "Q760"
+   "wikidata": "Q760",
+   "etiquette": [
+    -60.98,
+    13.892
+   ]
   },
   {
    "iso": "SLV",
@@ -2211,7 +2839,11 @@
     ],
     "wikidata": "Q3110"
    },
-   "wikidata": "Q792"
+   "wikidata": "Q792",
+   "etiquette": [
+    -88.89,
+    13.685
+   ]
   },
   {
    "iso": "WSM",
@@ -2225,7 +2857,11 @@
     ],
     "wikidata": "Q36260"
    },
-   "wikidata": "Q683"
+   "wikidata": "Q683",
+   "etiquette": [
+    -172.438,
+    -13.639
+   ]
   },
   {
    "iso": "STP",
@@ -2239,7 +2875,11 @@
     ],
     "wikidata": "Q3932"
    },
-   "wikidata": "Q1039"
+   "wikidata": "Q1039",
+   "etiquette": [
+    7.021,
+    0.971
+   ]
   },
   {
    "iso": "SEN",
@@ -2253,7 +2893,11 @@
     ],
     "wikidata": "Q3718"
    },
-   "wikidata": "Q1041"
+   "wikidata": "Q1041",
+   "etiquette": [
+    -14.779,
+    15.138
+   ]
   },
   {
    "iso": "SRB",
@@ -2267,7 +2911,11 @@
     ],
     "wikidata": "Q3711"
    },
-   "wikidata": "Q403"
+   "wikidata": "Q403",
+   "etiquette": [
+    20.788,
+    44.19
+   ]
   },
   {
    "iso": "SYC",
@@ -2281,7 +2929,11 @@
     ],
     "wikidata": "Q3940"
    },
-   "wikidata": "Q1042"
+   "wikidata": "Q1042",
+   "etiquette": [
+    55.48,
+    -4.677
+   ]
   },
   {
    "iso": "SLE",
@@ -2295,7 +2947,11 @@
     ],
     "wikidata": "Q3780"
    },
-   "wikidata": "Q1044"
+   "wikidata": "Q1044",
+   "etiquette": [
+    -11.764,
+    8.617
+   ]
   },
   {
    "iso": "SGP",
@@ -2309,7 +2965,11 @@
     ],
     "wikidata": "Q334"
    },
-   "wikidata": "Q334"
+   "wikidata": "Q334",
+   "etiquette": [
+    103.817,
+    1.367
+   ]
   },
   {
    "iso": "SVK",
@@ -2323,7 +2983,11 @@
     ],
     "wikidata": "Q1780"
    },
-   "wikidata": "Q214"
+   "wikidata": "Q214",
+   "etiquette": [
+    19.05,
+    48.734
+   ]
   },
   {
    "iso": "SVN",
@@ -2337,7 +3001,11 @@
     ],
     "wikidata": "Q437"
    },
-   "wikidata": "Q215"
+   "wikidata": "Q215",
+   "etiquette": [
+    14.915,
+    46.061
+   ]
   },
   {
    "iso": "SOM",
@@ -2351,7 +3019,11 @@
     ],
     "wikidata": "Q2449"
    },
-   "wikidata": "Q1045"
+   "wikidata": "Q1045",
+   "etiquette": [
+    45.192,
+    3.569
+   ]
   },
   {
    "iso": "SDN",
@@ -2365,7 +3037,11 @@
     ],
     "wikidata": "Q1963"
    },
-   "wikidata": "Q1049"
+   "wikidata": "Q1049",
+   "etiquette": [
+    29.261,
+    16.331
+   ]
   },
   {
    "iso": "SDS",
@@ -2379,7 +3055,11 @@
     ],
     "wikidata": "Q1947"
    },
-   "wikidata": "Q958"
+   "wikidata": "Q958",
+   "etiquette": [
+    30.39,
+    7.23
+   ]
   },
   {
    "iso": "LKA",
@@ -2393,7 +3073,11 @@
     ],
     "wikidata": "Q41963"
    },
-   "wikidata": "Q854"
+   "wikidata": "Q854",
+   "etiquette": [
+    80.705,
+    7.581
+   ]
   },
   {
    "iso": "SWE",
@@ -2407,7 +3091,11 @@
     ],
     "wikidata": "Q1754"
    },
-   "wikidata": "Q34"
+   "wikidata": "Q34",
+   "etiquette": [
+    19.017,
+    65.859
+   ]
   },
   {
    "iso": "CHE",
@@ -2421,7 +3109,11 @@
     ],
     "wikidata": "Q70"
    },
-   "wikidata": "Q39"
+   "wikidata": "Q39",
+   "etiquette": [
+    7.464,
+    46.719
+   ]
   },
   {
    "iso": "SUR",
@@ -2435,7 +3127,11 @@
     ],
     "wikidata": "Q3001"
    },
-   "wikidata": "Q730"
+   "wikidata": "Q730",
+   "etiquette": [
+    -55.911,
+    4.144
+   ]
   },
   {
    "iso": "SYR",
@@ -2449,7 +3145,11 @@
     ],
     "wikidata": "Q3766"
    },
-   "wikidata": "Q858"
+   "wikidata": "Q858",
+   "etiquette": [
+    38.278,
+    35.007
+   ]
   },
   {
    "iso": "TJK",
@@ -2463,7 +3163,11 @@
     ],
     "wikidata": "Q9365"
    },
-   "wikidata": "Q863"
+   "wikidata": "Q863",
+   "etiquette": [
+    72.587,
+    38.2
+   ]
   },
   {
    "iso": "TWN",
@@ -2477,7 +3181,11 @@
     ],
     "wikidata": "Q1867"
    },
-   "wikidata": "Q865"
+   "wikidata": "Q865",
+   "etiquette": [
+    120.868,
+    23.652
+   ]
   },
   {
    "iso": "TZA",
@@ -2491,7 +3199,11 @@
     ],
     "wikidata": "Q3866"
    },
-   "wikidata": "Q924"
+   "wikidata": "Q924",
+   "etiquette": [
+    34.959,
+    -6.052
+   ]
   },
   {
    "iso": "TCD",
@@ -2505,7 +3217,11 @@
     ],
     "wikidata": "Q3659"
    },
-   "wikidata": "Q657"
+   "wikidata": "Q657",
+   "etiquette": [
+    18.645,
+    15.143
+   ]
   },
   {
    "iso": "CZE",
@@ -2519,7 +3235,11 @@
     ],
     "wikidata": "Q1085"
    },
-   "wikidata": "Q213"
+   "wikidata": "Q213",
+   "etiquette": [
+    15.378,
+    49.882
+   ]
   },
   {
    "iso": "THA",
@@ -2533,7 +3253,11 @@
     ],
     "wikidata": "Q1861"
    },
-   "wikidata": "Q869"
+   "wikidata": "Q869",
+   "etiquette": [
+    101.073,
+    15.46
+   ]
   },
   {
    "iso": "TLS",
@@ -2547,7 +3271,11 @@
     ],
     "wikidata": "Q9310"
    },
-   "wikidata": "Q574"
+   "wikidata": "Q574",
+   "etiquette": [
+    125.855,
+    -8.804
+   ]
   },
   {
    "iso": "TGO",
@@ -2561,7 +3289,11 @@
     ],
     "wikidata": "Q3792"
    },
-   "wikidata": "Q945"
+   "wikidata": "Q945",
+   "etiquette": [
+    1.058,
+    8.807
+   ]
   },
   {
    "iso": "TON",
@@ -2575,7 +3307,11 @@
     ],
     "wikidata": "Q38834"
    },
-   "wikidata": "Q678"
+   "wikidata": "Q678",
+   "etiquette": [
+    -175.163,
+    -21.21
+   ]
   },
   {
    "iso": "TTO",
@@ -2589,7 +3325,11 @@
     ],
     "wikidata": "Q39178"
    },
-   "wikidata": "Q754"
+   "wikidata": "Q754",
+   "etiquette": [
+    -60.918,
+    10.999
+   ]
   },
   {
    "iso": "TUN",
@@ -2603,7 +3343,11 @@
     ],
     "wikidata": "Q3572"
    },
-   "wikidata": "Q948"
+   "wikidata": "Q948",
+   "etiquette": [
+    9.008,
+    33.687
+   ]
   },
   {
    "iso": "TKM",
@@ -2617,7 +3361,11 @@
     ],
     "wikidata": "Q23438"
    },
-   "wikidata": "Q874"
+   "wikidata": "Q874",
+   "etiquette": [
+    58.677,
+    39.855
+   ]
   },
   {
    "iso": "TUR",
@@ -2631,7 +3379,11 @@
     ],
     "wikidata": "Q3640"
    },
-   "wikidata": "Q43"
+   "wikidata": "Q43",
+   "etiquette": [
+    34.508,
+    39.345
+   ]
   },
   {
    "iso": "TUV",
@@ -2645,7 +3397,11 @@
     ],
     "wikidata": "Q34126"
    },
-   "wikidata": "Q672"
+   "wikidata": "Q672",
+   "etiquette": [
+    179.21,
+    -8.514
+   ]
   },
   {
    "iso": "UKR",
@@ -2659,7 +3415,11 @@
     ],
     "wikidata": "Q1899"
    },
-   "wikidata": "Q212"
+   "wikidata": "Q212",
+   "etiquette": [
+    32.141,
+    49.725
+   ]
   },
   {
    "iso": "URY",
@@ -2673,7 +3433,11 @@
     ],
     "wikidata": "Q1335"
    },
-   "wikidata": "Q77"
+   "wikidata": "Q77",
+   "etiquette": [
+    -55.967,
+    -32.961
+   ]
   },
   {
    "iso": "VUT",
@@ -2687,7 +3451,11 @@
     ],
     "wikidata": "Q37806"
    },
-   "wikidata": "Q686"
+   "wikidata": "Q686",
+   "etiquette": [
+    166.909,
+    -15.372
+   ]
   },
   {
    "iso": "VEN",
@@ -2701,7 +3469,11 @@
     ],
     "wikidata": "Q1533"
    },
-   "wikidata": "Q717"
+   "wikidata": "Q717",
+   "etiquette": [
+    -64.599,
+    7.182
+   ]
   },
   {
    "iso": "VNM",
@@ -2715,7 +3487,11 @@
     ],
     "wikidata": "Q1858"
    },
-   "wikidata": "Q881"
+   "wikidata": "Q881",
+   "etiquette": [
+    105.387,
+    21.715
+   ]
   },
   {
    "iso": "YEM",
@@ -2729,7 +3505,11 @@
     ],
     "wikidata": "Q2471"
    },
-   "wikidata": "Q805"
+   "wikidata": "Q805",
+   "etiquette": [
+    45.874,
+    15.328
+   ]
   },
   {
    "iso": "ZMB",
@@ -2743,7 +3523,11 @@
     ],
     "wikidata": "Q3881"
    },
-   "wikidata": "Q953"
+   "wikidata": "Q953",
+   "etiquette": [
+    26.395,
+    -14.661
+   ]
   },
   {
    "iso": "ZWE",
@@ -2757,7 +3541,11 @@
     ],
     "wikidata": "Q3921"
    },
-   "wikidata": "Q954"
+   "wikidata": "Q954",
+   "etiquette": [
+    29.925,
+    -18.912
+   ]
   }
  ]
 }
