@@ -6,6 +6,7 @@
   import {
     chercher,
     grouper,
+    lireDemandeVecu,
     NOMS_GROUPES,
     type Entree,
     type Resultat,
@@ -50,7 +51,7 @@
     if (!q)
       return resultats.length ? [{ groupe: 'recents', nom: 'Récemment', liste: resultats }] : []
     const liste: { groupe: string; nom: string; liste: Resultat[] }[] = grouper(resultats)
-    if (creer && !/^-?\d+( av.*)?$/i.test(q)) {
+    if (creer && !/^-?\d+( av.*)?$/i.test(q) && !lireDemandeVecu(q)) {
       const entree: Entree = {
         cle: 'creer',
         titre: `Créer la notion « ${q} »`,
@@ -174,6 +175,7 @@
         <p class="groupe">{g.nom ?? NOMS_GROUPES[g.groupe]}</p>
         {#each g.liste as r (r.entree.cle)}
           {@const i = affiches.indexOf(r)}
+          {@const raison = r.raison && !r.entree.detail.includes(r.raison) ? r.raison : ''}
           <button
             id="resultat-{i}"
             type="button"
@@ -188,8 +190,7 @@
             <span class="textes">
               <span class="titre">{r.entree.titre}</span>
               <span class="detail">
-                {#if r.raison && !r.entree.detail.includes(r.raison)}<em>{r.raison}</em> ·
-                {/if}{r.entree.detail}
+                {#if raison}<em>{raison}</em>{/if}{r.entree.detail}
               </span>
             </span>
           </button>
@@ -201,6 +202,8 @@
           {:else}
             Cherchez dans toute l’encyclopédie : pays et capitales, États, périodes, colonies,
             écrivains, penseurs, œuvres, courants, mes fiches, ou une année (1789, 500 av. J.-C.).
+            Ce que j’ai vécu aussi : «&nbsp;livres&nbsp;lus&nbsp;», «&nbsp;films&nbsp;vus&nbsp;»,
+            «&nbsp;lieux&nbsp;visités&nbsp;».
           {/if}
         </p>
       {/each}
@@ -364,6 +367,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .detail em::after {
+    content: ' · ';
+    font-style: normal;
   }
   .detail em {
     color: var(--accent);

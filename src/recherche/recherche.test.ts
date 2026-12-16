@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { creerGraphe, type Notion } from '../notions/notions'
+import type { FicheIndex } from '../fiches/modele'
 import type { DonneesTheme } from '../themes/modele'
 import {
   chercher,
@@ -7,6 +8,7 @@ import {
   correspondance,
   grouper,
   lireAnnee,
+  lireDemandeVecu,
   normaliser,
   type Entree,
 } from './recherche'
@@ -137,5 +139,80 @@ describe('recherche', () => {
     const r = chercher(index, '1881')
     expect(r[0].entree.destination).toEqual({ sorte: 'annee', annee: 1881 })
     expect(grouper(chercher(index, 'tunis')).map((g) => g.nom)).toEqual(['Pays', 'Histoire'])
+  })
+})
+
+describe('ce que j’ai lu, vu, visité', () => {
+  it('comprend les demandes, et seulement elles', () => {
+    expect(lireDemandeVecu('livres lus')).toEqual({ vecus: ['lu'], nom: 'Livres lus' })
+    expect(lireDemandeVecu('Films vus')).toEqual({
+      vecus: ['vu'],
+      categorie: 'cinema',
+      nom: 'Films vus',
+    })
+    expect(lireDemandeVecu('tableaux')).toBeUndefined()
+    expect(lireDemandeVecu('mes tableaux')?.categorie).toBe('peinture')
+    expect(lireDemandeVecu('mes lectures')?.vecus).toEqual(['lu'])
+    expect(lireDemandeVecu('musées visités')?.vecus).toEqual(['visite'])
+    expect(lireDemandeVecu('lu')?.nom).toBe('Lu par moi')
+    expect(lireDemandeVecu('lumières')).toBeUndefined()
+    expect(lireDemandeVecu('vu de la mer')).toBeUndefined()
+  })
+
+  const fiche = (id: string, titre: string, plus: Partial<FicheIndex>): FicheIndex =>
+    ({
+      id,
+      titre,
+      type: 'oeuvre',
+      approx: false,
+      lieux: [],
+      themes: [],
+      regions: [],
+      importance: 3,
+      liens: [],
+      relations: [],
+      images: [],
+      sources: [],
+      liensTexte: [],
+      ...plus,
+    }) as unknown as FicheIndex
+  const fiches = [
+    fiche('monte-cristo', 'Le Comte de Monte-Cristo', { vecu: 'lu', date: '2026-12-01' }),
+    fiche('trois-mousquetaires', 'Les Trois Mousquetaires', { vecu: 'lu', date: '2026-12-10' }),
+    fiche('metropolis', 'Metropolis', { vecu: 'vu', themes: ['cinema'] }),
+    fiche('joconde', 'La Joconde', { vecu: 'vu', themes: ['peinture'] }),
+    fiche('lumieres', 'Les Lumières', { type: 'mouvement' }),
+  ]
+  const graphe = creerGraphe(
+    [],
+    fiches.map((f) => ({
+      id: f.id,
+      titre: f.titre,
+      type: f.type,
+      origine: 'fiche',
+      relations: [],
+    })),
+  )
+  const index = construireIndex({ graphe, themes: [], onglet: 'histoire', fiches })
+
+  it('liste ce qui est marqué, le plus récent d’abord, sous son propre titre', () => {
+    const groupes = grouper(chercher(index, 'livres lus'))
+    expect(groupes[0].nom).toBe('Livres lus')
+    expect(groupes[0].liste.map((r) => r.entree.titre)).toEqual([
+      'Les Trois Mousquetaires',
+      'Le Comte de Monte-Cristo',
+    ])
+    expect(groupes[0].liste[0].raison).toBe('Lu le 10 décembre 2026')
+  })
+
+  it('distingue un film d’un tableau', () => {
+    expect(chercher(index, 'films vus').map((r) => r.entree.titre)).toEqual(['Metropolis'])
+    expect(chercher(index, 'tableaux vus').map((r) => r.entree.titre)).toEqual(['La Joconde'])
+  })
+
+  it('cherche aussi normalement : « lu » trouve les Lumières après mes lectures', () => {
+    const titres = chercher(index, 'lu').map((r) => r.entree.titre)
+    expect(titres.slice(0, 2)).toEqual(['Les Trois Mousquetaires', 'Le Comte de Monte-Cristo'])
+    expect(titres).toContain('Les Lumières')
   })
 })

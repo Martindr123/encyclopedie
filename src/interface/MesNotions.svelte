@@ -1,10 +1,18 @@
 <script lang="ts">
   // "Mes notions" (menu ☰): the notions I wrote on this device, the public
   // ones of contenu/, a button to create one, the sync with my private
-  // repository, and a .zip export and import as a safety net.
+  // repository, and a .zip export and import as a safety net. On top, what I
+  // read, saw, visited or heard (vecu), most recent first, with filters.
   import { COULEURS_TYPES } from '../fiches/couleurs'
-  import { LIBELLES_TYPES, type FicheIndex } from '../fiches/modele'
-  import { formaterPeriode } from '../fiches/periode'
+  import {
+    LIBELLES_TYPES,
+    LIBELLES_VECU,
+    VECUS,
+    libelleTheme,
+    type FicheIndex,
+    type Vecu,
+  } from '../fiches/modele'
+  import { formaterPeriode, formaterVecu } from '../fiches/periode'
   import type { Bibliotheque } from '../notes/bibliotheque.svelte'
   import type { Synchronisation } from '../notes/synchronisation.svelte'
   import Panneau from './Panneau.svelte'
@@ -25,6 +33,26 @@
   const publiques = $derived(
     bibliotheque.fiches.filter((f) => bibliotheque.origine(f.id) === 'contenu'),
   )
+
+  // --- What I lived ---------------------------------------------------------
+  const vecues = $derived(
+    bibliotheque.fiches
+      .filter((f) => f.vecu && !f.masque)
+      .sort(
+        (a, b) =>
+          (b.date ?? '').localeCompare(a.date ?? '') || a.titre.localeCompare(b.titre, 'fr'),
+      ),
+  )
+  let filtreVecu: Vecu | '' = $state('')
+  let filtreTheme = $state('')
+  const parVecu = $derived(vecues.filter((f) => !filtreVecu || f.vecu === filtreVecu))
+  /** The themes found among them (Cinéma, Peinture…), to tell a film from a painting. */
+  const themesVecus = $derived([...new Set(parVecu.flatMap((f) => f.themes))].sort())
+  const vecuesAffichees = $derived(
+    parVecu.filter((f) => !filtreTheme || f.themes.includes(filtreTheme)),
+  )
+  const combien = (v: Vecu) => vecues.filter((f) => f.vecu === v).length
+
   let message = $state('')
   let enCours = $state(false)
 
@@ -101,6 +129,63 @@
   <button type="button" class="creer" onclick={oncreer}>
     <span aria-hidden="true">+</span> Nouvelle notion
   </button>
+
+  {#if vecues.length}
+    <section>
+      <h3>Lu, vu, visité, écouté <span class="nombre">{vecues.length}</span></h3>
+      <div class="puces" role="group" aria-label="Filtrer ce que j’ai vécu">
+        <button
+          type="button"
+          class="puce"
+          class:active={!filtreVecu}
+          aria-pressed={!filtreVecu}
+          onclick={() => ((filtreVecu = ''), (filtreTheme = ''))}
+        >
+          Tout
+        </button>
+        {#each VECUS.filter(combien) as v (v)}
+          <button
+            type="button"
+            class="puce"
+            class:active={filtreVecu === v}
+            aria-pressed={filtreVecu === v}
+            onclick={() => ((filtreVecu = v), (filtreTheme = ''))}
+          >
+            {LIBELLES_VECU[v]} <span class="compte">{combien(v)}</span>
+          </button>
+        {/each}
+      </div>
+      {#if themesVecus.length > 1}
+        <div class="puces themes" role="group" aria-label="Filtrer par thème">
+          {#each themesVecus as t (t)}
+            <button
+              type="button"
+              class="puce"
+              class:active={filtreTheme === t}
+              aria-pressed={filtreTheme === t}
+              onclick={() => (filtreTheme = filtreTheme === t ? '' : t)}
+            >
+              {libelleTheme(t)}
+            </button>
+          {/each}
+        </div>
+      {/if}
+      <ul class="liste">
+        {#each vecuesAffichees as f (f.id)}
+          {@render ligne(
+            f,
+            [formaterVecu(f), LIBELLES_TYPES[f.type], formaterPeriode(f)]
+              .filter(Boolean)
+              .join(' · '),
+          )}
+        {/each}
+      </ul>
+      <p class="aide">
+        Aussi dans la recherche : «&nbsp;livres&nbsp;lus&nbsp;», «&nbsp;films&nbsp;vus&nbsp;»,
+        «&nbsp;tableaux&nbsp;vus&nbsp;».
+      </p>
+    </section>
+  {/if}
 
   <section>
     <h3>Sur cet appareil <span class="nombre">{miennes.length}</span></h3>
@@ -327,5 +412,38 @@
   }
   .bouton input {
     display: none;
+  }
+  .puces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.4rem;
+  }
+  .puce {
+    padding: 0.3rem 0.65rem;
+    color: var(--texte);
+    background: transparent;
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .puce:hover {
+    border-color: var(--bordure-forte);
+  }
+  .puce.active {
+    color: var(--surface-forte);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .puces.themes .puce {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+  }
+  .compte {
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
   }
 </style>

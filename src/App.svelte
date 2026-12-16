@@ -678,6 +678,7 @@
       themes: listeThemes,
       periodesPays: periodesEcrites,
       onglet,
+      fiches: depot.fiches,
     })
   }
 

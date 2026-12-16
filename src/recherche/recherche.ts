@@ -9,12 +9,22 @@
 // get there from the current tab: stay in the tab when the result lives there,
 // otherwise go to the tab where it lives best.
 //
+// "Livres lus", "films vus", "tableaux vus", "lieux visités", "mes lectures"
+// list what I marked as lived (vecu), most recent first (see lireDemandeVecu).
+//
 // Matching ignores accents, case and punctuation; every word typed must start
 // a word of the name ("vic hug" finds Victor Hugo). Results are ranked by how
 // well the name matches, then by importance.
 
 import { COULEURS_TYPES } from '../fiches/couleurs'
-import { LIBELLES_TYPES, type TypeFiche } from '../fiches/modele'
+import {
+  LIBELLES_TYPES,
+  LIBELLES_VECU,
+  type FicheIndex,
+  type TypeFiche,
+  type Vecu,
+} from '../fiches/modele'
+import { formaterVecu } from '../fiches/periode'
 import type { DonneesFrise } from '../frise/modele'
 import type { DonneesMonde } from '../monde/monde'
 import type { Graphe } from '../notions/notions'
@@ -40,9 +50,10 @@ export type Destination =
   | { sorte: 'creer'; titre: string }
 
 /** Results are grouped by what they are, in this order when they score alike. */
-export type Groupe = 'annee' | 'fiches' | 'pays' | 'histoire' | 'creer' | IdOnglet
+export type Groupe = 'annee' | 'vecus' | 'fiches' | 'pays' | 'histoire' | 'creer' | IdOnglet
 export const NOMS_GROUPES: Record<string, string> = {
   annee: 'Année',
+  vecus: 'Ce que j’ai lu, vu, visité, écouté',
   fiches: 'Mes fiches',
   pays: 'Pays',
   histoire: 'Histoire',
@@ -79,6 +90,17 @@ export interface Entree {
   noms: Nom[]
   /** Importance bonus (0 to 12): a major writer before a minor one. */
   poids: number
+  /** What I lived with it (my fiche of the same id): "Lu le 15 décembre 2026". */
+  vecu?: EntreeVecu
+}
+
+export interface EntreeVecu {
+  quoi: Vecu
+  date?: string
+  /** "Lu le 15 décembre 2026" */
+  libelle: string
+  /** Its themes and theme tabs, to tell a film from a painting. */
+  categories: string[]
 }
 
 export interface Resultat {
@@ -86,6 +108,106 @@ export interface Resultat {
   score: number
   /** Why it matched, when not by its title. */
   raison?: string
+  /** The name of its group, when it differs from NOMS_GROUPES ("Films vus"). */
+  nomGroupe?: string
+}
+
+// --- What I lived: "livres lus", "films vus", "mes lectures" -----------------
+
+/** A search for what I lived: which markers, which kind of thing, its title. */
+export interface DemandeVecu {
+  vecus: Vecu[]
+  /** A theme or theme tab the notion must have (cinema for "films"). */
+  categorie?: string
+  nom: string
+}
+
+const MOTS_VECU: Record<string, Vecu[]> = {
+  lu: ['lu'],
+  lue: ['lu'],
+  lecture: ['lu'],
+  vu: ['vu'],
+  vue: ['vu'],
+  visite: ['visite'],
+  visitee: ['visite'],
+  ecoute: ['ecoute'],
+  ecoutee: ['ecoute'],
+  vecu: ['lu', 'vu', 'visite', 'ecoute'],
+  vecue: ['lu', 'vu', 'visite', 'ecoute'],
+}
+/** A kind of thing: its marker when none is typed, its theme, its name. */
+const SORTES: Record<string, { vecu: Vecu; categorie?: string; nom: string }> = {
+  livre: { vecu: 'lu', nom: 'Livres' },
+  roman: { vecu: 'lu', categorie: 'litterature', nom: 'Romans' },
+  film: { vecu: 'vu', categorie: 'cinema', nom: 'Films' },
+  tableau: { vecu: 'vu', categorie: 'peinture', nom: 'Tableaux' },
+  toile: { vecu: 'vu', categorie: 'peinture', nom: 'Tableaux' },
+  peinture: { vecu: 'vu', categorie: 'peinture', nom: 'Peintures' },
+  sculpture: { vecu: 'vu', categorie: 'sculpture', nom: 'Sculptures' },
+  statue: { vecu: 'vu', categorie: 'sculpture', nom: 'Sculptures' },
+  monument: { vecu: 'visite', categorie: 'architecture', nom: 'Monuments' },
+  musee: { vecu: 'visite', nom: 'Musées' },
+  lieu: { vecu: 'visite', nom: 'Lieux' },
+  ville: { vecu: 'visite', nom: 'Villes' },
+  musique: { vecu: 'ecoute', categorie: 'musique', nom: 'Musiques' },
+  album: { vecu: 'ecoute', categorie: 'musique', nom: 'Albums' },
+  disque: { vecu: 'ecoute', categorie: 'musique', nom: 'Disques' },
+  concert: { vecu: 'vu', categorie: 'musique', nom: 'Concerts' },
+  opera: { vecu: 'vu', categorie: 'musique', nom: 'Opéras' },
+  oeuvre: { vecu: 'vu', nom: 'Œuvres' },
+}
+const MOTS_VIDES = new Set(['mes', 'les', 'des', 'que', 'j', 'ai', 'deja', 'tous', 'toutes', 'ce'])
+const PARTICIPES: Record<Vecu, string> = {
+  lu: 'lus',
+  vu: 'vus',
+  visite: 'visités',
+  ecoute: 'écoutés',
+}
+/** "lus" -> "lu", "tableaux" -> "tableau", "visitees" -> "visitee" */
+const singulier = (mot: string) => mot.replace(/(?<=..)(x|s)$/, '')
+
+/**
+ * "livres lus", "films vus", "tableaux vus", "musées visités", "mes lectures",
+ * "lu": a search for what I marked as lived. Every word must be understood,
+ * and there must be a marker ("vus") or "mes" with a kind ("mes films").
+ */
+export function lireDemandeVecu(requete: string): DemandeVecu | undefined {
+  const mots = normaliser(requete).split(' ').filter(Boolean)
+  if (!mots.length) return undefined
+  let vecus: Vecu[] | undefined
+  let sorte: (typeof SORTES)[string] | undefined
+  let mes = false
+  for (const brut of mots) {
+    const mot = MOTS_VECU[brut] || SORTES[brut] ? brut : singulier(brut)
+    if (MOTS_VECU[mot] && !vecus) vecus = MOTS_VECU[mot]
+    else if (SORTES[mot] && !sorte) sorte = SORTES[mot]
+    else if (MOTS_VIDES.has(brut)) mes ||= brut === 'mes'
+    else return undefined
+  }
+  if (!vecus && !(sorte && mes)) return undefined
+  const quoi = vecus ?? [sorte!.vecu]
+  const nom = sorte
+    ? `${sorte.nom} ${quoi.length === 1 ? PARTICIPES[quoi[0]] : 'vécus'}`
+    : quoi.length === 1
+      ? `${LIBELLES_VECU[quoi[0]]} par moi`
+      : NOMS_GROUPES.vecus
+  return { vecus: quoi, ...(sorte?.categorie && { categorie: sorte.categorie }), nom }
+}
+
+/** The entries a demand for what I lived lists, most recent first. */
+export function listerVecus(index: Entree[], demande: DemandeVecu): Entree[] {
+  return index
+    .filter(
+      (e) =>
+        e.vecu &&
+        demande.vecus.includes(e.vecu.quoi) &&
+        (!demande.categorie || e.vecu.categories.includes(demande.categorie)),
+    )
+    .sort(
+      (a, b) =>
+        (b.vecu!.date ?? '').localeCompare(a.vecu!.date ?? '') ||
+        a.titre.localeCompare(b.titre, 'fr'),
+    )
 }
 
 /** "L’Œuvre au noir" -> "l oeuvre au noir" */
@@ -133,8 +255,12 @@ export function lireAnnee(requete: string): number | undefined {
 export function chercher(index: Entree[], requete: string, max = 40): Resultat[] {
   const q = normaliser(requete)
   if (!q) return []
+  const demande = lireDemandeVecu(requete)
+  const vecus = demande ? listerVecus(index, demande) : []
+  const dejaVecus = new Set(vecus.map((e) => e.cle))
   const resultats: Resultat[] = []
   for (const entree of index) {
+    if (dejaVecus.has(entree.cle)) continue
     let meilleur = 0
     let raison: string | undefined
     for (const nom of entree.noms) {
@@ -154,6 +280,15 @@ export function chercher(index: Entree[], requete: string, max = 40): Resultat[]
     (a, b) => b.score - a.score || a.entree.titre.localeCompare(b.entree.titre, 'fr'),
   )
   const liste = tries.slice(0, max)
+  // What I lived comes first, all of it, under its own heading.
+  liste.unshift(
+    ...vecus.map((e) => ({
+      entree: { ...e, groupe: 'vecus' as const },
+      score: 300,
+      raison: e.vecu!.libelle,
+      nomGroupe: demande!.nom,
+    })),
+  )
   if (annee !== undefined) {
     liste.unshift({
       entree: {
@@ -180,10 +315,15 @@ export function grouper(resultats: Resultat[], parGroupe = 6) {
   const groupes = new Map<Groupe, Resultat[]>()
   for (const r of resultats) {
     const liste = groupes.get(r.entree.groupe) ?? []
-    if (liste.length < parGroupe) liste.push(r)
+    // What I lived is listed whole: it is what was asked for.
+    if (liste.length < parGroupe || r.entree.groupe === 'vecus') liste.push(r)
     groupes.set(r.entree.groupe, liste)
   }
-  return [...groupes].map(([groupe, liste]) => ({ groupe, nom: NOMS_GROUPES[groupe], liste }))
+  return [...groupes].map(([groupe, liste]) => ({
+    groupe,
+    nom: liste[0].nomGroupe ?? NOMS_GROUPES[groupe],
+    liste,
+  }))
 }
 
 // --- Building the index -------------------------------------------------------
@@ -196,6 +336,8 @@ export interface DonneesRecherche {
   periodesPays?: DonneesPeriodes
   /** The current tab: an item two theme tabs share opens in this one if it can. */
   onglet: IdOnglet
+  /** My fiches, for what I lived with each notion (vecu, date). */
+  fiches?: FicheIndex[]
 }
 
 const POIDS_NIVEAU = { 1: 10, 2: 5, 3: 1 } as const
@@ -346,6 +488,19 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
         noms: [nom(p.nom)],
         poids: 3,
       })
+    }
+  }
+
+  // What I lived with a notion, from my fiche of the same id.
+  const vecues = new Map((d.fiches ?? []).filter((f) => f.vecu && !f.masque).map((f) => [f.id, f]))
+  for (const e of entrees) {
+    const f = e.notion ? vecues.get(e.notion) : undefined
+    if (!f) continue
+    e.vecu = {
+      quoi: f.vecu!,
+      ...(f.date && { date: f.date }),
+      libelle: formaterVecu(f)!,
+      categories: [...f.themes, ...(e.destination.sorte === 'savoir' ? e.destination.onglets : [])],
     }
   }
   return entrees
