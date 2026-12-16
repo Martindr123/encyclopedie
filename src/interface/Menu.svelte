@@ -212,6 +212,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    /* Never wider than the screen: the search button must stay visible. */
+    max-width: calc(100vw - 2rem);
   }
 
   .bouton {
@@ -227,12 +229,19 @@
     border-radius: 999px;
     box-shadow: var(--ombre);
     cursor: pointer;
+    /* Shrinks (a long tab name goes on two lines) rather than pushing the
+       search button off the screen. */
+    min-width: 0;
+  }
+  .rangee > :global(:not(.bouton)) {
+    flex: none;
   }
   .bouton:hover {
     border-color: var(--bordure-forte);
   }
 
   .icone {
+    flex: none;
     width: 1.15rem;
     height: 1.15rem;
     stroke: currentColor;
@@ -246,14 +255,27 @@
     font-size: 1.15rem;
     letter-spacing: 0.02em;
   }
-  /* On a phone, the switch beside the button needs the room. */
+  /* On a phone, the switch and the search beside the button need the room.
+     :global() because those come from other components: without it, Svelte
+     would only match this component's own elements and the rule never applied. */
   @media (max-width: 480px) {
-    .rangee:has(> :nth-child(2)) .nom {
+    .rangee:has(> :global(:nth-child(2))) .nom {
       display: none;
     }
-    .rangee:has(> :nth-child(2)) .onglet {
+    .rangee:has(> :global(:nth-child(2))) .onglet {
       padding-left: 0;
       border-left: none;
+    }
+    /* Offline: a small dot instead of the words, which pushed the search
+       button off the screen. The words stay for screen readers. */
+    .bouton .hors-ligne {
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      padding: 0;
+      overflow: hidden;
+      font-size: 0;
+      background: var(--accent);
     }
   }
 
@@ -265,6 +287,7 @@
   }
 
   .hors-ligne {
+    white-space: nowrap;
     font-size: 0.72rem;
     padding: 0.1rem 0.5rem;
     border-radius: 999px;

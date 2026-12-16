@@ -15,6 +15,7 @@
     type="button"
     role="radio"
     aria-checked={vue === 'carte'}
+    aria-label="Carte"
     class:active={vue === 'carte'}
     onclick={() => onchoisir('carte')}
   >
@@ -22,19 +23,20 @@
       <circle cx="12" cy="12" r="8.5" />
       <path d="M3.5 12h17M12 3.5c-2.6 2.4-2.6 14.6 0 17M12 3.5c2.6 2.4 2.6 14.6 0 17" />
     </svg>
-    Carte
+    <span class="libelle">Carte</span>
   </button>
   <button
     type="button"
     role="radio"
     aria-checked={vue === 'frise'}
+    aria-label="Frise"
     class:active={vue === 'frise'}
     onclick={() => onchoisir('frise')}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 6.5h9M8 12h12M4 17.5h11" />
     </svg>
-    Frise
+    <span class="libelle">Frise</span>
   </button>
 </div>
 
@@ -77,5 +79,14 @@
     stroke: currentColor;
     stroke-width: 1.7;
     stroke-linecap: round;
+  }
+  /* Small phones: the icons alone, so that the search button keeps its room. */
+  @media (max-width: 380px) {
+    .libelle {
+      display: none;
+    }
+    button {
+      padding: 0.32rem 0.55rem;
+    }
   }
 </style>

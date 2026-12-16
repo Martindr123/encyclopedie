@@ -623,6 +623,13 @@
   .carte :global(.maplibregl-ctrl-top-right) {
     top: max(0px, env(safe-area-inset-top));
   }
+  /* Phones: the menu row (menu, map/timeline switch, search) takes the whole
+     top of the screen, so the zoom buttons go just below it. */
+  @media (max-width: 480px) {
+    .carte :global(.maplibregl-ctrl-top-right) {
+      top: calc(max(0.75rem, env(safe-area-inset-top)) + 2.9rem);
+    }
+  }
   .carte :global(.maplibregl-ctrl-attrib) {
     background: var(--surface);
     color: var(--texte-doux);
