@@ -12,7 +12,7 @@
     horsLigne: { etat: EtatHorsLigne; prets: number; total: number }
     miseAJour: { etat: EtatMiseAJour; verifier: () => Promise<void>; installer: () => void }
     onchoisir: (onglet: IdOnglet) => void
-    /** Entries under the tabs: "Mes notions", "Nouvelle notion". */
+    /** Entries under the tabs: "Mes notions". */
     actions?: { nom: string; description: string; onclick: () => void }[]
     /** Shown beside the menu button (the map / timeline switch). */
     children?: Snippet
@@ -111,13 +111,13 @@
               class:actif={o.id === onglet}
               disabled={!o.disponible}
               aria-current={o.id === onglet ? 'page' : undefined}
+              title={o.description}
               onclick={() => choisir(o.id)}
             >
               <span class="titre-onglet">
                 {o.nom}
                 {#if !o.disponible}<span class="bientot">bientôt</span>{/if}
               </span>
-              <span class="description">{o.description}</span>
             </button>
           </li>
         {:else}
@@ -155,41 +155,38 @@
           </button>
         </li>
       {/each}
-      {#if horsLigne.etat !== 'indisponible'}
-        <li class="etat-hors-ligne" class:pret={horsLigne.etat === 'pret'} role="status">
-          {#if horsLigne.etat === 'pret'}
-            <span>✓ Disponible hors ligne</span>
-          {:else if horsLigne.etat === 'coquille'}
-            <span>Préparation du mode hors ligne…</span>
-          {:else}
-            <span>
-              {horsLigne.etat === 'pause' ? 'Hors ligne en pause' : 'Préparation hors ligne'} :
-              {horsLigne.prets} / {horsLigne.total} époques
-            </span>
-            <progress max={horsLigne.total} value={horsLigne.prets}></progress>
-          {/if}
-        </li>
-      {/if}
-      {#if miseAJour.etat !== 'indisponible'}
-        <li class="version" class:nouvelle={miseAJour.etat === 'disponible'}>
-          {#if miseAJour.etat === 'disponible'}
-            <span>Une nouvelle version est prête.</span>
-            <button type="button" class="action principale" onclick={miseAJour.installer}>
-              Mettre à jour maintenant
-            </button>
-          {:else}
-            <span>Version du {version}</span>
-            {#if MESSAGES[miseAJour.etat]}
-              <span class="message" role="status">{MESSAGES[miseAJour.etat]}</span>
-            {/if}
+      <!-- Offline state and version, in small print at the bottom. -->
+      <li class="pied">
+        {#if horsLigne.etat === 'pret'}
+          <span class="pret">✓ Disponible hors ligne</span>
+        {:else if horsLigne.etat === 'coquille'}
+          <span>Préparation du mode hors ligne…</span>
+        {:else if horsLigne.etat !== 'indisponible'}
+          <span>
+            {horsLigne.etat === 'pause' ? 'Hors ligne en pause' : 'Préparation hors ligne'} :
+            {horsLigne.prets} / {horsLigne.total} époques
+          </span>
+          <progress max={horsLigne.total} value={horsLigne.prets}></progress>
+        {/if}
+        {#if miseAJour.etat === 'disponible'}
+          <button type="button" class="action principale" onclick={miseAJour.installer}>
+            Installer la nouvelle version
+          </button>
+        {:else if miseAJour.etat !== 'indisponible'}
+          <span>
+            Version du {version}
             {#if miseAJour.etat !== 'recherche' && miseAJour.etat !== 'installation'}
+              ·
               <button type="button" class="action" onclick={() => void miseAJour.verifier()}>
-                Rechercher une mise à jour
+                mettre à jour
               </button>
             {/if}
+          </span>
+          {#if MESSAGES[miseAJour.etat]}
+            <span class="message" role="status">{MESSAGES[miseAJour.etat]}</span>
           {/if}
-        </li>
-      {/if}
+        {/if}
+      </li>
     </ul>
   {/if}
 </nav>
@@ -306,6 +303,9 @@
     border-radius: 14px;
     box-shadow: var(--ombre);
     animation: apparition 0.16s ease-out;
+    /* Never taller than the screen. */
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
   }
 
   @keyframes apparition {
@@ -319,7 +319,7 @@
     display: grid;
     gap: 0.1rem;
     width: 100%;
-    padding: 0.6rem 0.75rem;
+    padding: 0.5rem 0.75rem;
     text-align: left;
     color: inherit;
     background: none;
@@ -348,8 +348,8 @@
 
   .groupe {
     display: grid;
-    gap: 0.4rem;
-    padding: 0.6rem 0.75rem 0.55rem;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
     border-radius: 10px;
   }
   .groupe.actif {
@@ -384,23 +384,29 @@
   }
 
   .description {
-    font-size: 0.8rem;
+    overflow: hidden;
+    font-size: 0.76rem;
     color: var(--texte-doux);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
-  .etat-hors-ligne {
+  /* Offline state, version and updates, at the bottom of the menu. */
+  .pied {
     display: grid;
-    gap: 0.35rem;
-    margin: 0.35rem 0.1rem 0;
-    padding: 0.6rem 0.65rem 0.3rem;
+    justify-items: start;
+    gap: 0.3rem;
+    margin: 0.3rem 0.1rem 0;
+    padding: 0.5rem 0.65rem 0.3rem;
     border-top: 1px solid var(--bordure);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     color: var(--texte-doux);
   }
-  .etat-hors-ligne.pret {
+  .pied .pret,
+  .pied .message {
     color: var(--accent);
   }
-  .etat-hors-ligne progress {
+  .pied progress {
     width: 100%;
     height: 4px;
     appearance: none;
@@ -409,34 +415,17 @@
     background: var(--accent-doux);
     overflow: hidden;
   }
-  .etat-hors-ligne progress::-webkit-progress-bar {
+  .pied progress::-webkit-progress-bar {
     background: var(--accent-doux);
   }
-  .etat-hors-ligne progress::-webkit-progress-value {
+  .pied progress::-webkit-progress-value {
     background: var(--accent);
   }
-  .etat-hors-ligne progress::-moz-progress-bar {
+  .pied progress::-moz-progress-bar {
     background: var(--accent);
   }
-
-  /* Version and updates, at the bottom of the menu. */
-  .version {
-    display: grid;
-    justify-items: start;
-    gap: 0.3rem;
-    margin: 0.35rem 0.1rem 0;
-    padding: 0.6rem 0.65rem 0.4rem;
-    border-top: 1px solid var(--bordure);
-    font-size: 0.78rem;
-    color: var(--texte-doux);
-  }
-  .version.nouvelle {
-    color: var(--texte);
-  }
-  .version .message {
-    color: var(--accent);
-  }
-  .version .action {
+  .pied .action {
+    display: inline;
     width: auto;
     padding: 0;
     font: inherit;
@@ -444,14 +433,14 @@
     background: none;
     border: none;
     border-bottom: 1px dotted var(--bordure-forte);
+    border-radius: 0;
     cursor: pointer;
   }
-  .version .action:hover:not(:disabled) {
+  .pied .action:hover:not(:disabled) {
     background: none;
     color: var(--texte);
   }
-  .version .action.principale {
-    margin-top: 0.15rem;
+  .pied .action.principale {
     padding: 0.4rem 0.8rem;
     font-weight: 600;
     color: var(--surface-forte);
@@ -459,7 +448,7 @@
     border: none;
     border-radius: 999px;
   }
-  .version .action.principale:hover:not(:disabled) {
+  .pied .action.principale:hover:not(:disabled) {
     background: var(--accent);
     color: var(--surface-forte);
     filter: brightness(1.08);

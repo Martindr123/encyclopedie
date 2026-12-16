@@ -950,11 +950,6 @@
           mesNotions = true
         },
       },
-      {
-        nom: 'Nouvelle notion',
-        description: 'Un événement, une personne, une œuvre, un voyage…',
-        onclick: () => nouvelleNotion(),
-      },
     ]}
   >
     {#if vues.length > 1}<BasculeVue {vue} onchoisir={choisirVue} />{/if}
