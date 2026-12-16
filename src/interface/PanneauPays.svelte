@@ -7,7 +7,7 @@
   import { tick } from 'svelte'
   import { COULEURS_TYPES } from '../fiches/couleurs'
   import type { DonneesFrise } from '../frise/modele'
-  import type { Pays } from '../monde/monde'
+  import type { Pays, Ville } from '../monde/monde'
   import type { Graphe, Notion } from '../notions/notions'
   import { periodeA, type PeriodeFrise } from '../pays/frise'
   import { formaterAnnee } from '../temps/dates'
@@ -18,6 +18,8 @@
 
   interface Props {
     pays: Pays
+    /** Its main cities, the largest first (also shown on the map). */
+    villes?: Ville[]
     frise: PeriodeFrise[]
     /** My fiches located in the country or hung on one of its states. */
     fiches: Notion[]
@@ -34,8 +36,25 @@
     onfermer: () => void
   }
 
-  let { pays, frise, fiches, annee, ici, graphe, monde, onouvrir, onvoir, onfermer }: Props =
-    $props()
+  let {
+    pays,
+    villes = [],
+    frise,
+    fiches,
+    annee,
+    ici,
+    graphe,
+    monde,
+    onouvrir,
+    onvoir,
+    onfermer,
+  }: Props = $props()
+
+  // "1,4 M", "850 k": the size of a city at a glance.
+  const habitants = new Intl.NumberFormat('fr-FR', {
+    notation: 'compact',
+    maximumSignificantDigits: 2,
+  })
 
   /** The timeline's period for a state of the country, by its Wikidata id. */
   const periodeMonde = (qid: string | undefined) =>
@@ -103,6 +122,17 @@
       {/if}
       {#if ici.capitale}<span class="ici-capitale">(capitale : {ici.capitale})</span>{/if}
     </p>
+  {/if}
+
+  {#if villes.length}
+    <section class="villes">
+      <h3>Grandes villes</h3>
+      <ul>
+        {#each villes as v (v.nom + v.coords.join())}
+          <li>{v.nom} <span class="habitants">{habitants.format(v.population)}</span></li>
+        {/each}
+      </ul>
+    </section>
   {/if}
 
   <h3 class="titre-frise">Son histoire, du plus récent au plus ancien</h3>
@@ -222,7 +252,7 @@
       </a>
       (GPL-3.0), reliés à
       <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a>
-      (CC0). Pays et capitale actuels :
+      (CC0). Pays, capitale et grandes villes actuels (population de l'agglomération) :
       <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>
       (domaine public).
     </p>
@@ -230,6 +260,27 @@
 </Panneau>
 
 <style>
+  .villes {
+    margin: 0 0 1.2rem;
+  }
+  .villes h3 {
+    margin-bottom: 0.4rem;
+  }
+  .villes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--police-titre);
+    font-size: 0.98rem;
+  }
+  .habitants {
+    font-family: var(--police-texte);
+    font-size: 0.75rem;
+    color: var(--texte-doux);
+  }
   .ici {
     margin: 0 0 1rem;
     padding: 0.6rem 0.8rem;

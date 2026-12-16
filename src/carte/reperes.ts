@@ -50,3 +50,10 @@ export interface PointCapitale {
   /** Key of the territory it belongs to (see territoires/cleTerritoire). */
   territoire: string
 }
+
+/** A city of the open country: a small dot with its name. */
+export interface PointVille {
+  nom: string
+  coords: [number, number]
+  population: number
+}

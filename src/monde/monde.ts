@@ -26,3 +26,17 @@ export interface DonneesMonde {
   source: string
   pays: Pays[]
 }
+
+/** One of the main cities of a country (scripts/preparer-villes.mjs). */
+export interface Ville {
+  nom: string
+  coords: [number, number]
+  /** Inhabitants of the urban area. */
+  population: number
+}
+
+export interface DonneesVilles {
+  source: string
+  /** By country code, the largest first; the capital is not included. */
+  villes: Record<string, Ville[]>
+}

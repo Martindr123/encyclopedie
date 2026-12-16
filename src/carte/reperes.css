@@ -251,3 +251,51 @@
     transform: scale(1.8);
   }
 }
+
+/* Place names: a capital's name when zoomed in (its dot is drawn by the map),
+   and the main cities of the open country, with a small dot. */
+.nom-lieu {
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+.nom-lieu .point {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--surface-forte);
+  box-shadow:
+    0 0 0 1.5px var(--texte-doux),
+    0 1px 3px rgb(0 0 0 / 0.3);
+  animation: nom-apparait 0.3s ease-out;
+}
+.nom-capitale .point {
+  display: none;
+}
+.nom-lieu .etiquette {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--police-titre);
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--texte-doux);
+  text-shadow:
+    0 0 3px var(--surface-forte),
+    0 0 3px var(--surface-forte),
+    0 0 6px var(--surface-forte);
+  transition: opacity 0.15s;
+  animation: nom-apparait 0.3s ease-out;
+}
+.nom-capitale .etiquette {
+  font-weight: 600;
+  color: var(--texte);
+}
+.nom-lieu.sans-etiquette .etiquette {
+  opacity: 0;
+}
+.nom-lieu.cache {
+  visibility: hidden;
+}

@@ -11,7 +11,7 @@
   import { ZOOM_MINIMUM } from '../fiches/temporalite'
   import type { Territoire } from '../frontieres/source'
   import { cleTerritoire } from '../territoires/territoires'
-  import type { Cible, PointCapitale, QuizCarte, RepereFiche } from './reperes'
+  import type { Cible, PointCapitale, PointVille, QuizCarte, RepereFiche } from './reperes'
   import { cadrer } from './cadrage'
   import { pres } from './geometrie'
   import { VIDE, chargerGeoJSON } from './geojson'
@@ -25,6 +25,8 @@
     capitales: PointCapitale[]
     /** Capital of the selected territory, shown with its name. */
     capitaleSelection: PointCapitale | undefined
+    /** Main cities of the open country, shown with their names. */
+    villes?: PointVille[]
     /** Credits shown at the bottom right (HTML). */
     credits: string[]
     /** Fiches active at the chosen date; the map keeps those its zoom allows. */
@@ -49,6 +51,7 @@
     frontieres,
     capitales,
     capitaleSelection,
+    villes = [],
     credits,
     reperes,
     ficheOuverte,
@@ -386,6 +389,103 @@
     return () => marqueur.remove()
   })
 
+  // --- Place names: capitals when zoomed in, cities of the open country -----
+
+  // From this zoom (a country fills the screen), capitals get their name.
+  // Below it, the world stays quiet: dots only.
+  const ZOOM_NOMS_CAPITALES = 4
+  const capitalesNommees = $derived(zoom >= ZOOM_NOMS_CAPITALES && !quiz)
+
+  // Plain Map on purpose: markers are imperative MapLibre objects, not UI state.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const nomsDeLieux = new Map<
+    string,
+    { marqueur: maplibregl.Marker; element: HTMLElement; rang: number }
+  >()
+
+  function creerNomDeLieu(nom: string, sorte: 'capitale' | 'ville'): HTMLElement {
+    const element = document.createElement('div')
+    element.className = `nom-lieu nom-${sorte}`
+    element.innerHTML = '<span class="point"></span><span class="etiquette"></span>'
+    element.lastElementChild!.textContent = nom
+    return element
+  }
+
+  $effect(() => {
+    // Capitals' names (the dots are drawn by the map), except the selected
+    // one, which has its own larger marker; and the cities, largest first.
+    // `rang` is the order in which names get their room (nommerLieux).
+    const choisie = capitaleSelection
+    const voulus = [
+      ...(capitalesNommees ? capitales : [])
+        .filter((c) => !choisie || c.coords.join() !== choisie.coords.join())
+        .map((c) => ({ nom: c.nom, coords: c.coords, sorte: 'capitale' as const, rang: 1e6 })),
+      ...villes
+        .toSorted((a, b) => b.population - a.population)
+        .map((v, i) => ({ nom: v.nom, coords: v.coords, sorte: 'ville' as const, rang: i })),
+    ]
+    if (!carte || !pret) return
+    const cles = new Map(voulus.map((v) => [`${v.sorte}|${v.nom}|${v.coords.join()}`, v]))
+    for (const [cle, { marqueur }] of nomsDeLieux) {
+      if (cles.has(cle)) continue
+      marqueur.remove()
+      nomsDeLieux.delete(cle)
+    }
+    for (const [cle, v] of cles) {
+      const deja = nomsDeLieux.get(cle)
+      if (deja) {
+        deja.rang = v.rang
+        continue
+      }
+      const element = creerNomDeLieu(v.nom, v.sorte)
+      // On the far side of the globe, hidden (not faded as by default).
+      const marqueur = new maplibregl.Marker({ element, anchor: 'center', opacityWhenCovered: 0 })
+        .setLngLat(v.coords)
+        .addTo(carte)
+      nomsDeLieux.set(cle, { marqueur, element, rang: v.rang })
+    }
+    requestAnimationFrame(nommerLieux)
+  })
+
+  /**
+   * Keeps place names readable. In order: the cities of the open country,
+   * largest first, then the capitals' names. A name that would overlap a fiche,
+   * the selected capital or a name already placed is hidden; a city whose very
+   * dot would be in the way of a larger one is hidden whole.
+   */
+  function nommerLieux() {
+    if (!conteneur) return
+    const chevauche = (a: DOMRect, b: DOMRect) =>
+      a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top
+    const places: DOMRect[] = [
+      ...conteneur.querySelectorAll(
+        [
+          '.repere-fiche:not([hidden]) .point',
+          '.repere-fiche:not([hidden]):not(.sans-etiquette) .etiquette',
+          '.repere-capitale',
+        ].join(),
+      ),
+    ].map((e) => e.getBoundingClientRect())
+    const entrees = [...nomsDeLieux.values()].sort((a, b) => a.rang - b.rang)
+    for (const { element } of entrees) {
+      element.classList.remove('sans-etiquette', 'cache')
+      if (element.style.opacity === '0') continue // far side of the globe
+      if (element.classList.contains('nom-ville')) {
+        const point = element.querySelector('.point')!.getBoundingClientRect()
+        if (places.some((p) => chevauche(point, p))) {
+          element.classList.add('cache')
+          continue
+        }
+        places.push(point)
+      }
+      const t = element.querySelector('.etiquette')!.getBoundingClientRect()
+      const zone = new DOMRect(t.left - 3, t.top - 2, t.width + 6, t.height + 4)
+      const gene = places.some((p) => chevauche(zone, p))
+      element.classList.toggle('sans-etiquette', gene)
+      if (!gene) places.push(zone)
+    }
+  }
+
   // --- Fiche markers -------------------------------------------------------
 
   // Plain Map on purpose: markers are imperative MapLibre objects, not UI state.
@@ -563,6 +663,7 @@
         dejaNommees.add(entree.repere.id)
       }
     }
+    nommerLieux()
   }
 
   // Move to a place on request.

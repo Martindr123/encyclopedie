@@ -50,7 +50,7 @@
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
   import Quiz from './interface/Quiz.svelte'
   import { creerJeu } from './quiz/jeu.svelte'
-  import type { DonneesMonde } from './monde/monde'
+  import type { DonneesMonde, DonneesVilles } from './monde/monde'
   import { suivreConnexion } from './lib/connexion.svelte'
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
   import { suivreMisesAJour } from './lib/miseAJour.svelte'
@@ -613,6 +613,26 @@
     if (notionOuverte?.wikidata) return paysParWikidata.get(notionOuverte.wikidata)
     return isoOuvert ? paysParIso.get(isoOuvert) : undefined
   })
+  // The main cities of the country shown, loaded the first time a country
+  // opens. Only on today's map: in 1500, today's cities would be out of place.
+  let villesDuMonde: DonneesVilles | undefined = $state()
+  let villesDemandees = false
+  $effect(() => {
+    if (!paysAffiche || villesDemandees) return
+    villesDemandees = true
+    fetch(`${import.meta.env.BASE_URL}donnees/monde/villes.json`)
+      .then((r) => r.json())
+      .then((d: DonneesVilles) => (villesDuMonde = d))
+      .catch(() => {
+        villesDemandees = false
+        console.warn('Villes des pays indisponibles')
+      })
+  })
+  const mondeActuel = $derived(
+    !!frontieres?.features.some((f) => (f.properties as Territoire).iso !== undefined),
+  )
+  const villesDuPays = $derived(paysAffiche ? (villesDuMonde?.villes[paysAffiche.iso] ?? []) : [])
+
   const friseDuPays = $derived.by(() => {
     if (!paysAffiche || !lignees) return []
     const forme = formesPays.find((f) => f.properties?.iso === paysAffiche.iso)
@@ -893,6 +913,7 @@
   <Carte
     {frontieres}
     {capitales}
+    villes={mondeActuel ? villesDuPays : []}
     capitaleSelection={capitaleChoisie && {
       nom: capitaleChoisie.nom,
       coords: capitaleChoisie.coords,
@@ -1051,6 +1072,7 @@
   {:else if paysAffiche}
     <PanneauPays
       pays={paysAffiche}
+      villes={villesDuPays}
       frise={friseDuPays}
       monde={frise}
       fiches={fichesDuPays}
