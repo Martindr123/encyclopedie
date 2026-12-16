@@ -23,24 +23,33 @@ export interface Cible {
   demande: number
 }
 
-/** A dot of the capitals quiz. */
+/** A dot of a Geography game: a capital, or a country too small to tap. */
 export interface PointQuiz {
   iso: string
-  /** Name of the capital, shown once found. */
+  /** Name shown once found. */
   nom: string
   coords: [number, number]
   /** Waiting, or found with 3, 2, 1 points, or missed (0). */
-  etat: 'attente' | 3 | 2 | 1 | 0
+  etat: EtatQuiz
 }
 
-/** What the map shows during the capitals quiz. */
+export type EtatQuiz = 'attente' | 3 | 2 | 1 | 0
+
+/** What the map shows during a Geography game. */
 export interface QuizCarte {
+  /** Capitals: tap a dot. Countries: tap the shape. Rivers: tap the line. */
+  sorte: 'capitales' | 'pays' | 'fleuves'
+  /** Dots to tap: the capitals, or the countries too small for their shape. */
   points: PointQuiz[]
+  /** Countries or rivers of the game, by id: coloured once answered. */
+  etats: Record<string, EtatQuiz>
   /** Area to frame: [west, south, east, north]. */
   cadre: [number, number, number, number]
-  /** Name shown next to a dot after an answer. */
+  /** Name shown on the map after an answer. */
   etiquette?: { nom: string; coords: [number, number]; ton: 'juste' | 'faux' | 'rate' }
-  onclic: (iso: string) => void
+  /** Names found so far, kept on the map until the end of the game. */
+  trouves: { id: string; nom: string; coords: [number, number] }[]
+  onclic: (id: string) => void
 }
 
 /** A capital shown on the map: a plain dot, named only when its territory is selected. */

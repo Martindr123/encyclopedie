@@ -299,3 +299,33 @@
 .nom-lieu.cache {
   visibility: hidden;
 }
+
+/* Geography tab: the names of countries (in small capitals, centred on their
+   land) and of rivers (in italics, the colour of water). No dot. */
+.nom-pays .point,
+.nom-fleuve .point {
+  display: none;
+}
+.nom-pays .etiquette,
+.nom-fleuve .etiquette {
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.nom-pays .etiquette {
+  font-family: var(--police-texte);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte);
+}
+.nom-fleuve .etiquette {
+  font-style: italic;
+  font-size: 13px;
+  color: #2f6a8f;
+}
+@media (prefers-color-scheme: dark) {
+  .nom-fleuve .etiquette {
+    color: #8fc3e3;
+  }
+}

@@ -16,7 +16,7 @@
   import { pres } from './geometrie'
   import { VIDE, chargerGeoJSON } from './geojson'
   import './reperes.css'
-  import { couleurEspace, creerStyle, type Theme } from './style'
+  import { COULEURS_QUIZ, couleurEspace, couleurFleuve, creerStyle, type Theme } from './style'
 
   interface Props {
     /** Borders to show (one snapshot). */
@@ -27,6 +27,16 @@
     capitaleSelection: PointCapitale | undefined
     /** Main cities of the open country, shown with their names. */
     villes?: PointVille[]
+    /** Rivers to draw (Geography tab): donnees/monde/fleuves.geojson, or part of it. */
+    fleuves?: FeatureCollection
+    /** Names written on the map (Geography tab): countries, capitals, rivers. */
+    noms?: {
+      pays?: { nom: string; coords: [number, number] }[]
+      capitales?: boolean
+      fleuves?: boolean
+    }
+    /** Hides the capitals' dots (e.g. while looking at rivers). */
+    sansCapitales?: boolean
     /** Credits shown at the bottom right (HTML). */
     credits: string[]
     /** Fiches active at the chosen date; the map keeps those its zoom allows. */
@@ -52,6 +62,9 @@
     capitales,
     capitaleSelection,
     villes = [],
+    fleuves,
+    noms = {},
+    sansCapitales = false,
     credits,
     reperes,
     ficheOuverte,
@@ -241,7 +254,7 @@
     carte.setStyle(creerStyle(t, fond), {
       transformStyle: (_, suivant) => {
         // Keep the data already loaded (borders, capitals).
-        for (const nom of ['frontieres', 'capitales', 'quiz']) {
+        for (const nom of ['frontieres', 'capitales', 'quiz', 'fleuves']) {
           const actuelle = carte?.getStyle().sources[nom]
           if (actuelle) suivant.sources[nom] = actuelle
         }
@@ -294,6 +307,7 @@
 
   function toucherQuiz(point: maplibregl.Point) {
     if (!carte || !quiz) return
+    // A dot first: a capital, or a country too small to tap.
     let plusProche: { iso: string; distance: number } | undefined
     for (const p of quiz.points) {
       const { x, y } = carte.project(p.coords)
@@ -302,7 +316,24 @@
         plusProche = { iso: p.iso, distance }
       }
     }
-    if (plusProche) quiz.onclic(plusProche.iso)
+    if (plusProche) return quiz.onclic(plusProche.iso)
+    if (quiz.sorte === 'pays') {
+      const iso = carte.queryRenderedFeatures(point, { layers: ['territoires'] })[0]?.properties
+        ?.iso as string | null | undefined
+      if (iso) quiz.onclic(iso)
+    } else if (quiz.sorte === 'fleuves') {
+      // A line is thin: a tap counts for the nearest river a few pixels around.
+      const r = 12
+      const proches = carte.queryRenderedFeatures(
+        [
+          [point.x - r, point.y - r],
+          [point.x + r, point.y + r],
+        ],
+        { layers: ['fleuves'] },
+      )
+      const id = proches[0]?.properties?.id as string | undefined
+      if (id) quiz.onclic(id)
+    }
   }
 
   // A game starting clears the selected territory.
@@ -315,7 +346,7 @@
   $effect(() => {
     const points = quiz?.points ?? []
     if (!carte || !pret) return
-    carte.setLayoutProperty('capitales', 'visibility', quiz ? 'none' : 'visible')
+    carte.setLayoutProperty('capitales', 'visibility', quiz || sansCapitales ? 'none' : 'visible')
     carte.getSource<maplibregl.GeoJSONSource>('quiz')?.setData({
       type: 'FeatureCollection',
       features: points.map((p) => ({
@@ -353,22 +384,29 @@
   // eslint-disable-next-line svelte/prefer-svelte-reactivity
   const nomsTrouves = new Map<string, maplibregl.Marker>()
   $effect(() => {
-    const trouves = (quiz?.points ?? []).filter((p) => p.etat !== 'attente' && p.etat > 0)
+    const trouves = quiz?.trouves ?? []
     if (!carte || !pret) return
-    const gardes = new Set(trouves.map((p) => p.iso))
+    const gardes = new Set(trouves.map((p) => p.id))
     for (const [iso, marqueur] of nomsTrouves) {
       if (gardes.has(iso)) continue
       marqueur.remove()
       nomsTrouves.delete(iso)
     }
     for (const p of trouves) {
-      if (nomsTrouves.has(p.iso)) continue
+      if (nomsTrouves.has(p.id)) continue
       const element = document.createElement('div')
       element.className = 'quiz-trouve'
       element.textContent = p.nom
+      // A capital's name beside its dot; a country's or river's on its label point.
+      const aCote = quiz?.sorte === 'capitales'
       nomsTrouves.set(
-        p.iso,
-        new maplibregl.Marker({ element, anchor: 'left', offset: [9, 0] })
+        p.id,
+        new maplibregl.Marker({
+          element,
+          anchor: aCote ? 'left' : 'center',
+          offset: aCote ? [9, 0] : [0, 0],
+          opacityWhenCovered: 0,
+        })
           .setLngLat(p.coords)
           .addTo(carte),
       )
@@ -389,6 +427,36 @@
     return () => marqueur.remove()
   })
 
+  // --- Rivers and the colours of a game ----------------------------------------
+
+  $effect(() => {
+    const donnees = fleuves ?? VIDE
+    if (!carte || !pret) return
+    carte.getSource<maplibregl.GeoJSONSource>('fleuves')?.setData(donnees)
+  })
+
+  // Countries or rivers answered take the colour of the points won.
+  $effect(() => {
+    const q = quiz
+    const t = theme
+    if (!carte || !pret) return
+    const paires = Object.entries(q?.etats ?? {}).flatMap(([id, etat]) =>
+      etat === 'attente' ? [] : [id, COULEURS_QUIZ[etat]],
+    )
+    const colorier = (cle: string, sinon: string) =>
+      paires.length ? ['match', ['get', cle], ...paires, sinon] : sinon
+    carte.setPaintProperty(
+      'quiz-pays',
+      'fill-color',
+      colorier('iso', 'rgba(0, 0, 0, 0)') as maplibregl.ExpressionSpecification,
+    )
+    carte.setPaintProperty(
+      'fleuves',
+      'line-color',
+      colorier('id', couleurFleuve(t)) as maplibregl.ExpressionSpecification,
+    )
+  })
+
   // --- Place names: capitals when zoomed in, cities of the open country -----
 
   // From this zoom (a country fills the screen), capitals get their name.
@@ -403,7 +471,10 @@
     { marqueur: maplibregl.Marker; element: HTMLElement; rang: number }
   >()
 
-  function creerNomDeLieu(nom: string, sorte: 'capitale' | 'ville'): HTMLElement {
+  function creerNomDeLieu(
+    nom: string,
+    sorte: 'capitale' | 'ville' | 'pays' | 'fleuve',
+  ): HTMLElement {
     const element = document.createElement('div')
     element.className = `nom-lieu nom-${sorte}`
     element.innerHTML = '<span class="point"></span><span class="etiquette"></span>'
@@ -416,10 +487,24 @@
     // one, which has its own larger marker; and the cities, largest first.
     // `rang` is the order in which names get their room (nommerLieux).
     const choisie = capitaleSelection
+    const nomsFleuves = noms.fleuves && !quiz ? (fleuves?.features ?? []) : []
     const voulus = [
-      ...(capitalesNommees ? capitales : [])
+      ...(capitalesNommees || (noms.capitales && !quiz) ? capitales : [])
         .filter((c) => !choisie || c.coords.join() !== choisie.coords.join())
-        .map((c) => ({ nom: c.nom, coords: c.coords, sorte: 'capitale' as const, rang: 1e6 })),
+        .map((c) => ({ nom: c.nom, coords: c.coords, sorte: 'capitale' as const, rang: 3e6 })),
+      ...(quiz ? [] : (noms.pays ?? [])).map((p, i) => ({
+        nom: p.nom,
+        coords: p.coords,
+        sorte: 'pays' as const,
+        rang: 2e6 + i,
+      })),
+      // The greatest rivers name themselves first.
+      ...nomsFleuves.map((f) => ({
+        nom: f.properties!.nom as string,
+        coords: f.properties!.etiquette as [number, number],
+        sorte: 'fleuve' as const,
+        rang: 1e6 + (f.properties!.rang as number) * 1e4 - (f.properties!.longueur as number),
+      })),
       ...villes
         .toSorted((a, b) => b.population - a.population)
         .map((v, i) => ({ nom: v.nom, coords: v.coords, sorte: 'ville' as const, rang: i })),

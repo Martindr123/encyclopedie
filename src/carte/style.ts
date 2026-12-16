@@ -13,6 +13,9 @@ interface Palette {
   terre: string
   cote: string
   lac: string
+  /** Rivers: a blue line on a light edge, to stand out on every territory colour. */
+  fleuve: string
+  bordFleuve: string
   frontiere: string
   selection: string
   teintes: string[]
@@ -26,6 +29,8 @@ const PALETTES: Record<Theme, Palette> = {
     terre: '#f2ecdf',
     cote: '#9fb3b6',
     lac: '#c9d6d8',
+    fleuve: '#3f7ea6',
+    bordFleuve: '#f4f1e8',
     frontiere: '#5e5240',
     selection: '#2b2418',
     teintes: [
@@ -49,6 +54,8 @@ const PALETTES: Record<Theme, Palette> = {
     terre: '#2b2d2f',
     cote: '#46606f',
     lac: '#1a2731',
+    fleuve: '#79b3d8',
+    bordFleuve: '#1d2326',
     frontiere: '#f1e6cf',
     selection: '#fff6e4',
     teintes: [
@@ -74,6 +81,24 @@ export const COULEURS_QUIZ = { 3: '#5c9a58', 2: '#e0b43c', 1: '#e08a3a', 0: '#c4
 export function couleurEspace(theme: Theme): string {
   return PALETTES[theme].espace
 }
+
+export function couleurFleuve(theme: Theme): string {
+  return PALETTES[theme].fleuve
+}
+
+/** Width of a river by its rank (1: the greatest) and the zoom. */
+const largeurFleuve = (plus: number): ExpressionSpecification =>
+  [
+    'interpolate',
+    ['linear'],
+    ['zoom'],
+    1,
+    ['+', plus, ['match', ['get', 'rang'], 1, 1.4, 2, 1, 0.7]],
+    5,
+    ['+', plus, ['match', ['get', 'rang'], 1, 2.6, 2, 2, 1.5]],
+    8,
+    ['+', plus, ['match', ['get', 'rang'], 1, 4, 2, 3.2, 2.4]],
+  ] as ExpressionSpecification
 
 const teinte: ExpressionSpecification = ['get', 'teinte']
 
@@ -108,6 +133,7 @@ export function creerStyle(
       },
       capitales: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
       quiz: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      fleuves: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     },
     layers: [
       { id: 'mer', type: 'background', paint: { 'background-color': p.mer } },
@@ -129,6 +155,13 @@ export function creerStyle(
           ],
           'fill-opacity-transition': { duration: 150 },
         },
+      },
+      // Countries game: the countries answered, coloured by points won (set by the map).
+      {
+        id: 'quiz-pays',
+        type: 'fill',
+        source: 'frontieres',
+        paint: { 'fill-color': 'rgba(0, 0, 0, 0)', 'fill-opacity': 0.85 },
       },
       { id: 'lacs', type: 'fill', source: 'lacs', paint: { 'fill-color': p.lac } },
       {
@@ -163,6 +196,26 @@ export function creerStyle(
           'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.4, 6, 1.1],
           'line-dasharray': [2, 2],
         },
+      },
+      // Rivers (Geography tab): a light edge, then the blue line, wider for the
+      // greatest. Their colour changes during the rivers game (set by the map).
+      {
+        id: 'fleuves-bord',
+        type: 'line',
+        source: 'fleuves',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': p.bordFleuve,
+          'line-opacity': 0.75,
+          'line-width': largeurFleuve(2),
+        },
+      },
+      {
+        id: 'fleuves',
+        type: 'line',
+        source: 'fleuves',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': p.fleuve, 'line-width': largeurFleuve(0) },
       },
       // Capitals: small dots without names, quiet at world scale.
       {

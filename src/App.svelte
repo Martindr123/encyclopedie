@@ -48,8 +48,17 @@
   import { COULEURS_TYPES } from './fiches/couleurs'
   import { creerGraphe, notionDeFiche, notionsDeReference } from './notions/notions'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
-  import Quiz from './interface/Quiz.svelte'
-  import { creerJeu } from './quiz/jeu.svelte'
+  import Geographie from './interface/Geographie.svelte'
+  import { cadreDe, creerJeu } from './quiz/jeu.svelte'
+  import {
+    questionsCapitales,
+    questionsFleuves,
+    questionsPays,
+    type Fleuve,
+    type ListeFleuves,
+    type Question,
+    type SorteJeu,
+  } from './quiz/quiz'
   import type { DonneesMonde, DonneesVilles } from './monde/monde'
   import { suivreConnexion } from './lib/connexion.svelte'
   import { preparerHorsLigne } from './lib/horsLigne.svelte'
@@ -213,9 +222,120 @@
     .then((d: DonneesPeriodes) => (periodesEcrites = d))
     .catch(() => console.warn('Périodes écrites des pays indisponibles'))
 
-  // Capitals quiz (Geography tab).
-  const jeu = creerJeu(() => monde?.pays ?? [])
+  // --- Geography tab: countries, capitals and rivers, and their games --------
+
+  /** The panel shown in the Geography tab, and which rivers. */
+  let modeGeo: SorteJeu = $state('pays')
+  let listeFleuves: ListeFleuves = $state('monde')
+
+  // The rivers (donnees/monde/fleuves.geojson), loaded the first time the tab opens.
+  let fleuvesDuMonde: FeatureCollection | undefined = $state()
+  let fleuvesDemandes = false
+  $effect(() => {
+    if (onglet !== 'geographie' || fleuvesDemandes) return
+    fleuvesDemandes = true
+    void chargerGeoJSON(`${import.meta.env.BASE_URL}donnees/monde/fleuves.geojson`)
+      .then((d) => (fleuvesDuMonde = d))
+      .catch(() => {
+        fleuvesDemandes = false
+        console.warn('Fleuves indisponibles')
+      })
+  })
+  const fleuves = $derived((fleuvesDuMonde?.features ?? []).map((f) => f.properties as Fleuve))
+
+  // Countries without a shape on the map (Vatican, Monaco, Malta…): played as a dot.
+  const paysSansForme = $derived.by(() => {
+    const formes = new Set(formesPays.map((f) => f.properties?.iso as string | undefined))
+    return new Set((monde?.pays ?? []).filter((p) => !formes.has(p.iso)).map((p) => p.iso))
+  })
+  const questionsGeo = $derived<Record<SorteJeu, Question[]>>({
+    pays: questionsPays(monde?.pays ?? []),
+    capitales: questionsCapitales(monde?.pays ?? []),
+    fleuves: questionsFleuves(fleuves),
+  })
+
+  // What the map shows in each panel: the countries' names (largest first, so
+  // they keep their room), the capitals' names, or the rivers of a list.
+  // The size of a country's frame, enough to tell large from small.
+  const aireDe = (f: Feature) => {
+    const g = f.geometry
+    const anneaux =
+      g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : []
+    const points = anneaux.flat()
+    if (!points.length) return 0
+    const xs = points.map((p) => p[0])
+    const ys = points.map((p) => p[1])
+    return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys))
+  }
+  const nomsDesPays = $derived.by(() => {
+    const aires = new Map(formesPays.map((f) => [f.properties?.iso as string, aireDe(f)]))
+    return (monde?.pays ?? [])
+      .toSorted((a, b) => (aires.get(b.iso) ?? 0) - (aires.get(a.iso) ?? 0))
+      .map((p) => ({ nom: p.nom, coords: p.etiquette ?? p.capitale.coords }))
+  })
+
+  const jeu = creerJeu({
+    questions: (sorte) => questionsGeo[sorte],
+    petits: () => paysSansForme,
+    // Countries: framed by their capitals (Russia's label lies far in Siberia).
+    // Rivers: the frame of all their courses.
+    cadre: (sorte, questions) => {
+      if (sorte === 'pays') {
+        const capitales = questions.flatMap((q) => {
+          const c = paysParIso.get(q.id)?.capitale.coords
+          return c ? [c] : []
+        })
+        return capitales.length ? cadreDe(capitales) : undefined
+      }
+      if (sorte !== 'fleuves') return undefined
+      const ids = new Set(questions.map((q) => q.id))
+      const cadres = fleuves.filter((f) => ids.has(f.id)).map((f) => f.cadre)
+      if (!cadres.length) return undefined
+      return [
+        Math.min(...cadres.map((c) => c[0])) - 1,
+        Math.min(...cadres.map((c) => c[1])) - 1,
+        Math.max(...cadres.map((c) => c[2])) + 1,
+        Math.max(...cadres.map((c) => c[3])) + 1,
+      ]
+    },
+  })
   const quizEnCours = $derived(onglet === 'geographie' && jeu.ecran !== 'choix')
+
+  const fleuvesAffiches: FeatureCollection | undefined = $derived.by(() => {
+    if (onglet !== 'geographie' || !fleuvesDuMonde) return undefined
+    const partie = jeu.partie
+    let garder: (f: Fleuve) => boolean
+    if (quizEnCours && partie?.sorte === 'fleuves') {
+      const ids = new Set(partie.questions.map((q) => q.id))
+      garder = (f) => ids.has(f.id)
+    } else if (!quizEnCours && modeGeo === 'fleuves') {
+      garder = (f) => f.listes.split(',').includes(listeFleuves)
+    } else return undefined
+    return {
+      type: 'FeatureCollection',
+      features: fleuvesDuMonde.features.filter((f) => garder(f.properties as Fleuve)),
+    }
+  })
+  const nomsGeo = $derived(
+    onglet !== 'geographie' || quizEnCours
+      ? {}
+      : modeGeo === 'pays'
+        ? { pays: nomsDesPays }
+        : modeGeo === 'capitales'
+          ? { capitales: true }
+          : { fleuves: true },
+  )
+
+  // Choosing a list of rivers frames it.
+  const CADRES_FLEUVES: Record<ListeFleuves, [number, number, number, number]> = {
+    france: [-5, 42, 8.5, 51.2],
+    europe: [-10, 36, 55, 66],
+    monde: [-160, -45, 160, 70],
+  }
+  function choisirFleuves(liste: ListeFleuves) {
+    listeFleuves = liste
+    cible = { zone: CADRES_FLEUVES[liste], demande: Date.now() }
+  }
   $effect(() => {
     if (quizEnCours) territoire = null
   })
@@ -894,7 +1014,7 @@
 
   const credits = [
     `Frontières : <a href="${source.credit.lien}" target="_blank" rel="noreferrer">${source.credit.nom}</a> (${source.credit.licence})`,
-    'Fond et pays actuels : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domaine public)',
+    'Fond, pays actuels et fleuves : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a> (domaine public)',
     'Territoires : <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">Wikidata</a> (CC0) et <a href="https://fr.wikipedia.org/" target="_blank" rel="noreferrer">Wikipédia</a> (CC BY-SA 4.0)',
     '<a href="https://maplibre.org/" target="_blank" rel="noreferrer">MapLibre</a>',
   ]
@@ -914,6 +1034,9 @@
     {frontieres}
     {capitales}
     villes={mondeActuel ? villesDuPays : []}
+    fleuves={fleuvesAffiches}
+    noms={nomsGeo}
+    sansCapitales={onglet === 'geographie' && modeGeo === 'fleuves' && !quizEnCours}
     capitaleSelection={capitaleChoisie && {
       nom: capitaleChoisie.nom,
       coords: capitaleChoisie.coords,
@@ -995,7 +1118,16 @@
   {/if}
 
   {#if onglet === 'geographie'}
-    {#if !territoire && !paysAffiche}<Quiz {jeu} pays={monde?.pays ?? []} />{/if}
+    {#if !territoire && !paysAffiche}
+      <Geographie
+        {jeu}
+        questions={(sorte) => questionsGeo[sorte]}
+        mode={modeGeo}
+        liste={listeFleuves}
+        onmode={(m) => (modeGeo = m)}
+        onliste={choisirFleuves}
+      />
+    {/if}
   {:else if vue === 'carte'}
     <CurseurDate bind:annee {instantanes} {actuel} {nombreDeFiches} />
   {/if}

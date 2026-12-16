@@ -48,7 +48,7 @@ export const ONGLETS: Onglet[] = [
   {
     id: 'geographie',
     nom: 'Géographie',
-    description: 'Le monde actuel et le quiz des capitales',
+    description: 'Pays, capitales et fleuves du monde actuel, avec leurs jeux',
     disponible: true,
     vues: ['carte'],
   },
