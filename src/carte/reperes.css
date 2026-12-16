@@ -1,9 +1,16 @@
 /* Fiche markers on the map. They are plain HTML (MapLibre markers), so titles use
-   the app's fonts without shipping map glyphs. */
+   the app's fonts without shipping map glyphs.
+
+   Two rules for any marker element (MapLibre places it with position: absolute
+   and a transform on the element itself):
+   - never give it another position: with position: relative, each marker was
+     shifted by all the markers before it in the page, and moved whenever one
+     appeared or disappeared;
+   - never animate its own transform: the animation replaces MapLibre's and the
+     marker flies in from the corner. Animate its children instead. */
 
 .repere-fiche {
   --taille: 10px;
-  position: relative;
   width: var(--taille);
   height: var(--taille);
   padding: 0;
@@ -152,11 +159,15 @@
 
 /* Capital of the selected territory: the dot grows and gets its name. */
 .repere-capitale {
-  position: relative;
   width: 11px;
   height: 11px;
   pointer-events: none;
+}
+.repere-capitale .point {
   animation: capitale-apparait 0.35s ease-out;
+}
+.repere-capitale .etiquette {
+  animation: nom-apparait 0.35s ease-out;
 }
 
 .repere-capitale .point {
@@ -226,7 +237,13 @@
     0 0 3px var(--surface-forte),
     0 0 3px var(--surface-forte),
     0 0 6px var(--surface-forte);
-  animation: capitale-apparait 0.35s ease-out;
+  animation: nom-apparait 0.35s ease-out;
+}
+
+@keyframes nom-apparait {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes quiz-clignote {
