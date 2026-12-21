@@ -58,4 +58,17 @@ describe('notions', () => {
     expect(n.wikidata).toBe('Q70972')
     expect(n.debut).toBe(987)
   })
+
+  it('ne montre qu’une fois un lien écrit à la fois par l’app et par ma fiche', () => {
+    const auteur = { type: 'auteurs' as const, vers: 'augustin' }
+    const graphe = creerGraphe(
+      [
+        fiche('augustin', { origine: 'reference' }),
+        fiche('confessions', { type: 'oeuvre', origine: 'reference', relations: [auteur] }),
+      ],
+      [fiche('confessions', { type: 'oeuvre', relations: [auteur] })],
+    )
+    expect(graphe.sortants('confessions').map((l) => l.id)).toEqual(['augustin'])
+    expect(graphe.entrants('augustin').map((l) => l.notion.id)).toEqual(['confessions'])
+  })
 })

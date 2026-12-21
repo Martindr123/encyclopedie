@@ -231,11 +231,17 @@ export function creerGraphe(reference: Notion[], fiches: Notion[]): Graphe {
   const parWikidata = new Map(notions.filter((n) => n.wikidata).map((n) => [n.wikidata!, n]))
   const trouver = (r: string) => parId.get(r) ?? (/^Q\d+$/.test(r) ? parWikidata.get(r) : undefined)
 
+  // The same link may be written twice: by the app and by my fiche of the same
+  // id (the author of a work), or once by id and once by Wikidata id.
   const entrants = new Map<string, { type: TypeRelation; notion: Notion }[]>()
+  const vus = new Set<string>()
   for (const n of notions) {
     for (const r of n.relations) {
       const cible = trouver(r.vers)
       if (!cible || cible === n) continue
+      const cle = `${n.id}>${r.type}>${cible.id}`
+      if (vus.has(cle)) continue
+      vus.add(cle)
       const liste = entrants.get(cible.id) ?? []
       liste.push({ type: r.type, notion: n })
       entrants.set(cible.id, liste)
@@ -246,12 +252,16 @@ export function creerGraphe(reference: Notion[], fiches: Notion[]): Graphe {
     notions,
     parId,
     trouver,
-    sortants: (id) =>
-      (parId.get(id)?.relations ?? []).map((r) => ({
-        type: r.type,
-        id: r.vers,
-        notion: trouver(r.vers),
-      })),
+    sortants: (id) => {
+      const deja = new Set<string>()
+      return (parId.get(id)?.relations ?? []).flatMap((r) => {
+        const notion = trouver(r.vers)
+        const cle = `${r.type}>${notion?.id ?? r.vers}`
+        if (deja.has(cle)) return []
+        deja.add(cle)
+        return [{ type: r.type, id: notion?.id ?? r.vers, notion }]
+      })
+    },
     entrants: (id) => entrants.get(id) ?? [],
   }
 }
