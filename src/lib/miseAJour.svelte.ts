@@ -6,11 +6,12 @@
 // - looks for a new version at launch, when the app comes back to the screen,
 //   and every hour;
 // - applies it at once if it is found right after launch (nothing to lose yet);
-// - otherwise offers it in the ☰ menu ("Mettre à jour"), with a button to look
-//   for one by hand.
+// - otherwise offers it in the ☰ menu ("Installer la nouvelle version"), with a
+//   "Rafraîchir" button: it installs a new version if there is one (a fiche
+//   just written by Claude, for example), otherwise it reloads the page.
 //
 // Usage: `const miseAJour = suivreMisesAJour()`, then `miseAJour.etat`,
-// `miseAJour.verifier()` and `miseAJour.installer()`.
+// `miseAJour.rafraichir()` and `miseAJour.installer()`.
 
 import { registerSW } from 'virtual:pwa-register'
 
@@ -30,7 +31,7 @@ const INTERVALLE_MS = 60 * 60 * 1000
 export function suivreMisesAJour() {
   const possible = 'serviceWorker' in navigator && import.meta.env.PROD
   let etat: EtatMiseAJour = $state(possible ? 'attente' : 'indisponible')
-  if (!possible) return lecture()
+  if (!possible) return lecture(async () => location.reload())
 
   const lancement = Date.now()
   // A tap or a key means the user has started: no reload without asking.
@@ -89,20 +90,29 @@ export function suivreMisesAJour() {
     }
   }
 
+  /** Installs a new version if there is one, otherwise reloads the page. */
+  async function rafraichir() {
+    if (etat === 'installation') return
+    if (etat !== 'disponible') await verifier()
+    if ((etat as EtatMiseAJour) === 'disponible') installer()
+    // Offline, a reload would bring nothing new: the message says why.
+    else if ((etat as EtatMiseAJour) !== 'hors-ligne') location.reload()
+  }
+
   /** Switches to the new version: the page reloads with it. */
   function installer() {
     etat = 'installation'
     void appliquer(true)
   }
 
-  return lecture(verifier, installer)
+  return lecture(rafraichir, installer)
 
-  function lecture(v = async () => {}, i = () => {}) {
+  function lecture(r: () => Promise<void>, i = () => {}) {
     return {
       get etat() {
         return etat
       },
-      verifier: () => v(),
+      rafraichir: () => r(),
       installer: i,
     }
   }

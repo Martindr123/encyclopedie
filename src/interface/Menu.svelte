@@ -10,7 +10,7 @@
     onglet: IdOnglet
     enLigne: boolean
     horsLigne: { etat: EtatHorsLigne; prets: number; total: number }
-    miseAJour: { etat: EtatMiseAJour; verifier: () => Promise<void>; installer: () => void }
+    miseAJour: { etat: EtatMiseAJour; rafraichir: () => Promise<void>; installer: () => void }
     onchoisir: (onglet: IdOnglet) => void
     /** Entries under the tabs: "Mes notions". */
     actions?: { nom: string; description: string; onclick: () => void }[]
@@ -172,13 +172,18 @@
           <button type="button" class="action principale" onclick={miseAJour.installer}>
             Installer la nouvelle version
           </button>
-        {:else if miseAJour.etat !== 'indisponible'}
+        {:else}
           <span>
             Version du {version}
             {#if miseAJour.etat !== 'recherche' && miseAJour.etat !== 'installation'}
               ·
-              <button type="button" class="action" onclick={() => void miseAJour.verifier()}>
-                mettre à jour
+              <button
+                type="button"
+                class="action"
+                title="Charger la dernière version (les fiches ajoutées depuis), sinon recharger"
+                onclick={() => void miseAJour.rafraichir()}
+              >
+                rafraîchir
               </button>
             {/if}
           </span>
