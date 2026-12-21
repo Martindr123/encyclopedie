@@ -106,6 +106,13 @@ describe('liens', () => {
     expect(erreurs).toContain('id en double : a')
     expect(erreurs.join()).toMatch(/zzz/)
   })
+
+  it('accepts links to a notion of the app or to a Wikidata id', () => {
+    const f = fiche('a', { liens: ['ciceron', 'Q142', 'zzz'] })
+    expect(verifierEnsemble([f].map(indexer), new Set(['ciceron']))).toEqual([
+      'a : lien vers « zzz », fiche introuvable',
+    ])
+  })
 })
 
 describe('presence', () => {

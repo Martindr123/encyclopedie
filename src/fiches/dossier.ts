@@ -15,9 +15,13 @@ export function indexer(fiche: Fiche): FicheIndex {
 
 /**
  * @param fichiers file path -> text of the Markdown file
+ * @param autres ids of the app's own notions, which links may also lead to
  * @returns the fiches, sorted (most important first), and the problems found
  */
-export function lireDossier(fichiers: Record<string, string>): {
+export function lireDossier(
+  fichiers: Record<string, string>,
+  autres?: ReadonlySet<string>,
+): {
   fiches: Fiche[]
   erreurs: string[]
 } {
@@ -29,7 +33,7 @@ export function lireDossier(fichiers: Record<string, string>): {
     erreurs.push(...lecture.erreurs)
     if (lecture.fiche) fiches.push(lecture.fiche)
   }
-  erreurs.push(...verifierEnsemble(fiches.map(indexer)))
+  erreurs.push(...verifierEnsemble(fiches.map(indexer), autres))
   fiches.sort((a, b) => b.importance - a.importance || a.titre.localeCompare(b.titre, 'fr'))
   return { fiches, erreurs }
 }

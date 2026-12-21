@@ -1,10 +1,20 @@
 // Checks the real fiches of contenu/. Run alone with: npm run verifier-fiches
 import { expect, it } from 'vitest'
+import { lireDonneesReference } from '../notions/donneesReference'
+import { notionsDeReference } from '../notions/notions'
 import { lireDossier } from './dossier'
+
+// A fiche may link to a notion of the app (a state, a writer, a work…).
+const json = import.meta.glob<unknown>('/donnees/**/*.json', { import: 'default', eager: true })
+const r = lireDonneesReference((chemin) => json[`/${chemin}`])
+const idsDeReference = new Set(
+  notionsDeReference(r.territoires, r.monde, r.frise, r.themes).map((n) => n.id),
+)
 
 const contenu = () =>
   lireDossier(
     import.meta.glob<string>('/contenu/*.md', { query: '?raw', import: 'default', eager: true }),
+    idsDeReference,
   )
 
 it('every fiche in contenu/ is valid and every link leads somewhere', () => {

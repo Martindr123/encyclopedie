@@ -6,7 +6,8 @@ import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { indexer, lireDossier } from './src/fiches/dossier'
 import { construireCatalogue } from './src/notions/catalogue'
-import { ONGLETS_THEMES } from './src/onglets/onglets'
+import { lireDonneesReference } from './src/notions/donneesReference'
+import { notionsDeReference } from './src/notions/notions'
 
 // Map data lives in donnees/ and fiche images in contenu/medias/ (outside src/ and
 // public/, as the project brief asks). This small plugin serves them in dev and
@@ -55,6 +56,14 @@ function servirDonnees(): Plugin {
   }
 }
 
+const lireJson = (chemin: string): unknown => JSON.parse(readFileSync(chemin, 'utf8'))
+const reference = () => lireDonneesReference(lireJson)
+// Fiches may link to the app's own notions (Cicéron, the Vandals…), not only to fiches.
+const idsDeReference = () => {
+  const r = reference()
+  return new Set(notionsDeReference(r.territoires, r.monde, r.frise, r.themes).map((n) => n.id))
+}
+
 // The fiches of contenu/: their light index (everything but the text) becomes
 // the module 'virtual:fiches', read at startup. Texts are loaded when a fiche
 // is opened (src/fiches/depot.ts).
@@ -71,7 +80,7 @@ function indexFiches(): Plugin {
           .filter((nom) => nom.endsWith('.md'))
           .map((nom) => [`/contenu/${nom}`, readFileSync(join('contenu', nom), 'utf8')]),
       )
-      const { fiches, erreurs } = lireDossier(fichiers)
+      const { fiches, erreurs } = lireDossier(fichiers, idsDeReference())
       return `export const index = ${JSON.stringify(fiches.map(indexer))}\nexport const erreurs = ${JSON.stringify(erreurs)}\n`
     },
     // In development, an edited, added or removed fiche reloads the page.
@@ -90,7 +99,6 @@ function indexFiches(): Plugin {
 // catalogue.json: every notion of the app, for other tools (the
 // encyclopedie-mcp server finds ids in it). See src/notions/catalogue.ts.
 function catalogue(): Plugin {
-  const lire = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8'))
   const construire = () => {
     const fichiers = Object.fromEntries(
       readdirSync('contenu')
@@ -99,10 +107,7 @@ function catalogue(): Plugin {
     )
     return JSON.stringify(
       construireCatalogue({
-        territoires: lire('donnees/territoires/territoires.json'),
-        monde: lire('donnees/monde/pays.json'),
-        frise: lire('donnees/frise/frise.json'),
-        themes: ONGLETS_THEMES.map((id) => lire(`donnees/themes/${id}/${id}.json`)),
+        ...reference(),
         fiches: lireDossier(fichiers).fiches.map(indexer),
       }),
     )
