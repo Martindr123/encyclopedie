@@ -61,6 +61,7 @@ Les liens typés s'écrivent dans l'en-tête des fiches (ajouter ou retirer un l
 | `partie-de`      | fait partie de                               | `partie-de: [concile-de-nicee]` |
 | `successeur-de`  | succède à                                    | `successeur-de: [empire-romain]` |
 | `voyages`        | vu ou appris pendant ce voyage               | `voyages: [sejour-chez-hamadi-tunis-2026]` |
+| `notes-sur`      | mes notes sur une notion (montrées dedans)   | `notes-sur: [confessions-d-augustin]` |
 
 Une cible peut être un `id` de fiche, `[[id]]` (Obsidian) ou un identifiant Wikidata (`Q142`). Chaque lien s'affiche dans les deux sens ; une cible absente apparaît « à créer ». La table des types est dans `src/notions/relations.ts` : on y ajoute un type sans rien casser.
 
@@ -90,6 +91,7 @@ liens: [constantin-ier, credo-de-nicee, arianisme]
 etats: [empire-romain] # liens typés (voir le tableau plus haut)
 zone: [26, 38, 33, 43] # facultatif : cadre de carte à montrer [ouest, sud, est, nord]
 masque: false          # facultatif : true cache la notion de l'app de même id (carte, frises, recherche)
+a-relire: claude       # facultatif : écrite par Claude, pas encore relue (« Rédigée avec l'aide de Claude (IA), à relire »)
 images:
   - fichier: medias/nicee.jpg
     source: Wikimedia Commons
@@ -117,7 +119,7 @@ Les **onglets** (menu ☰) :
 3. **Littérature** ✓ et **Philosophie et théologie** ✓ : des frises en couloirs (écrivains, penseurs, œuvres, courants, conciles), écrites à la main dans `donnees/themes/` et complétées par Wikidata et Wikipédia ; chaque personne a sa fiche (l'essentiel, œuvres, lieux, l'État de sa naissance d'après les cartes, contemporains) ; vue Carte : ceux qui vivaient à l'année choisie. Mes fiches de même `id` les complètent.
 4. **Arts** ✓ : un groupe de sous-onglets sur le même modèle (Peinture, Sculpture, Architecture, Musique, Cinéma ; `groupe: 'arts'` dans `src/onglets/onglets.ts`). Dans chaque onglet de savoir, un couloir « Mes notions » montre mes fiches qui portent son thème.
 
-**Avec Claude** ✓ : le serveur MCP `encyclopedie-mcp` (dépôt séparé, dossier voisin) laisse Claude ajouter des notions depuis le Mac (Claude Desktop) ou l'iPhone (connecteur sur Cloudflare Workers). Il cherche dans `catalogue.json` (toutes les notions de l'app, écrit au build par `src/notions/catalogue.ts`), dans les fiches publiques et dans mes notions, puis écrit les connaissances générales en **public** (des fiches de `contenu/` dans ce dépôt, commit « content: … (via Claude) », publiées au déploiement suivant) et ce qui est personnel en **privé** (le dépôt `encyclopedie-notes`, reçu à la synchronisation). Il refuse qu'une fiche publique cite une notion privée. `contenu/` peut donc changer sur GitHub à ma demande faite à Claude : faire `git pull` avant de travailler. Garder son écriture des fiches (`src/fiche.ts`) et sa liste de relations alignées sur celles de l'app.
+**Avec Claude** ✓ : le serveur MCP `encyclopedie-mcp` (dépôt séparé, dossier voisin) laisse Claude ajouter des notions depuis le Mac (Claude Desktop) ou l'iPhone (connecteur sur Azure App Service, offre gratuite F1). Il cherche dans `catalogue.json` (toutes les notions de l'app, écrit au build par `src/notions/catalogue.ts`), dans les fiches publiques et dans mes notions, puis écrit les connaissances générales en **public** (des fiches de `contenu/` dans ce dépôt, commit « content: … (via Claude) », publiées au déploiement suivant) et ce qui est personnel en **privé** (le dépôt `encyclopedie-notes`, reçu à la synchronisation). Il refuse qu'une fiche publique cite une notion privée ou une notion qui n'existe pas (le site ne serait pas publié), et marque ses fiches publiques `a-relire: claude`. `lire_notion` lui montre ce que l'app affiche déjà (fichiers `notions/<id>.json`, écrits au build par `src/notions/details.ts`) ; `marquer_vecu` note un livre lu ou un film vu, toujours en privé (sur une notion de l'app ou une fiche publique, dans des notes `notes-sur` que l'app montre dans la notion). `contenu/` peut donc changer sur GitHub à ma demande faite à Claude : faire `git pull` avant de travailler ; dans l'app, « rafraîchir » (menu ☰) charge la dernière version publiée. Garder son écriture des fiches (`src/fiche.ts`) et sa liste de relations alignées sur celles de l'app.
 
 La **recherche** ✓ (loupe à côté du menu, `/` ou ⌘K) couvre toute l'app : pays et capitales, États, périodes, événements, colonies, personnes, œuvres, courants, mes fiches et années ; « livres lus », « films vus », « tableaux vus », « lieux visités » listent ce que j'ai marqué `vecu` (aussi filtrable dans Mes notions, et `lister_vecus` pour Claude). Un résultat s'ouvre dans l'onglet courant s'il y vit, sinon dans l'onglet où il vit le mieux, la carte ou la frise placée sur son lieu et son époque (`src/recherche/`, `allerA` dans `App.svelte`).
 
