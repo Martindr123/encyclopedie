@@ -15,7 +15,7 @@ lieux:
     coords: [7.75, 36.88]
 themes: [philosophie, theologie, histoire]
 importance: 5
-liens: [confessions-d-augustin, ambroise-de-milan, ciceron, plotin, platon, sac-de-rome-par-alaric, vandales, bas-empire-romain, thomas-d-aquin, martin-luther, jansenisme, blaise-pascal]
+liens: [confessions-d-augustin, ambroise-de-milan, ciceron, plotin, platon, sac-de-rome-par-alaric, vandales, bas-empire-romain, thomas-d-aquin, martin-luther, jansenisme, blaise-pascal, la-cite-de-dieu]
 etats: [empire-romain, empire-romain-d-occident]
 mouvements: [neoplatonisme]
 sources:
