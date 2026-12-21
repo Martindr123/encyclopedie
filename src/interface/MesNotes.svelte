@@ -1,10 +1,11 @@
 <script lang="ts">
   // "Mes notes": my fiche of the same id as an app notion (a writer, a period,
   // a state), shown at the top of the app's own panel. Completing a notion adds
-  // to what the app knows; it does not replace it.
+  // to what the app knows; it does not replace it. Also my notes on a notion
+  // (`notes-sur`), which can be changed from here.
   import type { DepotFiches } from '../fiches/depot'
   import { rendreMarkdown } from '../fiches/markdown'
-  import type { FicheIndex } from '../fiches/modele'
+  import { mentionRelecture, type FicheIndex } from '../fiches/modele'
   import { formaterVecu } from '../fiches/periode'
   import type { Graphe } from '../notions/notions'
 
@@ -13,9 +14,11 @@
     depot: DepotFiches
     graphe: Graphe
     onouvrir: (id: string) => void
+    /** Opens the editor on these notes. */
+    onmodifier?: () => void
   }
 
-  let { fiche, depot, graphe, onouvrir }: Props = $props()
+  let { fiche, depot, graphe, onouvrir, onmodifier }: Props = $props()
 
   let corps: string | undefined = $state()
   $effect(() => {
@@ -37,9 +40,15 @@
   }
 </script>
 
-{#if html || fiche.images.length || vecu}
+{#if html || fiche.images.length || vecu || onmodifier}
   <section class="notes">
-    <h3>Mes notes</h3>
+    <div class="entete">
+      <h3>Mes notes</h3>
+      {#if onmodifier}
+        <button type="button" class="modifier" onclick={onmodifier}>Modifier</button>
+      {/if}
+    </div>
+    {#if mentionRelecture(fiche)}<p class="relecture">{mentionRelecture(fiche)}</p>{/if}
     {#if vecu}<p class="vecu">{vecu}</p>{/if}
     {#each fiche.images as image (image.fichier)}
       <figure>
@@ -60,6 +69,30 @@
 {/if}
 
 <style>
+  .entete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .modifier {
+    padding: 0.1rem 0.2rem;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .modifier:hover {
+    text-decoration: underline;
+  }
+  .relecture {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--texte-doux);
+  }
   .vecu {
     margin: 0 0 0.4rem;
     font-size: 0.9rem;

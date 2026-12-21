@@ -5,13 +5,14 @@
   import type { DepotFiches } from '../fiches/depot'
   import { liensSortants } from '../fiches/liens'
   import { rendreMarkdown } from '../fiches/markdown'
-  import { LIBELLES_TYPES, libelleTheme, type FicheIndex } from '../fiches/modele'
+  import { LIBELLES_TYPES, libelleTheme, mentionRelecture, type FicheIndex } from '../fiches/modele'
   import { formaterPeriode, formaterVecu } from '../fiches/periode'
   import type { DonneesFrise } from '../frise/modele'
   import type { Graphe } from '../notions/notions'
   import type { DonneesTheme, ItemTheme } from '../themes/modele'
   import ContexteEpoque from './ContexteEpoque.svelte'
   import Panneau from './Panneau.svelte'
+  import MesNotes from './MesNotes.svelte'
   import Rattachements from './Rattachements.svelte'
 
   interface Props {
@@ -27,10 +28,25 @@
     onfermer: () => void
     /** Opens the editor on this notion. */
     onmodifier?: () => void
+    /** My notes on this notion (`notes-sur`), shown under "Mes notes". */
+    notesSur?: FicheIndex[]
+    /** Opens the editor on one of those notes. */
+    onmodifiernote?: (id: string) => void
   }
 
-  let { fiche, depot, graphe, frise, savoir, annee, onouvrir, onfermer, onmodifier }: Props =
-    $props()
+  let {
+    fiche,
+    depot,
+    graphe,
+    frise,
+    savoir,
+    annee,
+    onouvrir,
+    onfermer,
+    onmodifier,
+    notesSur = [],
+    onmodifiernote,
+  }: Props = $props()
 
   const periodeFrise = $derived(frise?.periodes.find((p) => p.id === fiche.id))
   const evenementFrise = $derived(frise?.evenements.find((e) => e.id === fiche.id))
@@ -92,6 +108,9 @@
   {onfermer}
 >
   <header>
+    {#if mentionRelecture(fiche)}
+      <p class="relecture">{mentionRelecture(fiche)}</p>
+    {/if}
     {#if formaterVecu(fiche)}
       <p class="vecu">{formaterVecu(fiche)}</p>
     {/if}
@@ -127,6 +146,10 @@
 
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- my own fiches, see fiches/markdown.ts -->
   <div class="texte" onclick={clicTexte} role="presentation">{@html html}</div>
+
+  {#each notesSur as n (n.id)}
+    <MesNotes fiche={n} {depot} {graphe} {onouvrir} onmodifier={() => onmodifiernote?.(n.id)} />
+  {/each}
 
   {#if savoir && !periodeFrise?.essentiel.length}
     {@const phrases = savoir.item.essentiel ?? (savoir.item.resume ? [savoir.item.resume] : [])}
@@ -187,6 +210,12 @@
 </Panneau>
 
 <style>
+  .relecture {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--texte-doux);
+  }
   .vecu {
     margin: 0 0 0.4rem;
     font-size: 0.9rem;

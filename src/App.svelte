@@ -46,6 +46,7 @@
   import { surLaCarte, type VueCarte } from './frise/contexte'
   import { regionDe, type DonneesFrise, type MarqueFiche } from './frise/modele'
   import { COULEURS_TYPES } from './fiches/couleurs'
+  import { cibleDesNotes, notesParCible } from './notions/notesSur'
   import { creerGraphe, notionDeFiche, notionsDeReference } from './notions/notions'
   import PanneauTerritoire from './interface/PanneauTerritoire.svelte'
   import Geographie from './interface/Geographie.svelte'
@@ -383,11 +384,22 @@
 
   // --- Fiches ---------------------------------------------------------------
 
+  /**
+   * My notes on another notion (`notes-sur`), by target: shown inside it under
+   * "Mes notes", not as notions of their own (notions/notesSur.ts).
+   */
+  const notesSur = $derived.by(() =>
+    notesParCible(depot.fiches, (id) => depot.parId.has(id) || idsReference.has(id)),
+  )
+  const notesRepliees = $derived(new Set([...notesSur.values()].flat().map((f) => f.id)))
+  /** My fiches as notions of their own: on the map, the timelines, in the network. */
+  const fichesPropres = $derived(depot.fiches.filter((f) => !notesRepliees.has(f.id)))
+
   // Every fiche active at the chosen year, at each of its places.
   const reperesFiches: RepereFiche[] = $derived(
     onglet === 'geographie'
       ? []
-      : depot.fiches.flatMap((f) => {
+      : fichesPropres.flatMap((f) => {
           const p = presence(f, annee)
           if (p === undefined || f.masque) return []
           return f.lieux.flatMap((lieu, i) =>
@@ -441,7 +453,7 @@
 
   // Every notion the app knows: the reference layer (states, countries) and my
   // fiches, in one network of typed links.
-  const fichesNotions = $derived(depot.fiches.filter((f) => !f.masque).map(notionDeFiche))
+  const fichesNotions = $derived(fichesPropres.filter((f) => !f.masque).map(notionDeFiche))
   const notionsReference = $derived(notionsDeReference(territoires, monde, frise, listeThemes))
   /** Ids of the app's own notions (states, periods, writers…), masked ones included. */
   const idsReference = $derived(
@@ -535,7 +547,7 @@
   // My dated fiches on the timeline, in the lane of their place (or of their state).
   const marques: MarqueFiche[] = $derived.by(() => {
     if (!frise) return []
-    return depot.fiches.flatMap((f) => {
+    return fichesPropres.flatMap((f) => {
       if (f.debut === undefined) return []
       const coords = f.lieux.find((l) => l.coords)?.coords
       const etat = f.relations
@@ -565,7 +577,7 @@
   const marquesTheme: MarqueFiche[] = $derived.by(() => {
     const items = themeCourant && itemsParTheme.get(themeCourant.id)
     if (!items) return []
-    return depot.fiches.flatMap((f) => {
+    return fichesPropres.flatMap((f) => {
       if (f.debut === undefined || items.has(f.id)) return []
       const lie = f.relations
         .map((r) => graphe.trouver(r.vers)?.id)
@@ -651,6 +663,14 @@
   // A fiche in the address at startup (shared link, reload).
   if (depart.fiche && vueDe(depart) === 'frise') focusFrise = { id: depart.fiche, demande: 0 }
   else if (depart.fiche) montrer(depart.fiche, false)
+
+  // My notes on another notion open that notion, where they are shown.
+  $effect(() => {
+    const cible = notesRepliees.has(idOuvert)
+      ? cibleDesNotes(depot.parId.get(idOuvert)!)
+      : undefined
+    if (cible) location.replace(ecrireAdresse({ onglet, vue, fiche: cible }))
+  })
 
   /** A fiche opened by a tap on the timeline (it needs no moving). */
   let ouvertSurLaFrise = ''
@@ -767,7 +787,7 @@
     if (!paysAffiche) return []
     const forme = formesPays.find((f) => f.properties?.iso === paysAffiche.iso)
     const etats = new Set(friseDuPays.map((p) => p.entite?.id).filter(Boolean))
-    return depot.fiches
+    return fichesPropres
       .filter(
         (f) =>
           (forme && f.lieux.some((l) => l.coords && pres(l.coords, [forme]))) ||
@@ -1176,6 +1196,8 @@
       {frise}
       savoir={trouverSavoir(ficheOuverte.id)}
       onmodifier={() => modifier(ficheOuverte.id)}
+      notesSur={notesSur.get(ficheOuverte.id)}
+      onmodifiernote={modifier}
       annee={anneeAffichee}
       onouvrir={(id) => ouvrirFiche(id)}
       onfermer={fermerFiche}
@@ -1190,6 +1212,8 @@
       resume={resumes[savoirOuvert.theme.id]?.[savoirOuvert.item.id]}
       oncompleter={() => completer(savoirOuvert.item.id)}
       notes={notesOuvertes}
+      notesSur={notesSur.get(savoirOuvert.item.id)}
+      onmodifiernote={modifier}
       {depot}
       onouvrir={(id) => ouvrirFiche(id)}
       onvoircarte={voirSurLaCarte}
@@ -1218,10 +1242,12 @@
       entite={notionOuverte.wikidata ? territoires?.entites[notionOuverte.wikidata] : undefined}
       oncompleter={() => completer(notionOuverte.id)}
       notes={notesOuvertes}
+      notesSur={notesSur.get(notionOuverte.id)}
+      onmodifiernote={modifier}
       {depot}
       {frise}
       {graphe}
-      fiches={depot.fiches}
+      fiches={fichesPropres}
       annee={anneeAffichee}
       vue={ongletDe(onglet).theme ? 'carte' : vue}
       onouvrir={(id) => ouvrirFiche(id)}

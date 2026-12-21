@@ -40,6 +40,15 @@ export const RELATIONS = {
     libelles: 'Voyages',
     inverse: 'Vu pendant ce voyage',
   },
+  // My personal notes on a notion I cannot or do not want to change (a public
+  // fiche, a notion of the app): what I read or saw, when, what I kept from
+  // it. The app shows them inside that notion, under "Mes notes", rather than
+  // as a notion of their own (see notesSur.ts).
+  'notes-sur': {
+    libelle: 'Notes sur',
+    libelles: 'Notes sur',
+    inverse: 'Mes notes',
+  },
 } as const
 
 export type TypeRelation = keyof typeof RELATIONS

@@ -44,6 +44,10 @@
     oncompleter?: () => void
     /** My fiche of the same id, shown as "Mes notes". */
     notes?: FicheNotes
+    /** My notes on this notion (`notes-sur`), shown under "Mes notes". */
+    notesSur?: FicheNotes[]
+    /** Opens the editor on one of those notes. */
+    onmodifiernote?: (id: string) => void
     depot?: DepotFiches
   }
 
@@ -63,6 +67,8 @@
     onfermer,
     oncompleter,
     notes,
+    notesSur = [],
+    onmodifiernote,
     depot,
   }: Props = $props()
 
@@ -160,6 +166,11 @@
   {/if}
 
   {#if notes && depot}<MesNotes fiche={notes} {depot} {graphe} {onouvrir} />{/if}
+  {#if depot}
+    {#each notesSur as n (n.id)}
+      <MesNotes fiche={n} {depot} {graphe} {onouvrir} onmodifier={() => onmodifiernote?.(n.id)} />
+    {/each}
+  {/if}
 
   {#if evenement?.resume}
     <p class="resume-evenement">{evenement.resume}</p>

@@ -27,6 +27,7 @@ import {
 import { formaterVecu } from '../fiches/periode'
 import type { DonneesFrise } from '../frise/modele'
 import type { DonneesMonde } from '../monde/monde'
+import { cibleDesNotes } from '../notions/notesSur'
 import type { Graphe } from '../notions/notions'
 import { periodeNotion } from '../notions/notions'
 import type { IdOnglet } from '../onglets/onglets'
@@ -491,8 +492,15 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
     }
   }
 
-  // What I lived with a notion, from my fiche of the same id.
-  const vecues = new Map((d.fiches ?? []).filter((f) => f.vecu && !f.masque).map((f) => [f.id, f]))
+  // What I lived with a notion, from my fiche of the same id or my notes on it.
+  const fiches = new Map((d.fiches ?? []).map((f) => [f.id, f]))
+  const vecues = new Map<string, FicheIndex>()
+  for (const f of fiches.values()) {
+    if (!f.vecu || f.masque) continue
+    vecues.set(f.id, f)
+    const cible = cibleDesNotes(f)
+    if (cible && !vecues.get(cible)?.vecu) vecues.set(cible, f)
+  }
   for (const e of entrees) {
     const f = e.notion ? vecues.get(e.notion) : undefined
     if (!f) continue
@@ -500,7 +508,11 @@ export function construireIndex(d: DonneesRecherche): Entree[] {
       quoi: f.vecu!,
       ...(f.date && { date: f.date }),
       libelle: formaterVecu(f)!,
-      categories: [...f.themes, ...(e.destination.sorte === 'savoir' ? e.destination.onglets : [])],
+      categories: [
+        ...f.themes,
+        ...(fiches.get(e.notion!)?.themes ?? []),
+        ...(e.destination.sorte === 'savoir' ? e.destination.onglets : []),
+      ],
     }
   }
   return entrees

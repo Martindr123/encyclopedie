@@ -215,4 +215,37 @@ describe('ce que j’ai lu, vu, visité', () => {
     expect(titres.slice(0, 2)).toEqual(['Les Trois Mousquetaires', 'Le Comte de Monte-Cristo'])
     expect(titres).toContain('Les Lumières')
   })
+
+  it('compte mes notes sur une notion (notes-sur) pour cette notion', () => {
+    const confessions = fiche('confessions', 'Les Confessions', { themes: ['philosophie'] })
+    const notes = fiche('confessions-mes-notes', 'Les Confessions', {
+      vecu: 'lu',
+      date: '2026-11-02',
+      relations: [{ type: 'notes-sur', vers: 'confessions' }],
+    })
+    // The notes are folded into their target: they are not a notion of the network.
+    const g = creerGraphe(
+      [],
+      [
+        {
+          id: 'confessions',
+          titre: 'Les Confessions',
+          type: 'oeuvre',
+          origine: 'fiche',
+          relations: [],
+        },
+      ],
+    )
+    const i = construireIndex({
+      graphe: g,
+      themes: [],
+      onglet: 'histoire',
+      fiches: [confessions, notes],
+    })
+    const lus = chercher(i, 'livres lus')
+    expect(lus.map((r) => [r.entree.notion, r.raison])).toEqual([
+      ['confessions', 'Lu le 2 novembre 2026'],
+    ])
+    expect(i.find((e) => e.notion === 'confessions')?.vecu?.categories).toContain('philosophie')
+  })
 })

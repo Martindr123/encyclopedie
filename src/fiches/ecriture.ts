@@ -27,6 +27,7 @@ const CLES_CONNUES = new Set<string>([
   ...TYPES_RELATIONS,
   'images',
   'sources',
+  'a-relire',
   'masque',
 ])
 
@@ -87,6 +88,7 @@ export function ecrireFiche(f: Fiche, autres: Record<string, unknown> = {}): str
     })),
   )
   entete.sources = si(f.sources.length > 0, f.sources)
+  entete['a-relire'] = f.aRelire
   entete.masque = si(f.masque, true)
   for (const [cle, valeur] of Object.entries(autres)) {
     if (!CLES_CONNUES.has(cle)) entete[cle] = valeur

@@ -189,4 +189,16 @@ describe('date vécue', () => {
     const { erreurs } = lireFiche('x.md', '---\nid: x\ntitre: X\ntype: oeuvre\nvecu: adore\n---\n')
     expect(erreurs.some((e) => e.includes('vecu « adore » inconnu'))).toBe(true)
   })
+
+  it('garde la mention « à relire » d’une fiche écrite par Claude', async () => {
+    const { ecrireFiche } = await import('./ecriture')
+    const { mentionRelecture } = await import('./modele')
+    const texte = '---\nid: c\ntitre: La Cité de Dieu\ntype: oeuvre\na-relire: claude\n---\n'
+    const { fiche } = lireFiche('c.md', texte)
+    expect(fiche?.aRelire).toBe('claude')
+    expect(ecrireFiche(fiche!)).toContain('a-relire: claude')
+    expect(mentionRelecture(fiche!)).toBe('Rédigée avec l’aide de Claude (IA), à relire')
+    expect(mentionRelecture({ aRelire: undefined })).toBeUndefined()
+    expect(ecrireFiche({ ...fiche!, aRelire: undefined })).not.toContain('a-relire')
+  })
 })
