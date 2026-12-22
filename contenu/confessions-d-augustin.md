@@ -17,9 +17,10 @@ sources:
   - https://www.universalis.fr/encyclopedie/confessions/
   - https://books.openedition.org/pub/26341
   - https://books.openedition.org/editionsulm/6512
+redaction: claude
 ---
 
-Écrites en latin par [[augustin-d-hippone]] vers 397–401, dans ses premières années d'évêque, les *Confessions* racontent sa vie jusqu'à sa conversion, puis méditent sur la mémoire, le temps et la Création. C'est l'un des textes fondateurs de l'écriture de soi en Occident.
+Écrites en latin par [[augustin-d-hippone]] vers 397–401, dans ses premières années d'évêque, les *Confessions* racontent sa vie jusqu'à sa conversion, son baptême et la mort de sa mère (387), puis méditent sur la mémoire, le temps et la Création. C'est l'un des textes fondateurs de l'écriture de soi en Occident.
 
 ## Le sens du titre
 

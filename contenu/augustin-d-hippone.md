@@ -22,13 +22,14 @@ sources:
   - https://www.universalis.fr/encyclopedie/augustin/
   - https://books.openedition.org/ausonius/8085
   - https://www.clio.fr/BIBLIOTHEQUE/pdf/pdf_saint_augustin.pdf
+redaction: claude
 ---
 
 Aurelius Augustinus, dit saint Augustin, est un théologien et philosophe romain d'Afrique. Rhéteur converti au christianisme, puis évêque d'Hippone, il est l'un des quatre grands Pères de l'Église latine, avec [[ambroise-de-milan]], Jérôme et Grégoire le Grand. Sa jeunesse est surtout connue par ses propres [[confessions-d-augustin]] ; sa vie d'évêque, par la biographie de son disciple Possidius.
 
 ## Jeunesse africaine (354–383)
 
-Il naît le 13 novembre 354 à Thagaste, en Numidie, d'un petit notable païen, Patricius, baptisé peu avant sa mort, et d'une chrétienne fervente, Monique. Il étudie à Thagaste, à Madaure, puis à Carthage. Il y vit une quinzaine d'années avec une compagne, dont il ne donne jamais le nom, et qui lui donne un fils, Adéodat.
+Il naît le 13 novembre 354 à Thagaste, en Numidie, d'un petit notable païen, Patricius, baptisé peu avant sa mort, et d'une chrétienne fervente, Monique. Il étudie à Thagaste, à Madaure, puis à Carthage. Il y rencontre une compagne, dont il ne donne jamais le nom : il vit avec elle une quinzaine d'années, jusqu'à Milan, et en a un fils, Adéodat.
 
 Vers dix-neuf ans, la lecture de l'*Hortensius* de [[ciceron]], aujourd'hui perdu, éveille en lui l'amour de la sagesse. Déçu par le style de la Bible, il rejoint les manichéens, qui expliquent le mal par la lutte de deux principes, la Lumière et les Ténèbres. Il reste environ neuf ans leur auditeur, tout en enseignant la rhétorique, avant de se détacher d'eux.
 
@@ -44,7 +45,7 @@ En août 386, dans un jardin de Milan, il se décide à la conversion après la 
 
 Revenu en Afrique en 388, il fonde à Thagaste une communauté de vie ascétique. Adéodat meurt peu après. En 391, de passage à Hippone, il est ordonné prêtre à la demande des fidèles ; il devient évêque vers 395-396 et le reste jusqu'à sa mort. Il prêche, arbitre les litiges, écrit sans relâche et vit en communauté avec son clergé.
 
-Trois controverses marquent son épiscopat :
+Trois controverses marquent ces années, la première dès avant son épiscopat :
 - **Contre les manichéens** : la création est bonne ; le mal moral vient de la volonté.
 - **Contre les donatistes**, Église africaine rivale : la valeur d'un sacrement ne dépend pas de la sainteté du ministre. La conférence de Carthage leur donne tort en 411. Augustin, d'abord partisan de la seule persuasion, finit par justifier la contrainte de l'État.
 - **Contre Pélage et ses disciples**, à partir de 411-412 : l'homme, blessé par le péché originel, ne peut se sauver par ses seules forces ; la grâce est première.
