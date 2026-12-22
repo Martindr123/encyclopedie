@@ -5,6 +5,11 @@ type: personne
 themes: [litterature]
 liens: [pierre-jules-hetzel, voyages-extraordinaires, edgar-allan-poe, georges-melies]
 etats: [france-contemporaine]
+images:
+  - fichier: medias/jules-verne-felix-nadar-1820-1910-portraits-jules-ve.jpg
+    legende: Portrait de Jules Verne
+    source: Wikimedia Commons, Nadar — https://commons.wikimedia.org/wiki/File:F%C3%A9lix_Nadar_1820-1910_portraits_Jules_Verne.jpg
+    licence: Public domain
 sources:
   - https://fr.wikipedia.org/wiki/Jules_Verne
   - https://shs.cairn.info/article/NORD_074_0099/pdf?lang=fr
