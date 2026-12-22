@@ -84,10 +84,10 @@ export interface Fiche {
   images: ImageFiche[]
   sources: string[]
   /**
-   * Written by someone else and not reviewed yet: who wrote it ("claude").
-   * Shown as "Rédigée avec l'aide de Claude (IA), à relire"; removed once reviewed.
+   * Who helped to write it ("claude"), shown as "Rédigée avec l'aide de
+   * Claude (IA)". Absent for what I wrote myself.
    */
-  aRelire?: string
+  redaction?: string
   /** Hides the app's notion of the same id (a writer, a period…) everywhere. */
   masque: boolean
   /** Markdown body. */
@@ -123,10 +123,8 @@ export function libelleTheme(theme: string): string {
   return LIBELLES_THEMES[theme] ?? theme.charAt(0).toUpperCase() + theme.slice(1).replace(/-/g, ' ')
 }
 
-/** "Rédigée avec l'aide de Claude (IA), à relire": for a fiche not reviewed yet. */
-export function mentionRelecture(f: Pick<Fiche, 'aRelire'>): string | undefined {
-  if (!f.aRelire) return undefined
-  return f.aRelire.toLowerCase() === 'claude'
-    ? 'Rédigée avec l’aide de Claude (IA), à relire'
-    : 'À relire'
+/** "Rédigée avec l'aide de Claude (IA)": where the text of a fiche comes from. */
+export function mentionRedaction(f: Pick<Fiche, 'redaction'>): string | undefined {
+  if (!f.redaction) return undefined
+  return `Rédigée avec l’aide de ${f.redaction.toLowerCase() === 'claude' ? 'Claude (IA)' : f.redaction}`
 }

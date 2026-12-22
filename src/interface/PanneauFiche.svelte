@@ -5,7 +5,7 @@
   import type { DepotFiches } from '../fiches/depot'
   import { liensSortants } from '../fiches/liens'
   import { rendreMarkdown } from '../fiches/markdown'
-  import { LIBELLES_TYPES, libelleTheme, mentionRelecture, type FicheIndex } from '../fiches/modele'
+  import { LIBELLES_TYPES, libelleTheme, mentionRedaction, type FicheIndex } from '../fiches/modele'
   import { formaterPeriode, formaterVecu } from '../fiches/periode'
   import type { DonneesFrise } from '../frise/modele'
   import type { Graphe } from '../notions/notions'
@@ -108,8 +108,8 @@
   {onfermer}
 >
   <header>
-    {#if mentionRelecture(fiche)}
-      <p class="relecture">{mentionRelecture(fiche)}</p>
+    {#if mentionRedaction(fiche)}
+      <p class="redaction">{mentionRedaction(fiche)}</p>
     {/if}
     {#if formaterVecu(fiche)}
       <p class="vecu">{formaterVecu(fiche)}</p>
@@ -210,7 +210,7 @@
 </Panneau>
 
 <style>
-  .relecture {
+  .redaction {
     margin: 0 0 0.35rem;
     font-size: 0.8rem;
     font-style: italic;

@@ -11,7 +11,6 @@
     TYPES,
     VECUS,
     libelleTheme,
-    mentionRelecture,
     type Fiche,
     type ImageFiche,
     type Lieu,
@@ -114,8 +113,6 @@
     id: edition.id ?? edition.depart?.id ?? '',
   })
   let images: ImageEditee[] = $state([])
-  /** Who wrote it, when it was not reviewed yet (a fiche written by Claude). */
-  let aRelire: string | undefined = $state()
   let autres: Record<string, unknown> = {}
   let pret = $state(!existante)
   let debut = $state('')
@@ -131,7 +128,6 @@
 
   function remplir(f: Fiche) {
     brouillon = f
-    aRelire = f.aRelire
     images = f.images.map((i) => ({ ...i }))
     debut = f.debut !== undefined ? formaterAnnee(f.debut) : ''
     fin = f.fin !== undefined && f.fin !== f.debut ? formaterAnnee(f.fin) : ''
@@ -628,17 +624,6 @@
           aria-label="Sources"
           placeholder="Une source par ligne (titre ou lien)"></textarea>
       </details>
-
-      {#if aRelire}
-        <label class="case masque">
-          <input
-            type="checkbox"
-            checked={!!brouillon.aRelire}
-            onchange={(e) => (brouillon.aRelire = e.currentTarget.checked ? aRelire : undefined)}
-          />
-          {mentionRelecture({ aRelire })} (décocher une fois relue)
-        </label>
-      {/if}
 
       {#if completee}
         <label class="case masque">

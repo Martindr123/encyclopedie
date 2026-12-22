@@ -131,15 +131,10 @@ export function lireFiche(nomFichier: string, texte: string): Lecture {
       relations,
       images,
       sources: liste(entete.sources),
-      ...(lireRelecture(entete['a-relire']) && { aRelire: lireRelecture(entete['a-relire']) }),
+      ...(typeof entete.redaction === 'string' &&
+        entete.redaction.trim() && { redaction: entete.redaction.trim() }),
       masque: entete.masque === true,
       corps: morceaux[2].trim(),
     },
   }
-}
-
-/** `a-relire: claude` (who wrote it), or `a-relire: true`. */
-function lireRelecture(valeur: unknown): string | undefined {
-  if (valeur === true) return 'oui'
-  return typeof valeur === 'string' && valeur.trim() ? valeur.trim() : undefined
 }

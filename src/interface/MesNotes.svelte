@@ -5,7 +5,7 @@
   // (`notes-sur`), which can be changed from here.
   import type { DepotFiches } from '../fiches/depot'
   import { rendreMarkdown } from '../fiches/markdown'
-  import { mentionRelecture, type FicheIndex } from '../fiches/modele'
+  import { mentionRedaction, type FicheIndex } from '../fiches/modele'
   import { formaterVecu } from '../fiches/periode'
   import type { Graphe } from '../notions/notions'
 
@@ -48,7 +48,7 @@
         <button type="button" class="modifier" onclick={onmodifier}>Modifier</button>
       {/if}
     </div>
-    {#if mentionRelecture(fiche)}<p class="relecture">{mentionRelecture(fiche)}</p>{/if}
+    {#if mentionRedaction(fiche)}<p class="redaction">{mentionRedaction(fiche)}</p>{/if}
     {#if vecu}<p class="vecu">{vecu}</p>{/if}
     {#each fiche.images as image (image.fichier)}
       <figure>
@@ -87,7 +87,7 @@
   .modifier:hover {
     text-decoration: underline;
   }
-  .relecture {
+  .redaction {
     margin: 0 0 0.35rem;
     font-size: 0.8rem;
     font-style: italic;

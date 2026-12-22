@@ -420,7 +420,7 @@ async function principal() {
   const sortie = {
     sources: {
       redaction:
-        "Périodes, dates et « L'essentiel » : rédigés pour l'app avec l'aide de Claude (IA), à relire.",
+        "Périodes, dates et « L'essentiel » : rédigés pour l'app avec l'aide de Claude (IA).",
       wikidata: { lien: 'https://www.wikidata.org/', licence: 'CC0' },
       wikipedia: { lien: 'https://fr.wikipedia.org/', licence: 'CC BY-SA 4.0' },
     },

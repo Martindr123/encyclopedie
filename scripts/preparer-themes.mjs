@@ -308,7 +308,7 @@ async function preparer(nomDossier) {
     metier: theme.metier,
     sources: {
       redaction:
-        "Choix des notions, dates, « L'essentiel » et résumés des œuvres : rédigés pour l'app avec l'aide de Claude (IA), à relire.",
+        "Choix des notions, dates, « L'essentiel » et résumés des œuvres : rédigés pour l'app avec l'aide de Claude (IA).",
       wikidata: { lien: 'https://www.wikidata.org/', licence: 'CC0' },
       wikipedia: { lien: 'https://fr.wikipedia.org/', licence: 'CC BY-SA 4.0' },
     },

@@ -17,7 +17,7 @@ const frise = { periodes: [], evenements: [], regions: [], eres: [] } as unknown
 const philosophie = {
   id: 'philosophie',
   nom: 'Philosophie',
-  sources: { redaction: 'Rédigé avec l’aide de Claude (IA), à relire.' },
+  sources: { redaction: 'Rédigé avec l’aide de Claude (IA).' },
   couloirs: [{ id: 'latine', nom: 'Latins', couleur: '#000' }],
   items: [
     {
@@ -62,7 +62,7 @@ describe('ce que l’app montre de ses notions, pour Claude', () => {
         { titre: 'La Cité de Dieu', quand: '413–426' },
       ],
       naissance: 'Thagaste, 354',
-      redaction: 'Rédigé avec l’aide de Claude (IA), à relire.',
+      redaction: 'Rédigé avec l’aide de Claude (IA).',
     })
     expect(augustin.article).toBeUndefined()
   })
