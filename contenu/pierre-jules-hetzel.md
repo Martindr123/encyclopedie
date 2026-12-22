@@ -13,6 +13,11 @@ themes: [litterature]
 importance: 3
 liens: [jules-verne, voyages-extraordinaires]
 etats: [france-contemporaine]
+images:
+  - fichier: medias/pierre-jules-hetzel-pierre-jules-hetzel-photographie-nadar.jpg
+    legende: Portrait de Pierre-Jules Hetzel
+    source: Wikimedia Commons, Nadar — https://commons.wikimedia.org/wiki/File:Pierre-Jules_Hetzel_-_photographie_Nadar.jpg
+    licence: Public domain
 sources:
   - https://fr.wikipedia.org/wiki/Pierre-Jules_Hetzel
 redaction: claude
