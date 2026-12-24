@@ -3,6 +3,7 @@ id: jules-verne
 titre: Jules Verne
 type: personne
 themes: [litterature]
+importance: 4
 liens: [pierre-jules-hetzel, voyages-extraordinaires, edgar-allan-poe, georges-melies]
 etats: [france-contemporaine]
 images:

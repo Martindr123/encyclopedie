@@ -3,6 +3,7 @@ id: vingt-mille-lieues-sous-les-mers
 titre: Vingt mille lieues sous les mers
 type: oeuvre
 themes: [litterature]
+importance: 4
 liens: [l-ile-mysterieuse]
 etats: [france-contemporaine]
 partie-de: [voyages-extraordinaires]
