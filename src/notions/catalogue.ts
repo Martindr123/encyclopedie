@@ -12,7 +12,7 @@ import type { DonneesFrise } from '../frise/modele'
 import type { DonneesMonde } from '../monde/monde'
 import { ONGLETS, GROUPES } from '../onglets/onglets'
 import type { DonneesTerritoires } from '../territoires/territoires'
-import { coordsDe, roleDe, type DonneesTheme } from '../themes/modele'
+import { IMPORTANCE_NIVEAUX, coordsDe, roleDe, type DonneesTheme } from '../themes/modele'
 import { notionsDeReference } from './notions'
 import { RELATIONS } from './relations'
 
@@ -30,6 +30,12 @@ export interface EntreeCatalogue {
   /** [longitude, latitude] */
   coords?: [number, number]
   wikidata?: string
+  /**
+   * 1 to 5, as in a fiche, when the app gives the notion one (the level of a
+   * period, an event, a person or a work). A fiche of the same id must carry
+   * one: the encyclopedie-mcp server takes this one when Claude gives none.
+   */
+  importance?: number
 }
 
 export interface Catalogue {
@@ -77,9 +83,17 @@ export function construireCatalogue(d: {
     if (e && !e.onglets.includes(onglet)) e.onglets.push(onglet)
   }
 
-  for (const p of d.frise?.periodes ?? []) ajouterOnglet(p.id, 'histoire')
+  const donnerImportance = (id: string, niveau: 1 | 2 | 3) => {
+    const e = parId.get(id)
+    if (e) e.importance = Math.max(e.importance ?? 0, IMPORTANCE_NIVEAUX[niveau])
+  }
+  for (const p of d.frise?.periodes ?? []) {
+    ajouterOnglet(p.id, 'histoire')
+    donnerImportance(p.id, p.niveau)
+  }
   for (const ev of d.frise?.evenements ?? []) {
     ajouterOnglet(ev.id, 'histoire')
+    donnerImportance(ev.id, ev.niveau)
     const e = parId.get(ev.id)
     if (e && ev.coords) e.coords ??= arrondi(ev.coords)
   }
@@ -104,6 +118,7 @@ export function construireCatalogue(d: {
     const parItem = new Map(theme.items.map((i) => [i.id, i]))
     for (const i of theme.items) {
       ajouterOnglet(i.id, theme.id)
+      donnerImportance(i.id, i.niveau)
       const e = parId.get(i.id)
       if (!e) continue
       const auteur = i.auteur && parItem.get(i.auteur)
@@ -118,6 +133,7 @@ export function construireCatalogue(d: {
     const coords = arrondi(f.lieux.find((l) => l.coords)?.coords)
     if (deja) {
       deja.coords ??= coords
+      deja.importance = f.importance
       continue
     }
     parId.set(f.id, {
@@ -130,6 +146,7 @@ export function construireCatalogue(d: {
       onglets: ['histoire'],
       detail: 'Fiche publique',
       ...(coords && { coords }),
+      importance: f.importance,
     })
   }
 
